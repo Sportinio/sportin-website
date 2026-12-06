@@ -104,7 +104,7 @@ h1{margin:26px auto 0;font:400 48px/56px var(--title);letter-spacing:-2.8px;text
 .bk>i:nth-of-type(4){right:0;bottom:0;border-right-width:1px;border-bottom-width:1px}
 .hs .bk{padding:5px}
 /* streamlines: six thin lines each side hug the column, bend out past the actions, then run to the end of the page.
-   They are drawn down to the bottom of the screen and grow as the page scrolls (gojiberry.ai). */
+   They start hidden and draw down as the page scrolls (founder, 2026-12-07). */
 .lines{position:absolute;top:calc(-1 * var(--hh) - 1px);width:220px;height:1100px;z-index:-1;pointer-events:none;overflow:visible}
 .lines.l{left:calc(50% - 560px)}.lines.r{left:calc(50% + 340px);transform:scaleX(-1)}
 .lines path{fill:none;stroke:var(--line2);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1 1;transition:stroke-dashoffset 2s var(--E)}
@@ -398,10 +398,15 @@ function buildLines(){const H=Math.ceil(mainEl.offsetHeight+parseFloat(getComput
   if(!svg.children.length)for(let i=0;i<6;i++){const p=document.createElementNS(NS,'path');p.setAttribute('pathLength','1');p.style.transitionDelay=(150+i*90)+'ms';svg.appendChild(p)}
   [...svg.children].forEach((p,i)=>{const xi=210-10*i,xo=70-10*i,y1=380+14*i,y2=640+14*i;
    p.setAttribute('d','M'+xi+' 0V'+y1+'C'+xi+' '+(y1+130)+' '+xo+' '+(y2-130)+' '+xo+' '+y2+'V'+H)})});clipLines()}
-let clipRaf=0;
+/* the lines start hidden and draw down as the page scrolls: scrolled 0% shows none, scrolled 100% shows them to
+   the end of the page. The tip moves a little faster than the page, so it travels down the screen as you scroll.
+   It eases towards its target for a smooth draw. */
+let clipRaf=0,tipNow=0;
 function clipLines(){clipRaf=0;if(reduce){lineSvgs.forEach(s=>s.style.clipPath='none');return}
- const r=lineSvgs[0].getBoundingClientRect(),cut=Math.max(0,r.height-(innerHeight-r.top));
- lineSvgs.forEach(s=>s.style.clipPath='inset(0 0 '+cut.toFixed(1)+'px 0)')}
+ const H=lineSvgs[0].getBoundingClientRect().height,max=Math.max(1,document.documentElement.scrollHeight-innerHeight),
+  tip=H*Math.min(1,Math.max(0,scrollY/max));tipNow+=(tip-tipNow)*.18;if(Math.abs(tip-tipNow)<.5)tipNow=tip;
+ lineSvgs.forEach(s=>s.style.clipPath='inset(0 0 '+Math.max(0,H-tipNow).toFixed(1)+'px 0)');
+ if(tipNow!==tip)clipRaf=requestAnimationFrame(clipLines)}
 addEventListener('scroll',()=>{if(!clipRaf)clipRaf=requestAnimationFrame(clipLines)},{passive:true});
 let lnT=0;addEventListener('resize',()=>{clearTimeout(lnT);lnT=setTimeout(buildLines,150)});
 buildLines();
