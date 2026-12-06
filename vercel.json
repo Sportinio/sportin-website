@@ -24,6 +24,11 @@
       "source": "/mediakit/:path*",
       "destination": "https://try.sportin.io/mediakit",
       "permanent": false
+    },
+    {
+      "source": "/book/:slug",
+      "destination": "https://try.sportin.io/book/:slug",
+      "permanent": false
     }
   ],
   "rewrites": [
