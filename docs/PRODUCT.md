@@ -23,7 +23,7 @@ Calm, premium, alive. Plain, confident, short sentences; professional over playf
 
 ## Anti-references
 
-- Fitness tracker or steps app: no step counters, footprints, rings, calories or "steps today" cards.
+- Fitness tracker or steps app: no step counters, footprints, fitness-tracker activity rings, calories or "steps today" cards.
 - Crypto and Web3 hype: no neon glow, light blobs, dark gradient washes or glass on everything.
 - Football club sites: football is one kind of community, never the frame (brand rule).
 

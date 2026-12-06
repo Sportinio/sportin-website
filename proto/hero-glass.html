@@ -86,6 +86,7 @@ h1{margin:0;font:800 clamp(40px,4.9vw,64px)/1.05 -apple-system,BlinkMacSystemFon
 .board{left:0;top:0;width:380px}
 .match{right:0;top:400px;width:300px}
 .cap{left:0;top:378px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink3)}
+.pause[hidden]{display:none}
 .pause{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:transform .12s var(--S)}
 .pause svg{width:13px;height:13px}
 
@@ -105,6 +106,7 @@ h1{margin:0;font:800 clamp(40px,4.9vw,64px)/1.05 -apple-system,BlinkMacSystemFon
 .rk b{position:relative;font-size:13px;font-weight:600;line-height:1}
 .rk .ch{position:relative;height:8px;display:grid;place-items:center;font-size:8px;line-height:1;color:var(--a-steady)}
 .rk .ch svg{width:8px;height:6px;color:var(--a-chev)}
+.rk .ch svg.f{color:var(--a-steady)}
 .pg.lo{stroke:var(--pr-lo)}.pg.mid{stroke:var(--pr-mid)}.pg.hi{stroke:var(--pr-hi)}
 .pro{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);width:30px;height:15px;border-radius:999px;padding:1.1px;background:conic-gradient(#4D88FF,#0751FB,#4D88FF)}
 .pro span{display:grid;place-items:center;height:100%;border-radius:999px;background:linear-gradient(135deg,#7BB0FF,#3D78F2,#043AB8);font-size:9px;font-weight:700;line-height:1;color:#fff}
@@ -237,6 +239,7 @@ h1,.motto,.ctas{transition:opacity .6s var(--E),transform .6s var(--E)}
 </main>
 
 <script>
+const FLAT='<svg class="f" viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 {
 const root=document.documentElement,hero=document.getElementById('hero'),$=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -272,7 +275,7 @@ const dotBand=v=>v<100?'lo':v<200?'mid':'hi';
 const FLAME='<svg class="flame" viewBox="0 0 12 12"><defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC233"/><stop offset="1" stop-color="#FF6B26"/></linearGradient></defs><path fill="url(#fl)" d="M6 .5C6.6 2.8 9.5 4 9.5 7.3A3.5 3.5 0 0 1 2.5 7.3C2.5 5.6 3.5 4.6 4.2 3.9 4.3 5 4.8 5.7 5.5 6 5.3 4 5.6 2.2 6 .5Z"/></svg>';
 const rowsEl=$('rows');
 rows.forEach((r,i)=>{const el=document.createElement('div');el.className='row'+(r.me?' me':'');el.style.transitionDelay=(240+60*i)+'ms';
- el.innerHTML='<div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="'+ringPath+'" stroke-width="2"/><path class="pg" d="'+ringPath+'" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100"/></svg><b></b><span class="ch">—</span></div>'
+ el.innerHTML='<div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="'+ringPath+'" stroke-width="2"/><path class="pg" d="'+ringPath+'" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100"/></svg><b></b><span class="ch">'+FLAT+'</span></div>'
  +'<div class="av" style="background:linear-gradient(160deg,'+GR[i]+')"><span class="in">'+ini(r.n)+'</span>'+(r.me?'<span class="pro"><span>PRO</span></span>':'<img src="/levels/'+TIER[i]+'.png" alt="">')+'</div>'
  +'<div class="nm"><b></b><span class="dots">'+'<span class="dot"><i></i></span>'.repeat(5)+FLAME+'</span></div><div class="val"><div class="v"><b></b><small>pts</small></div><div class="s2"></div></div>';
  r.el=el;el.querySelector('.nm b').textContent=r.n;el.querySelector('.val .v b').textContent=fmt(r.v);rowsEl.appendChild(el);paintDots(r)});
@@ -286,7 +289,7 @@ function paintRows(flip){
  order.forEach((r,i)=>{rowsEl.appendChild(r.el);const el=r.el;el.classList.remove('p1','p2','p3');if(i<3)el.classList.add('p'+(i+1));
   el.querySelector('.rk b').textContent=i+1;
   const pg=el.querySelector('.pg');pg.setAttribute('class','pg '+band(r.v));pg.setAttribute('stroke-dasharray',Math.min(100,r.v/12)+' 100');
-  const ch=el.querySelector('.ch'),was=prevRank.get(r);if(was!==i)ch.innerHTML=was>i?'<svg viewBox="0 0 8 6"><path d="M1 5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>':'—';
+  const ch=el.querySelector('.ch'),was=prevRank.get(r);if(was!==i)ch.innerHTML=was>i?'<svg viewBox="0 0 8 6"><path d="M1 5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>':FLAT;
   el.querySelector('.s2').innerHTML=i<3?'<img src="/medals/'+MEDAL[i]+'.png" alt="">':''});
  order.forEach((r,i)=>prevRank.set(r,i));
  if(!first)return;
@@ -307,6 +310,8 @@ const words=['member','fan','client','employee','member'],rot=$('rot'),spans=[..
 function nextWord(){if(paused)return;wi++;const w=words[wi],cur=rot.querySelector('.on'),nx=spans.find(s=>s.textContent===w);
  cur.classList.remove('on');cur.classList.add('out');setTimeout(()=>cur.classList.remove('out'),620);nx.classList.add('on');
  if(wi<words.length-1)rotT=setTimeout(nextWord,3200)}
+/* any still state rests the headline on "member" (brand rule) */
+function restWord(){clearTimeout(rotT);wi=words.length-1;spans.forEach(s=>s.classList.remove('on','out'));spans.find(s=>s.textContent==='member').classList.add('on')}
 
 /* live ticks: Your team climbs past third place. 8 ticks, then stop. */
 const plan=[[3,24],[1,11],[3,26],[0,9],[3,18],[2,7],[3,15],[1,6]];
@@ -323,8 +328,8 @@ function clock(){if(paused)return;left=Math.max(0,left-1);const h=String(left/36
 /* pause control (WCAG 2.2.2) */
 const pb=$('pause'),pi=$('picon'),PZ='M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z',PL='M3 1.5l7 4.5-7 4.5z';
 function setPaused(p){paused=p;hero.classList.toggle('still',p);pb.setAttribute('aria-pressed',String(p));pb.setAttribute('aria-label',p?'Play the live sample':'Pause the live sample');pi.setAttribute('d',p?PL:PZ);
- clearTimeout(tickT);clearTimeout(rotT);clearInterval(clockT);
- if(!p){if(tn<plan.length)tickT=setTimeout(tick,1600);if(wi<words.length-1)rotT=setTimeout(nextWord,1600);clockT=setInterval(clock,1000)}}
+ clearTimeout(tickT);clearInterval(clockT);if(p)restWord();
+ if(!p){if(tn<plan.length){tickT=setTimeout(tick,1600);clockT=setInterval(clock,1000)}}}
 pb.addEventListener('click',()=>setPaused(!paused));
 
 /* stop the live parts while the stage is off screen */
