@@ -7,19 +7,19 @@
 <title>SportIn Hero, routes (prototype)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400&family=Fustat:wght@400&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('pre')</script>
 <style>
 /* Hero prototype v3, "routes". Reference: gojiberry.ai (pale band, square tiles, streamlines, bracket corners, product in a frame).
    The background is a still image of flat shapes. Brand fonts from assets/site/site.css, except the description,
-   which is set in Inter at the founder's request, after gojiberry.ai (2026-12-06).
+   which is set in Inter, and the title, set in Fustat, both at gojiberry.ai's sizes at the founder's request (2026-12-06/07).
    Blue colour band at the top: one brand blue, top to transparent, after gojiberry.ai (founder, 2026-12-06). No radial light spots. */
 :root{--hh:80px;--max:1180px;--gut:28px;
   --bg:#F7F9FC;--ink:#0A1020;--ink3:#5A6377;--navc:#2E3547;--line:#E3E7EF;--blue:#0751FB;--rot:#0751FB;
   --band:rgba(7,81,251,.46);--bandEnd:440px;--line2:rgba(7,81,251,.16);--route:7,81,251;--sq:7,81,251;--frame:#FFFFFF;--chrome:#F3F5F9;
   --hdrbg:rgba(255,255,255,.86);--hdrsolid:#fff;
   --panelsh:0 1px 2px rgba(10,16,32,.06);
-  --display:'Archivo','Arial Black',Arial,sans-serif;--body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--desc:'Inter','Helvetica Neue',Arial,sans-serif;
+  --display:'Archivo','Arial Black',Arial,sans-serif;--body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--desc:'Inter','Helvetica Neue',Arial,sans-serif;--title:'Fustat','Helvetica Neue',Arial,sans-serif;
   --E:cubic-bezier(.22,1,.28,1);--S:cubic-bezier(.4,0,.2,1);
   --a-sheet:#F2F3F7;--a-sheetbd:rgba(0,0,0,.09);
   --a-row:#FFFFFF;--a-rowbd:rgba(0,0,0,.09);
@@ -85,12 +85,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .cross{position:absolute;width:13px;height:13px;pointer-events:none;color:var(--ink3);opacity:.7}
 .cross::before,.cross::after{content:'';position:absolute;background:currentColor}
 .cross::before{left:6px;top:0;width:1px;height:13px}.cross::after{top:6px;left:0;height:1px;width:13px}
-h1{margin:26px auto 0;font:400 clamp(40px,4.6vw,66px)/1.04 var(--display);font-stretch:112%;letter-spacing:-.035em;text-wrap:balance}
-.rot{display:grid;justify-items:center;color:var(--rot);height:1.12em;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+h1{margin:26px auto 0;font:400 48px/56px var(--title);letter-spacing:-2.8px;text-wrap:balance}
+.rot{display:grid;justify-items:center;color:var(--rot);height:1.17em;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
 .rot span{grid-area:1/1;transition:transform .6s var(--E),opacity .6s var(--E)}
 .rot span:not(.on){opacity:0;transform:translateY(100%)}
 .rot span.out{opacity:0;transform:translateY(-100%)}
-.motto{margin:26px auto 0;max-width:620px;color:var(--ink3);font:400 clamp(16px,1.25vw,18px)/1.6 var(--desc);letter-spacing:-.02em}
+.motto{margin:26px auto 0;max-width:620px;color:var(--ink3);font:400 16px/26px var(--desc);letter-spacing:-.4px}
 /* bracketed actions */
 .brk{position:relative;display:inline-flex;gap:10px;margin-top:34px;padding:12px}
 /* corner brackets, after gojiberry.ai */
@@ -218,8 +218,8 @@ h1{transition-delay:60ms}.motto{transition-delay:130ms}.brk{transition-delay:200
   .hdr{background:var(--hdrbg);-webkit-backdrop-filter:saturate(150%) blur(12px);backdrop-filter:saturate(150%) blur(12px);border-bottom-color:var(--line)}
   .hdr .btn,.hs .bk{display:none}
   .hero-in{padding-top:40px}
-  h1{font-size:40px;letter-spacing:-.03em;margin-top:20px}
-  .motto{font-size:16px}
+  h1{font-size:36px;line-height:42px;letter-spacing:-1px;margin-top:20px}
+  .motto{font-size:14px;line-height:18px}
   .brk{display:flex;flex-direction:column;width:100%;margin-top:28px}
   .brk .btn{width:100%}
   .stage{margin-top:44px;padding:0 12px}
