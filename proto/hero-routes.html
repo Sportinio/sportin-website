@@ -75,7 +75,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 /* background, after gojiberry.ai (founder, 2026-12-06): one pre-rendered image of flat translucent chevrons and
    rectangles in columns, thin outline edges, 1.6px softening at 2x, over a linear blue ramp that fades into the page.
    No glow, no light spots, no shadow. Made by proto/render/hero-squares.py. */
-.wash{position:absolute;left:0;right:0;top:0;height:760px;z-index:-3;pointer-events:none;
+main{position:relative;isolation:isolate;overflow-x:clip}
+.wash{position:absolute;left:0;right:0;top:calc(-1 * var(--hh) - 1px);height:760px;z-index:-3;pointer-events:none;
   background:var(--bg) url(hero-squares.jpg) center top/max(1920px,100%) auto no-repeat}
 :root[data-theme=dark] .wash{background-image:url(hero-squares-dark.jpg)}
 
@@ -102,8 +103,9 @@ h1{margin:26px auto 0;font:400 48px/56px var(--title);letter-spacing:-2.8px;text
 .bk>i:nth-of-type(3){left:0;bottom:0;border-left-width:1px;border-bottom-width:1px}
 .bk>i:nth-of-type(4){right:0;bottom:0;border-right-width:1px;border-bottom-width:1px}
 .hs .bk{padding:5px}
-/* streamlines: six thin lines each side hug the column, then bend out past the actions (gojiberry.ai) */
-.lines{position:absolute;top:0;width:220px;height:1100px;z-index:-1;pointer-events:none;overflow:visible}
+/* streamlines: six thin lines each side hug the column, bend out past the actions, then run to the end of the page.
+   They are drawn down to the bottom of the screen and grow as the page scrolls (gojiberry.ai). */
+.lines{position:absolute;top:calc(-1 * var(--hh) - 1px);width:220px;height:1100px;z-index:-1;pointer-events:none;overflow:visible}
 .lines.l{left:calc(50% - 560px)}.lines.r{left:calc(50% + 340px);transform:scaleX(-1)}
 .lines path{fill:none;stroke:var(--line2);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1 1;transition:stroke-dashoffset 2s var(--E)}
 .pre .lines path{stroke-dashoffset:1}
@@ -249,11 +251,11 @@ h1{transition-delay:60ms}.motto{transition-delay:130ms}.brk{transition-delay:200
   </div>
 </header>
 
-<main>
+<main id="main">
+<div class="wash" aria-hidden="true"></div>
+<svg class="lines l" id="linesL" viewBox="0 0 220 1100" aria-hidden="true"></svg>
+<svg class="lines r" id="linesR" viewBox="0 0 220 1100" aria-hidden="true"></svg>
 <section class="hero" id="hero">
-  <div class="wash" aria-hidden="true"></div>
-  <svg class="lines l" id="linesL" viewBox="0 0 220 1100" aria-hidden="true"></svg>
-  <svg class="lines r" id="linesR" viewBox="0 0 220 1100" aria-hidden="true"></svg>
   <div class="frame-l" aria-hidden="true"></div>
   <div class="hero-in">
     <h1><span class="sr">Give every member, fan, client and employee a part to play.</span><span aria-hidden="true">Give every <span class="rot" id="rot"><span class="on">member</span><span>fan</span><span>client</span><span>employee</span></span><br>a part to play.</span></h1>
@@ -389,9 +391,20 @@ requestAnimationFrame(()=>requestAnimationFrame(show));setTimeout(show,1000);
 if(!reduce){pb.hidden=false;rotT=setTimeout(nextWord,3200);tickT=setTimeout(tick,2600);clockT=setInterval(clock,1000)}
 
 
-/* streamlines */
-{const NS='http://www.w3.org/2000/svg';['linesL','linesR'].forEach(id=>{const svg=$(id);for(let i=0;i<6;i++){const xi=210-10*i,xo=70-10*i,y1=380+14*i,y2=640+14*i;
- const p=document.createElementNS(NS,'path');p.setAttribute('d','M'+xi+' 0V'+y1+'C'+xi+' '+(y1+130)+' '+xo+' '+(y2-130)+' '+xo+' '+y2+'V1100');p.setAttribute('pathLength','1');p.style.transitionDelay=(150+i*90)+'ms';svg.appendChild(p)}})}
+/* streamlines: run to the end of the page; the visible part ends at the bottom of the screen, so they grow as you scroll */
+const NS='http://www.w3.org/2000/svg',lineSvgs=[$('linesL'),$('linesR')],mainEl=$('main');
+function buildLines(){const H=Math.ceil(mainEl.offsetHeight+parseFloat(getComputedStyle(root).getPropertyValue('--hh'))+1);
+ lineSvgs.forEach(svg=>{svg.setAttribute('viewBox','0 0 220 '+H);svg.style.height=H+'px';
+  if(!svg.children.length)for(let i=0;i<6;i++){const p=document.createElementNS(NS,'path');p.setAttribute('pathLength','1');p.style.transitionDelay=(150+i*90)+'ms';svg.appendChild(p)}
+  [...svg.children].forEach((p,i)=>{const xi=210-10*i,xo=70-10*i,y1=380+14*i,y2=640+14*i;
+   p.setAttribute('d','M'+xi+' 0V'+y1+'C'+xi+' '+(y1+130)+' '+xo+' '+(y2-130)+' '+xo+' '+y2+'V'+H)})});clipLines()}
+let clipRaf=0;
+function clipLines(){clipRaf=0;if(reduce){lineSvgs.forEach(s=>s.style.clipPath='none');return}
+ const r=lineSvgs[0].getBoundingClientRect(),cut=Math.max(0,r.height-(innerHeight-r.top));
+ lineSvgs.forEach(s=>s.style.clipPath='inset(0 0 '+cut.toFixed(1)+'px 0)')}
+addEventListener('scroll',()=>{if(!clipRaf)clipRaf=requestAnimationFrame(clipLines)},{passive:true});
+let lnT=0;addEventListener('resize',()=>{clearTimeout(lnT);lnT=setTimeout(buildLines,150)});
+buildLines();
 /* the background is a still image; ambient() is kept so pause and settle stay wired */
 function ambient(){}
 
