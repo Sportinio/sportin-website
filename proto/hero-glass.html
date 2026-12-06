@@ -7,6 +7,7 @@
 <title>SportIn Hero (prototype)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('pre')</script>
 <style>
 /* Hero prototype v2. Design direction: Galadriel, 2026-12-06. Copy: Meera, brand check: Eowyn.
    Flat, front-on app components (no tilt), rebuilt from the iOS app (testing-ios).
@@ -51,8 +52,8 @@ a{color:inherit}
 .nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:2px;align-items:center;height:100%}
 .nav a{height:100%;padding:0 13px;display:inline-flex;align-items:center;font-size:14.5px;font-weight:600;letter-spacing:-.005em;color:var(--ink3);text-decoration:none;transition:color .22s var(--S)}
 .nav a:hover{color:var(--ink)}
-.nav-ink{position:absolute;left:0;bottom:-1px;height:2px;border-radius:2px 2px 0 0;width:var(--w,0);transform:translateX(var(--x,0));background:var(--blue);pointer-events:none;opacity:0;transition:opacity .22s var(--S)}
-.nav-ink.ready{transition:transform .22s var(--E),width .22s var(--E),opacity .22s var(--S)}
+.nav-ink{position:absolute;left:0;bottom:-1px;height:2px;border-radius:2px 2px 0 0;width:100px;transform-origin:left;transform:translateX(var(--x,0)) scaleX(var(--w,0));background:var(--blue);pointer-events:none;opacity:0;transition:opacity .22s var(--S)}
+.nav-ink.ready{transition:transform .22s var(--E),opacity .22s var(--S)}
 .hs{margin-left:auto;display:flex;align-items:center;gap:8px}
 .circ{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:transform .12s var(--S),background-color .22s var(--S)}
 .circ:hover{background:rgba(127,127,140,.08)}
@@ -84,9 +85,9 @@ h1{margin:0;font:800 clamp(40px,4.9vw,64px)/1.05 -apple-system,BlinkMacSystemFon
 .board,.match,.cap{position:absolute}
 .board{left:0;top:0;width:380px}
 .match{right:0;top:400px;width:300px}
-.cap{left:0;top:384px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink3)}
-.pause{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:transform .12s var(--S)}
-.pause svg{width:12px;height:12px}
+.cap{left:0;top:378px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink3)}
+.pause{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:transform .12s var(--S)}
+.pause svg{width:13px;height:13px}
 
 /* A. leaderboard panel (LeaderboardRowView, RankBadgeView, LeaderboardSupportingRows) */
 .board{padding:10px;border-radius:22px;background:var(--a-sheet);border:1px solid var(--a-sheetbd);box-shadow:var(--panelsh);color:var(--a-ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter Tight",sans-serif}
@@ -94,6 +95,7 @@ h1{margin:0;font:800 clamp(40px,4.9vw,64px)/1.05 -apple-system,BlinkMacSystemFon
 .lv{display:inline-flex;align-items:center;gap:6px;color:var(--a-live);font-size:11px;font-weight:800;letter-spacing:1px}
 .lv i,.pill i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
+.still .lv i,.still .pill i{animation-play-state:paused}
 .rows{position:relative;display:flex;flex-direction:column;gap:8px}
 .row{position:relative;display:flex;align-items:center;padding:12px 14px;border-radius:14px;background:var(--a-row);border:1px solid var(--a-rowbd)}
 .row.me{background:var(--a-me);border:.5px solid var(--a-mebd)}
@@ -108,7 +110,7 @@ h1{margin:0;font:800 clamp(40px,4.9vw,64px)/1.05 -apple-system,BlinkMacSystemFon
 .pro span{display:grid;place-items:center;height:100%;border-radius:999px;background:linear-gradient(135deg,#7BB0FF,#3D78F2,#043AB8);font-size:9px;font-weight:700;line-height:1;color:#fff}
 .dots{display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:4px 6px;border-radius:999px;background:var(--dot-chip);border:.75px solid var(--dot-chipbd)}
 .dot{position:relative;width:12px;height:12px;border-radius:50%;overflow:hidden;background:var(--dot-well)}
-.dot i{position:absolute;left:0;right:0;bottom:0;height:var(--f);background:var(--c);transition:height .5s var(--E)}
+.dot i{position:absolute;inset:0;background:var(--c);transform-origin:bottom;transform:scaleY(var(--f));transition:transform .5s var(--E)}
 .dot.lo{--c:var(--dot-lo)}.dot.mid{--c:var(--dot-mid)}.dot.hi{--c:var(--dot-hi)}
 .flame{width:12px;height:12px;display:none}.dots.fire .flame{display:block}
 .av{position:relative;width:44px;height:44px;margin-left:12px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid var(--a-avbd);font-size:14px;font-weight:700;color:#fff}
@@ -125,24 +127,25 @@ h1{margin:0;font:800 clamp(40px,4.9vw,64px)/1.05 -apple-system,BlinkMacSystemFon
 /* B. live scoreboard (LeagueBrandMatchShareCardView scoreboardBody) */
 .match{overflow:hidden;padding:18px 20px;border-radius:22px;background:linear-gradient(165deg,#101736,#0A0D1E 60%,#080B16);border:1px solid rgba(255,255,255,.06);color:#fff}
 .mt{position:relative;display:flex;align-items:center;justify-content:space-between}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.06);color:#30D158;font-size:9px;font-weight:800;letter-spacing:1.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.06);color:#30D158;font-size:11px;font-weight:800;letter-spacing:1.2px}
 .pill i{width:5px;height:5px}
-.lg{font-size:9px;font-weight:800;letter-spacing:3px;color:#6EA8FF}
+.lg{font-size:11px;font-weight:800;letter-spacing:2px;color:#6EA8FF}
 .teams{position:relative;display:grid;grid-template-columns:1fr 104px 1fr;align-items:start;margin:16px 0 14px;text-align:center}
 .crest{width:52px;height:52px;margin:0 auto 8px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(160deg,#21305C,#141C38);font-size:18px;font-weight:800}
 .tn{display:block;font-size:13px;font-weight:700;color:#F3F5FB;line-height:1.25}
 .sc{padding-top:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sc b{display:inline-block;font-size:18px;font-weight:600}
 .sc .h{color:#4D86FF}.sc .a{color:#FF3B30}
-.sc em{font-style:normal;font-size:14px;font-weight:600;color:#3F4A6B;padding:0 5px}
-.sc sup{font-size:7px;font-weight:700;color:rgba(255,255,255,.4);margin-left:1px}
-.tl{display:block;margin-top:8px;font-size:10px;font-weight:600;color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
+.sc em{font-style:normal;font-size:14px;font-weight:600;color:rgba(255,255,255,.5);padding:0 5px}
+.sc sup{font-size:10px;font-weight:700;color:rgba(255,255,255,.4);margin-left:1px}
+.tl{display:block;margin-top:8px;font-size:11px;font-weight:600;color:rgba(255,255,255,.62);font-variant-numeric:tabular-nums}
 .mi{position:relative;padding:13px 15px;border-radius:13px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
-.mi .lb{display:flex;justify-content:space-between;align-items:baseline;font-size:8px;font-weight:800;letter-spacing:1.2px;color:#8A93A6}
+.mi .lb{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;font-weight:800;letter-spacing:1px;color:#8A93A6}
 .mi .lb b{font-size:15px;font-weight:800;letter-spacing:0;font-variant-numeric:tabular-nums}
 .mi .lb .h{color:#4D86FF}.mi .lb .a{color:#F5A623}
-.mbar{display:flex;gap:3px;height:8px;margin-top:10px}
-.mbar i{display:block;border-radius:4px;transition:flex-grow .6s var(--E)}
+.mbar{position:relative;height:8px;margin-top:10px}
+.mbar i{position:absolute;top:0;bottom:0;width:calc(100% - 3px);border-radius:4px;transition:transform .6s var(--E)}
+.mbar .h{left:0;transform-origin:left;transform:scaleX(var(--s,.524))}.mbar .a{right:0;transform-origin:right;transform:scaleX(calc(1 - var(--s,.524)))}
 .mbar .h{background:#2F5BFF}.mbar .a{background:#F5A623}
 
 /* entrance */
@@ -165,7 +168,7 @@ h1,.motto,.ctas{transition:opacity .6s var(--E),transform .6s var(--E)}
   .stage{width:auto;height:auto;justify-self:stretch;margin-top:48px;display:flex;flex-direction:column;align-items:center;gap:16px}
   .cards{position:static;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:16px;width:100%}
   .board,.match,.cap{position:relative;left:auto;right:auto;top:auto}
-  .cap{justify-content:center}
+  .cap{justify-content:center;order:-1}
 }
 @media(max-width:767px){
   :root{--hh:64px;--gut:20px}
@@ -193,19 +196,19 @@ h1,.motto,.ctas{transition:opacity .6s var(--E),transform .6s var(--E)}
     <nav class="nav" id="nav" aria-label="Main"><a href="/#how-it-works">How it works</a><a href="/#formats">Formats</a><a href="/#impact">Impact</a><span class="nav-ink" id="navInk" aria-hidden="true"></span></nav>
     <div class="hs">
       <button class="circ" id="theme" type="button" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path id="ticon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
-      <a class="btn pri sm" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo</a>
+      <a class="btn pri sm" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a>
     </div>
   </div>
 </header>
 
 <main>
-<section class="hero pre" id="hero">
+<section class="hero" id="hero">
   <canvas class="grid" id="grid" aria-hidden="true"></canvas>
   <div class="hero-in">
     <div class="copy">
       <h1><span class="sr">Give every member, fan, client and employee a part to play.</span><span aria-hidden="true">Give every <span class="rot" id="rot"><span class="on">member</span><span>fan</span><span>client</span><span>employee</span></span>a part to play.</span></h1>
       <p class="motto">SportIn turns fan communities into active ecosystems that generate new revenue and measurable impact by gamifying real-world movement.</p>
-      <div class="ctas"><a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo</a><a class="btn sec" href="/#how-it-works">See how it works</a></div>
+      <div class="ctas"><a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a><a class="btn sec" href="/#how-it-works">See how it works</a></div>
     </div>
 
     <div class="stage" id="stage">
@@ -222,7 +225,7 @@ h1,.motto,.ctas{transition:opacity .6s var(--E),transform .6s var(--E)}
           <div class="sc"><b class="h" id="sa">5.4</b><em>:</em><b class="a" id="sb">4.9</b><sup>MI</sup><span class="tl" id="tl">09:12:40 left</span></div>
           <div><div class="crest" id="cb">SR</div><span class="tn" id="nb">Spin Room</span></div>
         </div>
-        <div class="mi"><div class="lb"><b class="h" id="ma">5.4</b><span>MOVEMENT INDEX</span><b class="a" id="mb">4.9</b></div><div class="mbar"><i class="h" id="ba" style="flex-grow:54"></i><i class="a" id="bb" style="flex-grow:49"></i></div></div>
+        <div class="mi"><div class="lb"><b class="h" id="ma">5.4</b><span>MOVEMENT INDEX</span><b class="a" id="mb">4.9</b></div><div class="mbar" id="mbar"><i class="h"></i><i class="a"></i></div></div>
       </div>
 
       </figure>
@@ -244,7 +247,7 @@ const fmt=n=>n.toLocaleString('en-US');
 const hdr=$('hdr');
 const stick=()=>hdr.classList.toggle('stuck',scrollY>=8);stick();addEventListener('scroll',stick,{passive:true});
 const nav=$('nav'),ink=$('navInk');
-nav.querySelectorAll('a').forEach(a=>{const go=()=>{ink.style.setProperty('--x',a.offsetLeft+'px');ink.style.setProperty('--w',a.offsetWidth+'px');ink.style.opacity=1;requestAnimationFrame(()=>ink.classList.add('ready'))};a.addEventListener('mouseenter',go);a.addEventListener('focus',go)});
+nav.querySelectorAll('a').forEach(a=>{const go=()=>{ink.style.setProperty('--x',a.offsetLeft+'px');ink.style.setProperty('--w',a.offsetWidth/100);ink.style.opacity=1;requestAnimationFrame(()=>ink.classList.add('ready'))};a.addEventListener('mouseenter',go);a.addEventListener('focus',go)});
 nav.addEventListener('mouseleave',()=>{ink.style.opacity=0});nav.addEventListener('focusout',e=>{if(!nav.contains(e.relatedTarget))ink.style.opacity=0});
 
 /* theme */
@@ -262,7 +265,7 @@ const rows=[
  {n:'6am Crew',v:1124,days:[124,108,119,131],t:118},
  {n:'Spin Room',v:986,days:[92,104,88,110],t:96},
  {n:'Weekend Club',v:812,days:[71,84,69,92],t:81},
- {n:'Your team',v:790,me:1,days:[52,68,74,89],t:64}];
+ {n:'Your team',v:790,me:1,days:[78,94,106,118],t:112}];
 const ringPath='M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z';
 const band=v=>v<500?'lo':v<1000?'mid':'hi';
 const dotBand=v=>v<100?'lo':v<200?'mid':'hi';
@@ -274,7 +277,7 @@ rows.forEach((r,i)=>{const el=document.createElement('div');el.className='row'+(
  +'<div class="nm"><b></b><span class="dots">'+'<span class="dot"><i></i></span>'.repeat(5)+FLAME+'</span></div><div class="val"><div class="v"><b></b><small>pts</small></div><div class="s2"></div></div>';
  r.el=el;el.querySelector('.nm b').textContent=r.n;el.querySelector('.val .v b').textContent=fmt(r.v);rowsEl.appendChild(el);paintDots(r)});
 function paintDots(r){const all=r.days.concat(r.t),dots=r.el.querySelectorAll('.dot');
- all.forEach((v,k)=>{dots[k].className='dot '+dotBand(v);dots[k].firstChild.style.setProperty('--f',Math.min(100,v)+'%')});
+ all.forEach((v,k)=>{dots[k].className='dot '+dotBand(v);dots[k].firstChild.style.setProperty('--f',Math.min(1,v/100))});
  r.el.querySelector('.dots').classList.toggle('fire',all.every(v=>v>=100))}
 let order=rows.slice();const prevRank=new Map(rows.map((r,i)=>[r,i]));
 function paintRows(flip){
@@ -306,18 +309,20 @@ function nextWord(){if(paused)return;wi++;const w=words[wi],cur=rot.querySelecto
  if(wi<words.length-1)rotT=setTimeout(nextWord,3200)}
 
 /* live ticks: Your team climbs past third place. 8 ticks, then stop. */
-const plan=[[3,24,0,.1],[1,11,1,.1],[3,26,0,.1],[0,9,1,.1],[3,18,0,.2],[2,7,1,.1],[3,15,0,.1],[1,6,1,.1]];
+const plan=[[3,24],[1,11],[3,26],[0,9],[3,18],[2,7],[3,15],[1,6]];
 let tn=0,tickT=0,mA=5.4,mB=4.9,left=9*3600+12*60+40,clockT=0,paused=false,visible=true;
-function tick(){if(paused||!visible)return;const [who,dv,side,dm]=plan[tn++];const r=rows[who];r.v+=dv;r.t+=dv;
+function tick(){if(paused||!visible)return;const [who,dv]=plan[tn++];const r=rows[who];r.v+=dv;r.t+=dv;
  swap(r.el.querySelector('.val .v b'),fmt(r.v),0,'.5em');paintDots(r);setTimeout(()=>paintRows(true),220);
- if(side===0){mA=Math.round((mA+dm)*10)/10;swap($('sa'),mA.toFixed(1),0,'.5em');swap($('ma'),mA.toFixed(1),0,'.5em')}else{mB=Math.round((mB+dm)*10)/10;swap($('sb'),mB.toFixed(1),0,'.5em');swap($('mb'),mB.toFixed(1),0,'.5em')}
- $('ba').style.flexGrow=mA*10;$('bb').style.flexGrow=mB*10;
- if(tn<plan.length)tickT=setTimeout(tick,3200)}
+ if(who===0){mA=Math.round((mA+.1)*10)/10;swap($('sa'),mA.toFixed(1),0,'.5em');swap($('ma'),mA.toFixed(1),0,'.5em')}
+ if(who===1){mB=Math.round((mB+.1)*10)/10;swap($('sb'),mB.toFixed(1),0,'.5em');swap($('mb'),mB.toFixed(1),0,'.5em')}
+ $('mbar').style.setProperty('--s',(mA/(mA+mB)).toFixed(3));
+ if(tn<plan.length)tickT=setTimeout(tick,3200);else settle()}
+function settle(){clearInterval(clockT);hero.classList.add('still');pb.hidden=true}
 function clock(){if(paused)return;left=Math.max(0,left-1);const h=String(left/3600|0).padStart(2,'0'),m=String(left/60%60|0).padStart(2,'0'),s=String(left%60).padStart(2,'0');$('tl').textContent=h+':'+m+':'+s+' left'}
 
 /* pause control (WCAG 2.2.2) */
 const pb=$('pause'),pi=$('picon'),PZ='M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z',PL='M3 1.5l7 4.5-7 4.5z';
-function setPaused(p){paused=p;pb.setAttribute('aria-pressed',String(p));pb.setAttribute('aria-label',p?'Play the live sample':'Pause the live sample');pi.setAttribute('d',p?PL:PZ);
+function setPaused(p){paused=p;hero.classList.toggle('still',p);pb.setAttribute('aria-pressed',String(p));pb.setAttribute('aria-label',p?'Play the live sample':'Pause the live sample');pi.setAttribute('d',p?PL:PZ);
  clearTimeout(tickT);clearTimeout(rotT);clearInterval(clockT);
  if(!p){if(tn<plan.length)tickT=setTimeout(tick,1600);if(wi<words.length-1)rotT=setTimeout(nextWord,1600);clockT=setInterval(clock,1000)}}
 pb.addEventListener('click',()=>setPaused(!paused));
@@ -326,7 +331,8 @@ pb.addEventListener('click',()=>setPaused(!paused));
 new IntersectionObserver(([e])=>{const was=visible;visible=e.isIntersecting;if(visible&&!was&&!paused&&!reduce&&tn<plan.length){clearTimeout(tickT);tickT=setTimeout(tick,1200)}}).observe($('stage'));
 
 /* entrance */
-requestAnimationFrame(()=>requestAnimationFrame(()=>{hero.classList.remove('pre');setTimeout(()=>hero.classList.add('done'),1200)}));
+let shown=false;const show=()=>{if(shown)return;shown=true;root.classList.remove('pre');setTimeout(()=>root.classList.add('done'),1200)};
+requestAnimationFrame(()=>requestAnimationFrame(show));setTimeout(show,1000);
 if(reduce){pb.hidden=true}else{rotT=setTimeout(nextWord,3200);tickT=setTimeout(tick,2600);clockT=setInterval(clock,1000)}
 
 /* interactive grid: pointer pushes the lines aside, a click sends a wave. Spec: Galadriel 2026-12-02 */
@@ -356,7 +362,7 @@ function step(dt,now){const {n,rx,ry,ox,oy,vx,vy}=V,amp=held?.42:.29,lens=inside
  return moving||waves.length>0}
 const B=6,paths=new Array(B);
 function draw(){cx.clearRect(0,0,W,H);if(!V)return;
- const {rx,ry,ox,oy,lines}=V,rest=dark?.03:.04,max=dark?.85:.5;
+ const {rx,ry,ox,oy,lines}=V,rest=dark?.03:.04,max=dark?.3:.35;
  for(let b=0;b<B;b++)paths[b]=new Path2D();
  const rm=reduce&&rmI>0;
  for(const L of lines){let p=L[0],px=rx[p]+ox[p],py=ry[p]+oy[p],mp=Math.hypot(ox[p],oy[p]);
@@ -373,8 +379,8 @@ window.__regrid=()=>{colors();draw()};
 const pos=e=>{const r=hero.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;[mx,my]=pos(e);inside=true;wake()},{passive:true});
 hero.addEventListener('pointerleave',()=>{inside=false;held=false;wake()});
-hero.addEventListener('pointerdown',e=>{const [x,y]=pos(e);if(e.pointerType==='touch'){dn={x,y,t:performance.now()};return}held=true;if(!reduce)waves.push({x,y,t:performance.now(),r:0});wake()});
-addEventListener('pointerup',e=>{held=false;if(e.pointerType==='touch'&&dn){const [x,y]=pos(e);if(performance.now()-dn.t<250&&Math.hypot(x-dn.x,y-dn.y)<10&&!reduce)waves.push({x,y,t:performance.now(),r:0});dn=null}wake()});
+hero.addEventListener('pointerdown',e=>{if(e.target.closest('a,button,.stage'))return;const [x,y]=pos(e);if(e.pointerType==='touch'){dn={x,y,t:performance.now()};return}held=true;if(!reduce)waves.push({x,y,t:performance.now(),r:0});wake()});
+addEventListener('pointerup',e=>{held=false;if(e.pointerType==='touch'&&dn&&!e.target.closest('a,button,.stage')){const [x,y]=pos(e);if(performance.now()-dn.t<250&&Math.hypot(x-dn.x,y-dn.y)<10&&!reduce)waves.push({x,y,t:performance.now(),r:0});dn=null}wake()});
 new IntersectionObserver(([e])=>{onScreen=e.isIntersecting;if(onScreen)wake()}).observe(hero);
 size();new ResizeObserver(()=>{if(cv.clientWidth!==W||cv.clientHeight!==H)size()}).observe(cv);
 }
