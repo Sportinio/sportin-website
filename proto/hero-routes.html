@@ -10,12 +10,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('pre')</script>
 <style>
-/* Hero prototype v3, "routes". Reference: gojiberry.ai (technical frame, streamlines, fold field over a colour gradient, product in a frame).
-   SportIn translation: the streamlines are movement routes, the squares are members moving. Brand fonts from assets/site/site.css.
+/* Hero prototype v3, "routes". Reference: gojiberry.ai (pale band, square tiles, streamlines, bracket corners, product in a frame).
+   SportIn translation: the squares are members; one brightens when the leaderboard moves. Brand fonts from assets/site/site.css.
    Blue colour band at the top: one brand blue, top to transparent, after gojiberry.ai (founder, 2026-12-06). No radial light spots. */
 :root{--hh:80px;--max:1180px;--gut:28px;
   --bg:#F7F9FC;--ink:#0A1020;--ink3:#5A6377;--navc:#2E3547;--line:#E3E7EF;--blue:#0751FB;--rot:#0751FB;
-  --washC:rgba(7,81,251,.4);--route:7,81,251;--sq:7,81,251;--frame:#FFFFFF;--chrome:#F3F5F9;
+  --band:rgba(7,81,251,.26);--bandEnd:400px;--line2:rgba(7,81,251,.16);--route:7,81,251;--sq:7,81,251;--frame:#FFFFFF;--chrome:#F3F5F9;
   --hdrbg:rgba(255,255,255,.86);--hdrsolid:#fff;
   --panelsh:0 1px 2px rgba(10,16,32,.06);
   --display:'Archivo','Arial Black',Arial,sans-serif;--body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
@@ -28,7 +28,7 @@
   --pr-lo:#FF3B30;--pr-mid:#C76A00;--pr-hi:#187534;
   --dot-chip:rgba(0,0,0,.035);--dot-chipbd:rgba(17,19,26,.07);--dot-well:rgba(0,0,0,.1);--dot-lo:#FF3B30;--dot-mid:#187534;--dot-hi:#007AFF}
 :root[data-theme=dark]{--bg:#0A0D16;--ink:#EEF1F7;--ink3:#9AA3B5;--navc:#9AA3B5;--line:rgba(255,255,255,.1);--rot:#6E9BFF;
-  --washC:rgba(37,99,255,.22);--route:110,155,255;--sq:110,155,255;--frame:#10141F;--chrome:#151A27;
+  --band:rgba(37,99,255,.2);--bandEnd:380px;--line2:rgba(110,155,255,.16);--route:110,155,255;--sq:110,155,255;--frame:#10141F;--chrome:#151A27;
   --hdrbg:rgba(10,13,22,.8);--hdrsolid:#0A0D16;--panelsh:0 1px 2px rgba(0,0,0,.3);
   --a-sheet:#151515;--a-sheetbd:rgba(255,255,255,.08);
   --a-row:rgba(255,255,255,.06);--a-rowbd:rgba(255,255,255,.08);
@@ -70,37 +70,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 
 /* hero */
 .hero{position:relative;margin-top:calc(-1 * var(--hh) - 1px);padding-top:var(--hh);overflow:hidden;isolation:isolate}
-.wash{position:absolute;left:0;right:0;top:0;height:780px;z-index:-3;pointer-events:none;
-  background:linear-gradient(180deg,var(--washC) 0,var(--washC) 8%,transparent 64%)}
-/* the fold field, after gojiberry.ai: a grid of soft chevron folds, translucent white over the blue gradient,
-   fading out behind the headline. One fold brightens now and then. Flat translucent fills, no blur, no glow. */
-.field{position:absolute;left:50%;top:0;transform:translateX(-50%);z-index:-2;pointer-events:none;
-  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 22%,transparent 70%);mask-image:linear-gradient(180deg,#000 0,#000 22%,transparent 70%)}
-.field svg{display:block}
-.cb{opacity:var(--o);transition:opacity 2.4s var(--S)}
-.cb.on{opacity:1;transition-duration:.9s}
-.cb .l{fill:rgba(255,255,255,.4)}.cb .r{fill:rgba(255,255,255,.17)}
-.cb .bl{fill:rgba(255,255,255,.1)}.cb .br{fill:rgba(255,255,255,.05)}
-.cb .k{fill:none;stroke:rgba(255,255,255,.5);stroke-width:1}
-.cb .fl{fill:rgba(255,255,255,.22)}.cb .bar{fill:rgba(255,255,255,.32)}
-:root[data-theme=dark] .cb .fl{fill:rgba(255,255,255,.04)}:root[data-theme=dark] .cb .bar{fill:rgba(255,255,255,.06)}
-:root[data-theme=dark] .cb .l{fill:rgba(255,255,255,.07)}:root[data-theme=dark] .cb .r{fill:rgba(255,255,255,.035)}
-:root[data-theme=dark] .cb .bl{fill:rgba(255,255,255,.025)}:root[data-theme=dark] .cb .br{fill:rgba(255,255,255,.01)}
-:root[data-theme=dark] .cb .k{stroke:rgba(255,255,255,.09)}
-/* routes: thin lines flowing up the sides into the headline */
-.routes{position:absolute;top:0;bottom:0;width:min(30vw,420px);z-index:-1;pointer-events:none;overflow:visible}
-.routes.l{left:0}.routes.r{right:0;transform:scaleX(-1)}
-.routes path{fill:none;stroke:rgba(var(--route),var(--o,.28));stroke-width:1.25;vector-effect:non-scaling-stroke}
-.routes circle{fill:var(--blue)}
-.pre .routes path{stroke-dashoffset:var(--len)}
-.routes path{stroke-dasharray:var(--len) var(--len);transition:stroke-dashoffset 2.2s var(--E)}
+/* square field, after gojiberry.ai (founder chose flat squares, 2026-12-06): flat squares drawn on a canvas,
+   each a different strength, arching around a calm headline zone. One square brightens on each leaderboard tick.
+   Flat fills only: no glow, no blur, no shadow. */
+.field{position:absolute;left:0;top:0;width:100%;height:420px;z-index:-2;pointer-events:none;display:block}
+.wash{position:absolute;left:0;right:0;top:0;height:600px;z-index:-3;pointer-events:none;
+  background:linear-gradient(180deg,var(--band) 0,var(--band) 60px,rgba(7,81,251,0) var(--bandEnd))}
+
+
 /* technical frame */
-.frame-l{position:absolute;top:var(--hh);bottom:0;left:50%;width:min(var(--max),100%);transform:translateX(-50%);border-left:1px solid var(--line);border-right:1px solid var(--line);pointer-events:none;z-index:-1}
-.hero-in{position:relative;max-width:var(--max);margin:0 auto;padding:76px var(--gut) 0;text-align:center}
+.frame-l{display:none;position:absolute;top:var(--hh);bottom:0;left:50%;width:min(var(--max),100%);transform:translateX(-50%);border-left:1px solid var(--line);border-right:1px solid var(--line);pointer-events:none;z-index:-1}
+.hero-in{position:relative;max-width:var(--max);margin:0 auto;padding:72px var(--gut) 0;text-align:center}
 .cross{position:absolute;width:13px;height:13px;pointer-events:none;color:var(--ink3);opacity:.7}
 .cross::before,.cross::after{content:'';position:absolute;background:currentColor}
 .cross::before{left:6px;top:0;width:1px;height:13px}.cross::after{top:6px;left:0;height:1px;width:13px}
-h1{margin:0 auto;font:500 clamp(44px,5.6vw,80px)/1.02 var(--display);font-stretch:112%;letter-spacing:-.035em;text-wrap:balance}
+h1{margin:26px auto 0;font:400 clamp(40px,4.6vw,66px)/1.04 var(--display);font-stretch:112%;letter-spacing:-.035em;text-wrap:balance}
 .rot{display:grid;justify-items:center;color:var(--rot);height:1.12em;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
 .rot span{grid-area:1/1;transition:transform .6s var(--E),opacity .6s var(--E)}
 .rot span:not(.on){opacity:0;transform:translateY(100%)}
@@ -108,6 +92,28 @@ h1{margin:0 auto;font:500 clamp(44px,5.6vw,80px)/1.02 var(--display);font-stretc
 .motto{margin:26px auto 0;max-width:620px;color:var(--ink3);font-size:clamp(17px,1.35vw,19px)}
 /* bracketed actions */
 .brk{position:relative;display:inline-flex;gap:10px;margin-top:34px;padding:12px}
+/* corner brackets, after gojiberry.ai */
+.bk{position:relative;display:inline-flex}
+.bk>i{position:absolute;width:10px;height:10px;border:0 solid var(--ink3);opacity:.6;pointer-events:none}
+.bk>i:nth-of-type(1){left:0;top:0;border-left-width:1px;border-top-width:1px}
+.bk>i:nth-of-type(2){right:0;top:0;border-right-width:1px;border-top-width:1px}
+.bk>i:nth-of-type(3){left:0;bottom:0;border-left-width:1px;border-bottom-width:1px}
+.bk>i:nth-of-type(4){right:0;bottom:0;border-right-width:1px;border-bottom-width:1px}
+.hs .bk{padding:5px}
+.badge{padding:9px 14px;align-items:center;gap:9px;white-space:nowrap;font:500 12px/1 var(--mono);letter-spacing:.02em;color:var(--ink2,var(--ink))}
+.badge .mk{width:18px;height:18px;border-radius:4px;background:var(--blue);display:grid;place-items:center}
+.badge .mk svg{width:11px;height:11px;color:#fff}
+.badge b{font-weight:500;color:var(--blue)}
+:root[data-theme=dark] .badge b{color:#7FA4FF}
+/* streamlines: six thin lines each side hug the column, then bend out past the actions (gojiberry.ai) */
+.lines{position:absolute;top:0;width:220px;height:1100px;z-index:-1;pointer-events:none;overflow:visible}
+.lines.l{left:calc(50% - 560px)}.lines.r{left:calc(50% + 340px);transform:scaleX(-1)}
+.lines path{fill:none;stroke:var(--line2);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1 1;transition:stroke-dashoffset 2s var(--E)}
+.pre .lines path{stroke-dashoffset:1}
+@media(max-width:1179px){.lines{display:none}}
+.winbk{position:relative;padding:10px 10px 0}
+.winbk>i{position:absolute;top:0;width:10px;height:10px;border:0 solid var(--ink3);opacity:.6}
+.winbk>i:first-child{left:0;border-left-width:1px;border-top-width:1px}.winbk>i:nth-child(2){right:0;border-right-width:1px;border-top-width:1px}
 .brk i{position:absolute;width:12px;height:12px;border:0 solid var(--ink3);opacity:.55}
 .brk i:nth-child(1){left:0;top:0;border-left-width:1px;border-top-width:1px}
 .brk i:nth-child(2){right:0;top:0;border-right-width:1px;border-top-width:1px}
@@ -120,7 +126,7 @@ h1{margin:0 auto;font:500 clamp(44px,5.6vw,80px)/1.02 var(--display);font-stretc
 .sec{background:var(--frame);color:var(--ink);border-color:var(--line)}.sec:hover{border-color:var(--ink3)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 /* the product, in a frame */
-.stage{position:relative;max-width:1000px;margin:64px auto 0;padding:0 var(--gut)}
+.stage{position:relative;max-width:920px;margin:52px auto 0;padding:0 var(--gut)}
 .win{position:relative;border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;background:var(--frame);overflow:hidden;text-align:left}
 .chrome{display:flex;align-items:center;gap:14px;height:46px;padding:0 10px 0 16px;border-bottom:1px solid var(--line);background:var(--chrome)}
 .lights{display:flex;gap:6px}.lights b{width:10px;height:10px;border-radius:50%;background:var(--line)}
@@ -198,27 +204,24 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .board{border-radius:16px}
 .match{border-radius:16px}
 /* entrance */
-.pre h1,.pre .motto,.pre .brk{opacity:0;transform:translateY(14px)}
+.pre .badge,.pre h1,.pre .motto,.pre .brk{opacity:0;transform:translateY(14px)}
 .pre .stage{opacity:0;transform:translateY(28px)}
-.pre .wash{opacity:0}
-h1,.motto,.brk{transition:opacity .7s var(--E),transform .7s var(--E)}
+.badge,h1,.motto,.brk{transition:opacity .7s var(--E),transform .7s var(--E)}
 .stage{transition:opacity .9s var(--E),transform .9s var(--E)}
-.wash{transition:opacity 1.6s var(--S)}
-.motto{transition-delay:90ms}.brk{transition-delay:180ms}.stage{transition-delay:320ms}
-.done h1,.done .motto,.done .brk,.done .stage{transition-delay:0s!important}
+h1{transition-delay:60ms}.motto{transition-delay:130ms}.brk{transition-delay:200ms}.stage{transition-delay:320ms}
+.done .badge,.done h1,.done .motto,.done .brk,.done .stage{transition-delay:0s!important}
 .still .lv i,.still .pill i{animation-play-state:paused}
 
 @media(max-width:1099px){.nav{display:none}}
 @media(max-width:900px){
   .cards{grid-template-columns:1fr;max-width:420px;margin:0 auto}
-  .routes{width:34vw;opacity:.7}
 }
 @media(max-width:767px){
   :root{--hh:64px;--gut:20px}
   .hdr{background:var(--hdrbg);-webkit-backdrop-filter:saturate(150%) blur(12px);backdrop-filter:saturate(150%) blur(12px);border-bottom-color:var(--line)}
-  .hdr .btn{display:none}
-  .hero-in{padding-top:44px}
-  h1{font-size:42px;letter-spacing:-.03em}
+  .hdr .btn,.hs .bk{display:none}
+  .hero-in{padding-top:40px}
+  h1{font-size:40px;letter-spacing:-.03em;margin-top:20px}
   .motto{font-size:17px}
   .brk{display:flex;flex-direction:column;width:100%;margin-top:28px}
   .brk .btn{width:100%}
@@ -226,13 +229,12 @@ h1,.motto,.brk{transition:opacity .7s var(--E),transform .7s var(--E)}
   .url{display:none}
   .cards{padding:14px 14px 0;gap:14px}
 
-  .routes{width:44vw;opacity:.32}
   .frame-l{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-property:opacity!important;transition-duration:.2s!important;transition-delay:0s!important}
-  .pre h1,.pre .motto,.pre .brk,.pre .stage{transform:none}
-  .pre .routes path{stroke-dashoffset:0}
+  .pre .badge,.pre h1,.pre .motto,.pre .brk,.pre .stage{transform:none}
+  .pre .lines path{stroke-dashoffset:0}
 }
 @media(prefers-reduced-transparency:reduce){.hdr,.hdr.stuck{-webkit-backdrop-filter:none;backdrop-filter:none}.hdr.stuck{background:var(--hdrsolid)}}
 </style>
@@ -244,7 +246,7 @@ h1,.motto,.brk{transition:opacity .7s var(--E),transform .7s var(--E)}
     <nav class="nav" id="nav" aria-label="Main"><a href="/#how-it-works">How it works</a><a href="/#formats">Formats</a><a href="/#impact">Impact</a><span class="nav-ink" id="navInk" aria-hidden="true"></span></nav>
     <div class="hs">
       <button class="circ" id="theme" type="button" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path id="ticon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
-      <a class="btn pri sm" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a>
+      <span class="bk"><i></i><i></i><i></i><i></i><a class="btn pri sm" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a></span>
     </div>
   </div>
 </header>
@@ -252,18 +254,20 @@ h1,.motto,.brk{transition:opacity .7s var(--E),transform .7s var(--E)}
 <main>
 <section class="hero" id="hero">
   <div class="wash" aria-hidden="true"></div>
-  <div class="field" id="field" aria-hidden="true"></div>
-  <svg class="routes l" id="routesL" viewBox="0 0 420 1100" preserveAspectRatio="none" aria-hidden="true"></svg>
-  <svg class="routes r" id="routesR" viewBox="0 0 420 1100" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <canvas class="field" id="field" aria-hidden="true"></canvas>
+  <svg class="lines l" id="linesL" viewBox="0 0 220 1100" aria-hidden="true"></svg>
+  <svg class="lines r" id="linesR" viewBox="0 0 220 1100" aria-hidden="true"></svg>
   <div class="frame-l" aria-hidden="true"></div>
   <div class="hero-in">
+    <div class="badge bk"><i></i><i></i><i></i><i></i><span class="mk" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M1.5 9.5l3-3 2 2 4-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Leagues, rounds and the <b>Movement Index</b></span></div>
     <h1><span class="sr">Give every member, fan, client and employee a part to play.</span><span aria-hidden="true">Give every <span class="rot" id="rot"><span class="on">member</span><span>fan</span><span>client</span><span>employee</span></span>a part to play.</span></h1>
     <p class="motto">SportIn turns fan communities into active ecosystems that generate new revenue and measurable impact by gamifying real-world movement.</p>
     <div class="brk"><i></i><i></i><i></i><i></i><a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a><a class="btn sec" href="/#how-it-works">See how it works</a></div>
   </div>
   <div class="stage" id="stage">
+    <div class="winbk"><i></i><i></i>
     <div class="win">
-      <div class="chrome"><span class="lights" aria-hidden="true"><b></b><b></b><b></b></span><span class="url" aria-hidden="true">try.sportin.io/leagues</span><span class="tag"><button class="pause" id="pause" type="button" hidden aria-pressed="false" aria-label="Pause the live sample"><svg viewBox="0 0 12 12"><path id="picon" fill="currentColor" d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z"/></svg></button>Sample data</span></div>
+      <div class="chrome"><span class="lights" aria-hidden="true"><b></b><b></b><b></b></span><span class="url" aria-hidden="true">try.sportin.io/leagues</span><span class="tag"><button class="pause" id="pause" type="button" hidden aria-pressed="false" aria-label="Pause the live sample and background"><svg viewBox="0 0 12 12"><path id="picon" fill="currentColor" d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z"/></svg></button>Sample data</span></div>
       <figure class="cards" role="img" aria-label="Sample data: a SportIn group leaderboard and a live 24 hour round between two teams">
         <div class="board" aria-hidden="true">
           <div class="bh"><span>Group B</span><span class="lv"><i></i>LIVE</span></div>
@@ -279,6 +283,7 @@ h1,.motto,.brk{transition:opacity .7s var(--E),transform .7s var(--E)}
           <div class="mi"><div class="lb"><b class="h" id="ma">5.4</b><span>MOVEMENT INDEX</span><b class="a" id="mb">4.9</b></div><div class="mbar" id="mbar"><i class="h"></i><i class="a"></i></div></div>
         </div>
       </figure>
+    </div>
     </div>
   </div>
 </section>
@@ -367,14 +372,14 @@ function tick(){if(paused||!visible)return;const [who,dv]=plan[tn++];const r=row
  swap(r.el.querySelector('.val .v b'),fmt(r.v),0,'.5em');paintDots(r);setTimeout(()=>paintRows(true),220);
  if(who===0){mA=Math.round((mA+.1)*10)/10;swap($('sa'),mA.toFixed(1),0,'.5em');swap($('ma'),mA.toFixed(1),0,'.5em')}
  if(who===1){mB=Math.round((mB+.1)*10)/10;swap($('sb'),mB.toFixed(1),0,'.5em');swap($('mb'),mB.toFixed(1),0,'.5em')}
- $('mbar').style.setProperty('--s',(mA/(mA+mB)).toFixed(3));
+ $('mbar').style.setProperty('--s',(mA/(mA+mB)).toFixed(3));liftBlock();
  if(tn<plan.length)tickT=setTimeout(tick,3200);else settle()}
 function settle(){clearInterval(clockT);ambient(false);hero.classList.add('still');pb.hidden=true}
 function clock(){if(paused)return;left=Math.max(0,left-1);const h=String(left/3600|0).padStart(2,'0'),m=String(left/60%60|0).padStart(2,'0'),s=String(left%60).padStart(2,'0');$('tl').textContent=h+':'+m+':'+s+' left'}
 
 /* pause control (WCAG 2.2.2) */
 const pb=$('pause'),pi=$('picon'),PZ='M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z',PL='M3 1.5l7 4.5-7 4.5z';
-function setPaused(p){paused=p;hero.classList.toggle('still',p);pb.setAttribute('aria-pressed',String(p));pb.setAttribute('aria-label',p?'Play the live sample':'Pause the live sample');pi.setAttribute('d',p?PL:PZ);
+function setPaused(p){paused=p;hero.classList.toggle('still',p);pb.setAttribute('aria-pressed',String(p));pb.setAttribute('aria-label',p?'Play the live sample and background':'Pause the live sample and background');pi.setAttribute('d',p?PL:PZ);
  clearTimeout(tickT);clearInterval(clockT);if(p)restWord();ambient(!p&&tn<plan.length);
  if(!p){if(tn<plan.length){tickT=setTimeout(tick,1600);clockT=setInterval(clock,1000)}}}
 pb.addEventListener('click',()=>setPaused(!paused));
@@ -388,51 +393,53 @@ requestAnimationFrame(()=>requestAnimationFrame(show));setTimeout(show,1000);
 if(!reduce){pb.hidden=false;rotT=setTimeout(nextWord,3200);tickT=setTimeout(tick,2600);clockT=setInterval(clock,1000)}
 
 
-/* ===== routes and the cube field (v3) ===== */
-let ambOn=false,ambT=0,runRaf=0;
-const RP=[
- ['M40 1100 C 60 900, 30 760, 120 640 S 300 470, 420 360',.30],
- ['M110 1100 C 120 940, 90 820, 170 700 S 330 520, 420 405',.22],
- ['M190 1100 C 200 960, 170 860, 230 760 S 360 560, 420 450',.30],
- ['M270 1100 C 270 990, 250 900, 300 810 S 390 610, 420 495',.18],
- ['M-20 980 C 40 820, 0 700, 70 590 S 260 430, 420 318',.16],
- ['M350 1100 C 340 1010, 330 940, 360 860 S 410 680, 420 540',.24]];
-const NS='http://www.w3.org/2000/svg',runners=[];
-['routesL','routesR'].forEach((id,side)=>{const svg=$(id);RP.forEach(([d,o],i)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('pathLength','1');p.style.setProperty('--len','1');p.style.setProperty('--o',o);p.style.transitionDelay=(200+i*110+side*60)+'ms';svg.appendChild(p);
-  if(i===0||i===2){const c=document.createElementNS(NS,'circle');c.setAttribute('r','2.6');c.style.opacity=0;svg.appendChild(c);runners.push({p,c,len:p.getTotalLength(),t:(i*.37+side*.21)%1,speed:1/(7+i+side*1.5)})}})});
-function runFrame(now){if(!ambOn){runRaf=0;return}const dt=Math.min(.05,(now-(runFrame.l||now))/1000);runFrame.l=now;
- stepLifts(now);runners.forEach(r=>{r.t=(r.t+dt*r.speed)%1;const pt=r.p.getPointAtLength(r.t*r.len);r.c.setAttribute('cx',pt.x);r.c.setAttribute('cy',pt.y);r.c.style.opacity=Math.min(1,r.t*6,(1-r.t)*6).toFixed(2)});
- runRaf=requestAnimationFrame(runFrame)}
-const field=$('field'),cells=[];
-/* each cell gets a random shape and strength, as on gojiberry.ai: chevron folds, flat blocks, half bars,
-   top wedges, dropped chevrons and empty cells, seeded so the layout is the same on every load */
-function buildCubes(){const sm=innerWidth<768,S=sm?104:196,cols=Math.ceil((sm?520:1960)/S),rowsN=sm?5:4,W=cols*S,H=rowsN*S,h=S/2;
+/* ===== block field (canvas) ===== */
+const field=$('field'),fx=field.getContext('2d');let blocks=[],geo=null,lift=null,liftRaf=0,ambOn=false,maskC=null;
+/* square tiles, as on gojiberry.ai: flat squares in translucent white over the pale band, each a different strength;
+   some carry a fold (two flat facets). Seeded, so the field is the same on every load. */
+const PAL={light:{a:[.12,.55],edge:'rgba(255,255,255,.55)'},dark:{a:[.02,.08],edge:'rgba(255,255,255,.05)'}};
+function layout(){const sm=innerWidth<768,W=innerWidth;
+ const g=sm?{W,H:300,S:84}:{W,H:420,S:144};g.sm=sm;g.vx=W/2;g.top=0;
  let seed=29;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
- const svg=document.createElementNS(NS,'svg');svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
- const el=(g,tag,c,attrs)=>{const q=document.createElementNS(NS,tag);q.setAttribute('class',c);for(const k in attrs)q.setAttribute(k,attrs[k]);g.appendChild(q)};
- const poly=(g,c,pts)=>el(g,'polygon',c,{points:pts});
- const chevron=(g,y)=>{poly(g,'l','0,'+y+' '+h+','+(y+h)+' '+h+','+(y+S)+' 0,'+(y+h));poly(g,'r',h+','+(y+h)+' '+S+','+y+' '+S+','+(y+h)+' '+h+','+(y+S));
-  el(g,'polyline','k',{points:'0,'+y+' '+h+','+(y+h)+' '+S+','+y})};
- const pick=()=>{const x=rnd();return x<.34?'v':x<.48?'flat':x<.62?'bar':x<.72?'wedge':x<.8?'drop':'none'};
- cells.length=0;
- for(let r=0;r<rowsN;r++)for(let c=0;c<cols;c++){const type=pick();if(type==='none')continue;
-  const g=document.createElementNS(NS,'g');g.setAttribute('class','cb');g.setAttribute('transform','translate('+c*S+' '+r*S+')');
-  g.style.setProperty('--o',(.28+Math.pow(rnd(),.7)*.72).toFixed(2));
-  if(type==='v'){chevron(g,0);poly(g,'bl','0,'+h+' '+h+','+S+' 0,'+S);poly(g,'br',S+','+h+' '+S+','+S+' '+h+','+S)}
-  else if(type==='drop'){const cp='cp'+r+'_'+c;g.innerHTML='<clipPath id="'+cp+'"><rect width="'+S+'" height="'+S+'"/></clipPath>';const gi=document.createElementNS(NS,'g');gi.setAttribute('clip-path','url(#'+cp+')');chevron(gi,h);g.appendChild(gi)}
-  else if(type==='flat'){el(g,'rect','fl',{width:S,height:S});el(g,'polyline','k',{points:'0,0 '+S+',0'})}
-  else if(type==='bar'){const y=rnd()<.5?0:h;el(g,'rect','bar',{y,width:S,height:h});el(g,'polyline','k',{points:'0,'+y+' '+S+','+y})}
-  else{poly(g,'l','0,0 '+h+',0 '+h+','+h);poly(g,'r',h+',0 '+S+',0 '+h+','+h)}
-  svg.appendChild(g);cells.push(g)}
- field.style.width=W+'px';field.style.height=H+'px';field.replaceChildren(svg);buildCubes.sm=sm}
-buildCubes();addEventListener('resize',()=>{if((innerWidth<768)!==buildCubes.sm)buildCubes()});
-function light(){if(!ambOn)return;const c=cells[(Math.random()*cells.length)|0];c.classList.add('on');setTimeout(()=>c.classList.remove('on'),1100);ambT=setTimeout(light,900+Math.random()*900)}
-function stepLifts(){}
-function settleLifts(){cells.forEach(c=>c.classList.remove('on'))}
-function ambient(on){if(reduce)on=false;if(on===ambOn)return;ambOn=on;clearTimeout(ambT);
- if(on){ambT=setTimeout(light,600);runFrame.l=0;if(!runRaf)runRaf=requestAnimationFrame(runFrame)}else{runners.forEach(r=>r.c.style.opacity=0);settleLifts()}}
-if(!reduce)setTimeout(()=>ambient(!paused&&tn<plan.length),1400);
+ const n=Math.ceil(W/2/g.S)+1,rowsN=Math.ceil(g.H/g.S);blocks=[];
+ for(let r=0;r<rowsN;r++)for(let c=-n;c<n;c++){const k=rnd(),v=rnd(),f=rnd();const kind=k<.2?'none':f<.4?'fold':'flat';
+  if(kind!=='none')blocks.push({x:g.vx+c*g.S-g.S/2,y:r*g.S,r,kind,v,lift:0})}
+ geo=g}
+function drawBlock(q,pal){const g=geo,[lo,hi]=pal.a,a=Math.min(1,lo+(hi-lo)*q.v+q.lift*.25),S=g.S,x=q.x,y=q.y,w=v=>'rgba(255,255,255,'+Math.max(0,v).toFixed(3)+')';
+ if(q.kind==='flat'){fx.fillStyle=w(a);fx.fillRect(x,y,S,S);return}
+ /* fold: a downward chevron, left facet lighter than the right, flat fills */
+ fx.fillStyle=w(a*.45);fx.fillRect(x,y,S,S);
+ fx.beginPath();fx.moveTo(x,y);fx.lineTo(x+S/2,y+S/2);fx.lineTo(x+S/2,y+S);fx.lineTo(x,y+S/2);fx.closePath();fx.fillStyle=w(a);fx.fill();
+ fx.beginPath();fx.moveTo(x+S/2,y+S/2);fx.lineTo(x+S,y);fx.lineTo(x+S,y+S/2);fx.lineTo(x+S/2,y+S);fx.closePath();fx.fillStyle=w(a*.7);fx.fill()}
+function drawGrid(pal){const g=geo;fx.strokeStyle=pal.edge;fx.lineWidth=1;fx.beginPath();
+ for(let x=(g.vx-g.S/2)%g.S;x<=g.W;x+=g.S){fx.moveTo(Math.round(x)+.5,0);fx.lineTo(Math.round(x)+.5,g.H)}
+ for(let y=g.S;y<=g.H;y+=g.S){fx.moveTo(0,y+.5);fx.lineTo(g.W,y+.5)}fx.stroke()}
+/* one mask: the tiles fade out from the top, gone before the headline's second line */
+function buildMask(){const g=geo,dpr=field.width/g.W,m=maskC||(maskC=document.createElement('canvas'));m.width=field.width;m.height=field.height;
+ const c=m.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);const full=g.sm?90:120,end=g.sm?260:380;
+ const A=c.createLinearGradient(0,0,0,g.H);A.addColorStop(0,'#000');A.addColorStop(full/g.H,'#000');A.addColorStop(Math.min(1,end/g.H),'rgba(0,0,0,0)');if(end<g.H)A.addColorStop(1,'rgba(0,0,0,0)');
+ c.fillStyle=A;c.fillRect(0,0,g.W,g.H)}
+function draw(){if(!geo)return;const g=geo,dpr=Math.min(2,devicePixelRatio||1),pal=PAL[root.dataset.theme==='dark'?'dark':'light'];
+ if(field.width!==Math.round(g.W*dpr)||field.height!==Math.round(g.H*dpr)){field.width=Math.round(g.W*dpr);field.height=Math.round(g.H*dpr);field.style.height=g.H+'px';buildMask()}
+ fx.setTransform(1,0,0,1,0,0);fx.globalCompositeOperation='source-over';fx.clearRect(0,0,field.width,field.height);fx.setTransform(dpr,0,0,dpr,0,0);
+ blocks.forEach(b=>drawBlock(b,pal));drawGrid(pal);
+ fx.setTransform(1,0,0,1,0,0);fx.globalCompositeOperation='destination-in';fx.drawImage(maskC,0,0);fx.globalCompositeOperation='source-over'}
+function rebuild(){layout();field.width=0;draw()}
+rebuild();
+/* streamlines */
+{const NS='http://www.w3.org/2000/svg';['linesL','linesR'].forEach(id=>{const svg=$(id);for(let i=0;i<6;i++){const xi=210-10*i,xo=70-10*i,y1=380+14*i,y2=640+14*i;
+ const p=document.createElementNS(NS,'path');p.setAttribute('d','M'+xi+' 0V'+y1+'C'+xi+' '+(y1+130)+' '+xo+' '+(y2-130)+' '+xo+' '+y2+'V1100');p.setAttribute('pathLength','1');p.style.transitionDelay=(150+i*90)+'ms';svg.appendChild(p)}})}
+let rzT=0;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(innerWidth!==geo.W)rebuild()},150)});
+new MutationObserver(draw).observe(root,{attributes:true,attributeFilter:['data-theme']});
+/* one square on the sides brightens per leaderboard tick: up over 700ms, back over 1600ms */
+function liftBlock(){if(!ambOn||reduce)return;const g=geo,side=blocks.filter(b=>Math.abs(b.x+g.S/2-g.vx)>(g.sm?0:380)&&b.r<=1);
+ if(!side.length)return;if(lift)lift.b.lift=0;lift={b:side[(Math.random()*side.length)|0],t0:performance.now()};if(!liftRaf)liftRaf=requestAnimationFrame(stepLift)}
+function stepLift(now){liftRaf=0;if(!lift)return;const t=(now-lift.t0)/1000,eo=x=>1-Math.pow(1-x,4),io=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+ lift.b.lift=t<.7?eo(t/.7):t<2.3?1-io((t-.7)/1.6):0;draw();if(t<2.3)liftRaf=requestAnimationFrame(stepLift);else lift=null}
+function ambient(on){if(reduce)on=false;ambOn=on;if(!on&&lift){lift.b.lift=0;lift=null;cancelAnimationFrame(liftRaf);liftRaf=0;draw()}}
+if(!reduce)ambient(!paused&&tn<plan.length);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)ambient(false);else if(!paused&&tn<plan.length)ambient(true)});
+
 }
 
 </script>
