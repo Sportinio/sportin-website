@@ -44,8 +44,8 @@ for c in range(-1, W//CW + 2):
             dl, dr = (0, RISE) if s > 0 else (RISE, 0)
             poly = [(x0, yy+dl), (x1, yy+dr), (x1, yy+dr+h), (x0, yy+dl+h)]
         fd.polygon(poly, fill=(255, 255, 255, A))
-        ed.line(poly[:2], fill=(255, 255, 255, int(255*edgeA)), width=2)   # top edge catches the light
-        ed.line([poly[0], poly[3]], fill=(255, 255, 255, int(255*edgeA*.5)), width=2)
+        ed.line(poly[:2], fill=(255, 255, 255, int(255*edgeA*.7)), width=2)   # thin outline edges, same on every side
+        ed.line([poly[0], poly[3]], fill=(255, 255, 255, int(255*edgeA*.7)), width=2)
         yy += h
 fill = Image.alpha_composite(fill, edge).filter(ImageFilter.GaussianBlur(1.6))
 m = (1 - sm(.12, .58, np.linspace(0, 1, H)))[:, None]
