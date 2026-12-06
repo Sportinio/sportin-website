@@ -28,7 +28,7 @@
   --pr-lo:#FF3B30;--pr-mid:#C76A00;--pr-hi:#187534;
   --dot-chip:rgba(0,0,0,.035);--dot-chipbd:rgba(17,19,26,.07);--dot-well:rgba(0,0,0,.1);--dot-lo:#FF3B30;--dot-mid:#187534;--dot-hi:#007AFF}
 :root[data-theme=dark]{--bg:#0A0D16;--ink:#EEF1F7;--ink3:#9AA3B5;--line:rgba(255,255,255,.1);--rot:#6E9BFF;
-  --wash:rgba(77,134,255,.2);--wash2:rgba(77,134,255,.08);--route:110,155,255;--sq:110,155,255;--frame:#10141F;--chrome:#151A27;
+  --wash:rgba(77,134,255,.16);--wash2:rgba(77,134,255,.08);--route:110,155,255;--sq:110,155,255;--frame:#10141F;--chrome:#151A27;
   --hdrbg:rgba(10,13,22,.8);--hdrsolid:#0A0D16;--panelsh:0 1px 2px rgba(0,0,0,.3);
   --a-sheet:#151515;--a-sheetbd:rgba(255,255,255,.08);
   --a-row:rgba(255,255,255,.06);--a-rowbd:rgba(255,255,255,.08);
@@ -252,7 +252,7 @@ h1,.motto,.brk{transition:opacity .7s var(--E),transform .7s var(--E)}
   </div>
   <div class="stage" id="stage">
     <div class="win">
-      <div class="chrome"><span class="lights" aria-hidden="true"><b></b><b></b><b></b></span><span class="url" aria-hidden="true">try.sportin.io/leagues/group-b</span><span class="tag"><button class="pause" id="pause" type="button" hidden aria-pressed="false" aria-label="Pause the live sample"><svg viewBox="0 0 12 12"><path id="picon" fill="currentColor" d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z"/></svg></button>Sample data</span></div>
+      <div class="chrome"><span class="lights" aria-hidden="true"><b></b><b></b><b></b></span><span class="url" aria-hidden="true">try.sportin.io/leagues</span><span class="tag"><button class="pause" id="pause" type="button" hidden aria-pressed="false" aria-label="Pause the live sample"><svg viewBox="0 0 12 12"><path id="picon" fill="currentColor" d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z"/></svg></button>Sample data</span></div>
       <figure class="cards" role="img" aria-label="Sample data: a SportIn group leaderboard and a live 24 hour round between two teams">
         <div class="board" aria-hidden="true">
           <div class="bh"><span>Group B</span><span class="lv"><i></i>LIVE</span></div>
@@ -263,7 +263,7 @@ h1,.motto,.brk{transition:opacity .7s var(--E),transform .7s var(--E)}
           <div class="teams">
             <div><div class="crest" id="ca">6C</div><span class="tn" id="na">6am Crew</span></div>
             <div class="sc"><b class="h" id="sa">5.4</b><em>:</em><b class="a" id="sb">4.9</b><sup>MI</sup><span class="tl" id="tl">09:12:40 left</span></div>
-            <div><div class="crest" id="cb">TF</div><span class="tn" id="nb">Third Floor</span></div>
+            <div><div class="crest" id="cb">SR</div><span class="tn" id="nb">Spin Room</span></div>
           </div>
           <div class="mi"><div class="lb"><b class="h" id="ma">5.4</b><span>MOVEMENT INDEX</span><b class="a" id="mb">4.9</b></div><div class="mbar" id="mbar"><i class="h"></i><i class="a"></i></div></div>
         </div>
@@ -303,7 +303,7 @@ const MEDAL=['gold','silver','bronze'];
 const rows=[
  {n:'6am Crew',v:1124,days:[124,108,119,131],t:118},
  {n:'Spin Room',v:968,days:[92,104,88,110],t:96},
- {n:'Weekend Club',v:812,days:[104,84,112,92],t:81},
+ {n:'Weekend Club',v:812,days:[104,84,112,92],t:104},
  {n:'Your team',v:930,me:1,days:[78,94,106,118],t:112}];
 const ringPath='M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z';
 const band=v=>v<500?'lo':v<1000?'mid':'hi';
@@ -318,7 +318,7 @@ rows.forEach((r,i)=>{const el=document.createElement('div');el.className='row'+(
 function paintDots(r){const all=r.days.concat(r.t),dots=r.el.querySelectorAll('.dot');
  all.forEach((v,k)=>{dots[k].className='dot '+dotBand(v);dots[k].firstChild.style.setProperty('--f',Math.min(1,v/100))});
  r.el.querySelector('.dots').classList.toggle('fire',all.every(v=>v>=100))}
-let order=rows.slice();const prevRank=new Map(rows.map((r,i)=>[r,i]));
+let order=rows.slice();const prevRank=new Map(rows.slice().sort((a,b)=>b.v-a.v).map((r,i)=>[r,i]));
 function paintRows(flip){
  const first=flip&&!reduce?new Map(order.map(r=>[r,r.el.getBoundingClientRect().top])):null;
  order=rows.slice().sort((a,b)=>b.v-a.v);
