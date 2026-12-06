@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SportIn hero, four square ideas (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Four ways to do the square background behind the SportIn hero, for the founder to pick from.
+   Each panel is the same headline over a different square treatment. Sample only, noindex. */
+:root{--bg:#F7F9FC;--ink:#0A1020;--ink3:#5A6377;--line:#E3E7EF;--blue:#0751FB;
+  --display:'Archivo',Arial,sans-serif;--body:'Instrument Sans',Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+.top{max-width:1180px;margin:0 auto;padding:36px 28px 8px;display:flex;justify-content:space-between;align-items:end;gap:20px}
+.top h2{margin:0;font:500 22px/1.2 var(--display);font-stretch:112%}
+.top p{margin:6px 0 0;color:var(--ink3);max-width:640px}
+.pause{font:500 12px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.pause:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.idea{position:relative;margin:28px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:var(--bg);isolation:isolate}
+.idea canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.tag{position:absolute;left:28px;top:20px;z-index:2;font:500 12px/1.4 var(--mono);letter-spacing:.02em;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;max-width:360px}
+.tag b{display:block;font:600 13px/1.3 var(--body);margin-bottom:3px}
+.tag a{color:var(--blue)}
+.in{height:620px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:210px 28px 0}
+h1{margin:0;font:400 clamp(38px,4.6vw,64px)/1.04 var(--display);font-stretch:112%;letter-spacing:-.035em}
+h1 em{font-style:normal;color:var(--blue)}
+.in p{margin:20px auto 0;max-width:600px;color:var(--ink3);font-size:17px}
+.cta{margin-top:26px;display:flex;gap:10px}
+.btn{height:46px;padding:0 22px;border-radius:999px;display:inline-flex;align-items:center;font:600 16px/1 var(--body);text-decoration:none}
+.pri{background:var(--blue);color:#fff}.sec{border:1px solid var(--line);color:var(--ink);background:#fff}
+#a .softwrap{position:absolute;inset:-40px;z-index:-1}
+#a canvas{filter:blur(14px)}
+@media(max-width:700px){.tag{position:relative;left:auto;top:auto;margin:16px 20px 0}.in{height:auto;padding:120px 20px 60px}.cta{flex-direction:column;width:100%}.btn{justify-content:center}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div><h2>Four square ideas for the hero</h2><p>Same headline, four ways to do the squares. Tell me the letter you like, or what to mix.</p></div>
+  <button class="pause" id="pause" type="button" aria-pressed="false">Pause motion</button>
+</div>
+
+<section class="idea" id="a">
+  <div class="softwrap"><canvas aria-hidden="true"></canvas></div>
+  <div class="tag"><b>A. Soft-focus tiles</b>The gojiberry method: big tiles rendered out of focus, no grid lines, blue shifting from sky on the left to brand blue on the right. Static.</div>
+  <div class="in"><h1>Give every<br><em>member</em><br>a part to play.</h1><p>SportIn turns fan communities into active ecosystems that generate new revenue and measurable impact by gamifying real-world movement.</p><div class="cta"><a class="btn pri" href="#">Book a demo</a><a class="btn sec" href="#">See how it works</a></div></div>
+</section>
+
+<section class="idea" id="b">
+  <canvas aria-hidden="true"></canvas>
+  <div class="tag"><b>B. Flickering pixel grid</b>Thousands of small blue squares, a few brightening at a time, dense at the top and gone before the headline. Reads as live data. Like <a href="https://v3.magicui.design/docs/components/flickering-grid" target="_blank" rel="noopener">Magic UI Flickering Grid</a>.</div>
+  <div class="in"><h1>Give every<br><em>member</em><br>a part to play.</h1><p>SportIn turns fan communities into active ecosystems that generate new revenue and measurable impact by gamifying real-world movement.</p><div class="cta"><a class="btn pri" href="#">Book a demo</a><a class="btn sec" href="#">See how it works</a></div></div>
+</section>
+
+<section class="idea" id="c">
+  <canvas aria-hidden="true"></canvas>
+  <div class="tag"><b>C. Pixel dissolve</b>Big blue squares at the top break into smaller and smaller squares down to single pixels: one community, many members. SportIn's own idea. Static, with a slow shimmer.</div>
+  <div class="in"><h1>Give every<br><em>member</em><br>a part to play.</h1><p>SportIn turns fan communities into active ecosystems that generate new revenue and measurable impact by gamifying real-world movement.</p><div class="cta"><a class="btn pri" href="#">Book a demo</a><a class="btn sec" href="#">See how it works</a></div></div>
+</section>
+
+<section class="idea" id="d">
+  <canvas aria-hidden="true"></canvas>
+  <div class="tag"><b>D. Line grid, live cells</b>A clean thin square grid; a few cells fill with blue and fade, like squares being claimed. Calm, technical. Like <a href="https://ui.aceternity.com/components/background-boxes" target="_blank" rel="noopener">Aceternity Background Boxes</a>.</div>
+  <div class="in"><h1>Give every<br><em>member</em><br>a part to play.</h1><p>SportIn turns fan communities into active ecosystems that generate new revenue and measurable impact by gamifying real-world movement.</p><div class="cta"><a class="btn pri" href="#">Book a demo</a><a class="btn sec" href="#">See how it works</a></div></div>
+</section>
+<div style="height:60px"></div>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let paused=reduce;
+const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+function setup(sec){const c=sec.querySelector('canvas'),x=c.getContext('2d');const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
+ c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);x.setTransform(d,0,0,d,0,0);return {c,x,W:r.width,H:r.height,d}}
+/* vertical fade used by all four: full at the top, gone by `end` */
+function fade(x,W,H,full,end){x.globalCompositeOperation='destination-in';const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#000');g.addColorStop(full/H,'#000');g.addColorStop(Math.min(1,end/H),'rgba(0,0,0,0)');if(end<H)g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over'}
+
+/* A: soft-focus tiles */
+function drawA(){const sec=document.getElementById('a'),{x,W,H}=setup(sec);const rnd=seeded(29),S=170;
+ const base=x.createLinearGradient(0,0,W,0);base.addColorStop(0,'#BFD3FF');base.addColorStop(.55,'#7EA3FF');base.addColorStop(1,'#4F82FF');x.fillStyle=base;x.fillRect(0,0,W,H);
+ for(let yy=0;yy<H;yy+=S)for(let xx=-(S-((W/2)%S));xx<W;xx+=S){const k=rnd(),a=rnd();if(k<.18)continue;x.fillStyle='rgba(255,255,255,'+(.08+a*.62).toFixed(2)+')';x.fillRect(xx+6,yy+6,S-12,S-12)}
+ fade(x,W,H,120,330)}
+
+/* B: flickering pixel grid */
+const B={};function initB(){const sec=document.getElementById('b');Object.assign(B,setup(sec));const P=10,S=6;B.P=P;B.S=S;B.cols=Math.ceil(B.W/P);B.rows=Math.ceil(260/P);
+ const rnd=seeded(7);B.v=new Float32Array(B.cols*B.rows).map(()=>rnd()*.5);drawB()}
+function drawB(){const {x,W,H,P,S,cols,rows,v}=B;x.clearRect(0,0,W,H);
+ for(let r=0;r<rows;r++){const dens=1-r/rows;for(let c=0;c<cols;c++){const a=v[r*cols+c]*dens;if(a<.02)continue;x.fillStyle='rgba(7,81,251,'+a.toFixed(3)+')';x.fillRect(c*P,r*P,S,S)}}
+ fade(x,W,H,80,250)}
+function stepB(){const n=B.v.length;for(let i=0;i<n*.012;i++){const k=(Math.random()*n)|0;B.v[k]=Math.random()*(Math.random()<.08?.9:.45)}drawB()}
+
+/* C: pixel dissolve */
+const C={};function initC(){const sec=document.getElementById('c');Object.assign(C,setup(sec));const rnd=seeded(13);C.cells=[];
+ const bands=[[0,72,72,.9],[72,36,36,.68],[108,36,18,.48],[144,24,8,.3],[168,24,4,.14]];
+ bands.forEach(([y0,h,s,p])=>{for(let yy=y0;yy<y0+h;yy+=s)for(let xx=0;xx<C.W;xx+=s){if(rnd()<p)C.cells.push({x:xx,y:yy,s,a:.45+rnd()*.55})}});drawC()}
+function drawC(){const {x,W,H,cells}=C;x.clearRect(0,0,W,H);cells.forEach(q=>{x.fillStyle='rgba(7,81,251,'+q.a.toFixed(3)+')';x.fillRect(q.x,q.y,q.s,q.s)})}
+function stepC(){for(let i=0;i<6;i++){const q=C.cells[(Math.random()*C.cells.length)|0];q.a=.35+Math.random()*.65}drawC()}
+
+/* D: line grid with live cells */
+const D={};function initD(){const sec=document.getElementById('d');Object.assign(D,setup(sec));D.S=64;D.ox=(D.W/2)%D.S;D.live=[];drawD(performance.now())}
+function drawD(now){const {x,W,H,S,ox}=D;x.clearRect(0,0,W,H);
+ D.live=D.live.filter(l=>now-l.t0<4200);D.live.forEach(l=>{const t=(now-l.t0)/4200,a=Math.sin(Math.PI*t)*l.a;x.fillStyle='rgba(7,81,251,'+a.toFixed(3)+')';x.fillRect(l.x,l.y,S,S)});
+ x.strokeStyle='rgba(7,81,251,.14)';x.lineWidth=1;x.beginPath();for(let xx=ox;xx<=W;xx+=S){x.moveTo(Math.round(xx)+.5,0);x.lineTo(Math.round(xx)+.5,H)}for(let yy=0;yy<=H;yy+=S){x.moveTo(0,yy+.5);x.lineTo(W,yy+.5)}x.stroke();
+ fade(x,W,H,140,460)}
+function seedD(now){if(D.live.length<7){const c=Math.floor(Math.random()*Math.ceil(D.W/D.S)),r=Math.floor(Math.random()*5);const cx=D.ox+c*D.S-D.S;if(Math.abs(cx+D.S/2-D.W/2)>260||r<1)D.live.push({x:cx,y:r*D.S,a:.12+Math.random()*.18,t0:now})}}
+/* static first frame for D */
+function staticD(){const now=performance.now();for(let i=0;i<6;i++){const c=2+i*3,r=1+(i%3);D.live.push({x:D.ox+c*D.S-D.S,y:r*D.S,a:.2,t0:now-2100})}drawD(now)}
+
+function all(){drawA();initB();initC();initD();if(paused)staticD()}
+all();let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(all,200)});
+
+/* motion: only while not paused and the tab is visible; reduced motion stays still */
+let lastB=0,lastC=0,lastD=0,raf=0;
+function loop(now){raf=0;if(paused||document.hidden)return;if(now-lastB>90){stepB();lastB=now}if(now-lastC>500){stepC();lastC=now}if(now-lastD>700){seedD(now);lastD=now}drawD(now);raf=requestAnimationFrame(loop)}
+function go(){if(!raf&&!paused)raf=requestAnimationFrame(loop)}
+go();document.addEventListener('visibilitychange',go);
+const pb=document.getElementById('pause');if(reduce){pb.hidden=true}
+pb.addEventListener('click',()=>{paused=!paused;pb.setAttribute('aria-pressed',String(paused));pb.textContent=paused?'Play motion':'Pause motion';go()});
+}
+</script>
+</body>
+</html>
