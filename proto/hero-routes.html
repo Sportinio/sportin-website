@@ -86,7 +86,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .cross::before,.cross::after{content:'';position:absolute;background:currentColor}
 .cross::before{left:6px;top:0;width:1px;height:13px}.cross::after{top:6px;left:0;height:1px;width:13px}
 h1{margin:26px auto 0;font:400 48px/56px var(--title);letter-spacing:-2.8px;text-wrap:balance}
-.rot{display:grid;justify-items:center;color:var(--rot);height:1.17em;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.rot{display:inline-grid;justify-items:start;vertical-align:top;color:var(--rot);height:1.17em;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
 .rot span{grid-area:1/1;transition:transform .6s var(--E),opacity .6s var(--E)}
 .rot span:not(.on){opacity:0;transform:translateY(100%)}
 .rot span.out{opacity:0;transform:translateY(-100%)}
@@ -255,7 +255,7 @@ h1{transition-delay:60ms}.motto{transition-delay:130ms}.brk{transition-delay:200
   <svg class="lines r" id="linesR" viewBox="0 0 220 1100" aria-hidden="true"></svg>
   <div class="frame-l" aria-hidden="true"></div>
   <div class="hero-in">
-    <h1><span class="sr">Give every member, fan, client and employee a part to play.</span><span aria-hidden="true">Give every <span class="rot" id="rot"><span class="on">member</span><span>fan</span><span>client</span><span>employee</span></span>a part to play.</span></h1>
+    <h1><span class="sr">Give every member, fan, client and employee a part to play.</span><span aria-hidden="true">Give every <span class="rot" id="rot"><span class="on">member</span><span>fan</span><span>client</span><span>employee</span></span><br>a part to play.</span></h1>
     <p class="motto">SportIn turns fan communities into active ecosystems that generate new revenue and measurable impact by gamifying real-world movement.</p>
     <div class="brk"><i></i><i></i><i></i><i></i><a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a><a class="btn sec" href="/#how-it-works">See how it works</a></div>
   </div>
