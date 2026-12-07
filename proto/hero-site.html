@@ -19,7 +19,7 @@
    Slots for later sections (not built until Adrian answers): proof, stats, voices, commentary audio. Search "SLOT:". */
 :root{--hh:80px;--max:1180px;--gut:28px;--sec:128px;
   --bg:#F7F9FC;--ink:#0A1020;--ink3:#5A6377;--navc:#2E3547;--line:#E3E7EF;--blue:#0751FB;--blueh:#0546DC;--rot:#0751FB;
-  --chipc:#0751FB;--chipbg:rgba(7,81,251,.08);--cm:rgba(10,16,32,.32);--well:rgba(10,16,32,.025);
+  --chipc:#0751FB;--chipbg:rgba(7,81,251,.08);--cm:rgba(10,16,32,.32);
   --ring:rgba(10,16,32,.10);
   --g-bg:rgba(255,255,255,.55);--g-bd:rgba(255,255,255,.7);--g-ol:1px solid rgba(10,16,32,.06);--g-solid:#FFFFFF;
   --body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;--desc:'Inter','Helvetica Neue',Arial,sans-serif;--title:'Fustat','Helvetica Neue',Arial,sans-serif;
@@ -29,7 +29,7 @@
   --a-t1:rgba(255,255,255,.98);--a-t2:rgba(255,255,255,.62);--a-t3:rgba(255,255,255,.40);--a-hair:rgba(255,255,255,.08);
   --E:cubic-bezier(.22,1,.28,1);--S:cubic-bezier(.4,0,.2,1)}
 :root[data-theme=dark]{--bg:#0A0D16;--ink:#EEF1F7;--ink3:#9AA3B5;--navc:#9AA3B5;--line:rgba(255,255,255,.1);--rot:#6E9BFF;
-  --chipc:#8FB0FF;--chipbg:rgba(110,155,255,.12);--cm:rgba(255,255,255,.34);--well:rgba(255,255,255,.025);--ring:transparent;
+  --chipc:#8FB0FF;--chipbg:rgba(110,155,255,.12);--cm:rgba(255,255,255,.34);--ring:transparent;
   --g-bg:rgba(10,13,22,.55);--g-bd:rgba(255,255,255,.10);--g-ol:0;--g-solid:#0A0D16}
 /* the Stage is dark in both themes */
 .night{--bg:#0A0D16;--ink:#EEF1F7;--ink3:#9AA3B5;--line:rgba(255,255,255,.1);--ring:transparent;--cm:rgba(255,255,255,.34)}
@@ -126,8 +126,8 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
 .sc strong{font:800 40px/1 var(--app);letter-spacing:-.5px;font-variant-numeric:tabular-nums}
 .team.h .sc strong{color:var(--a-brand)}.team.a .sc strong{color:var(--a-danger)}
 .sc small{font:700 10px/1 var(--app);color:var(--a-t3);padding-top:5px}
-.mid{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0;background:rgba(0,0,0,.12)}
-.mid i{width:1px;height:22px;background:var(--a-hair)}
+.card .mid{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0;background:rgba(0,0,0,.12)}
+.card .mid i{width:1px;height:22px;background:var(--a-hair)}
 .vs{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);font:800 11px/1 var(--app);color:#fff}
 .left{font:700 10px/1 var(--app);color:var(--a-live);transform:rotate(-90deg);white-space:nowrap;font-variant-numeric:tabular-nums}
 .mom{border-top:1px solid var(--a-hair);padding:13px}
@@ -208,10 +208,9 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
 .chip{align-self:flex-start;display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:6px;font:600 12px/1 var(--desc);letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--chipc);background:var(--chipbg)}
 .ftxt h3{margin-top:20px}
 .ftxt p{margin-top:20px;max-width:440px;color:var(--ink3)}
-.fpc{padding:56px;border-left:1px solid var(--line);background:var(--well);display:flex;flex-direction:column;justify-content:center;align-items:center}
+.fpc{margin:0;padding:56px;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center}
 .fpc .piece{width:100%;max-width:420px}
 .fpc .note{align-self:center;max-width:420px;width:100%}
-.feat:first-child .fpc{border-top-right-radius:11px}.feat:last-child .fpc{border-bottom-right-radius:11px}
 
 /* Stage: one flat dark section, one stage */
 .stage-sec{background:#0A0D16;color:var(--ink)}
@@ -222,7 +221,7 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
 /* Formats */
 .fmts{margin-top:56px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .fmts li{border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px;min-height:148px}
-.fmts b{font:400 26px/32px var(--title);letter-spacing:-.6px;font-weight:400}
+.fmts b{font:400 26px/32px var(--title);letter-spacing:-.6px}
 .fmts span{color:var(--ink3)}
 
 /* SLOT: proof (logo cells with crop marks), stats and voices go between the sections above; see the HTML comments. */
@@ -285,7 +284,6 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
   .hero .lobw{max-width:484px}
   .feat{grid-template-columns:1fr}
   .fpc{border-left:0;border-top:1px solid var(--line)}
-  .feat:first-child .fpc{border-top-right-radius:0}.feat:last-child .fpc{border-bottom-left-radius:11px}
   .stage .lob{zoom:1;width:min(460px,100%)}
   .fmts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -411,7 +409,7 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
           <h3 id="f1">Professional Sport Formats</h3>
           <p>Bring the structures of professional sport: leagues, cups, tours, championships, territorial conquest. All in a format your people can live inside.</p>
         </div>
-        <figure class="fpc" aria-labelledby="f1n" style="margin:0">
+        <figure class="fpc" aria-labelledby="f1n">
           <div class="piece lb" aria-hidden="true">
             <div class="bh"><span>Group B</span><span class="lv"><i></i>LIVE</span></div>
             <div class="rows">
@@ -421,7 +419,7 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
 <div class="row me"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg mid" style="--p:65.83" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100"/></svg><b>4</b><span class="ch"><svg class="f" viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#E84F75,#7A296E)"><span class="in">YT</span><span class="pro"><span>PRO</span></span></div><div class="lnm"><b>Your team</b><span class="dots"><span class="dot lo"><i style="--f:.78"></i></span><span class="dot lo"><i style="--f:.94"></i></span><span class="dot mid"><i style="--f:1"></i></span><span class="dot mid"><i style="--f:1"></i></span><span class="dot mid"><i style="--f:1"></i></span><svg class="flame" viewBox="0 0 12 12"><path fill="url(#lbfl)" d="M6 .5C6.6 2.8 9.5 4 9.5 7.3A3.5 3.5 0 0 1 2.5 7.3C2.5 5.6 3.5 4.6 4.2 3.9 4.3 5 4.8 5.7 5.5 6 5.3 4 5.6 2.2 6 .5Z"/></svg></span></div><div class="val"><div class="v"><b>790</b><small>pts</small></div><div class="s2"></div></div></div>
             </div>
           </div>
-          <figcaption class="note" id="f1n">Sample data: a points leaderboard in the SportIn app. Group B, this round: 6am Crew 1,124 points, Spin Room 986, Weekend Club 812, your team 790.</figcaption>
+          <figcaption class="note" id="f1n">Sample data, as shown in the SportIn app.<span class="sr"> A points leaderboard, Group B, this round: 6am Crew 1,124 points, Spin Room 986, Weekend Club 812, your team 790.</span></figcaption>
         </figure>
       </article>
 
@@ -431,16 +429,16 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
           <h3 id="f2">Movement Index</h3>
           <p>A proprietary signal that reads device data and reveals real effort, real health patterns, and a smarter way to understand activity.</p>
         </div>
-        <figure class="fpc" aria-labelledby="f2n" style="margin:0">
+        <figure class="fpc" aria-labelledby="f2n">
           <div class="piece card" aria-hidden="true">
-            <div class="ctop"><b>Brightline vs Kestrel</b><span class="live">LIVE</span></div>
+            <div class="ctop"><b>League of Brands</b><span class="live">LIVE</span></div>
             <div class="mom">
               <div class="mrow"><span>Real-time momentum</span><span>0.5 MI gap</span></div>
               <div class="bar" style="--m:52%"><span class="trk"><i></i></span></div>
               <div class="pct"><span>52%</span><span>48%</span></div>
             </div>
           </div>
-          <figcaption class="note" id="f2n">Sample data: the real-time momentum bar from a League of Brands match. Brightline 52%, Kestrel 48%, a 0.5 Movement Index gap.</figcaption>
+          <figcaption class="note" id="f2n">Sample data, as shown in the SportIn app.<span class="sr"> The real-time momentum bar of a League of Brands match: Brightline 52%, Kestrel 48%, a 0.5 Movement Index gap.</span></figcaption>
         </figure>
       </article>
 
@@ -450,7 +448,7 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
           <h3 id="f3">AI Storytelling</h3>
           <p>Every effort deserves a story. SportIn turns movement into commentary, rivalry, momentum, and moments worth sharing.</p>
         </div>
-        <figure class="fpc" aria-labelledby="f3n" style="margin:0">
+        <figure class="fpc" aria-labelledby="f3n">
           <div class="piece card">
             <div class="com">
               <div class="chd"><b class="h">Commentary</b></div>
@@ -466,7 +464,7 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
           </div>
             </div>
           </div>
-          <figcaption class="note" id="f3n">Sample data: commentary entries as the SportIn app writes them.</figcaption>
+          <figcaption class="note" id="f3n">Sample data, as shown in the SportIn app.</figcaption>
         </figure>
       </article>
     </div>
