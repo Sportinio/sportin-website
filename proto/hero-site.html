@@ -363,7 +363,7 @@ html:not(.js) .ab .sw,html:not(.js) .ab .dials{display:none}
 
 <!-- 1. Hero: centred title, motto and action; the app's leaderboard below, straight on the page (Adrian, 2026-12-07) -->
 <section class="hero" id="hero" aria-labelledby="h1">
-  <div class="rmap" id="rmap" aria-hidden="true"></div>
+  <div class="rmap" id="rmap" aria-hidden="true" hidden></div>
   <div class="hero-in">
     <div class="copy">
       <h1 id="h1">Turn your community into revenue, with gamification that gets people moving.</h1>
@@ -405,7 +405,7 @@ html:not(.js) .ab .sw,html:not(.js) .ab .dials{display:none}
       </div>
     </div></div></div>
   </div>
-  <p class="osm">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors<span class="sr"> (opens in a new tab)</span></a></p>
+  <p class="osm" hidden>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors<span class="sr"> (opens in a new tab)</span></a></p>
 </section>
 
 </main>
@@ -556,7 +556,7 @@ if(!reduce){if(pb)pb.hidden=false;queue(2400);autoT=setTimeout(autoStep,3200);ne
    swaps as you scroll, and both reach the finish as the hero ends. Nothing moves without a scroll.
    Reduced motion: both routes drawn whole, still. */
 (function(){
-var box=document.getElementById('rmap'),hero=document.getElementById('hero'),src=document.getElementById('mapdata');if(!box||!hero||!src)return;
+var box=document.getElementById('rmap'),hero=document.getElementById('hero'),src=document.getElementById('mapdata');if(!box||!hero||!src||box.hidden)return;
 var M=JSON.parse(src.textContent),NS='http://www.w3.org/2000/svg',RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var R=[],raf=0,cur=[0,0];
 function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
