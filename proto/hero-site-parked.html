@@ -93,6 +93,22 @@ main{position:relative;isolation:isolate;overflow-x:clip}
   background:var(--bg) url(hero-squares.jpg) center top/max(1920px,100%) auto no-repeat}
 :root[data-theme=dark] .wash{background-image:url(hero-squares-dark.jpg)}
 .hero{position:relative}
+/* two runners from the top corners, drawn along the streets of a faint generated map as you scroll (Adrian, 2026-12-07).
+   The streets are drawn in the page (no map tiles); the line heads follow the scroll, a little ahead of the reader. */
+.rmap{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 48px),transparent);mask-image:linear-gradient(#000 calc(100% - 48px),transparent)}
+.rmap svg{display:block;width:100%;height:100%}
+.rmap .st{fill:none;stroke:var(--ink);stroke-opacity:.06;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.rmap .av{stroke-width:2.5;stroke-opacity:.06}
+.rmap .rt{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rmap .ra{stroke:var(--rot)}.rmap .rb{stroke:#8E5BD6}
+/* dark rows and tiles are see-through in the app; here they sit on the page colour so the street map does not show through them */
+:root[data-theme=dark] .ab .r:not(.me),:root[data-theme=dark] .ab .cd:not(.sel){background:linear-gradient(var(--row),var(--row)),#0A0D16}
+:root[data-theme=dark] .ab .seg{background:linear-gradient(var(--gfl),var(--gfl)),#0A0D16}
+.rmap .hd{stroke:var(--bg);stroke-width:2.5}.rmap .ha{fill:var(--rot)}.rmap .hb{fill:#8E5BD6}
+:root[data-theme=dark] .rmap .st{stroke-opacity:.08}:root[data-theme=dark] .rmap .rb,:root[data-theme=dark] .rmap .hb{stroke:#B38BF0}:root[data-theme=dark] .rmap .hb{fill:#B38BF0}
+:root[data-theme=dark] .rmap .hd.hb{stroke:var(--bg)}
+@media(max-width:699px){.rmap .rt{stroke-opacity:.6}}
 .hero-in{max-width:var(--max);margin:0 auto;padding:88px var(--gut) 112px}
 .copy{max-width:760px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
 h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
@@ -509,6 +525,7 @@ html:not(.js) .ab .sw,html:not(.js) .ab .dials{display:none}
 
 <!-- 1. Hero: centred title, motto and action; the app's leaderboard below, straight on the page (Adrian, 2026-12-07) -->
 <section class="hero" id="hero" aria-labelledby="h1">
+  <div class="rmap" id="rmap" aria-hidden="true"></div>
   <div class="hero-in">
     <div class="copy">
       <p class="hintro">Start your community. Invite your people. Play all year with challenges, competitions and rewards.</p>
@@ -873,6 +890,70 @@ if('IntersectionObserver' in window){
  root.classList.add('armed');
 }
 }
+</script>
+<script>
+/* runners: a seeded street map sized to the hero, two routes from the top-left and top-right edges down the sides
+   (clear of the copy and the board) to a finish under the board. Each head sits where the reader is: page scroll
+   + 80% of the viewport, eased; the lead swaps as you scroll, and both reach the finish as the hero ends. Nothing moves without a scroll. Reduced motion: both routes drawn whole, still. */
+(function(){
+var box=document.getElementById('rmap'),hero=document.getElementById('hero');if(!box||!hero)return;
+var NS='http://www.w3.org/2000/svg',RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var R=[],raf=0,cur=[0,0];
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+function build(){
+  var W=hero.offsetWidth,H=hero.offsetHeight,r=rng(20261207),s=W<700?70:92;
+  var cols=Math.ceil(W/s)+3,rows=Math.ceil(H/s)+2,x0=(W-(cols-1)*s)/2,P=[];
+  for(var j=0;j<rows;j++){P[j]=[];for(var i=0;i<cols;i++){var e=(i==0||i==cols-1)?0:1;
+    P[j][i]=[x0+i*s+(r()-.5)*s*.34*e,j*s+(r()-.5)*s*.34*(j?1:0)+(j?0:-2)]}}
+  /* the routes: stay in the side lanes, clear of the copy and the board */
+  var cx=W/2,clear=W<700?W*.5-28:Math.max(W*.5-400,s*1.2);
+  function lane(side){var ok=[];for(var i=1;i<cols-1;i++){var x=x0+i*s;if(side<0?x<cx-clear+s*.2&&x>s*.35:x>cx+clear-s*.2&&x<W-s*.35)ok.push(i)}
+    if(!ok.length){for(i=1;i<cols-1;i++){x=x0+i*s;if(x>s*.2){ok.push(i);break}}if(side>0)ok=[cols-1-(ok[0]||1)]}return ok}
+  function route(side,seed){var q=rng(seed),L=lane(side),edge=side<0?0:cols-1,c=side<0?L[Math.min(1,L.length-1)]:L[Math.max(L.length-2,0)],pts=[],used={},j=1;
+    for(var i=edge;i!=c;i+=side<0?1:-1){pts.push([i,j])}pts.push([c,j]);
+    var last=Math.max(3,Math.floor((H-70)/s));
+    for(j=2;j<last;j++){pts.push([c,j]);if(q()<.34&&L.length>1){var n=L[Math.max(0,Math.min(L.length-1,L.indexOf(c)+(q()<.5?-1:1)))];if(n!=c){c=n;pts.push([c,j])}}}
+    var fin=Math.round((cx-x0)/s)+(side<0?-0:0);pts.push([c,last]);
+    for(var i2=c;i2!=fin;i2+=c<fin?1:-1){pts.push([i2,last])}pts.push([fin,last]);
+    pts.forEach(function(p,k){if(k)used[[pts[k-1],p].join('|')]=used[[p,pts[k-1]].join('|')]=1});
+    return{pts:pts,used:used}}
+  var A=route(-1,7),B=route(1,11);
+  var d='',av='';
+  function seg(a,b){return 'M'+a[0].toFixed(1)+' '+a[1].toFixed(1)+'L'+b[0].toFixed(1)+' '+b[1].toFixed(1)}
+  for(j=0;j<rows;j++)for(var i=0;i<cols;i++){
+    if(i<cols-1){var k=[[i,j],[i+1,j]].join('|');if(A.used[k]||B.used[k]||r()>.14){(j%4==1?(av+=seg(P[j][i],P[j][i+1])):(d+=seg(P[j][i],P[j][i+1])))}}
+    if(j<rows-1){k=[[i,j],[i,j+1]].join('|');if(A.used[k]||B.used[k]||r()>.14){(i%5==2?(av+=seg(P[j][i],P[j+1][i])):(d+=seg(P[j][i],P[j+1][i])))}}}
+  /* two long avenues across the grid, so it reads as a city and not a sheet of squares */
+  var a1='M'+(-40)+' '+(H*.18)+'Q'+(W*.42)+' '+(H*.02)+' '+(W+40)+' '+(H*.34),a2='M'+(W*.12)+' '+(H+40)+'Q'+(W*.62)+' '+(H*.55)+' '+(W*1.05)+' '+(H*.62);
+  var svg=el('svg',{viewBox:'0 0 '+W+' '+H,preserveAspectRatio:'none'});
+  svg.appendChild(el('path',{'class':'st',d:d}));svg.appendChild(el('path',{'class':'st av',d:av+a1+a2}));
+  R=[];[[A,'ra','ha'],[B,'rb','hb']].forEach(function(o){
+    var pd=o[0].pts.map(function(p,k){var c=P[p[1]][p[0]];return(k?'L':'M')+c[0].toFixed(1)+' '+c[1].toFixed(1)}).join('');
+    var pa=el('path',{'class':'rt '+o[1],d:pd}),h=el('circle',{'class':'hd '+o[2],r:5});svg.appendChild(pa);svg.appendChild(h);
+    R.push({p:pa,h:h})});
+  box.textContent='';box.appendChild(svg);
+  R.forEach(function(o){var L=o.p.getTotalLength(),S=[],n=Math.ceil(L/6);for(var k=0;k<=n;k++){var t=L*k/n,q=o.p.getPointAtLength(t);S.push([t,q.x,q.y])}
+    o.L=L;o.S=S;o.p.style.strokeDasharray=L+' '+L});
+  cur=[0,0];
+}
+function at(o,y){/* first length where the route reaches page depth y; routes only go down or sideways */
+  var S=o.S,lo=0,hi=S.length-1;if(y>=S[hi][2])return o.L;while(lo<hi){var m=lo+hi>>1;if(S[m][2]<y)lo=m+1;else hi=m}return S[lo][0]}
+function frame(){raf=0;
+  var bx=hero.getBoundingClientRect(),top=bx.top,e=Math.max(0,Math.min(1,1-(bx.bottom-innerHeight)/(innerHeight*.6))),base=-top+innerHeight*(.8+.4*e),more=false;
+  R.forEach(function(o,k){var y=RM?1e9:base+(k?-1:1)*44*(1-e)*Math.sin(base/240),g=at(o,y);
+    var c=RM?g:cur[k]+(g-cur[k])*.12;if(Math.abs(g-c)>.5)more=true;else c=g;cur[k]=c;
+    o.p.style.strokeDashoffset=(o.L-c).toFixed(1);
+    var i=Math.min(o.S.length-1,Math.round(c/o.L*(o.S.length-1)));o.h.setAttribute('cx',o.S[i][1]);o.h.setAttribute('cy',o.S[i][2]);
+    o.h.style.opacity=c<o.L-1?1:0});
+  if(!RM&&more)raf=requestAnimationFrame(frame)}
+function go(){if(!raf)raf=requestAnimationFrame(frame)}
+var rt;function rebuild(){build();go()}
+rebuild();addEventListener('scroll',go,{passive:true});
+addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(rebuild,150)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(rebuild);
+if(window.ResizeObserver){var lh=hero.offsetHeight;new ResizeObserver(function(){if(Math.abs(hero.offsetHeight-lh)>40){lh=hero.offsetHeight;clearTimeout(rt);rt=setTimeout(rebuild,150)}}).observe(hero)}
+})();
 </script>
 </body>
 </html>
