@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>SportIn — Your community, in motion</title>
+<meta name="description" content="SportIn turns fan communities into active ecosystems that generate new revenue and measurable impact by gamifying real-world movement.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600&family=Inter:wght@400;600;700&family=Fustat:wght@400&display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('js');
+if (/[?&]theme=dark/.test(location.search) || (!/[?&]theme=light/.test(location.search) && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.dataset.theme = 'dark';
+if (matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static/.test(location.search)) document.documentElement.classList.add('static');
+</script>
+<style>
+/* Community scroll story, prototype (Adrian, 2026-12-07).
+   The board is the app's leaderboard as proto/hero-site.html draws it (.ab rows, app tokens, the row spring
+   JellyAnimation response .48 damping .82). It starts empty. Scrolling moves one value p (0..1); where each person
+   stands, their pose and whether their row is on the board are pure functions of p. Counts run on the real clock
+   from the moment a row joins. After everyone is in, the board stays alive: rows trade places on their own, no tabs,
+   no wheel. Pause stops the clock and every loop. Reduced motion: the finished board, no story.
+   People: photo cut-outs recovered from the earlier preview artifact (generated, transparent). Copy is draft (data-ph). */
+:root{--max:1180px;--gut:28px;
+  --bg:#F7F9FC;--ink:#0A1020;--ink3:#5A6377;--line:#E3E7EF;--blue:#0751FB;--blueh:#0546DC;--floor:rgba(10,16,32,.06);
+  --body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;--desc:'Inter','Helvetica Neue',Arial,sans-serif;--title:'Fustat','Helvetica Neue',Arial,sans-serif;
+  --E:cubic-bezier(.22,1,.28,1);--S:cubic-bezier(.4,0,.2,1)}
+:root[data-theme=dark]{--bg:#0A0D16;--ink:#EEF1F7;--ink3:#9AA3B5;--line:rgba(255,255,255,.1);--blue:#0751FB;--floor:rgba(255,255,255,.07)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);color:var(--ink)}
+body{margin:0;font:400 16px/26px var(--desc);letter-spacing:-.3px;-webkit-font-smoothing:antialiased;overflow-x:clip}
+p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+:root[data-theme=dark] a:focus-visible,:root[data-theme=dark] button:focus-visible{outline-color:#6E9BFF}
+.ph{outline:1px dashed rgba(7,81,251,.45);outline-offset:4px;border-radius:2px}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:30;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--gut);background:var(--bg)}
+.logo{font:600 19px/1 var(--body);letter-spacing:-.5px;color:var(--ink);text-decoration:none}
+.tools{display:flex;gap:8px;align-items:center}
+.ib{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer}
+.ib svg{width:14px;height:14px}
+.ib[hidden]{display:none}
+.btn{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:8px;background:var(--blue);color:#fff;font:600 15px/1 var(--body);text-decoration:none}
+.btn:hover{background:var(--blueh)}
+
+/* story */
+.story{position:relative;height:560vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.cap{position:absolute;left:0;right:0;top:calc(64px + 3.2vh);z-index:6;text-align:center;padding:0 var(--gut);opacity:0;transition:opacity .35s var(--S)}
+.cap.on{opacity:1}
+.cap h2{margin:0 auto;max-width:720px;font:400 clamp(26px,3vw,40px)/1.18 var(--title);letter-spacing:-1.2px;text-wrap:balance}
+.cap p{margin:12px auto 0;max-width:520px;color:var(--ink3);font-size:16px;line-height:24px}
+.cap .btn{margin-top:20px}
+.cap.end p{margin-top:0}
+.cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:6;font:600 12px/1 var(--desc);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);transition:opacity .3s}
+
+/* board */
+.board{position:absolute;z-index:3;left:50%;width:min(460px,calc(100vw - 32px));transform:translateX(-50%);margin:0}
+.bh{display:flex;align-items:center;justify-content:space-between;padding:0 16px 10px;font:600 13px/18px var(--desc);letter-spacing:0;color:var(--ink3)}
+.bh b{color:var(--ink);font-weight:600}
+.lv{display:inline-flex;align-items:center;gap:6px;margin-left:10px;color:#187534;font-size:11px;font-weight:700;letter-spacing:1px}
+:root[data-theme=dark] .lv{color:#30D158}
+.lv i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag{font-size:12px;font-weight:600;color:var(--ink3)}
+.rsw{position:relative}
+.slot{height:70px;margin:0 12px 8px;border-radius:14px;border:1px dashed var(--rowbd);display:flex;align-items:center;justify-content:center;font:500 12px/1 var(--desc);letter-spacing:0;color:var(--t3);transition:opacity .3s}
+.slot.gone{opacity:0}
+.ab .rs{position:absolute;inset:0;display:block;padding:0}
+.ab .r{position:absolute;left:12px;right:12px;top:0;height:70px;opacity:0;pointer-events:none}
+.ab .r.on{opacity:1}
+.ab .av img.face{width:44px;height:44px;border-radius:50%;object-fit:cover;display:block}
+.ab .av{background:var(--rkf)}
+.ab .sub i{display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:#187534;vertical-align:1px}
+:root[data-theme=dark] .ab .sub i{background:#30D158}
+.foot{display:flex;justify-content:space-between;padding:4px 16px 0;font:500 12px/16px var(--desc);letter-spacing:0;color:var(--ink3)}
+
+/* the app's leaderboard rows: copied from proto/hero-site.html (.ab, LeaderboardRowView, RankBadgeView), not edited there */
+.ab{--bg:#F2F3F7;--row:#FFFFFF;--rowbd:rgba(0,0,0,.09);--t1:#11131A;--t2:rgba(17,19,26,.66);--t3:rgba(17,19,26,.6);--t3s:rgba(17,19,26,.6);--tile:#FFFFFF;
+  --rkf:rgba(17,19,26,.04);--rkt:rgba(17,19,26,.1);--dash:rgba(17,19,26,.6);
+  --lo:#FF3B30;--mid:#C76A00;--hi:#187534;--up:#187534;--dn:#C0392B;--g1m:#A87F0A;--g2m:#7C848E;--g3m:#A0622D;
+  --lift:0 1px 3px rgba(17,19,26,.08);padding:4px 0 8px;color:var(--t1);
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+:root[data-theme=dark] .ab{--bg:#151515;--row:#16191F;--rowbd:rgba(255,255,255,.08);--t1:#FFFFFF;--t2:rgba(255,255,255,.5);--t3:rgba(255,255,255,.5);--t3s:rgba(255,255,255,.4);--tile:rgba(255,255,255,.07);
+  --rkf:rgba(255,255,255,.04);--rkt:rgba(255,255,255,.1);--dash:rgba(255,255,255,.2);
+  --lo:#FF3B30;--mid:#FF9500;--hi:#34C759;--up:#2ECC71;--dn:#E74C3C;--g1m:#FFD700;--g2m:#C0C0C0;--g3m:#CD7F32;--lift:0 1px 3px rgba(0,0,0,.35)}
+.ab .v b{font-family:ui-rounded,'SF Pro Rounded',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums}
+.ab .r{display:flex;align-items:center;padding:12px 14px;border-radius:14px;background:var(--row);box-shadow:inset 0 0 0 1px var(--rowbd),var(--lift)}
+.ab .r::before{content:"";position:absolute;top:0;left:16px;right:16px;height:1.5px;border-radius:1px;background:linear-gradient(90deg,transparent,var(--gw,transparent),transparent)}
+.ab .r[data-i="0"]{--gw:var(--g1m)}.ab .r[data-i="1"]{--gw:var(--g2m)}.ab .r[data-i="2"]{--gw:var(--g3m)}
+.ab .rk{position:relative;width:32px;height:46px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ab .rk svg.ring{position:absolute;left:-1px;top:-1px;width:34px;height:48px;overflow:visible}
+.ab .rk .t{fill:var(--rkf);stroke:var(--rkt);stroke-width:2}
+.ab .rk .p{fill:none;stroke:var(--c,transparent);stroke-width:2;stroke-linecap:round;stroke-dasharray:var(--p) 100;transition:stroke-dasharray .6s var(--E),stroke .3s}
+.ab .rk .p.lo{--c:var(--lo)}.ab .rk .p.mid{--c:var(--mid)}.ab .rk .p.hi{--c:var(--hi)}
+.ab .rk b{position:relative;font-size:13px;line-height:16px;font-weight:600}
+.ab .ch{position:relative;font-style:normal;font-size:8px;line-height:10px;height:10px;color:var(--dash)}
+.ab .ch svg{position:static;width:8px;height:6px;display:block;margin-top:2px}
+.ab .ch.u{color:var(--up)}.ab .ch.d{color:var(--dn)}
+.ab .av{position:relative;width:44px;height:44px;margin-left:12px;flex:none;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.ab .tb{position:absolute;left:12px;bottom:-8px;width:20px;height:20px}
+.ab .pi{margin-left:12px;flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ab .nm{display:flex;align-items:center;gap:4px;min-width:0}
+.ab .nm b{font-size:15px;line-height:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab .sub{font-size:12px;line-height:14px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab .vc{margin-left:8px;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.ab .v{display:flex;align-items:flex-start;gap:2px}
+.ab .v b{display:inline-block;font-size:15px;line-height:18px;font-weight:700}
+.ab .v small{font-size:9px;line-height:11px;font-weight:500;color:var(--t2);padding-top:1px}
+.ab .s2{height:20px;display:flex;align-items:center}
+.ab .dm{width:20px;height:20px;border-radius:50%;object-fit:cover;transform:scale(1.15);clip-path:circle(43.5%);transition:opacity .3s}
+
+/* people */
+.floor{position:absolute;left:0;right:0;z-index:1;height:1px;background:var(--line)}
+.fig{position:absolute;left:0;top:0;z-index:4;pointer-events:none;will-change:transform,opacity;transform-origin:50% 50%}
+.fig img{position:absolute;bottom:0;left:50%;height:100%;width:auto;translate:-50% 0;display:none;transform-origin:50% 100%}
+.fig.flip img{scale:-1 1}
+.fig.bored .pb,.fig.alert .pa,.fig.run .pr{display:block}
+.fig.bored .pb{animation:sway 3.6s ease-in-out infinite}
+.fig.run .pr{animation:bob .34s ease-in-out infinite alternate}
+.fig:nth-child(2n) .pb{animation-duration:4.2s;animation-delay:-1.3s}
+@keyframes sway{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.8deg)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-3%)}}
+.paused .fig img{animation-play-state:paused!important}
+.ping{position:absolute;left:50%;bottom:100%;margin-bottom:10px;transform:translateX(-50%);white-space:nowrap;padding:6px 10px;border-radius:999px;background:var(--row,#fff);border:1px solid var(--line);font:600 12px/16px var(--desc);letter-spacing:0;color:var(--ink);opacity:0;transition:opacity .25s}
+:root[data-theme=dark] .ping{background:#16191F}
+.fig.alert .ping{opacity:1}
+.ping img{width:16px;height:16px;border-radius:50%;vertical-align:-4px;margin-right:6px}
+
+
+/* reduced motion: the finished board, no story */
+html.static .story{height:auto}
+html.static .stage{position:relative;height:auto;min-height:100svh;padding:calc(64px + 32px) 0 48px;display:flex;flex-direction:column;align-items:center;gap:32px}
+html.static .cap{position:static;opacity:0;display:none}
+html.static .cap.final,html.static .cap.end{display:block;opacity:1}
+html.static .cap.end{order:3}
+html.static .board{position:relative;left:auto;transform:none;top:auto!important}
+html.static .fig,html.static .floor,html.static .cue,html.static #pause{display:none}
+html.static .ab .r{transition:none}
+html.static .slot{opacity:0}
+@media (max-width:899px){
+  :root{--gut:16px}
+  .cap h2{font-size:clamp(22px,6.4vw,30px);letter-spacing:-.8px}
+  .cap p{font-size:15px;line-height:22px;margin-top:8px}
+  .ping{font-size:11px;padding:4px 8px}
+  .cue{bottom:10px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./">SportIn</a>
+  <div class="tools">
+    <button class="ib" id="theme" type="button" aria-label="Switch to dark mode"><svg viewBox="0 0 14 14" aria-hidden="true"><path id="ticon" fill="currentColor" d="M7 1a6 6 0 1 0 6 6A4.6 4.6 0 0 1 7 1z"/></svg></button>
+    <button class="ib" id="pause" type="button" aria-pressed="false" aria-label="Pause the motion"><svg viewBox="0 0 12 12" aria-hidden="true"><path id="picon" fill="currentColor" d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z"/></svg></button>
+    <a class="btn" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a>
+  </div>
+</header>
+
+<main class="story" id="story">
+  <div class="stage" id="stage">
+    <div class="cap" data-a="0" data-b=".1"><h2 class="ph" data-ph>Your people are already here. Scrolling.</h2></div>
+    <div class="cap" data-a=".1" data-b=".3"><h2 class="ph" data-ph>One of them joins the round. Her count starts.</h2></div>
+    <div class="cap" data-a=".3" data-b=".5"><h2 class="ph" data-ph>Someone sees it. And steps in.</h2></div>
+    <div class="cap" data-a=".5" data-b=".72"><h2 class="ph" data-ph>Then everyone wants a place on the board.</h2></div>
+    <div class="cap" data-a=".72" data-b=".88"><h2 class="ph" data-ph>Now they move for each other.</h2></div>
+    <div class="cap final" data-a=".88" data-b="2">
+      <h2>Turn your community into revenue, with gamification that gets people moving.</h2>
+    </div>
+    <div class="cap end" id="end" data-a=".88" data-b="2">
+      <p>Start your community. Invite your people. Play all year with challenges, competitions and rewards.</p>
+      <a class="btn" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a>
+    </div>
+
+    <figure class="board" id="board" aria-label="Leaderboard, sample data. Four people join one by one and trade places as they move.">
+      <div class="bh"><span><b>This week's round</b><span class="lv"><i></i>LIVE</span></span><span class="tag">Sample data</span></div>
+      <div class="ab">
+        <div class="rsw" id="rsw">
+          <div class="slot">Open place</div><div class="slot">Open place</div><div class="slot">Open place</div><div class="slot" style="margin-bottom:0">Open place</div>
+          <div class="rs" id="rs" aria-live="off"></div>
+        </div>
+      </div>
+      <div class="foot"><span id="cnt">0 of 4 moving</span><span>Walking · steps</span></div>
+    </figure>
+
+    <div class="floor" id="floor"></div>
+    <div id="people"></div>
+    <div class="cue" id="cue">Scroll</div>
+  </div>
+</main>
+
+<script>
+(() => {
+const root = document.documentElement, $ = id => document.getElementById(id);
+const STATIC = root.classList.contains('static');
+const story = $('story'), stage = $('stage'), board = $('board'), rsw = $('rsw'), rs = $('rs'), floor = $('floor'), peopleEl = $('people');
+const caps = [...document.querySelectorAll('.cap')], slots = [...document.querySelectorAll('.slot')];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t;
+const inOut = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, seg = (p, a, b) => clamp((p - a) / (b - a));
+const dots = n => String(Math.max(0, Math.floor(n))).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+/* theme */
+const sun = 'M7 3.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM6.4 0h1.2v2H6.4zM6.4 12h1.2v2H6.4zM0 6.4h2v1.2H0zM12 6.4h2v1.2h-2z', moon = 'M7 1a6 6 0 1 0 6 6A4.6 4.6 0 0 1 7 1z';
+const setTheme = d => { root.dataset.theme = d ? 'dark' : 'light'; $('ticon').setAttribute('d', d ? sun : moon); $('theme').setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode') };
+setTheme(root.dataset.theme === 'dark');
+$('theme').addEventListener('click', () => setTheme(root.dataset.theme !== 'dark'));
+
+/* the engine from proto/hero-site.html: a spring sampled into a CSS linear() easing (JellyAnimation, response .48, damping .82) */
+function springEase(resp, zeta) { const w = 2 * Math.PI / resp, wd = w * Math.sqrt(1 - zeta * zeta); let T = 0; const x = t => 1 - Math.exp(-zeta * w * t) * (Math.cos(wd * t) + zeta * w / wd * Math.sin(wd * t));
+  for (let t = 0; t < 4; t += .01) { if (Math.abs(1 - x(t)) > .001) T = t } T += .02; const n = 60, pts = []; for (let i = 0; i <= n; i++) pts.push(x(T * i / n).toFixed(4)); return { ease: 'linear(' + pts.join(',') + ')', ms: Math.round(T * 1000) } }
+const ROW = springEase(.48, .82);
+const CU = '<svg viewBox="0 0 8 6" aria-hidden="true"><path d="M1 5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CD = '<svg viewBox="0 0 8 6" aria-hidden="true"><path d="M1 1l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const RING = 'M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z';
+
+/*
+  The cast. Timings in p (0..1 of the scroll): alert = sees the board move, run = runs in, ends on the board.
+  side: -1 left of the board, 1 right (desktop). base = steps a second when they join; tier = the app's level badge.
+  FIXED = the finished board under reduced motion.
+*/
+const PEOPLE = [
+  { id: 'ana',   name: 'Ana M.',   side: -1, out: 1, alert: .06, run: [.10, .24], base: 11.2, tier: 'silver' },
+  { id: 'mihai', name: 'Mihai D.', side: 1,  out: 0, alert: .25, run: [.30, .44], base: 11.8, tier: 'gold' },
+  { id: 'elena', name: 'Elena R.', side: -1, out: 0, alert: .45, run: [.50, .62], base: 12.1, tier: 'bronze' },
+  { id: 'dan',   name: 'Dan O.',   side: 1,  out: 1, alert: .52, run: [.56, .70], base: 11.6, tier: 'platinum' },
+];
+const FIXED = [8412, 8655, 7980, 8231];
+const UNIT = 'st'; /* Adrian, 2026-12-07: "her steps start counting". Brand guard bans step counters: one switch to move to 'pts'. */
+const TARGET = 1000; /* rank ring fills toward the round's leader band */
+
+/* build figures and rows */
+const figs = PEOPLE.map((c, i) => {
+  const el = document.createElement('div');
+  el.className = 'fig bored';
+  el.innerHTML = `<img class="pb" src="media/community/${c.id}_bored.webp" alt="" decoding="async"><img class="pa" src="media/community/${c.id}_alert.webp" alt="" decoding="async"><img class="pr" src="media/community/${c.id}_run.webp" alt="" decoding="async">`
+    + (i ? `<span class="ping"><img src="media/community/${PEOPLE[i - 1].id}_face.webp" alt="">${PEOPLE[i - 1].name.split(' ')[0]} is moving</span>` : '');
+  peopleEl.appendChild(el); return el;
+});
+const rows = PEOPLE.map((c, i) => {
+  const el = document.createElement('div');
+  el.className = 'r'; el.dataset.i = i;
+  el.innerHTML = `<div class="rk"><svg class="ring" viewBox="-1 -1 34 48" aria-hidden="true"><path class="t" d="${RING}"/><path class="p lo" d="${RING}" pathLength="100" style="--p:0"/></svg><b>${i + 1}</b><i class="ch">—</i></div>`
+    + `<div class="av"><img class="face" src="media/community/${c.id}_face.webp" alt="" width="44" height="44"><img class="tb" src="media/community/app/tier_${c.tier}.png" alt=""></div>`
+    + `<div class="pi"><div class="nm"><b>${c.name}</b></div><span class="sub"><i></i>Moving now</span></div>`
+    + `<div class="vc"><div class="v"><b>0</b><small>${UNIT}</small></div><div class="s2"><img class="dm" src="media/community/app/podium_gold.png" alt=""></div></div>`;
+  el.style.transition = `transform ${ROW.ms}ms ${ROW.ease}, opacity .3s`;
+  rs.appendChild(el); return el;
+});
+const R = rows.map(r => ({ v: r.querySelector('.v b'), rk: r.querySelector('.rk b'), ch: r.querySelector('.ch'), ring: r.querySelector('.p'), dm: r.querySelector('.dm') }));
+
+/* geometry */
+let G = null;
+function measure() {
+  const W = innerWidth, H = stage.clientHeight, mob = W < 900;
+  const capH = caps.reduce((m, c) => Math.max(m, c.id === 'end' ? 0 : c.offsetHeight), 0);
+  const capTop = 64 + (mob ? 18 : 28), top0 = capTop + capH + (mob ? 14 : 26), bh = board.offsetHeight;
+  /* desktop: the board sits in the middle of the space under the caption; phone: right under it */
+  const top = mob ? top0 : Math.max(top0, top0 + (H - 48 - top0 - bh) / 2 - 20);
+  board.style.top = top + 'px';
+  $('end').style.top = top + bh + (mob ? 22 : 28) + 'px';
+  const b = board.getBoundingClientRect(), s = stage.getBoundingClientRect();
+  const slotY = slots.map(el => { const r = el.getBoundingClientRect(); return r.top - s.top + r.height / 2 });
+  const rowStep = slots[1].getBoundingClientRect().top - slots[0].getBoundingClientRect().top;
+  const avX = b.left - s.left + 12 + 14 + 32 + 12 + 22;
+  let fh, ground, X;
+  if (mob) {
+    ground = H - 30; fh = clamp(ground - (b.bottom - s.top) - 34, 150, 270);
+    /* order on the lineup: left people first */
+    X = [W * .125, W * .625, W * .375, W * .875];
+  } else {
+    ground = H - 48; fh = clamp(ground - top0 + 10, 260, 520);
+    const gap = Math.max(70, fh * .2);
+    X = PEOPLE.map(c => c.side < 0 ? b.left - s.left - gap - c.out * fh * .38 - fh * .1 : b.right - s.left + gap + c.out * fh * .38 + fh * .1);
+  }
+  floor.style.top = ground + 'px';
+  G = { W, H, mob, fh, ground, X, slotY, rowStep, avX, rowY0: slotY[0] };
+}
+
+/* state */
+let p = 0, paused = false, visible = true, simT = 0, last = performance.now();
+const val = PEOPLE.map(() => 0), on = PEOPLE.map(() => false);
+let order = [], swapAt = 0;
+const prevRank = PEOPLE.map(() => -1);
+
+function placeFig(i) {
+  const c = PEOPLE[i], el = figs[i], { fh, ground, X, slotY, avX, mob } = G;
+  let pose = 'bored', x = X[i], cy = ground - fh / 2, s = 1, o = 1, flip = false;
+  const target = slotY[PEOPLE.filter((d, j) => j < i).length]; /* joins at the bottom of those already on */
+  if (p >= c.run[1]) { o = 0; pose = 'run' }
+  else if (p >= c.run[0]) {
+    const u = inOut(seg(p, c.run[0], c.run[1]));
+    pose = 'run';
+    /* head of the run pose sits about 0.1 of its height below the top: land the head on the avatar */
+    const endS = 44 / (fh * .19);
+    s = lerp(1, endS, u);
+    const hx = lerp(x, avX, u), hy = lerp(ground - fh * .9, target, u) - (mob ? Math.sin(u * Math.PI) * 30 : Math.sin(u * Math.PI) * 50);
+    x = hx; cy = hy + fh * s * .4;
+    o = u < .82 ? 1 : 1 - (u - .82) / .18;
+    flip = avX < X[i];
+  } else if (p >= c.alert) pose = 'alert';
+  el.style.width = fh * .7 + 'px'; el.style.height = fh + 'px';
+  el.style.transform = `translate(${(x - fh * .35).toFixed(1)}px,${(cy - fh / 2).toFixed(1)}px) scale(${s.toFixed(3)})`;
+  el.style.opacity = o;
+  el.className = 'fig ' + pose + (flip ? ' flip' : '');
+}
+
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  if (!G || STATIC) return;
+  if (!paused && visible) simT += dt;
+  PEOPLE.forEach((c, i) => placeFig(i));
+  /* who is on the board: a pure function of p */
+  PEOPLE.forEach((c, i) => {
+    const want = p >= c.run[1] - .004;
+    if (want && !on[i]) { on[i] = true; val[i] = 0; order.push(i) }
+    if (!want && on[i]) { on[i] = false; order = order.filter(j => j !== i); prevRank[i] = -1 }
+  });
+  /* counts: real clock. Behind the leader, a person speeds up (competition); the leader eases. */
+  if (!paused && visible) {
+    const lead = Math.max(0, ...order.map(j => val[j]));
+    order.forEach(j => {
+      const c = PEOPLE[j], wave = 1 + .35 * Math.sin(simT * (.55 + j * .13) + j * 1.7);
+      const chase = clamp((lead - val[j]) * .045, 0, 9);
+      val[j] += (c.base * wave + chase) * dt;
+    });
+  }
+  /* order with a margin: a row moves up only when clearly ahead (6 steps), one swap at a time, 450 ms apart */
+  if (simT - swapAt > .45) for (let r = 1; r < order.length; r++) {
+    if (val[order[r]] - val[order[r - 1]] > 6) { [order[r - 1], order[r]] = [order[r], order[r - 1]]; swapAt = simT; break }
+  }
+  render();
+}
+
+function render() {
+  const lead = Math.max(1, ...order.map(j => val[j]));
+  PEOPLE.forEach((c, i) => {
+    const r = rows[i], k = order.indexOf(i), live = k >= 0;
+    if (live !== r.classList.contains('on')) {
+      r.classList.toggle('on', live);
+      if (live) { r.style.transition = 'none'; r.style.transform = `translateY(${G.rowStep * k}px)`; r.offsetHeight; r.style.transition = `transform ${ROW.ms}ms ${ROW.ease}, opacity .3s`;
+        if (!STATIC) r.animate([{ transform: `translateY(${G.rowStep * k - 18}px)`, opacity: 0 }, { transform: `translateY(${G.rowStep * k}px)`, opacity: 1 }], { duration: ROW.ms, easing: ROW.ease }) }
+    }
+    if (!live) return;
+    r.style.transform = `translateY(${G.rowStep * k}px)`;
+    r.dataset.i = order.length > 1 ? k : 9;
+    R[i].v.textContent = dots(val[i]);
+    R[i].rk.textContent = k + 1;
+    const pct = Math.round(clamp(val[i] / Math.max(TARGET, lead) * 100, 3, 100));
+    R[i].ring.style.setProperty('--p', pct);
+    R[i].ring.setAttribute('class', 'p ' + (pct < 40 ? 'lo' : pct < 85 ? 'mid' : 'hi'));
+    if (prevRank[i] !== -1 && prevRank[i] !== k) { const up = k < prevRank[i]; R[i].ch.className = 'ch ' + (up ? 'u' : 'd'); R[i].ch.innerHTML = up ? CU : CD }
+    prevRank[i] = k;
+    const medal = ['gold', 'silver', 'bronze'][k];
+    R[i].dm.style.opacity = medal && order.length > 1 ? 1 : 0;
+    if (medal && !R[i].dm.src.endsWith(medal + '.png')) R[i].dm.src = `media/community/app/podium_${medal}.png`;
+  });
+  slots.forEach((s, k) => s.classList.toggle('gone', k < order.length));
+  $('cnt').textContent = order.length + ' of 4 moving';
+}
+
+/* scroll: only p and the captions */
+function update() {
+  const span = story.offsetHeight - innerHeight;
+  p = clamp(-story.getBoundingClientRect().top / span);
+  caps.forEach(c => { const a = +c.dataset.a, b = +c.dataset.b; c.classList.toggle('on', p >= a && p < b) });
+  $('cue').style.opacity = p > .02 ? 0 : 1;
+}
+
+/* pause: stops the clock, the sway and the run bob */
+function setPaused(v) { paused = v; stage.classList.toggle('paused', v); $('pause').setAttribute('aria-pressed', String(v)); $('pause').setAttribute('aria-label', (v ? 'Play' : 'Pause') + ' the motion'); $('picon').setAttribute('d', v ? 'M3 1.5l7 4.5-7 4.5z' : 'M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z') }
+$('pause').addEventListener('click', () => setPaused(!paused));
+
+function start() {
+  if (STATIC) {
+    /* finished board: fixed values, sorted, no clock */
+    G = { rowStep: slots[1].getBoundingClientRect().top - slots[0].getBoundingClientRect().top };
+    FIXED.forEach((v, i) => val[i] = v);
+    order = PEOPLE.map((c, i) => i).sort((a, b) => val[b] - val[a]);
+    render(); return;
+  }
+  measure(); update(); requestAnimationFrame(frame);
+  addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  addEventListener('resize', () => { measure(); update() });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting }).observe(stage);
+}
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
+})();
+</script>
+</body>
+</html>
