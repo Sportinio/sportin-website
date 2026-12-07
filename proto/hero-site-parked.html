@@ -9,7 +9,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600&family=Inter:wght@400;600;700;800&family=Fustat:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Inter:wght@400;600;700;800&family=Fustat:wght@400&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('pre','js')</script>
 <style>
 /* SportIn page prototype, grown from proto/hero-routes.html (hero v4). Design direction: Galadriel, 2026-12-07.
@@ -23,7 +23,7 @@
   --chipc:#0751FB;--chipbg:rgba(7,81,251,.08);--cm:rgba(10,16,32,.32);
   --ring:rgba(10,16,32,.10);
   --g-bg:rgba(255,255,255,.55);--g-bd:rgba(255,255,255,.7);--g-ol:1px solid rgba(10,16,32,.06);--g-solid:#FFFFFF;
-  --body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;--desc:'Inter','Helvetica Neue',Arial,sans-serif;--title:'Fustat','Helvetica Neue',Arial,sans-serif;
+  --body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;--desc:'Instrument Sans','Helvetica Neue',Arial,sans-serif;--title:'Fustat','Helvetica Neue',Arial,sans-serif;
   --app:-apple-system,BlinkMacSystemFont,'Inter','Helvetica Neue',Arial,sans-serif;
   /* app values, CompetitionTheme.swift */
   --a-brand:#0751FB;--a-danger:#FF3B30;--a-live:#30D158;--a-card:#0D1219;
@@ -48,7 +48,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
 section[id]{scroll-margin-top:var(--hh)}
 h1,h2,h3{text-wrap:balance}
-h2{margin:0;font:400 40px/48px var(--title);letter-spacing:-1.6px}
+h2{margin:0;font:400 40px/48px var(--title);letter-spacing:-1.2px}
 h3{margin:0;font:400 26px/32px var(--title);letter-spacing:-.6px}
 .lede{margin-top:20px;max-width:560px;color:var(--ink3)}
 .small{font:400 13px/18px var(--desc);letter-spacing:0;color:var(--ink3)}
@@ -143,7 +143,7 @@ main{position:relative;isolation:isolate;overflow-x:clip}
 :root[data-theme=dark] .copy::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.22)}
 @media(max-width:699px){.copy{padding:28px 12px 32px}.copy::before,.copy::after{inset:-12px -4px}}
 @media(prefers-reduced-transparency:reduce){.copy::before{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
-h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
+h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-1.6px}
 .desc{margin:20px 0 0;max-width:600px;color:var(--ink3);text-wrap:balance}
 .act{margin-top:32px}
 
@@ -195,7 +195,7 @@ html:not(.js) .ab .seg{display:none}
    all six (Adrian, 2026-12-07). Narrower screens scroll the line sideways instead of shrinking the cards. */
 .ab .cds{display:grid;grid-template-columns:repeat(6,100px);justify-content:center;gap:10px;margin:0 12px 16px;padding:2px 0 6px;overflow-x:auto;scrollbar-width:none}
 .ab .cds::-webkit-scrollbar{display:none}
-@media(max-width:699px){.ab .cds{justify-content:start}}
+@media(max-width:699px){.ab .cds{justify-content:start;-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}}
 .ab .cd{width:auto;min-width:0;height:110px;border-radius:14px;background:var(--tile);box-shadow:var(--lift);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .ab .cd.sel{background:linear-gradient(var(--blut),var(--blut)),var(--tile);box-shadow:inset 0 0 0 1.5px var(--r5)}
 .ab .cl{font-size:13px;line-height:16px;font-weight:500;color:var(--t2)}.ab .cd.sel .cl{color:var(--t1)}
@@ -541,15 +541,15 @@ html:not([data-bg]) .bgx{display:none}
 
 /* Footer: the header approach (Adrian, 2026-12-07; direction Galadriel). The hero's cube image, flipped, rises into the footer.
    Logo, links and Book a demo sit above the blue on page colour; the small print sits in a glass bar on the blue, like the stuck header. */
-.sfoot{position:relative;isolation:isolate;overflow:hidden;height:560px}
-.sband{position:absolute;inset:0;z-index:-1;pointer-events:none;transform:scaleY(-1);background:var(--bg) url(hero-squares.jpg) center top/max(1920px,100%) auto no-repeat}
+.sfoot{position:relative;isolation:isolate;overflow:hidden;height:400px}
+.sband{position:absolute;inset:0;z-index:-1;pointer-events:none;transform:scaleY(-1);background:var(--bg) url(hero-squares.jpg) center -80px/max(1920px,100%) auto no-repeat}
 :root[data-theme=dark] .sband{background-image:url(hero-squares-dark.jpg)}
-.sfoot-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding-top:72px}
-.sfoot-in .logo{justify-self:start}.sfoot-in .btn{justify-self:end}
+.sfoot-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:24px;padding-top:56px}
+.sfoot-in .logo{justify-self:start;margin-top:8px}
+/* closing line and the one action (audit v1) */
+.fcta{display:flex;flex-direction:column;align-items:center;text-align:center}
+.fcta .act{margin-top:24px}
 .sfoot .logo svg{width:28px;height:28px}
-.sfoot-in nav{display:flex;gap:24px}
-.sfoot-in nav a{display:inline-flex;align-items:center;min-height:44px;font:600 15px/1 var(--body);letter-spacing:-.005em;color:var(--navc);text-decoration:none;transition:color .22s var(--S)}
-.sfoot-in nav a:hover{color:var(--ink)}
 .sfoot a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}:root[data-theme=dark] .sfoot a:focus-visible{outline-color:#6E9BFF}
 .sbar{position:absolute;left:0;right:0;bottom:0;height:64px;background:var(--bg);border-top:1px solid var(--line)}
 .sbar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;font:400 13px/18px var(--desc);letter-spacing:0;color:var(--navc)}
@@ -558,9 +558,11 @@ html:not([data-bg]) .bgx{display:none}
 .sbar a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.sbar a:hover{text-decoration:underline}
 .sfoot .sbar a:focus-visible{outline-color:#0A1020}:root[data-theme=dark] .sfoot .sbar a:focus-visible{outline-color:#6E9BFF}
 @media(max-width:767px){
-  .sfoot{height:640px}
-  .sfoot-in{display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding-top:56px}
-  .sfoot-in nav{margin:0;gap:20px;flex-wrap:wrap}
+  .sfoot{height:480px}
+  .sfoot-in{display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding-top:48px}
+  .sfoot-in .logo{margin-top:0}
+  .fcta{align-self:stretch;align-items:flex-start;text-align:left}
+  .fcta .act{align-self:stretch}
   .sfoot-in .btn{width:100%}
   .sbar{height:56px}
 }
@@ -1108,11 +1110,12 @@ if(document.fonts)document.fonts.ready.then(draw);
 </section>
 </main>
 <!-- 9. Footer: the header approach; the cube image rises into it (Adrian, 2026-12-07) -->
-<footer class="sfoot" aria-label="Site footer">
+<footer class="sfoot" aria-labelledby="footT">
   <div class="sband" aria-hidden="true"></div>
   <div class="wrap sfoot-in">
     <a class="logo" href="/" aria-label="SportIn home"><svg viewBox="46 44 122 126" aria-hidden="true"><path fill="currentColor" d="M155.297 47.8312C155.938 49.2677 155.626 49.7109 150.183 55.0829C147.579 57.6532 142.511 62.6569 138.92 66.2021C135.329 69.7474 129.746 75.2193 126.514 78.3627C123.281 81.5057 118.823 85.8567 116.607 88.0315C106.819 97.6379 104.218 100.179 99.3649 104.877C96.5287 107.622 93.4131 110.631 92.441 111.563C91.469 112.495 89.1124 114.793 87.2037 116.67C85.2951 118.547 83.3868 120.347 82.9633 120.669C80.9692 122.188 78.2204 122.838 75.8853 122.342C74.2387 121.992 72.9096 121.165 71.1589 119.4C69.5809 117.809 63.7293 111.716 61.1661 108.995C60.4606 108.247 59.0457 106.76 58.0214 105.692C52.7126 100.154 52.1769 99.5037 51.2742 97.4912C49.6343 93.8367 49.5699 88.5379 51.124 85.1966C51.911 83.5046 52.7081 82.3827 56.6665 77.3948C58.9242 74.5499 60.9882 71.9554 61.2537 71.6292C62.3985 70.2237 66.5265 64.9722 67.3568 63.8655C67.8553 63.2009 68.8435 61.9246 69.5525 61.0299C70.2616 60.1346 71.748 58.2176 72.8561 56.7692C76.7062 51.7368 77.4736 50.9108 79.7049 49.4005C81.93 47.8944 84.1706 46.9066 86.6342 46.3455C87.6414 46.116 91.2379 46.0818 120.234 46.0274C150.255 45.9703 152.759 45.9861 153.43 46.2349C154.287 46.5524 154.997 47.1599 155.297 47.8312Z"/><path fill="currentColor" d="M164.939 120.107C165.215 121.663 164.467 126.811 163.832 127.718C163.694 127.914 163.582 128.186 163.582 128.321C163.58 128.823 161.967 131.165 159.057 134.889C157.411 136.995 155.221 139.807 154.19 141.136C151.512 144.593 145.017 152.833 142.611 155.828C141.958 156.64 140.592 158.381 139.576 159.695C137.302 162.637 136 163.968 134.336 165.055C132.304 166.381 130.443 167.151 127.807 167.754C126.683 168.011 124.392 168.027 95.0134 167.98C64.8062 167.932 63.4033 167.917 62.8489 167.636C61.3454 166.872 61.143 164.974 62.4074 163.497C63.1677 162.61 82.266 143.398 112.27 113.338C127.579 98.0007 133.512 92.1568 134.188 91.7478C134.812 91.3704 135.569 91.0945 136.498 90.9043C138.207 90.5547 138.857 90.5482 140.089 90.8673C141.787 91.3072 142.519 91.8313 144.689 94.1611C145.804 95.3581 147.483 97.1392 148.421 98.1189C150.559 100.353 152.099 101.983 154.96 105.042C156.201 106.367 157.728 107.997 158.352 108.663C162.019 112.572 162.765 113.483 163.394 114.823C164.129 116.39 164.468 117.406 164.7 118.737C164.792 119.269 164.899 119.885 164.939 120.107Z"/></svg></a>
-    <a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a>
+    <div class="fcta"><h2 id="footT">See it with your own community.</h2>
+      <div class="act"><a class="btn pri" href="https://calendly.com/sportin?utm_source=hero-site&amp;utm_content=footer" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a></div></div>
   </div>
   <div class="sbar">
     <div class="wrap"><span>&copy; 2026 SportIn</span><nav aria-label="Legal"><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a></nav></div>
