@@ -72,6 +72,8 @@ html:not(.js) .hdr,.hdr.stuck{background:var(--g-bg);-webkit-backdrop-filter:sat
 .hdr.on-night .logo{color:#fff}
 :root[data-theme=dark] .logo{color:#fff}
 .logo svg{width:34px;height:34px}
+/* audit v1: the nav links point at sections this page does not have yet, so the nav stays hidden until they exist */
+.nav{display:none!important}
 .nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:2px;align-items:center;height:100%}
 .nav a{height:100%;padding:0 13px;display:inline-flex;align-items:center;font:600 15px/1 var(--body);letter-spacing:-.005em;color:var(--navc);text-decoration:none;transition:color .22s var(--S)}
 .nav a:hover{color:var(--ink)}
@@ -120,12 +122,12 @@ main{position:relative;isolation:isolate;overflow-x:clip}
 .osm{position:absolute;right:var(--gut);bottom:12px;margin:0;font:400 11px/16px var(--desc);letter-spacing:0;color:var(--ink3)}
 .osm a{color:inherit}
 .rmap .rt{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.rmap .ra{stroke:var(--rot)}.rmap .rb{stroke:#8E5BD6}
+.rmap .ra{stroke:var(--rot)}.rmap .rb{stroke:var(--ink3);stroke-opacity:.5}
 /* dark rows and tiles are see-through in the app; here they sit on the page colour so the street map does not show through them */
 :root[data-theme=dark] .ab .r:not(.me),:root[data-theme=dark] .ab .cd:not(.sel){background:linear-gradient(var(--row),var(--row)),#0A0D16}
 :root[data-theme=dark] .ab .seg{background:linear-gradient(var(--gfl),var(--gfl)),#0A0D16}
-.rmap .hd{stroke:var(--bg);stroke-width:2.5}.rmap .ha{fill:var(--rot)}.rmap .hb{fill:#8E5BD6}
-:root[data-theme=dark] .rmap .st{stroke-opacity:.045}:root[data-theme=dark] .rmap .rb,:root[data-theme=dark] .rmap .hb{stroke:#B38BF0}:root[data-theme=dark] .rmap .hb{fill:#B38BF0}
+.rmap .hd{stroke:var(--bg);stroke-width:2.5}.rmap .ha{fill:var(--rot)}.rmap .hb{fill:var(--ink3);fill-opacity:.5}
+:root[data-theme=dark] .rmap .st{stroke-opacity:.045}
 :root[data-theme=dark] .rmap .hd.hb{stroke:var(--bg)}
 @media(max-width:699px){.rmap .rt{stroke-opacity:.6}}
 .hero-in{max-width:var(--max);margin:0 auto;padding:88px var(--gut) 112px}
@@ -136,9 +138,9 @@ main{position:relative;isolation:isolate;overflow-x:clip}
 .copy::before,.copy::after{content:"";position:absolute;inset:-28px;z-index:-1;border-radius:32px;pointer-events:none}
 .copy::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E"),linear-gradient(rgba(255,255,255,.10),rgba(255,255,255,.16));
   -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);}
-.copy::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 20px rgba(255,255,255,.22)}
+.copy::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.9)}
 :root[data-theme=dark] .copy::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E"),linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.02))}
-:root[data-theme=dark] .copy::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.32),inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 20px rgba(255,255,255,.04)}
+:root[data-theme=dark] .copy::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.22)}
 @media(max-width:699px){.copy{padding:28px 12px 32px}.copy::before,.copy::after{inset:-12px -4px}}
 @media(prefers-reduced-transparency:reduce){.copy::before{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
 h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
@@ -150,46 +152,26 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
    (legacy presentation), LeaderboardGlowOverlay, LeaderboardTierCard, LeaderboardRaceCards, RowSurface, ProBadge.
    Tokens are the app's ThemedColor light/dark pairs (SportInBrand+Surfaces/Text/Identity/Data). */
 .boards{margin-top:64px}
-/* partners strip between the hero action and the board (Adrian, 2026-12-07, after gojiberry.ai): a small label, then logo cells
-   in frozen glass. Logos are one-colour masks (proto/media/partners) painted in --ink3; nothing moves, so no pause control. */
+/* partners strip between the hero action and the board (Adrian, 2026-12-07, after gojiberry.ai). Audit v1 (fix all):
+   one-colour logos on the page, no tiles, no tint, no motion. Logos are masks (proto/media/partners) painted in --ink3. */
 .pstrip{margin-top:56px;text-align:center}
-.pl{margin:0 0 16px;font:400 13px/18px var(--desc);letter-spacing:0;color:var(--ink3)}
-.plist{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,148px));justify-content:center;gap:8px}
-.plist li{height:72px;display:grid;place-items:center;border-radius:0;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"),radial-gradient(60% 90% at 32% 55%,rgb(var(--t) / var(--ta)),transparent 70%),radial-gradient(60% 90% at 68% 45%,rgb(var(--t2,var(--t)) / var(--ta)),transparent 70%),linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.42));
-  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),inset 0 1px 0 rgba(255,255,255,1),0 0 0 1px rgba(10,16,32,.06)}
-:root[data-theme=dark] .plist li{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"),radial-gradient(60% 90% at 32% 55%,rgb(var(--t) / var(--ta)),transparent 70%),radial-gradient(60% 90% at 68% 45%,rgb(var(--t2,var(--t)) / var(--ta)),transparent 70%),linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.03));
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.3)}
-/* each tile takes a soft tint of its own logo's colour, as if the logo lights the glass from behind (Adrian, 2026-12-07);
-   it brightens a little on hover. --t / --t2 are set per logo in the markup. */
-@property --ta{syntax:'<number>';inherits:true;initial-value:.16}
-.plist li{--ta:.16;transition:--ta .35s var(--S)}
-:root[data-theme=dark] .plist li{--ta:.26}
-@media(hover:hover) and (pointer:fine){.plist li:hover{--ta:.28}:root[data-theme=dark] .plist li:hover{--ta:.42}}
-@media(prefers-reduced-transparency:reduce){.plist li,:root[data-theme=dark] .plist li{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
-/* frozen glass cells (Adrian, 2026-12-07): the hero's column lines blur behind them, never cross a logo crisply */
-.plogo{display:block;height:var(--h);width:auto;max-width:104px;object-fit:contain}
-/* brand colours (Adrian, 2026-12-07). In dark, the logos whose ink is black or deep navy sit on a small white chip so they stay legible; never recoloured */
-:root[data-theme=dark] .plogo.chip{box-sizing:content-box;padding:6px 9px;border-radius:0;background:#fff}
-/* jelly hover, mouse only: the tile squashes and stretches once per hover (script below); reduced motion gets a 2px lift instead */
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){.plist li{transition:transform .2s var(--S)}.plist li:hover{transform:translateY(-2px)}}
-@media(max-width:699px){
-  .pstrip{margin-top:40px}
-  .plist{display:flex;flex-wrap:wrap;justify-content:center}
-  .plist li{flex:0 0 calc((100% - 16px)/3);height:64px}
-  .plogo{max-width:84px;height:calc(var(--h) * .85)}
-}
+.pl{margin:0 0 20px;font:400 13px/18px var(--desc);letter-spacing:0;color:var(--ink3)}
+.plist{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px 48px}
+.plist li{display:flex;align-items:center;height:32px}
+.plogo{display:block;height:var(--h);aspect-ratio:var(--ar);background:var(--ink3);opacity:.8;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+:root[data-theme=dark] .plogo{background:#9AA3B5}
+@media(max-width:699px){.pstrip{margin-top:40px}.plist{gap:16px 20px}.plist li{height:26px}.plogo{height:calc(var(--h) * .75)}}
+@media(forced-colors:active){.plogo{background:CanvasText;opacity:1}}
 
 .boards>figure{margin:0}
 .ab{--bg:#F2F3F7;--row:#FFFFFF;--rowbd:rgba(0,0,0,.09);--t1:#11131A;--t2:rgba(17,19,26,.66);--t3:rgba(17,19,26,.6);--t3s:rgba(17,19,26,.6);--tile:#FFFFFF;
   --rkf:rgba(17,19,26,.04);--rkt:rgba(17,19,26,.1);--dash:rgba(17,19,26,.6);--sunk:rgba(0,0,0,.035);--ebd:rgba(0,0,0,.12);--sdash:rgba(17,19,26,.6);
-  --lo:#FF3B30;--mid:#C76A00;--hi:#187534;--up:#187534;--dn:#C0392B;--g1m:#A87F0A;--g2m:#7C848E;--g3m:#A0622D;--r5:#2F80ED;--mat:rgba(255,255,255,.7);
+  --lo:#FF3B30;--mid:#C76A00;--hi:#187534;--up:#187534;--dn:#C0392B;--g1m:#A87F0A;--g2m:#7C848E;--g3m:#A0622D;--r5:var(--blue);--mat:#FFFFFF;
   --lift:0 1px 3px rgba(17,19,26,.08);padding:4px 0 8px;overflow:hidden;color:var(--t1);
   font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
-:root[data-theme=dark] .ab{--bg:#151515;--row:rgba(255,255,255,.06);--rowbd:rgba(255,255,255,.08);--t1:#FFFFFF;--t2:rgba(255,255,255,.5);--t3:rgba(255,255,255,.3);--t3s:rgba(255,255,255,.4);--tile:rgba(255,255,255,.07);
+:root[data-theme=dark] .ab{--bg:#151515;--row:rgba(255,255,255,.06);--rowbd:rgba(255,255,255,.08);--t1:#FFFFFF;--t2:rgba(255,255,255,.5);--t3:rgba(255,255,255,.6);--t3s:rgba(255,255,255,.6);--tile:rgba(255,255,255,.07);
   --rkf:rgba(255,255,255,.04);--rkt:rgba(255,255,255,.1);--dash:rgba(255,255,255,.2);--sunk:rgba(255,255,255,.03);--ebd:rgba(255,255,255,.1);--sdash:rgba(255,255,255,.4);
-  --lo:#FF3B30;--mid:#FF9500;--hi:#34C759;--up:#2ECC71;--dn:#E74C3C;--g1m:#FFD700;--g2m:#C0C0C0;--g3m:#CD7F32;--r5:rgba(47,128,237,.95);--mat:rgba(40,40,40,.7);--lift:0 1px 3px rgba(0,0,0,.35)}
+  --lo:#FF3B30;--mid:#FF9500;--hi:#34C759;--up:#2ECC71;--dn:#E74C3C;--g1m:#FFD700;--g2m:#C0C0C0;--g3m:#CD7F32;--r5:#6E9BFF;--mat:#282828;--lift:0 1px 3px rgba(0,0,0,.35)}
 .ab .v b,.ab .cn b,.ab .dl{font-family:ui-rounded,'SF Pro Rounded',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums}
 /* LeaderboardTierCard / LeaderboardRaceCards: 100x110, radius 14, gap 10, shortcutTileFill, 48pt badge */
 /* hover: a card or row lifts 2px and its shadow deepens a little; mouse only, transform and shadow only */
@@ -205,7 +187,7 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
    10pt vertical; selected brandBlue on brandBlue 12%, radius 10; easeInOut .2) (Adrian, 2026-12-07) */
 .ab .seg{display:flex;width:260px;margin:20px auto 0;padding:4px;border-radius:14px;background:var(--gfl);box-shadow:inset 0 0 0 1px var(--rowbd),var(--lift)}
 .ab .sgb{flex:1;padding:10px 0;border:0;border-radius:10px;background:none;font:500 14px/17px -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;color:var(--t2);cursor:pointer;transition:color .2s ease-in-out,background-color .2s ease-in-out}
-.ab .sgb[aria-pressed=true]{color:var(--blu);background:rgba(26,140,255,.12)}
+.ab .sgb[aria-pressed=true]{color:var(--blu);background:var(--blut)}
 @media (hover:hover) and (pointer:fine){.ab .sgb[aria-pressed=false]:hover{color:var(--t1);background:var(--sunk)}}
 .ab .sgb:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
 html:not(.js) .ab .seg{display:none}
@@ -215,7 +197,7 @@ html:not(.js) .ab .seg{display:none}
 .ab .cds::-webkit-scrollbar{display:none}
 @media(max-width:699px){.ab .cds{justify-content:start}}
 .ab .cd{width:auto;min-width:0;height:110px;border-radius:14px;background:var(--tile);box-shadow:var(--lift);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
-.ab .cd.sel{background:linear-gradient(rgba(47,128,237,.1),rgba(47,128,237,.1)),var(--tile);box-shadow:inset 0 0 0 1.5px var(--r5)}
+.ab .cd.sel{background:linear-gradient(var(--blut),var(--blut)),var(--tile);box-shadow:inset 0 0 0 1.5px var(--r5)}
 .ab .cl{font-size:13px;line-height:16px;font-weight:500;color:var(--t2)}.ab .cd.sel .cl{color:var(--t1)}
 .ab [data-kind=run] .cl{font-size:12px}
 .ab .cd img{width:48px;height:48px}
@@ -230,7 +212,7 @@ html:not(.js) .ab .seg{display:none}
 .ab .r.me:not(.run)::after{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;box-shadow:inset 0 0 0 .5px rgba(7,81,251,.4)}
 .ab .r.me:not(.run):is([data-i="0"],[data-i="1"],[data-i="2"])::after{box-shadow:none;
   background:linear-gradient(transparent,rgba(7,81,251,.5)) left/.5px 100% no-repeat,linear-gradient(transparent,rgba(7,81,251,.5)) right/.5px 100% no-repeat,linear-gradient(rgba(7,81,251,.5),rgba(7,81,251,.5)) bottom/100% .5px no-repeat}
-.ab .r.run.me::after{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;box-shadow:inset 0 0 0 1.5px rgba(26,140,255,.6)}
+.ab .r.run.me::after{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;box-shadow:inset 0 0 0 1.5px var(--blu)}
 /* RankBadgeView 32x46: legacy fill ink .04 / track ink .1; semantic (running) surfaceSunken / surfaceElevatedBorder */
 .ab .rk{position:relative;width:32px;height:46px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .ab .rk svg{position:absolute;left:-1px;top:-1px;width:34px;height:48px;overflow:visible}
@@ -247,7 +229,7 @@ html:not(.js) .ab .seg{display:none}
 /* GlassAvatar 44 (stroke white .1) + InitialsAvatarCircle; tier badge 20 offset 8; ProBadge 30x15 offset 4; race medal 20 bottom-trailing +3 */
 .ab .av{position:relative;width:44px;height:44px;margin-left:12px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:12.76px;font-weight:600;color:rgba(255,255,255,.92)}
 .ab .tb{position:absolute;left:12px;bottom:-8px;width:20px;height:20px}
-.ab .rb{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:var(--mat);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ab .rb{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:var(--mat)}
 .ab .pro{position:absolute;left:7px;bottom:-4px;width:30px;height:15px;border-radius:999px;padding:1.1px;background:conic-gradient(#4D88FF,#0751FB,#4D88FF)}
 .ab .pro span{display:grid;place-items:center;height:100%;border-radius:999px;background:linear-gradient(135deg,#7BB0FF,#3D78F2,#043AB8);font-size:9px;font-weight:700;line-height:1;color:#fff}
 .ab .pi{margin-left:12px;flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
@@ -277,16 +259,16 @@ html:not(.js) .ab .seg{display:none}
 .bstick{position:relative}
 .js .bstick{position:sticky;top:var(--st,96px)}
 .js .bstick.nopin{position:relative;top:auto}
-.ab{max-width:674px;margin:0 auto;--fg:rgba(17,19,26,.92);--gfl:rgba(255,255,255,.92);--blu:rgb(26,140,255)}
-:root[data-theme=dark] .ab{--fg:rgba(255,255,255,.9);--gfl:rgba(255,255,255,.07)}
+.ab{max-width:674px;margin:0 auto;--fg:rgba(17,19,26,.92);--gfl:rgba(255,255,255,.92);--blu:var(--blue);--blut:rgba(7,81,251,.1)}
+:root[data-theme=dark] .ab{--fg:rgba(255,255,255,.9);--gfl:rgba(255,255,255,.07);--blu:#6E9BFF;--blut:rgba(110,155,255,.14)}
 /* LeaderboardSpaceSwitcherButton: 56pt circle, statPurple (solid in light, .55 in dark) on glass with a white 12%
    hairline, white title2-semibold glyph showing the Space a tap goes TO (figure.run from Walking, shoeprints from
    Running). Two live Spaces, so a tap switches straight across (rev 5.3). Floats bottom-trailing over the list. */
 .ab{position:relative}
 /* no list inset: the Space switcher and pause control are off the board (Adrian, 2026-12-07) */ /* the list's bottom inset keeps the last row clear of the switcher, as in the app */
 .ab .sw{position:absolute;right:20px;bottom:8px;z-index:2;width:56px;height:56px;border:0;border-radius:50%;padding:0;cursor:pointer;color:#fff;
- background:rgb(155,89,182);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
-:root[data-theme=dark] .ab .sw{background:rgba(155,89,182,.55);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4)}
+ background:var(--blue);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+
 .ab .sw .g{grid-area:1/1;width:24px;height:24px;transition:opacity .35s ease-in-out,transform .35s ease-in-out}
 .ab .sw[data-t=run] .g-prt,.ab .sw[data-t=walk] .g-run{opacity:0;transform:scale(.6)}
 .ab .sw:focus-visible{outline:2px solid var(--blu);outline-offset:3px}
@@ -309,7 +291,7 @@ html:not(.js) .ab .sw,html:not(.js) .ab .dials{display:none}
 .ab .pg{grid-area:1/1;visibility:hidden}
 .ab .pg.on,.ab .pg.out{visibility:visible}
 /* LeaderboardTeamRowView: 50pt rounded-7 avatar, brand blue .6 to .3, initials .35 semibold; members; "average" */
-.ab .tav{width:50px;height:50px;margin-left:12px;flex:none;border-radius:7px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(26,140,255,.6),rgba(26,140,255,.3));font-size:17.5px;font-weight:600;color:var(--fg)}
+.ab .tav{width:50px;height:50px;margin-left:12px;flex:none;border-radius:7px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(7,81,251,.6),rgba(7,81,251,.3));font-size:17.5px;font-weight:600;color:var(--fg)}
 /* LeaderboardCountryRowView: 50pt square flag radius 7, TierBadge 20 offset 8 */
 .ab .cfl{position:relative;width:50px;height:50px;margin-left:12px;flex:none}
 .ab .cfl .sq{width:50px;height:50px;border-radius:7px;object-fit:cover;display:block}
@@ -333,6 +315,8 @@ html:not(.js) .ab .sw,html:not(.js) .ab .dials{display:none}
 /* running Teams pane: messageState (headline, caption, 48pt top) */
 .ab .msg{display:flex;flex-direction:column;align-items:center;gap:12px;padding:48px 24px 0;text-align:center}
 .ab .msg b{font-size:17px;line-height:22px;font-weight:600}.ab .msg span{font-size:12px;line-height:16px;color:var(--t3s)}
+/* one visible line above the wheel (audit v1) */
+.bcap{margin:0 auto 16px;max-width:60ch;text-align:center;font:400 15px/22px var(--desc);letter-spacing:0;color:var(--ink3)}
 .bfoot{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px}
 .bfoot .cap{margin:0;font:400 13px/18px var(--desc);letter-spacing:0;color:var(--ink3)}
 .pause{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:transform .12s var(--S),background-color .22s var(--S)}
@@ -483,13 +467,13 @@ html:not([data-bg]) .bgx{display:none}
 .wcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
 .wcard{position:relative;display:block;aspect-ratio:4/5;border-radius:16px;overflow:hidden;color:#fff;text-decoration:none;background:#0A0D16;isolation:isolate}
 .wcard img,.wcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--E)}
-.wcard::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(transparent 45%,rgba(5,8,16,.72))}
+.wcard::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(transparent 35%,rgba(5,8,16,.55) 60%,rgba(5,8,16,.85))}
 .wcard:hover img,.wcard:hover video{transform:scale(1.03)}
-.wcard .wt{position:absolute;left:24px;right:84px;bottom:24px;z-index:1}
+.wcard .wt{position:absolute;left:24px;right:24px;bottom:24px;z-index:1}
 .wcard h3{font:400 32px/36px var(--title);letter-spacing:-.9px;color:#fff}
-.wcard p{margin-top:8px;font:400 15px/22px var(--desc);letter-spacing:-.2px;color:rgba(255,255,255,.88)}
-.wcard .go{position:absolute;right:20px;bottom:24px;z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0A1020;transition:transform .2s var(--E)}
-.wcard .go svg{width:20px;height:20px}
+.wcard p{margin-top:8px;font:400 15px/22px var(--desc);letter-spacing:-.2px;color:rgba(255,255,255,.95)}
+.wcard .go{margin-top:16px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:#fff;color:#0A1020;font:600 14px/1 var(--body);letter-spacing:0;transition:transform .2s var(--E)}
+.wcard .go svg{width:16px;height:16px}
 .wcard:hover .go{transform:translateX(3px)}
 .wcard:active{transform:scale(.99)}
 .wcard:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
@@ -567,8 +551,7 @@ html:not([data-bg]) .bgx{display:none}
 .sfoot-in nav a{display:inline-flex;align-items:center;min-height:44px;font:600 15px/1 var(--body);letter-spacing:-.005em;color:var(--navc);text-decoration:none;transition:color .22s var(--S)}
 .sfoot-in nav a:hover{color:var(--ink)}
 .sfoot a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}:root[data-theme=dark] .sfoot a:focus-visible{outline-color:#6E9BFF}
-.sbar{position:absolute;left:0;right:0;bottom:0;height:64px;border-width:1px 0 0;--g-bg:rgba(255,255,255,.72)}
-:root[data-theme=dark] .sbar{--g-bg:rgba(10,13,22,.55)}
+.sbar{position:absolute;left:0;right:0;bottom:0;height:64px;background:var(--bg);border-top:1px solid var(--line)}
 .sbar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;font:400 13px/18px var(--desc);letter-spacing:0;color:var(--navc)}
 :root[data-theme=dark] .sbar .wrap{color:#C9D0DC}
 .sbar nav{display:flex;gap:20px}
@@ -626,7 +609,7 @@ html:not([data-bg]) .bgx{display:none}
   .band{height:360px;background-size:1240px auto;background-image:url(hero-squares-m.jpg)}
   :root[data-theme=dark] .band{background-image:url(hero-squares-dark-m.jpg)}
   .hdr{background:var(--g-bg);-webkit-backdrop-filter:saturate(150%) blur(16px);backdrop-filter:saturate(150%) blur(16px);border-bottom-color:var(--g-bd);outline:var(--g-ol)}
-  .hdr .btn{display:none}
+  .hdr .btn.sm{height:40px;padding:0 14px;font-size:14px}
   .hero-in{padding-top:40px;padding-bottom:72px}
   h1{font-size:36px;line-height:42px;letter-spacing:-1px}
   .desc{font-size:16px}
@@ -688,18 +671,11 @@ html:not([data-bg]) .bgx{display:none}
     <!-- partners: the logos from the live homepage strip (index.html on main), one colour, still; layout after gojiberry.ai (Adrian, 2026-12-07) -->
     <div class="pstrip" role="group" aria-labelledby="pT">
       <p class="pl" id="pT">Trusted by brands, clubs &amp; communities</p>
-      <ul class="plist" role="list"><li style="--t:0 124 195"><img class="plogo chip" src="media/partners/garmin.png" alt="Garmin" width="446" height="120" style="--h:24px" decoding="async"></li><li style="--t:66 133 244;--t2:234 67 53"><img class="plogo" src="media/partners/google.png" alt="Google" width="364" height="120" style="--h:26px" decoding="async"></li><li style="--t:226 20 34"><img class="plogo" src="media/partners/pirelli.png" alt="Pirelli" width="563" height="120" style="--h:20px" decoding="async"></li><li style="--t:226 0 21"><img class="plogo chip" src="media/partners/bosch.png" alt="Bosch" width="538" height="120" style="--h:21px" decoding="async"></li><li style="--t:54 67 186"><img class="plogo chip" src="media/partners/decathlon.png" alt="Decathlon" width="797" height="120" style="--h:18px" decoding="async"></li><li style="--t:0 82 160;--t2:226 0 26"><img class="plogo chip" src="media/partners/carrefour.png" alt="Carrefour" width="150" height="120" style="--h:34px" decoding="async"></li><li style="--t:0 133 230;--t2:226 0 60"><img class="plogo" src="media/partners/emag.png" alt="eMAG" width="452" height="120" style="--h:22px" decoding="async"></li></ul>
+      <ul class="plist" role="list"><li><span class="plogo" role="img" aria-label="Garmin" style="--m:url(media/partners/garmin.png);--ar:357/96;--h:22px"></span></li><li><span class="plogo" role="img" aria-label="Google" style="--m:url(media/partners/google.png);--ar:291/96;--h:24px"></span></li><li><span class="plogo" role="img" aria-label="Pirelli" style="--m:url(media/partners/pirelli.png);--ar:451/96;--h:18px"></span></li><li><span class="plogo" role="img" aria-label="Bosch" style="--m:url(media/partners/bosch.png);--ar:431/96;--h:20px"></span></li><li><span class="plogo" role="img" aria-label="Decathlon" style="--m:url(media/partners/decathlon.png);--ar:637/96;--h:18px"></span></li><li><span class="plogo" role="img" aria-label="Carrefour" style="--m:url(media/partners/carrefour.png);--ar:120/96;--h:30px"></span></li><li><span class="plogo" role="img" aria-label="eMAG" style="--m:url(media/partners/emag.png);--ar:361/96;--h:22px"></span></li></ul>
     </div>
-<script>
-/* partners jelly: squash and stretch on pointer enter; a new hover restarts it, never stacks */
-{
-const ok=matchMedia('(hover:hover) and (pointer:fine)'),rm=matchMedia('(prefers-reduced-motion: reduce)');
-const K=[{transform:'scale(1,1)'},{transform:'scale(1.12,.9)',offset:.3},{transform:'scale(.95,1.05)',offset:.5},{transform:'scale(1.04,.97)',offset:.68},{transform:'scale(.99,1.01)',offset:.84},{transform:'scale(1,1)'}];
-document.querySelectorAll('.plist li').forEach(li=>{let a=null;li.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||!ok.matches||rm.matches)return;if(a)a.cancel();a=li.animate(K,{duration:720,easing:'ease-in-out'})})});
-}
-</script>
 
     <div class="boards lobw" id="boards"><div class="bpin"><div class="bstick">
+      <p class="bcap">Your members&#8217; live leaderboard, as they see it in the app.</p>
       <figure class="board" aria-labelledby="boardsCap">
         <div class="ab">
           <div class="dials"><div class="dial on" data-m="0" role="group" aria-label="Walking leaderboard"><i class="rail"></i><div class="dla"><button class="dlb" type="button" data-s="0" aria-pressed="true">Medals</button><button class="dlb" type="button" data-s="1" aria-pressed="false">Target</button></div><i class="rail"></i></div></div>
@@ -885,10 +861,10 @@ cur();requestAnimationFrame(()=>pill.classList.add('ready'));addEventListener('r
     <div class="whead"><h2 id="whereT">Where does your community play?</h2>
     <button class="vbtn" id="vpause" type="button" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path id="vpicon" fill="currentColor" d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z"/></svg><span id="vplabel">Pause videos</span></button></div>
     <div class="wcards">
-      <a class="wcard" href="https://calendly.com/sportin" target="_blank" rel="noopener" aria-label="Fans: book a demo (opens in a new tab)"><video muted loop playsinline preload="metadata" poster="media/hv-fan.jpg" aria-hidden="true"><source src="media/card-fan.mp4" type="video/mp4"></video><span class="wt"><h3>Fans</h3><p>Supporters who play all season.</p></span><span class="go"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      <a class="wcard" href="https://calendly.com/sportin" target="_blank" rel="noopener" aria-label="Communities: book a demo (opens in a new tab)"><video style="object-position:22% 50%" muted loop playsinline preload="metadata" poster="media/hv-member.jpg" aria-hidden="true"><source src="media/card-member.mp4" type="video/mp4"></video><span class="wt"><h3>Communities</h3><p>Members who show up all year.</p></span><span class="go"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      <a class="wcard" href="https://calendly.com/sportin" target="_blank" rel="noopener" aria-label="Clients: book a demo (opens in a new tab)"><video muted loop playsinline preload="metadata" poster="media/card-client.jpg" aria-hidden="true"><source src="media/card-client.mp4" type="video/mp4"></video><span class="wt"><h3>Clients</h3><p>Customers who keep coming back.</p></span><span class="go"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      <a class="wcard" href="https://calendly.com/sportin" target="_blank" rel="noopener" aria-label="Employees: book a demo (opens in a new tab)"><video muted loop playsinline preload="metadata" poster="media/hv-employee.jpg" aria-hidden="true"><source src="media/card-employee.mp4" type="video/mp4"></video><span class="wt"><h3>Employees</h3><p>Teams that compete in your colours.</p></span><span class="go"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="wcard" href="https://calendly.com/sportin?utm_source=hero-site&amp;utm_content=communities" target="_blank" rel="noopener" aria-label="Communities: book a demo (opens in a new tab)"><video style="object-position:22% 50%" muted loop playsinline preload="metadata" poster="media/hv-member.jpg" aria-hidden="true"><source src="media/card-member.mp4" type="video/mp4"></video><span class="wt"><h3>Communities</h3><p>Members who show up all year.</p><span class="go">Book a demo<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+      <a class="wcard" href="https://calendly.com/sportin?utm_source=hero-site&amp;utm_content=clients" target="_blank" rel="noopener" aria-label="Clients: book a demo (opens in a new tab)"><video muted loop playsinline preload="metadata" poster="media/card-client.jpg" aria-hidden="true"><source src="media/card-client.mp4" type="video/mp4"></video><span class="wt"><h3>Clients</h3><p>Customers who keep coming back.</p><span class="go">Book a demo<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+      <a class="wcard" href="https://calendly.com/sportin?utm_source=hero-site&amp;utm_content=fans" target="_blank" rel="noopener" aria-label="Fans: book a demo (opens in a new tab)"><video muted loop playsinline preload="metadata" poster="media/hv-fan.jpg" aria-hidden="true"><source src="media/card-fan.mp4" type="video/mp4"></video><span class="wt"><h3>Fans</h3><p>Supporters who play all season.</p><span class="go">Book a demo<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+      <a class="wcard" href="https://calendly.com/sportin?utm_source=hero-site&amp;utm_content=employees" target="_blank" rel="noopener" aria-label="Employees: book a demo (opens in a new tab)"><video muted loop playsinline preload="metadata" poster="media/hv-employee.jpg" aria-hidden="true"><source src="media/card-employee.mp4" type="video/mp4"></video><span class="wt"><h3>Employees</h3><p>Teams that compete in your colours.</p><span class="go">Book a demo<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
     </div>
   </div>
 <script>
@@ -944,7 +920,7 @@ const draw=()=>{
     s+=plus(fx0,40)+plus(fx1,40)+plus(fx0,H-40)+plus(fx1,H-40);
     s+=`<rect x="${fx0}" y="40" width="${fx1-fx0}" height="${H-80}" fill="none" stroke="${c(.14)}" stroke-width="1"/>`;
   }
-  if(mode==='c'){ // frame with + corners, 5K ruler on top, level steps rising at the bottom, point pixels
+  if(mode==='c'){ // frame with + corners and the 0K-5K ruler
     const hr=document.createRange();hr.selectNodeContents(document.getElementById('whereT'));const hd=hr.getBoundingClientRect(),cg=document.querySelector('.wcards').getBoundingClientRect(),yt=cg.top-br.top-20,yb=cg.bottom-br.top+24,cards=[...document.querySelectorAll('.wcard')].map(e=>e.getBoundingClientRect());
     s+=`<path d="M0 ${yt}H${W}M0 ${yb}H${W}M${fx0} 0V${H}M${fx1} 0V${H}" stroke="${c(.14)}" stroke-width="1"/>`;
     const seen=new Set();cards.forEach(rc=>{[rc.left-br.left-6,rc.right-br.left+6].forEach(x=>{x=Math.round(x);if(W>=700&&!seen.has(x)){seen.add(x);s+=`<path d="M${x} ${yt}V${yb}" stroke="${c(.08)}" stroke-width="1" stroke-dasharray="2 4"/>`}})});
@@ -952,11 +928,7 @@ const draw=()=>{
     const span=fx1-fx0;
     for(let i=0;i<=50;i++){const x=fx0+span*i/50,big=i%10===0;s+=`<path d="M${x} ${yb}v${big?12:5}" stroke="${c(big?.4:.2)}" stroke-width="1"/>`;
       if(big)s+=`<text x="${x+(i===50?-4:4)}" y="${yb+26}" text-anchor="${i===50?'end':'start'}" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="${c(.5)}">${i/10}K</text>`}
-    const steps=W<700?4:7,sx0=W<700?fx0+span*.35:Math.max(hd.right-br.left+40,fx0+span*.5),sw=(fx1-sx0)/steps,base=yt-2,top0=W<700?hd.top-br.top:40;let d=`M${sx0} ${base}`;
-    for(let i=0;i<steps;i++){const h=(base-top0)*(i+1)/steps;d+=`V${base-h}H${sx0+sw*(i+1)}`}
-    d+=`V${base}Z`;s+=`<path d="${d}" fill="${c(.05)}" stroke="${c(.18)}" stroke-width="1"/>`;
-    for(let i=0;i<steps;i++)s+=`<text x="${sx0+sw*i+8}" y="${base-(base-top0)*(i+1)/steps+16}" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="${c(.4)}">L${i+1}</text>`;
-    for(let i=0;i<40;i++){const x=fx0+rnd()*span,y=yb+40+rnd()*Math.max(10,H-yb-60),q=rnd()<.25?8:5;s+=`<rect x="${x|0}" y="${y|0}" width="${q}" height="${q}" fill="${c(rnd()<.3?.22:.09)}"/>`}
+    /* audit v1: the L1-L7 steps and the point pixels are gone; the frame and the 0K-5K ruler stay */
   }
   box.innerHTML=`<svg xmlns="${NS}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${s}</svg>`;
 };
@@ -1140,10 +1112,9 @@ if(document.fonts)document.fonts.ready.then(draw);
   <div class="sband" aria-hidden="true"></div>
   <div class="wrap sfoot-in">
     <a class="logo" href="/" aria-label="SportIn home"><svg viewBox="46 44 122 126" aria-hidden="true"><path fill="currentColor" d="M155.297 47.8312C155.938 49.2677 155.626 49.7109 150.183 55.0829C147.579 57.6532 142.511 62.6569 138.92 66.2021C135.329 69.7474 129.746 75.2193 126.514 78.3627C123.281 81.5057 118.823 85.8567 116.607 88.0315C106.819 97.6379 104.218 100.179 99.3649 104.877C96.5287 107.622 93.4131 110.631 92.441 111.563C91.469 112.495 89.1124 114.793 87.2037 116.67C85.2951 118.547 83.3868 120.347 82.9633 120.669C80.9692 122.188 78.2204 122.838 75.8853 122.342C74.2387 121.992 72.9096 121.165 71.1589 119.4C69.5809 117.809 63.7293 111.716 61.1661 108.995C60.4606 108.247 59.0457 106.76 58.0214 105.692C52.7126 100.154 52.1769 99.5037 51.2742 97.4912C49.6343 93.8367 49.5699 88.5379 51.124 85.1966C51.911 83.5046 52.7081 82.3827 56.6665 77.3948C58.9242 74.5499 60.9882 71.9554 61.2537 71.6292C62.3985 70.2237 66.5265 64.9722 67.3568 63.8655C67.8553 63.2009 68.8435 61.9246 69.5525 61.0299C70.2616 60.1346 71.748 58.2176 72.8561 56.7692C76.7062 51.7368 77.4736 50.9108 79.7049 49.4005C81.93 47.8944 84.1706 46.9066 86.6342 46.3455C87.6414 46.116 91.2379 46.0818 120.234 46.0274C150.255 45.9703 152.759 45.9861 153.43 46.2349C154.287 46.5524 154.997 47.1599 155.297 47.8312Z"/><path fill="currentColor" d="M164.939 120.107C165.215 121.663 164.467 126.811 163.832 127.718C163.694 127.914 163.582 128.186 163.582 128.321C163.58 128.823 161.967 131.165 159.057 134.889C157.411 136.995 155.221 139.807 154.19 141.136C151.512 144.593 145.017 152.833 142.611 155.828C141.958 156.64 140.592 158.381 139.576 159.695C137.302 162.637 136 163.968 134.336 165.055C132.304 166.381 130.443 167.151 127.807 167.754C126.683 168.011 124.392 168.027 95.0134 167.98C64.8062 167.932 63.4033 167.917 62.8489 167.636C61.3454 166.872 61.143 164.974 62.4074 163.497C63.1677 162.61 82.266 143.398 112.27 113.338C127.579 98.0007 133.512 92.1568 134.188 91.7478C134.812 91.3704 135.569 91.0945 136.498 90.9043C138.207 90.5547 138.857 90.5482 140.089 90.8673C141.787 91.3072 142.519 91.8313 144.689 94.1611C145.804 95.3581 147.483 97.1392 148.421 98.1189C150.559 100.353 152.099 101.983 154.96 105.042C156.201 106.367 157.728 107.997 158.352 108.663C162.019 112.572 162.765 113.483 163.394 114.823C164.129 116.39 164.468 117.406 164.7 118.737C164.792 119.269 164.899 119.885 164.939 120.107Z"/></svg></a>
-    <nav aria-label="Footer"><a href="#how-it-works">How it works</a><a href="#formats">Formats</a><a href="#impact">Impact</a></nav>
     <a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a>
   </div>
-  <div class="sbar glass">
+  <div class="sbar">
     <div class="wrap"><span>&copy; 2026 SportIn</span><nav aria-label="Legal"><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a></nav></div>
   </div>
 </footer>
@@ -1206,7 +1177,7 @@ const W=dials.map(d=>{const btn=[...d.querySelectorAll('.dlb')],rails=[...d.quer
 function progress(w,off){const f=-off,c=w.c;if(f<=c[0])return 0;const L=c.length-1;if(f>=c[L])return L;for(let i=0;i<L;i++)if(f<=c[i+1])return i+(f-c[i])/(c[i+1]-c[i]);return L}
 function paint(w){const fp=progress(w,w.x);w.btn.forEach((b,i)=>{const n=Math.min(Math.abs(i-fp),2.5);
  b.style.transform='translateX('+(w.x+w.c[i]-w.wid[i]/2)+'px) scale('+(1-n*.18)+')';b.style.opacity=Math.max(0,1-n*.7);b.style.filter=n>.01?'blur('+Math.min(n*1.2,2)+'px)':'none';
- b.tabIndex=n<1.5?0:-1});w.rails.forEach(r=>r.style.backgroundPositionX=(w.x%6)+'px')}
+ b.tabIndex=n<.5?0:-1;if(n<.5)b.removeAttribute('aria-hidden');else b.setAttribute('aria-hidden','true')});w.rails.forEach(r=>r.style.backgroundPositionX=(w.x%6)+'px')}
 function springTo(w,target,instant){w.target=target;if(instant||reduce){cancelAnimationFrame(w.raf);w.x=target;w.v=0;paint(w);return}
  const k=Math.pow(2*Math.PI/.35,2),c=4*Math.PI*.62/.35;let last=performance.now();cancelAnimationFrame(w.raf);
  const step=t=>{let dt=Math.min(.032,(t-last)/1000);last=t;while(dt>0){const h=Math.min(dt,1/240);const a=-k*(w.x-w.target)-c*w.v;w.v+=a*h;w.x+=w.v*h;dt-=h}
@@ -1237,7 +1208,7 @@ function slideNext(){slideT=0;if(reduce||paused||!visible||performance.now()<sli
 function slideQ(){} /* the level cards no longer slide: all six show at once */
 ab.querySelectorAll('.cds').forEach(c=>['pointerdown','wheel','touchstart'].forEach(e=>c.addEventListener(e,()=>{slideHold=performance.now()+6000},{passive:true})));
 /* --- scroll drives the wheel --- */
-const TRAVEL=()=>Math.round(innerHeight*1.6);
+const TRAVEL=()=>Math.round(innerHeight*1.2);
 function layout(){const h=stick.offsetHeight,hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||80;
  /* a board taller than the screen below the header is not pinned: it scrolls normally and the wheel plays by itself */
  nopin=h+hh+24>innerHeight;stick.classList.toggle('nopin',nopin);
