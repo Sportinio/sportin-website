@@ -9,7 +9,7 @@ if [ -z "${OPENAI_API_KEY:-}" ] || [ "$OPENAI_API_KEY" = "sk-..." ]; then
   read -rs -p "Paste your OpenAI API key (hidden): " OPENAI_API_KEY; echo
 fi
 case "$OPENAI_API_KEY" in sk-*) ;; *) echo "That does not look like an OpenAI key (sk-...). Nothing was sent."; exit 1;; esac
-MODEL="${MODEL:-gpt-image-1}"
+MODEL="${MODEL:-gpt-image-2.6-flare}"
 DIR="proto/media/community"
 TMP="$(mktemp -d)"
 COMMON="Same person, same face, hair and clothes as the reference photo. Full body, standing, feet on the ground, facing the camera at a slight angle, photorealistic studio photo, soft even light, transparent background, no shadow, no text, no logos, no phone. Pose:"
