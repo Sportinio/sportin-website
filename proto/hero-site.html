@@ -35,9 +35,11 @@
 .night{--bg:#0A0D16;--ink:#EEF1F7;--ink3:#9AA3B5;--line:rgba(255,255,255,.1);--ring:transparent;--cm:rgba(255,255,255,.34)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);color:var(--ink);transition:background-color .22s var(--S),color .22s var(--S)}
-body{margin:0;font:400 16px/26px var(--desc);letter-spacing:-.4px;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{position:relative;margin:0;font:400 16px/26px var(--desc);letter-spacing:-.4px;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 p{margin:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:80;padding:12px 16px;border-radius:8px;background:var(--blue);color:#fff;font:600 15px/1 var(--body);text-decoration:none}
+.skip:focus{top:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .night a:focus-visible,:root[data-theme=dark] a:focus-visible,:root[data-theme=dark] button:focus-visible{outline-color:#6E9BFF}
@@ -63,7 +65,9 @@ h3{margin:0;font:400 26px/32px var(--title);letter-spacing:-.6px}
 .hdr{position:sticky;top:0;z-index:70;border-bottom:1px solid transparent;transition:border-color .22s var(--S),background-color .22s var(--S)}
 .hdr.stuck,.hdr.always{background:var(--g-bg);-webkit-backdrop-filter:saturate(150%) blur(16px);backdrop-filter:saturate(150%) blur(16px);border-bottom-color:var(--g-bd);outline:var(--g-ol)}
 .hdr-in{position:relative;max-width:var(--max);margin:0 auto;padding:0 var(--gut);height:var(--hh);display:flex;align-items:center;gap:16px}
+.hdr.on-night{--g-bg:rgba(10,13,22,.55);--g-bd:rgba(255,255,255,.10);--g-ol:0;--g-solid:#0A0D16;--ink:#EEF1F7;--navc:#9AA3B5;--line:rgba(255,255,255,.1);color:var(--ink)}
 .logo{display:flex;color:var(--blue);border-radius:8px}
+.hdr.on-night .logo{color:#fff}
 :root[data-theme=dark] .logo{color:#fff}
 .logo svg{width:34px;height:34px}
 .nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:2px;align-items:center;height:100%}
@@ -227,7 +231,7 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
 /* SLOT: proof (logo cells with crop marks), stats and voices go between the sections above; see the HTML comments. */
 
 /* closing call to action: mirrored band, glass tray with crop marks */
-.close{position:relative;isolation:isolate;padding-top:var(--sec)}
+.close{position:relative;padding-top:var(--sec)}
 .band{position:absolute;left:0;right:0;bottom:0;height:560px;z-index:-1;pointer-events:none;transform:scaleY(-1);
   background:var(--bg) url(hero-squares.jpg) center top/max(1920px,100%) auto no-repeat}
 :root[data-theme=dark] .band{background-image:url(hero-squares-dark.jpg)}
@@ -325,6 +329,7 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="hdr" id="hdr">
   <div class="hdr-in">
     <a class="logo" href="/" aria-label="SportIn home"><svg viewBox="46 44 122 126" aria-hidden="true"><path fill="currentColor" d="M155.297 47.8312C155.938 49.2677 155.626 49.7109 150.183 55.0829C147.579 57.6532 142.511 62.6569 138.92 66.2021C135.329 69.7474 129.746 75.2193 126.514 78.3627C123.281 81.5057 118.823 85.8567 116.607 88.0315C106.819 97.6379 104.218 100.179 99.3649 104.877C96.5287 107.622 93.4131 110.631 92.441 111.563C91.469 112.495 89.1124 114.793 87.2037 116.67C85.2951 118.547 83.3868 120.347 82.9633 120.669C80.9692 122.188 78.2204 122.838 75.8853 122.342C74.2387 121.992 72.9096 121.165 71.1589 119.4C69.5809 117.809 63.7293 111.716 61.1661 108.995C60.4606 108.247 59.0457 106.76 58.0214 105.692C52.7126 100.154 52.1769 99.5037 51.2742 97.4912C49.6343 93.8367 49.5699 88.5379 51.124 85.1966C51.911 83.5046 52.7081 82.3827 56.6665 77.3948C58.9242 74.5499 60.9882 71.9554 61.2537 71.6292C62.3985 70.2237 66.5265 64.9722 67.3568 63.8655C67.8553 63.2009 68.8435 61.9246 69.5525 61.0299C70.2616 60.1346 71.748 58.2176 72.8561 56.7692C76.7062 51.7368 77.4736 50.9108 79.7049 49.4005C81.93 47.8944 84.1706 46.9066 86.6342 46.3455C87.6414 46.116 91.2379 46.0818 120.234 46.0274C150.255 45.9703 152.759 45.9861 153.43 46.2349C154.287 46.5524 154.997 47.1599 155.297 47.8312Z"/><path fill="currentColor" d="M164.939 120.107C165.215 121.663 164.467 126.811 163.832 127.718C163.694 127.914 163.582 128.186 163.582 128.321C163.58 128.823 161.967 131.165 159.057 134.889C157.411 136.995 155.221 139.807 154.19 141.136C151.512 144.593 145.017 152.833 142.611 155.828C141.958 156.64 140.592 158.381 139.576 159.695C137.302 162.637 136 163.968 134.336 165.055C132.304 166.381 130.443 167.151 127.807 167.754C126.683 168.011 124.392 168.027 95.0134 167.98C64.8062 167.932 63.4033 167.917 62.8489 167.636C61.3454 166.872 61.143 164.974 62.4074 163.497C63.1677 162.61 82.266 143.398 112.27 113.338C127.579 98.0007 133.512 92.1568 134.188 91.7478C134.812 91.3704 135.569 91.0945 136.498 90.9043C138.207 90.5547 138.857 90.5482 140.089 90.8673C141.787 91.3072 142.519 91.8313 144.689 94.1611C145.804 95.3581 147.483 97.1392 148.421 98.1189C150.559 100.353 152.099 101.983 154.96 105.042C156.201 106.367 157.728 107.997 158.352 108.663C162.019 112.572 162.765 113.483 163.394 114.823C164.129 116.39 164.468 117.406 164.7 118.737C164.792 119.269 164.899 119.885 164.939 120.107Z"/></svg></a>
@@ -336,7 +341,7 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 <div class="wash" aria-hidden="true"></div>
 
 <!-- 1. Hero: v4 as built, with the glass tray under the League of Brands card -->
@@ -547,7 +552,6 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
 
 <!-- 7. Closing call to action, and 8. footer -->
 <section class="close" id="contact" aria-labelledby="closeT">
-  <div class="band" aria-hidden="true"></div>
   <div class="wrap">
     <div class="ctray rv">
       <span class="cm tl" aria-hidden="true"></span><span class="cm tr" aria-hidden="true"></span><span class="cm bl" aria-hidden="true"></span><span class="cm br" aria-hidden="true"></span>
@@ -560,15 +564,16 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
       </div>
     </div>
   </div>
-  <footer class="foot wrap">
-    <div class="foot-in">
-      <a class="logo" href="/" aria-label="SportIn home"><svg viewBox="46 44 122 126" aria-hidden="true"><path fill="currentColor" d="M155.297 47.8312C155.938 49.2677 155.626 49.7109 150.183 55.0829C147.579 57.6532 142.511 62.6569 138.92 66.2021C135.329 69.7474 129.746 75.2193 126.514 78.3627C123.281 81.5057 118.823 85.8567 116.607 88.0315C106.819 97.6379 104.218 100.179 99.3649 104.877C96.5287 107.622 93.4131 110.631 92.441 111.563C91.469 112.495 89.1124 114.793 87.2037 116.67C85.2951 118.547 83.3868 120.347 82.9633 120.669C80.9692 122.188 78.2204 122.838 75.8853 122.342C74.2387 121.992 72.9096 121.165 71.1589 119.4C69.5809 117.809 63.7293 111.716 61.1661 108.995C60.4606 108.247 59.0457 106.76 58.0214 105.692C52.7126 100.154 52.1769 99.5037 51.2742 97.4912C49.6343 93.8367 49.5699 88.5379 51.124 85.1966C51.911 83.5046 52.7081 82.3827 56.6665 77.3948C58.9242 74.5499 60.9882 71.9554 61.2537 71.6292C62.3985 70.2237 66.5265 64.9722 67.3568 63.8655C67.8553 63.2009 68.8435 61.9246 69.5525 61.0299C70.2616 60.1346 71.748 58.2176 72.8561 56.7692C76.7062 51.7368 77.4736 50.9108 79.7049 49.4005C81.93 47.8944 84.1706 46.9066 86.6342 46.3455C87.6414 46.116 91.2379 46.0818 120.234 46.0274C150.255 45.9703 152.759 45.9861 153.43 46.2349C154.287 46.5524 154.997 47.1599 155.297 47.8312Z"/><path fill="currentColor" d="M164.939 120.107C165.215 121.663 164.467 126.811 163.832 127.718C163.694 127.914 163.582 128.186 163.582 128.321C163.58 128.823 161.967 131.165 159.057 134.889C157.411 136.995 155.221 139.807 154.19 141.136C151.512 144.593 145.017 152.833 142.611 155.828C141.958 156.64 140.592 158.381 139.576 159.695C137.302 162.637 136 163.968 134.336 165.055C132.304 166.381 130.443 167.151 127.807 167.754C126.683 168.011 124.392 168.027 95.0134 167.98C64.8062 167.932 63.4033 167.917 62.8489 167.636C61.3454 166.872 61.143 164.974 62.4074 163.497C63.1677 162.61 82.266 143.398 112.27 113.338C127.579 98.0007 133.512 92.1568 134.188 91.7478C134.812 91.3704 135.569 91.0945 136.498 90.9043C138.207 90.5547 138.857 90.5482 140.089 90.8673C141.787 91.3072 142.519 91.8313 144.689 94.1611C145.804 95.3581 147.483 97.1392 148.421 98.1189C150.559 100.353 152.099 101.983 154.96 105.042C156.201 106.367 157.728 107.997 158.352 108.663C162.019 112.572 162.765 113.483 163.394 114.823C164.129 116.39 164.468 117.406 164.7 118.737C164.792 119.269 164.899 119.885 164.939 120.107Z"/></svg></a>
-      <nav aria-label="Legal"><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a></nav>
-      <span>&copy; 2026 SportIn</span>
-    </div>
-  </footer>
 </section>
 </main>
+<div class="band" aria-hidden="true"></div>
+<footer class="foot wrap">
+  <div class="foot-in">
+    <a class="logo" href="/" aria-label="SportIn home"><svg viewBox="46 44 122 126" aria-hidden="true"><path fill="currentColor" d="M155.297 47.8312C155.938 49.2677 155.626 49.7109 150.183 55.0829C147.579 57.6532 142.511 62.6569 138.92 66.2021C135.329 69.7474 129.746 75.2193 126.514 78.3627C123.281 81.5057 118.823 85.8567 116.607 88.0315C106.819 97.6379 104.218 100.179 99.3649 104.877C96.5287 107.622 93.4131 110.631 92.441 111.563C91.469 112.495 89.1124 114.793 87.2037 116.67C85.2951 118.547 83.3868 120.347 82.9633 120.669C80.9692 122.188 78.2204 122.838 75.8853 122.342C74.2387 121.992 72.9096 121.165 71.1589 119.4C69.5809 117.809 63.7293 111.716 61.1661 108.995C60.4606 108.247 59.0457 106.76 58.0214 105.692C52.7126 100.154 52.1769 99.5037 51.2742 97.4912C49.6343 93.8367 49.5699 88.5379 51.124 85.1966C51.911 83.5046 52.7081 82.3827 56.6665 77.3948C58.9242 74.5499 60.9882 71.9554 61.2537 71.6292C62.3985 70.2237 66.5265 64.9722 67.3568 63.8655C67.8553 63.2009 68.8435 61.9246 69.5525 61.0299C70.2616 60.1346 71.748 58.2176 72.8561 56.7692C76.7062 51.7368 77.4736 50.9108 79.7049 49.4005C81.93 47.8944 84.1706 46.9066 86.6342 46.3455C87.6414 46.116 91.2379 46.0818 120.234 46.0274C150.255 45.9703 152.759 45.9861 153.43 46.2349C154.287 46.5524 154.997 47.1599 155.297 47.8312Z"/><path fill="currentColor" d="M164.939 120.107C165.215 121.663 164.467 126.811 163.832 127.718C163.694 127.914 163.582 128.186 163.582 128.321C163.58 128.823 161.967 131.165 159.057 134.889C157.411 136.995 155.221 139.807 154.19 141.136C151.512 144.593 145.017 152.833 142.611 155.828C141.958 156.64 140.592 158.381 139.576 159.695C137.302 162.637 136 163.968 134.336 165.055C132.304 166.381 130.443 167.151 127.807 167.754C126.683 168.011 124.392 168.027 95.0134 167.98C64.8062 167.932 63.4033 167.917 62.8489 167.636C61.3454 166.872 61.143 164.974 62.4074 163.497C63.1677 162.61 82.266 143.398 112.27 113.338C127.579 98.0007 133.512 92.1568 134.188 91.7478C134.812 91.3704 135.569 91.0945 136.498 90.9043C138.207 90.5547 138.857 90.5482 140.089 90.8673C141.787 91.3072 142.519 91.8313 144.689 94.1611C145.804 95.3581 147.483 97.1392 148.421 98.1189C150.559 100.353 152.099 101.983 154.96 105.042C156.201 106.367 157.728 107.997 158.352 108.663C162.019 112.572 162.765 113.483 163.394 114.823C164.129 116.39 164.468 117.406 164.7 118.737C164.792 119.269 164.899 119.885 164.939 120.107Z"/></svg></a>
+    <nav aria-label="Legal"><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a></nav>
+    <span>&copy; 2026 SportIn</span>
+  </div>
+</footer>
 
 <script>
 {
@@ -577,7 +582,10 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* header: transparent at the top, glass from scrollY >= 8 (try.sportin.io/explore) */
 const hdr=$('hdr');
-const stick=()=>hdr.classList.toggle('stuck',scrollY>=8);stick();addEventListener('scroll',stick,{passive:true});
+const night=document.querySelector('.night');
+/* over the dark Stage the header takes the dark glass, so its text keeps contrast in the light theme */
+const stick=()=>{hdr.classList.toggle('stuck',scrollY>=8);const r=night.getBoundingClientRect(),h=hdr.offsetHeight;hdr.classList.toggle('on-night',r.top<h&&r.bottom>h/2)};
+stick();addEventListener('scroll',stick,{passive:true});addEventListener('resize',stick);
 const nav=$('nav'),ink=$('navInk');
 nav.querySelectorAll('a').forEach(a=>{const go=()=>{ink.style.setProperty('--x',a.offsetLeft+'px');ink.style.setProperty('--w',a.offsetWidth/100);ink.style.opacity=1;requestAnimationFrame(()=>ink.classList.add('ready'))};a.addEventListener('mouseenter',go);a.addEventListener('focus',go)});
 nav.addEventListener('mouseleave',()=>{ink.style.opacity=0});nav.addEventListener('focusout',e=>{if(!nav.contains(e.relatedTarget))ink.style.opacity=0});
