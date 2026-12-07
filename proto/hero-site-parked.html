@@ -147,6 +147,9 @@ main{position:relative;isolation:isolate;overflow-x:clip}
 @media(max-width:699px){.copy{padding:28px 12px 32px}.copy::before,.copy::after{inset:-12px -4px}}
 @media(prefers-reduced-transparency:reduce){.copy::before{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
 h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-1.6px}
+/* the title in two rows on wide screens (Adrian, 2026-12-07): break after the comma; the h1 reaches 32px into the panel padding so line two fits */
+.h1br{display:none}
+@media(min-width:960px){.h1br{display:inline}.copy>h1{margin-inline:-32px;white-space:nowrap}}
 .desc{margin:20px 0 0;max-width:600px;color:var(--ink3);text-wrap:balance}
 .act{margin-top:32px}
 
@@ -680,7 +683,7 @@ html:not([data-bg]) .bgx{display:none}
   <div class="hbg" id="hbg" aria-hidden="true"></div>
   <div class="hero-in">
     <div class="copy">
-      <h1 id="h1">Turn your community into revenue, with gamification that gets people moving.</h1>
+      <h1 id="h1">Turn your community into revenue,<br class="h1br"> with gamification that gets people moving.</h1>
       <p class="desc">Start your community. Invite your people. Play all year with challenges, competitions and rewards.</p>
       <div class="act"><a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a></div>
     </div>
