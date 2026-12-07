@@ -93,6 +93,16 @@ main{position:relative;isolation:isolate;overflow-x:clip}
   background:var(--bg) url(hero-squares.jpg) center top/max(1920px,100%) auto no-repeat}
 :root[data-theme=dark] .wash{background-image:url(hero-squares-dark.jpg)}
 .hero{position:relative}
+/* Hero background below the blue cubes (Adrian, 2026-12-07): the cube columns carry on as blue outlines,
+   break into point pixels, then settle into the frame of background C around the leaderboard.
+   A 0K-5K ruler on the frame fills as you scroll. The blue image above is unchanged. */
+.hbg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.hbg svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.hbg .run{transition:stroke-dashoffset .5s var(--E)}
+.hbg .km{transition:fill .3s var(--S)}
+.hbg .pop{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s var(--E)}
+.hbg .pop.on{transform:scale(1)}
+@media(prefers-reduced-motion:reduce){.hbg .run,.hbg .km,.hbg .pop{transition:none}}
 /* two runners from the top corners, drawn along real streets (central Bucharest, OpenStreetMap) as you scroll (Adrian, 2026-12-07).
    The streets are baked into the page (no map service at run time); the line heads follow the scroll, a little ahead of the reader. */
 .rmap{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:hidden;
@@ -586,6 +596,7 @@ html:not([data-bg]) .bgx{display:none}
 <!-- 1. Hero: centred title, motto and action; the app's leaderboard below, straight on the page (Adrian, 2026-12-07) -->
 <section class="hero" id="hero" aria-labelledby="h1">
   <div class="rmap" id="rmap" aria-hidden="true" hidden></div>
+  <div class="hbg" id="hbg" aria-hidden="true"></div>
   <div class="hero-in">
     <div class="copy">
       <h1 id="h1">Turn your community into revenue, with gamification that gets people moving.</h1>
@@ -627,6 +638,77 @@ html:not([data-bg]) .bgx{display:none}
       </div>
     </div></div></div>
   </div>
+<script>
+{
+const box=document.getElementById('hbg'),hero=document.getElementById('hero'),root=document.documentElement;
+if(box&&hero){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let runLen=0,kms=[],pops=[],run=null,y0=0,y1=1;
+const draw=()=>{
+  const W=hero.clientWidth,H=hero.clientHeight,dark=root.dataset.theme==='dark',L=dark?'110,155,255':'7,81,251';
+  const c=a=>`rgba(${L},${Math.max(0,Math.min(1,a)).toFixed(3)})`,hb=hero.getBoundingClientRect();
+  const sm=(e0,e1,v)=>{const t=Math.max(0,Math.min(1,(v-e0)/(e1-e0)));return t*t*(3-2*t)};
+  let r=11;const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647};
+  const hh=document.getElementById('hdr').offsetHeight;
+  // the cube grid of hero-squares.jpg in CSS px: image centred, max(1920, W) wide, 104 px columns
+  const IW=Math.max(1920,W),sc=IW/3840,left=(W-IW)/2,CW=208*sc,RISE=140*sc,BH=150*sc,ox=left+((3840/2)%208-208)*sc,top=-hh-1;
+  const b=document.querySelector('.hero .board').getBoundingClientRect(),bx0=b.left-hb.left,bx1=b.right-hb.left,by0=b.top-hb.top,by1=b.bottom-hb.top;
+  const mob=W<700,g=mob?10:22,fx0=Math.max(mob?6:16,bx0-g),fx1=Math.min(W-(mob?6:16),bx1+g),fy0=by0-g,fy1=by1+g;
+  const start=top+330,end=fy0+60;            // outlines start as the blue fades, pixels by the frame
+  let s='';
+  const cols=Math.ceil(W/CW)+3;
+  for(let ci=-1;ci<cols;ci++){
+    const c0=Math.round((ox-left)/CW)+ci,x0=ox+ci*CW,x1=x0+CW,sg=(c0%2+2)%2===0?1:-1;
+    let yy=top-RISE-((((c0%4)+4)%4>1)?BH/2:0);
+    for(;yy<end+BH;yy+=BH){
+      if(yy+BH<start-BH)continue;
+      const a=sm(start-BH*1.5,start+BH*.8,yy)*(1-sm(start+BH*1.8,end,yy)),p=sm(start+BH*.4,end,yy);
+      const dl=sg>0?0:RISE,dr=sg>0?RISE:0,v=rnd();
+      if(a>.02&&rnd()>p*.9){
+        s+=`<path d="M${x0} ${yy+dl+BH}L${x0} ${yy+dl}L${x1} ${yy+dr}" fill="none" stroke="${c(.26*a)}" stroke-width="1"/>`;
+        if(v<.1)s+=`<path d="M${x0} ${yy+dl}L${x1} ${yy+dr}L${x1} ${yy+dr+BH}L${x0} ${yy+dl+BH}Z" fill="${c(.07*a)}"/>`;
+      } else if(p>.05&&yy<end){ // the cell breaks into point pixels on an 8 px grid
+        const n=1+Math.floor(rnd()*3*(1-p*.5));
+        for(let k=0;k<n;k++){const q=rnd()<.3?8:5,px=Math.round((x0+rnd()*(CW-10))/8)*8,py=Math.round((yy+dl*.5+rnd()*BH)/8)*8;
+          s+=`<rect x="${px}" y="${py}" width="${q}" height="${q}" fill="${c((rnd()<.25?.3:.13)*(1-p*.4))}"/>`}
+      }
+    }
+    if(x0>0&&x0<W)s+=`<path d="M${x0} ${start}V${end+200}" stroke="${c(.05)}" stroke-width="1"/>`;
+  }
+  // frame C around the leaderboard
+  const pl=(x,y)=>`<path d="M${x-6} ${y}h12M${x} ${y-6}v12" stroke="${c(dark?.6:.5)}" stroke-width="1"/>`;
+  s+=`<path d="M0 ${fy0}H${W}" stroke="${c(.13)}" stroke-width="1"/>`;
+  s+=`<path d="M${fx0} ${start+BH}V${H}M${fx1} ${start+BH}V${H}" stroke="${c(.13)}" stroke-width="1"/>`;
+  [[fx0,fy0],[fx1,fy0]].forEach(p=>s+=pl(...p));
+  // 0K-5K ruler down the left frame line, filled as you scroll; L1-L5 up the right one
+  const pin=document.querySelector('.hero .bpin').getBoundingClientRect();y0=fy0;y1=Math.max(fy1,pin.bottom-hb.top-(by1-by0)*.5);const span=y1-y0;
+  {s+=`<path d="M0 ${y1}H${W}" stroke="${c(.13)}" stroke-width="1"/>`+pl(fx0,y1)+pl(fx1,y1)}
+  for(let i=0;i<=50;i++){const y=y0+span*i/50,big=i%10===0;s+=`<path d="M${fx0} ${y}h${big?-10:-4}" stroke="${c(big?.4:.18)}" stroke-width="1"/>`;
+    if(big&&!mob)s+=`<text class="km" data-i="${i/10}" x="${fx0-14}" y="${y+4}" text-anchor="end" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="${c(.35)}">${i/10}K</text>`;
+    if(big&&i>0)s+=`<rect class="pop" data-i="${i/10}" x="${fx0-4}" y="${y-4}" width="8" height="8" fill="${c(dark?.9:.85)}"/>`}
+  for(let i=1;i<=5;i++){const y=y1-span*i/5;s+=`<path d="M${fx1} ${y}h8" stroke="${c(.25)}" stroke-width="1"/>`;if(!mob)s+=`<text x="${fx1+12}" y="${y+4}" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="${c(.35)}">L${i}</text>`}
+  s+=`<path class="run" d="M${fx0} ${y0}V${y1}" stroke="${c(dark?.95:.9)}" stroke-width="2" stroke-linecap="round" stroke-dasharray="${span} ${span}" stroke-dashoffset="${span}"/>`;
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${s}</svg>`;
+  run=box.querySelector('.run');runLen=span;kms=[...box.querySelectorAll('.km')];pops=[...box.querySelectorAll('.pop')];
+  kms.forEach(k=>k.dataset.f=k.getAttribute('fill'));
+  tick();
+};
+const tick=()=>{
+  if(!run)return;const hb=hero.getBoundingClientRect(),dark=root.dataset.theme==='dark';
+  const p=reduce?1:Math.max(0,Math.min(1,(innerHeight*.62-(hb.top+y0))/(y1-y0)));
+  run.style.strokeDashoffset=runLen*(1-p);
+  const done=p*5+1e-6,on=dark?'#6E9BFF':'#0751FB';
+  kms.forEach(k=>k.setAttribute('fill',+k.dataset.i<=done&&p>0?on:k.dataset.f));
+  pops.forEach(q=>q.classList.toggle('on',+q.dataset.i<=done&&p>0));
+};
+let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});
+addEventListener('resize',draw);if(document.fonts)document.fonts.ready.then(draw);
+new MutationObserver(draw).observe(root,{attributes:true,attributeFilter:['data-theme']});
+if('ResizeObserver' in window){let h0=0;new ResizeObserver(()=>{const h=hero.clientHeight;if(Math.abs(h-h0)>40){h0=h;draw()}}).observe(hero)}
+draw();
+}}
+</script>
+
   <p class="osm" hidden>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors<span class="sr"> (opens in a new tab)</span></a></p>
 </section>
 
