@@ -7,30 +7,36 @@
 <title>SportIn Hero, routes (prototype)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400&family=Fustat:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Inter:wght@400;600;700;800&family=Fustat:wght@400&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('pre')</script>
 <style>
-/* Hero prototype v3, "routes". Reference: gojiberry.ai (pale band, square tiles, streamlines, bracket corners).
-   The background is a still image of flat shapes. Brand fonts from assets/site/site.css, except the description,
-   which is set in Inter, and the title, set in Fustat, both at gojiberry.ai's sizes at the founder's request (2026-12-06/07).
-   Blue colour band at the top: a linear ramp, light blue on the left to deeper blue on the right, fading into the page,
-   after gojiberry.ai (founder approved the band 2026-12-06 and the left-to-right ramp 2026-12-07). No radial light spots. */
+/* Hero prototype v4, "real app pieces" (founder, 2026-12-07: the old elements read as AI slop).
+   Left: title, motto, one action. Right: the League of Brands card as the SportIn iOS app draws it
+   (rork-sportin-io ios/SportInIo/Views/Competitions/Detail: LeagueBrandMatchDetailView hero, MatchHeroTeamBlock,
+   MatchCenterColumn, MatchMomentumBar, commentary entries). Direction: Galadriel, 2026-12-07.
+   Title in Fustat and description in Inter at gojiberry.ai's sizes (founder, 2026-12-06/07). The blue band is a
+   linear ramp, light on the left to deeper on the right, fading into the page (founder approved 2026-12-06/07).
+   No glow, no radial light spots; the momentum marker carries the one small shadow. */
 :root{--hh:80px;--max:1180px;--gut:28px;
   --bg:#F7F9FC;--ink:#0A1020;--ink3:#5A6377;--navc:#2E3547;--line:#E3E7EF;--blue:#0751FB;--rot:#0751FB;
-  --line2:rgba(7,81,251,.16);--frame:#FFFFFF;--wave:#858EA1;
-  --hdrbg:rgba(255,255,255,.86);--hdrsolid:#fff;
-  --body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--desc:'Inter','Helvetica Neue',Arial,sans-serif;--title:'Fustat','Helvetica Neue',Arial,sans-serif;
+  --hdrbg:rgba(255,255,255,.86);--hdrsolid:#fff;--ring:rgba(10,16,32,.10);
+  --body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;--desc:'Inter','Helvetica Neue',Arial,sans-serif;--title:'Fustat','Helvetica Neue',Arial,sans-serif;
+  --app:-apple-system,BlinkMacSystemFont,'Inter','Helvetica Neue',Arial,sans-serif;
+  /* app values, CompetitionTheme.swift */
+  --a-brand:#0751FB;--a-danger:#FF3B30;--a-live:#30D158;--a-card:#0D1219;
+  --a-t1:rgba(255,255,255,.98);--a-t2:rgba(255,255,255,.62);--a-t3:rgba(255,255,255,.40);--a-hair:rgba(255,255,255,.08);
   --E:cubic-bezier(.22,1,.28,1);--S:cubic-bezier(.4,0,.2,1)}
 :root[data-theme=dark]{--bg:#0A0D16;--ink:#EEF1F7;--ink3:#9AA3B5;--navc:#9AA3B5;--line:rgba(255,255,255,.1);--rot:#6E9BFF;
-  --line2:rgba(110,155,255,.16);--frame:#10141F;--wave:#566075;
-  --hdrbg:rgba(10,13,22,.8);--hdrsolid:#0A0D16}
+  --hdrbg:rgba(10,13,22,.8);--hdrsolid:#0A0D16;--ring:transparent}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);color:var(--ink);transition:background-color .22s var(--S),color .22s var(--S)}
 body{margin:0;font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
 /* header, from try.sportin.io/explore */
-.hdr{position:sticky;top:0;z-index:70;border-bottom:1px solid transparent;transition:box-shadow .22s var(--S),border-color .22s var(--S),background-color .22s var(--S)}
+.hdr{position:sticky;top:0;z-index:70;border-bottom:1px solid transparent;transition:border-color .22s var(--S),background-color .22s var(--S)}
 .hdr.stuck{background:var(--hdrbg);-webkit-backdrop-filter:saturate(150%) blur(12px);backdrop-filter:saturate(150%) blur(12px);border-bottom-color:var(--line)}
 .hdr-in{position:relative;max-width:var(--max);margin:0 auto;padding:0 var(--gut);height:var(--hh);display:flex;align-items:center;gap:16px}
 .logo{display:flex;color:var(--blue);border-radius:8px}
@@ -45,104 +51,117 @@ a{color:inherit}
 .circ{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:transform .12s var(--S),background-color .22s var(--S)}
 .circ:hover{background:rgba(127,127,140,.08)}
 .circ svg{width:20px;height:20px}
-
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:8px;font:600 16px/1 var(--body);text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap;transition:transform .12s var(--S),background-color .22s var(--S)}
+.btn.sm{height:44px;padding:0 18px;font-size:15px}
+.btn:active,.circ:active,.cplay:active{transform:scale(.97)}
+.pri{background:var(--blue);color:#fff}.pri:hover{background:#0546DC}
 
 /* hero */
-.hero{position:relative;margin-top:calc(-1 * var(--hh) - 1px);padding-top:var(--hh);overflow:hidden;isolation:isolate}
-/* background, after gojiberry.ai (founder, 2026-12-06): one pre-rendered image of flat translucent chevrons and
-   rectangles in columns, thin outline edges, 1.6px softening at 2x, over a linear blue ramp that fades into the page.
-   No glow, no light spots, no shadow. Made by proto/render/hero-squares.py. */
 main{position:relative;isolation:isolate;overflow-x:clip}
-.wash{position:absolute;left:0;right:0;top:calc(-1 * var(--hh) - 1px);height:760px;z-index:-3;pointer-events:none;
+/* background: pre-rendered flat chevrons over the blue ramp (proto/render/hero-squares.py) */
+.wash{position:absolute;left:0;right:0;top:calc(-1 * var(--hh) - 1px);height:760px;z-index:-1;pointer-events:none;
   background:var(--bg) url(hero-squares.jpg) center top/max(1920px,100%) auto no-repeat}
 :root[data-theme=dark] .wash{background-image:url(hero-squares-dark.jpg)}
-
-
-/* League of Brands match with English commentary: home team left, away team right, the voice wave below.
-   The wave rises as the section scrolls in; the commentary plays from the play button, and starts on its
-   own when the browser allows sound. Colours are the app's home blue and away amber. */
-.lob{position:relative;border-top:1px solid var(--line);padding:96px var(--gut) 120px}
-.lob-in{max-width:640px;margin:0 auto;text-align:center}
-.lob-k{display:inline-flex;margin:0;padding:6px 12px;font:500 12px/1 var(--mono);letter-spacing:.04em;color:var(--ink3)}
-.duel{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;margin-top:28px}
-.side{display:flex;flex-direction:column;align-items:center;gap:10px}
-.side .cr{width:72px;height:72px;border-radius:14px;display:grid;place-items:center;font:700 24px/1 var(--title);color:#fff}
-.side.l .cr{background:#2F5BFF}.side.r .cr{background:#F5A623;color:#1A1205}
-.side b{font:600 18px/1.2 var(--title);color:var(--ink)}
-.side span{font:500 12px/1 var(--mono);color:var(--ink3)}
-.vs{font:500 12px/1 var(--mono);letter-spacing:.08em;color:var(--ink3)}
-.player{display:flex;align-items:center;gap:16px;margin-top:36px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
-.play{flex:none;width:44px;height:44px;border-radius:8px;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer}
-.play svg{width:16px;height:16px}
-.play:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.wave{flex:1;height:44px;display:flex;align-items:center;gap:2px}
-.wave i{flex:1;min-width:1px;height:calc(var(--v) * 100%);border-radius:2px;background:var(--wave);
-  transform:scaleY(calc(.08 + .92 * var(--in,1)));transition:background-color .2s}
-.wave i.on{background:var(--blue)}
-.ltime{flex:none;min-width:40px;font:500 12px/1 var(--mono);color:var(--ink3);text-align:right}
-.lob-note{margin:14px 0 0;font:400 14px/20px var(--desc);color:var(--ink3)}
-@media(max-width:767px){.lob{padding:64px var(--gut) 80px}.duel{gap:12px}.side .cr{width:56px;height:56px;font-size:19px}.side b{font-size:15px}.player{gap:10px;padding:10px}}
-
-/* technical frame */
-.hero-in{position:relative;max-width:var(--max);margin:0 auto;padding:72px var(--gut) 0;text-align:center}
-h1{margin:26px auto 0;font:400 48px/56px var(--title);letter-spacing:-2.8px;text-wrap:balance}
+.hero{position:relative}
+.hero-in{max-width:var(--max);margin:0 auto;padding:88px var(--gut) 112px;display:grid;
+  grid-template-columns:minmax(0,540px) 460px;column-gap:64px;justify-content:space-between;align-items:start}
+.copy{padding-top:4px}
+h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
 .rot{display:inline-grid;justify-items:start;vertical-align:top;color:var(--rot);height:1.17em;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
 .rot span{grid-area:1/1;transition:transform .6s var(--E),opacity .6s var(--E)}
 .rot span:not(.on){opacity:0;transform:translateY(100%)}
 .rot span.out{opacity:0;transform:translateY(-100%)}
-.motto{margin:26px auto 0;max-width:620px;color:var(--ink3);font:400 16px/26px var(--desc);letter-spacing:-.4px}
-/* bracketed actions */
-.brk{position:relative;display:inline-flex;gap:10px;margin-top:34px;padding:12px}
-/* corner brackets, after gojiberry.ai */
-.bk{position:relative;display:inline-flex}
-.bk>i{position:absolute;width:10px;height:10px;border:0 solid var(--ink3);opacity:.6;pointer-events:none}
-.bk>i:nth-of-type(1){left:0;top:0;border-left-width:1px;border-top-width:1px}
-.bk>i:nth-of-type(2){right:0;top:0;border-right-width:1px;border-top-width:1px}
-.bk>i:nth-of-type(3){left:0;bottom:0;border-left-width:1px;border-bottom-width:1px}
-.bk>i:nth-of-type(4){right:0;bottom:0;border-right-width:1px;border-bottom-width:1px}
-.hs .bk{padding:5px}
-/* streamlines: six thin lines each side hug the column, bend out past the actions, then run to the end of the page.
-   They start hidden and draw down as the page scrolls (founder, 2026-12-07). */
-.lines{position:absolute;top:calc(-1 * var(--hh) - 1px);width:220px;height:1100px;z-index:-1;pointer-events:none;overflow:visible}
-.lines.l{left:calc(50% - 560px)}.lines.r{left:calc(50% + 340px);transform:scaleX(-1)}
-.lines path{fill:none;stroke:var(--line2);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1 1;transition:stroke-dashoffset 2s var(--E)}
-.pre .lines path{stroke-dashoffset:1}
-@media(max-width:1179px){.lines{display:none}}
-.brk i{position:absolute;width:12px;height:12px;border:0 solid var(--ink3);opacity:.55}
-.brk i:nth-child(1){left:0;top:0;border-left-width:1px;border-top-width:1px}
-.brk i:nth-child(2){right:0;top:0;border-right-width:1px;border-top-width:1px}
-.brk i:nth-child(3){left:0;bottom:0;border-left-width:1px;border-bottom-width:1px}
-.brk i:nth-child(4){right:0;bottom:0;border-right-width:1px;border-bottom-width:1px}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:8px;font:600 16px/1 var(--body);text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap;transition:transform .12s var(--S),background-color .22s var(--S),border-color .22s var(--S)}
-.btn.sm{height:40px;padding:0 18px;font-size:15px}
-.btn:active,.circ:active{transform:scale(.97)}
-.pri{background:var(--blue);color:#fff}.pri:hover{background:#0546DC}
-.sec{background:var(--frame);color:var(--ink);border-color:var(--line)}.sec:hover{border-color:var(--ink3)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-/* entrance */
-.pre h1,.pre .motto,.pre .brk{opacity:0;transform:translateY(14px)}
-h1,.motto,.brk{transition:opacity .7s var(--E),transform .7s var(--E)}
-h1{transition-delay:60ms}.motto{transition-delay:130ms}.brk{transition-delay:200ms}
-.done h1,.done .motto,.done .brk{transition-delay:0s!important}
+.motto{margin:20px 0 0;max-width:500px;color:var(--ink3);font:400 16px/26px var(--desc);letter-spacing:-.4px}
+.act{margin-top:32px}
+
+/* the League of Brands card, as the app draws it */
+.lob{margin:0}
+.card{position:relative;border-radius:24px;overflow:hidden;color:var(--a-t1);font-family:var(--app);
+  background:linear-gradient(90deg,rgba(7,81,251,.13),transparent 50%,rgba(255,59,48,.12)),var(--a-card);
+  border:1px solid var(--a-hair);outline:1px solid var(--ring);outline-offset:0}
+.ctop{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 0}
+.ctop b{font:600 13px/1 var(--app);color:var(--a-t2)}
+.live{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;font:800 12px/1 var(--app);letter-spacing:.02em;
+  color:var(--a-live);background:rgba(48,209,88,.08);box-shadow:inset 0 0 0 1px rgba(48,209,88,.58)}
+.teams{display:grid;grid-template-columns:1fr 58px 1fr}
+.team{display:flex;flex-direction:column;justify-content:space-between;min-height:154px;padding:14px}
+.team.a{align-items:flex-end;text-align:right}
+.id{display:flex;align-items:flex-start;gap:10px;width:100%}
+.team.a .id{flex-direction:row-reverse}
+.mark{position:relative;flex:none;width:46px;height:46px}
+.mark>svg:first-child{display:block;width:46px;height:46px;border-radius:6px}
+.flag{position:absolute;left:16px;bottom:-7px;width:14px;height:14px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1.5px var(--a-card)}
+.flag svg{display:block;width:14px;height:14px}
+.nm{display:flex;flex-direction:column;gap:4px;flex:1}
+.team.a .nm{align-items:flex-end}
+.nm b{font:700 15px/1.2 var(--app);color:#fff}
+.meta{display:flex;gap:8px;font:600 11px/1 var(--app);color:var(--a-t2)}
+.meta span{display:inline-flex;align-items:center;gap:3px}
+.meta svg{flex:none;width:10px;height:10px;fill:var(--a-t3)}
+.meta span{white-space:nowrap}
+.sc{display:flex;align-items:flex-start;gap:3px;margin-top:18px}
+.sc strong{font:800 40px/1 var(--app);letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.team.h .sc strong{color:var(--a-brand)}.team.a .sc strong{color:var(--a-danger)}
+.sc small{font:700 10px/1 var(--app);color:var(--a-t3);padding-top:5px}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0;background:rgba(0,0,0,.12)}
+.mid i{width:1px;height:22px;background:var(--a-hair)}
+.vs{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);font:800 11px/1 var(--app);color:#fff}
+.left{font:700 10px/1 var(--app);color:var(--a-live);transform:rotate(-90deg);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mom{border-top:1px solid var(--a-hair);padding:13px}
+.mrow{display:flex;justify-content:space-between;font:800 11px/1 var(--app);color:var(--a-t2)}
+.mrow span:last-child{color:var(--a-t3)}
+.bar{position:relative;height:18px;margin:10px 0}
+.bar::before{content:'';position:absolute;left:0;right:0;top:4px;height:10px;border-radius:999px;background:linear-gradient(90deg,var(--a-brand),rgba(255,255,255,.44),var(--a-danger))}
+.bar i{position:absolute;top:0;left:calc(var(--m) - 2.5px);width:5px;height:18px;border-radius:2.5px;background:rgba(255,255,255,.95);box-shadow:0 1px 3px rgba(0,0,0,.42)}
+.pct{display:flex;justify-content:space-between;font:800 12px/1 var(--app);font-variant-numeric:tabular-nums}
+.pct span:first-child{color:var(--a-brand)}.pct span:last-child{color:var(--a-danger)}
+.com{border-top:1px solid var(--a-hair);padding:14px 14px 6px}
+.chd{display:flex;align-items:center;justify-content:space-between;min-height:42px;margin-bottom:4px}
+.chd h3{margin:0;font:800 15px/1 var(--app);color:#fff}
+.cplay{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 12px 0 4px;border-radius:999px;border:0;cursor:pointer;
+  background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--a-hair);color:#fff;font:800 12px/1 var(--app);transition:transform .12s var(--S)}
+.cplay[hidden]{display:none}
+.cplay span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(7,81,251,.18);box-shadow:inset 0 0 0 1px rgba(7,81,251,.45)}
+.cplay svg{width:12px;height:12px}
+.ev{padding:12px 0;border-top:1px solid var(--a-hair)}
+.chd+.ev{border-top:0;padding-top:6px}
+.evt{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tm{display:inline-flex;align-items:center;gap:6px;font:800 11px/1 var(--app);letter-spacing:1.4px;color:var(--a-t2)}
+.tm i{width:9px;height:9px;border-radius:50%}
+.tm.h i{background:var(--a-brand)}.tm.a i{background:var(--a-danger)}
+.ago{font:600 11px/1 var(--app);color:var(--a-t3)}
+.ev h4{margin:8px 0 0;font:800 15px/1.3 var(--app);color:#fff}
+.ev p{margin:6px 0 0;font:400 13px/1.45 var(--app);color:var(--a-t2)}
+.note{margin:12px 0 0;font:400 13px/18px var(--desc);color:var(--ink3)}
+
+/* entrance: copy rises, the card follows */
+.pre .copy>*,.pre .lob{opacity:0;transform:translateY(14px)}
+.copy>*,.lob{transition:opacity .7s var(--E),transform .7s var(--E)}
+.copy>h1{transition-delay:60ms}.copy>.motto{transition-delay:130ms}.copy>.act{transition-delay:200ms}.lob{transition-delay:280ms}
+.done .copy>*,.done .lob{transition-delay:0s!important}
 
 @media(max-width:1099px){.nav{display:none}}
-@media(max-width:767px){
-.wash{height:480px;background-size:1240px auto;background-image:url(hero-squares-m.jpg)}
-  :root[data-theme=dark] .wash{background-image:url(hero-squares-dark-m.jpg)}
-  :root{--hh:64px;--gut:20px}
-  .hdr{background:var(--hdrbg);-webkit-backdrop-filter:saturate(150%) blur(12px);backdrop-filter:saturate(150%) blur(12px);border-bottom-color:var(--line)}
-  .hdr .btn,.hs .bk{display:none}
-  .hero-in{padding-top:40px}
-  h1{font-size:36px;line-height:42px;letter-spacing:-1px;margin-top:20px}
-  .motto{font-size:14px;line-height:18px}
-  .brk{display:flex;flex-direction:column;width:100%;margin-top:28px}
-  .brk .btn{width:100%}
+@media(max-width:1023px){
+  .hero-in{grid-template-columns:minmax(0,540px);row-gap:48px;justify-content:start}
+  .lob{max-width:460px}
 }
-@media(max-width:359px){h1{font-size:31px;line-height:38px}}
+@media(max-width:767px){
+  :root{--hh:64px;--gut:16px}
+  .wash{height:480px;background-size:1240px auto;background-image:url(hero-squares-m.jpg)}
+  :root[data-theme=dark] .wash{background-image:url(hero-squares-dark-m.jpg)}
+  .hdr{background:var(--hdrbg);-webkit-backdrop-filter:saturate(150%) blur(12px);backdrop-filter:saturate(150%) blur(12px);border-bottom-color:var(--line)}
+  .hdr .btn{display:none}
+  .hero-in{padding-top:40px;padding-bottom:72px;row-gap:40px}
+  h1{font-size:36px;line-height:42px;letter-spacing:-1px}
+  .motto{font-size:14px;line-height:18px}
+  .act .btn{width:100%}
+  .lob{max-width:none}
+}
+/* below 360px the team column is too narrow for logo and name side by side: the logo sits above the name */
+@media(max-width:359px){h1{font-size:31px;line-height:38px}.id,.team.a .id{flex-direction:column;gap:14px}.team.a .id{align-items:flex-end}.meta{flex-wrap:wrap;row-gap:4px}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-property:opacity!important;transition-duration:.2s!important;transition-delay:0s!important}
-  .pre h1,.pre .motto,.pre .brk{transform:none}
-  .pre .lines path{stroke-dashoffset:0}
+  .pre .copy>*,.pre .lob{transform:none}
 }
 @media(prefers-reduced-transparency:reduce){.hdr,.hdr.stuck{-webkit-backdrop-filter:none;backdrop-filter:none}.hdr.stuck{background:var(--hdrsolid)}}
 </style>
@@ -154,38 +173,63 @@ h1{transition-delay:60ms}.motto{transition-delay:130ms}.brk{transition-delay:200
     <nav class="nav" id="nav" aria-label="Main"><a href="/#how-it-works">How it works</a><a href="/#formats">Formats</a><a href="/#impact">Impact</a><span class="nav-ink" id="navInk" aria-hidden="true"></span></nav>
     <div class="hs">
       <button class="circ" id="theme" type="button" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path id="ticon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
-      <span class="bk"><i></i><i></i><i></i><i></i><a class="btn pri sm" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a></span>
+      <a class="btn pri sm" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a>
     </div>
   </div>
 </header>
 
 <main id="main">
 <div class="wash" aria-hidden="true"></div>
-<svg class="lines l" id="linesL" viewBox="0 0 220 1100" aria-hidden="true"></svg>
-<svg class="lines r" id="linesR" viewBox="0 0 220 1100" aria-hidden="true"></svg>
 <section class="hero" id="hero">
   <div class="hero-in">
-    <h1><span class="sr">Give every member, fan, client and employee a part to play.</span><span aria-hidden="true">Give every <span class="rot" id="rot"><span class="on">member</span><span>fan</span><span>client</span><span>employee</span></span><br>a part to play.</span></h1>
-    <p class="motto">SportIn turns fan communities into active ecosystems that generate new revenue and measurable impact by gamifying real-world movement.</p>
-    <div class="brk"><i></i><i></i><i></i><i></i><a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a><a class="btn sec" href="/#how-it-works">See how it works</a></div>
-  </div>
-</section>
-<section class="lob" id="lob" aria-labelledby="lobH">
-  <div class="lob-in">
-    <h2 class="sr" id="lobH">League of Brands sample match with English commentary</h2>
-    <p class="lob-k bk"><i></i><i></i><i></i><i></i>LEAGUE OF BRANDS, SAMPLE MATCH</p>
-    <div class="duel">
-      <div class="side l"><div class="cr" aria-hidden="true">6C</div><b>6am Crew</b><span><span aria-hidden="true">5.4 MI</span><span class="sr">Movement Index 5.4</span></span></div>
-      <div class="vs" aria-hidden="true">VS</div>
-      <div class="side r"><div class="cr" aria-hidden="true">SR</div><b>Spin Room</b><span><span aria-hidden="true">4.9 MI</span><span class="sr">Movement Index 4.9</span></span></div>
+    <div class="copy">
+      <h1><span class="sr">Give every member, fan, client and employee a part to play.</span><span aria-hidden="true">Give every <span class="rot" id="rot"><span class="on">member</span><span>fan</span><span>client</span><span>employee</span></span><br>a part to play.</span></h1>
+      <p class="motto">SportIn turns fan communities into active ecosystems that generate new revenue and measurable impact by gamifying real-world movement.</p>
+      <div class="act"><a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a></div>
     </div>
-    <div class="player">
-      <button class="play" id="lobPlay" type="button" aria-pressed="false" aria-label="Play the English match commentary"><svg viewBox="0 0 12 12"><path id="lobIcon" fill="currentColor" d="M3 1.5l7 4.5-7 4.5z"/></svg></button>
-      <div class="wave" id="wave" aria-hidden="true"></div>
-      <span class="ltime" id="lobTime">0:00</span>
-    </div>
-    <p class="lob-note" id="lobNote">English match commentary, as members hear it in the SportIn app. Sample data.</p>
-    <audio id="lobAudio" preload="metadata" src="lob-commentary-en.mp3"></audio>
+
+    <figure class="lob" aria-labelledby="lobCap">
+      <div class="card">
+        <div class="ctop"><b>League of Brands</b><span class="live">LIVE</span></div>
+        <div class="teams">
+          <div class="team h">
+            <div class="id">
+              <span class="mark" aria-hidden="true"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#F2F4F8"/><path d="M11 30 23 12l12 18h-7l-5-7.5-5 7.5z" fill="#0A2A6B"/><rect x="11" y="32" width="24" height="3" fill="#0A2A6B"/></svg><span class="flag"><svg viewBox="0 0 3 2" preserveAspectRatio="none"><rect width="1" height="2" fill="#002B7F"/><rect x="1" width="1" height="2" fill="#FCD116"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg></span></span>
+              <div class="nm"><b>Brightline</b><div class="meta"><span><svg viewBox="0 0 10 10"><circle cx="5" cy="3" r="2.2"/><path d="M1 10c0-2.4 1.8-4 4-4s4 1.6 4 4z"/></svg>1,248<span class="sr"> members</span></span><span><svg viewBox="0 0 10 10"><path d="M5 9 1.2 5.3a2.3 2.3 0 0 1 3.3-3.2L5 2.6l.5-.5a2.3 2.3 0 0 1 3.3 3.2z"/></svg>312<span class="sr"> likes</span></span></div></div>
+            </div>
+            <div class="sc"><strong>5.4</strong><small>mi<span class="sr"> Movement Index</span></small></div>
+          </div>
+          <div class="mid" aria-hidden="true"><i></i><span class="vs">VS</span><i></i><span class="left">2:48:10</span><i></i></div>
+          <div class="team a">
+            <div class="id">
+              <span class="mark" aria-hidden="true"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#1B1F27"/><circle cx="23" cy="23" r="11" fill="none" stroke="#F4F1EA" stroke-width="3"/><path d="M23 12v22M12 23h22" stroke="#F4F1EA" stroke-width="3"/></svg><span class="flag"><svg viewBox="0 0 3 2" preserveAspectRatio="none"><rect width="1" height="2" fill="#002B7F"/><rect x="1" width="1" height="2" fill="#FCD116"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg></span></span>
+              <div class="nm"><b>Kestrel</b><div class="meta"><span><svg viewBox="0 0 10 10"><circle cx="5" cy="3" r="2.2"/><path d="M1 10c0-2.4 1.8-4 4-4s4 1.6 4 4z"/></svg>986<span class="sr"> members</span></span><span><svg viewBox="0 0 10 10"><path d="M5 9 1.2 5.3a2.3 2.3 0 0 1 3.3-3.2L5 2.6l.5-.5a2.3 2.3 0 0 1 3.3 3.2z"/></svg>274<span class="sr"> likes</span></span></div></div>
+            </div>
+            <div class="sc"><strong>4.9</strong><small>mi<span class="sr"> Movement Index</span></small></div>
+          </div>
+        </div>
+        <div class="mom">
+          <div class="mrow"><span>Real-time momentum</span><span>0.5 MI gap</span></div>
+          <div class="bar" style="--m:52%" aria-hidden="true"><i></i></div>
+          <div class="pct"><span>52%</span><span>48%</span></div>
+        </div>
+        <div class="com">
+          <div class="chd"><h3>Commentary</h3><button class="cplay" id="cPlay" type="button" hidden aria-pressed="false"><span><svg viewBox="0 0 12 12"><path id="cIcon" fill="currentColor" d="M3 1.5l7 4.5-7 4.5z"/></svg></span><b id="cLabel">Play</b></button></div>
+          <div class="ev">
+            <div class="evt"><span class="tm h"><i aria-hidden="true"></i>BRIGHTLINE</span><span class="ago">3 min ago</span></div>
+            <h4>Brightline pull ahead after the lunch walk</h4>
+            <p>Forty members were out together at midday, and the gap is now 0.5.</p>
+          </div>
+          <div class="ev">
+            <div class="evt"><span class="tm a"><i aria-hidden="true"></i>KESTREL</span><span class="ago">18 min ago</span></div>
+            <h4>Kestrel answer with the river path crew</h4>
+            <p>Their evening group is moving, with nearly three hours left to close it.</p>
+          </div>
+        </div>
+      </div>
+      <figcaption class="note" id="lobCap">Sample data, as shown in the SportIn app.</figcaption>
+      <audio id="cAudio" preload="metadata" src="lob-commentary-en.mp3"></audio>
+    </figure>
   </div>
 </section>
 </main>
@@ -209,57 +253,23 @@ tb.addEventListener('click',()=>{const d=root.dataset.theme!=='dark';root.datase
 
 /* rotating word: one cycle, then rest on "member". Each word shows 1.2s, so the cycle ends within 5s
    (WCAG 2.2.2: motion that lasts 5s or less needs no pause control). */
-const words=['member','fan','client','employee','member'],rot=$('rot'),spans=[...rot.children];let wi=0,rotT=0;
+const words=['member','fan','client','employee','member'],rot=$('rot'),spans=[...rot.children];let wi=0;
 function nextWord(){wi++;const w=words[wi],cur=rot.querySelector('.on'),nx=spans.find(s=>s.textContent===w);
  cur.classList.remove('on');cur.classList.add('out');setTimeout(()=>cur.classList.remove('out'),620);nx.classList.add('on');
- if(wi<words.length-1)rotT=setTimeout(nextWord,1200)}
+ if(wi<words.length-1)setTimeout(nextWord,1200)}
 
 /* entrance */
 let shown=false;const show=()=>{if(shown)return;shown=true;root.classList.remove('pre');setTimeout(()=>root.classList.add('done'),1200)};
 requestAnimationFrame(()=>requestAnimationFrame(show));setTimeout(show,1000);
-if(!reduce)rotT=setTimeout(nextWord,900);
+if(!reduce)setTimeout(nextWord,900);
 
-
-/* streamlines: run to the end of the page; the visible part ends at the bottom of the screen, so they grow as you scroll */
-const NS='http://www.w3.org/2000/svg',lineSvgs=[$('linesL'),$('linesR')],mainEl=$('main');
-function buildLines(){const H=Math.ceil(mainEl.offsetHeight+parseFloat(getComputedStyle(root).getPropertyValue('--hh'))+1);
- lineSvgs.forEach(svg=>{svg.setAttribute('viewBox','0 0 220 '+H);svg.style.height=H+'px';
-  if(!svg.children.length)for(let i=0;i<6;i++){const p=document.createElementNS(NS,'path');p.setAttribute('pathLength','1');p.style.transitionDelay=(150+i*90)+'ms';svg.appendChild(p)}
-  [...svg.children].forEach((p,i)=>{const xi=210-10*i,xo=70-10*i,y1=380+14*i,y2=640+14*i;
-   p.setAttribute('d','M'+xi+' 0V'+y1+'C'+xi+' '+(y1+130)+' '+xo+' '+(y2-130)+' '+xo+' '+y2+'V'+H)})});clipLines()}
-/* the lines start hidden and draw down as the page scrolls: scrolled 0% shows none, scrolled 100% shows them to
-   the end of the page. The tip moves a little faster than the page, so it travels down the screen as you scroll.
-   It eases towards its target for a smooth draw. */
-let clipRaf=0,tipNow=0;
-function clipLines(){clipRaf=0;if(reduce){lineSvgs.forEach(s=>s.style.clipPath='none');return}
- const H=lineSvgs[0].getBoundingClientRect().height,max=Math.max(1,document.documentElement.scrollHeight-innerHeight),
-  tip=H*Math.min(1,Math.max(0,scrollY/max));tipNow+=(tip-tipNow)*.18;if(Math.abs(tip-tipNow)<.5)tipNow=tip;
- lineSvgs.forEach(s=>s.style.clipPath='inset(0 0 '+Math.max(0,H-tipNow).toFixed(1)+'px 0)');
- if(tipNow!==tip)clipRaf=requestAnimationFrame(clipLines)}
-addEventListener('scroll',()=>{if(!clipRaf)clipRaf=requestAnimationFrame(clipLines)},{passive:true});
-let lnT=0;addEventListener('resize',()=>{clearTimeout(lnT);lnT=setTimeout(buildLines,150)});
-buildLines();
-
-/* League of Brands commentary: wave rises with scroll, play button controls the English commentary */
-{const wave=$('wave'),au=$('lobAudio'),btn=$('lobPlay'),ico=$('lobIcon'),tm=$('lobTime'),note=$('lobNote'),sec=$('lob'),N=64;
- let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
- for(let i=0;i<N;i++){const b=document.createElement('i');const env=.35+.65*Math.sin(Math.PI*(i+.5)/N);b.style.setProperty('--v',(.18+.82*env*(.35+.65*rnd())).toFixed(3));wave.appendChild(b)}
- const bars=[...wave.children],fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
- /* rise: each bar grows as the section moves up the screen, left to right */
- let wr=0;function rise(){wr=0;if(reduce){bars.forEach(b=>b.style.setProperty('--in',1));return}
-  const r=sec.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight*.7)));
-  bars.forEach((b,i)=>b.style.setProperty('--in',Math.min(1,Math.max(0,p*1.6-i/N*.6)).toFixed(3)))}
- addEventListener('scroll',()=>{if(!wr)wr=requestAnimationFrame(rise)},{passive:true});rise();
- const setIcon=on=>{ico.setAttribute('d',on?'M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z':'M3 1.5l7 4.5-7 4.5z');btn.setAttribute('aria-pressed',String(on));btn.setAttribute('aria-label',on?'Pause the English match commentary':'Play the English match commentary')};
- const paint=()=>{const d=au.duration||0,k=d?au.currentTime/d:0,n=Math.round(k*N);bars.forEach((b,i)=>b.classList.toggle('on',i<n));tm.textContent=fmt(d&&!au.paused?au.currentTime:(au.currentTime||d))};
- au.addEventListener('loadedmetadata',paint);au.addEventListener('timeupdate',paint);
- au.addEventListener('play',()=>setIcon(true));au.addEventListener('pause',()=>setIcon(false));au.addEventListener('ended',()=>{setIcon(false);au.currentTime=0;paint()});
- au.addEventListener('error',()=>{btn.disabled=true;btn.style.opacity=.4;note.textContent='English match commentary from the SportIn app goes here. Sample data.'});
+/* commentary: the play control appears only when the audio file can play; nothing starts on its own */
+{const au=$('cAudio'),btn=$('cPlay'),ico=$('cIcon'),lab=$('cLabel');
+ const set=on=>{ico.setAttribute('d',on?'M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z':'M3 1.5l7 4.5-7 4.5z');lab.textContent=on?'Pause':'Play';btn.setAttribute('aria-pressed',String(on));btn.setAttribute('aria-label',(on?'Pause':'Play')+' the English commentary')};
+ au.addEventListener('canplay',()=>{btn.hidden=false;set(!au.paused)},{once:true});
+ au.addEventListener('play',()=>set(true));au.addEventListener('pause',()=>set(false));au.addEventListener('ended',()=>{au.currentTime=0;set(false)});
  btn.addEventListener('click',()=>{au.paused?au.play().catch(()=>{}):au.pause()});
- /* start on its own the first time the match is in view, if the browser allows sound; otherwise wait for the button */
- let tried=false;new IntersectionObserver(([e])=>{if(e.isIntersecting&&!tried&&!reduce&&!btn.disabled){tried=true;au.play().catch(()=>{})}else if(!e.isIntersecting&&!au.paused)au.pause()},{threshold:.6}).observe(sec);
 }
-
 }
 </script>
 </body>
