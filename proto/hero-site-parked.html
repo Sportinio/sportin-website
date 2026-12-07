@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>SportIn, parked sections (prototype, not live)</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600&family=Inter:wght@400;600;700;800&family=Fustat:wght@400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('pre','js')</script>
+<style>
+/* SportIn page prototype, grown from proto/hero-routes.html (hero v4). Design direction: Galadriel, 2026-12-07.
+   Delivered one section at a time (Adrian, 2026-12-07): this file holds the accepted sections plus the one under review.
+   Sections not yet shown live in proto/hero-site-parked.html, which this page does not load.
+   Glass in three places only (stuck header, hero tray, closing tray). The chevron band under the hero, and mirrored at the close.
+   One shadow: the momentum marker. App pieces keep their own app tokens (--a-* CompetitionTheme.swift, --lb-* leaderboard rows).
+   Placeholders for Meera carry data-ph. Slots for Proof, stats, Voices and the commentary audio are HTML comments ("SLOT:"). */
+:root{--hh:80px;--max:1180px;--gut:28px;--sec:128px;
+  --bg:#F7F9FC;--ink:#0A1020;--ink3:#5A6377;--navc:#2E3547;--line:#E3E7EF;--blue:#0751FB;--blueh:#0546DC;--rot:#0751FB;
+  --chipc:#0751FB;--chipbg:rgba(7,81,251,.08);--cm:rgba(10,16,32,.32);
+  --ring:rgba(10,16,32,.10);
+  --g-bg:rgba(255,255,255,.55);--g-bd:rgba(255,255,255,.7);--g-ol:1px solid rgba(10,16,32,.06);--g-solid:#FFFFFF;
+  --body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;--desc:'Inter','Helvetica Neue',Arial,sans-serif;--title:'Fustat','Helvetica Neue',Arial,sans-serif;
+  --app:-apple-system,BlinkMacSystemFont,'Inter','Helvetica Neue',Arial,sans-serif;
+  /* app values, CompetitionTheme.swift */
+  --a-brand:#0751FB;--a-danger:#FF3B30;--a-live:#30D158;--a-card:#0D1219;
+  --a-t1:rgba(255,255,255,.98);--a-t2:rgba(255,255,255,.62);--a-t3:rgba(255,255,255,.40);--a-hair:rgba(255,255,255,.08);
+  --E:cubic-bezier(.22,1,.28,1);--S:cubic-bezier(.4,0,.2,1)}
+:root[data-theme=dark]{--bg:#0A0D16;--ink:#EEF1F7;--ink3:#9AA3B5;--navc:#9AA3B5;--line:rgba(255,255,255,.1);--rot:#6E9BFF;
+  --chipc:#6E9BFF;--chipbg:rgba(110,155,255,.12);--cm:rgba(255,255,255,.34);--ring:transparent;
+  --g-bg:rgba(10,13,22,.55);--g-bd:rgba(255,255,255,.10);--g-ol:0;--g-solid:#0A0D16}
+/* the Stage is dark in both themes */
+.night{--bg:#0A0D16;--ink:#EEF1F7;--ink3:#9AA3B5;--line:rgba(255,255,255,.1);--ring:transparent;--cm:rgba(255,255,255,.34)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);color:var(--ink);transition:background-color .22s var(--S),color .22s var(--S)}
+body{position:relative;margin:0;font:400 16px/26px var(--desc);letter-spacing:-.4px;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+p{margin:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:80;padding:12px 16px;border-radius:8px;background:var(--blue);color:#fff;font:600 15px/1 var(--body);text-decoration:none}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+:root[data-theme=dark] a:focus-visible,:root[data-theme=dark] button:focus-visible{outline-color:#6E9BFF}
+.night a:focus-visible{outline-color:#6E9BFF}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+section[id]{scroll-margin-top:var(--hh)}
+h1,h2,h3{text-wrap:balance}
+h2{margin:0;font:400 40px/48px var(--title);letter-spacing:-1.6px}
+h3{margin:0;font:400 26px/32px var(--title);letter-spacing:-.6px}
+.lede{margin-top:20px;max-width:560px;color:var(--ink3)}
+.small{font:400 13px/18px var(--desc);letter-spacing:0;color:var(--ink3)}
+
+/* glass: three places only */
+.glass{background:var(--g-bg);-webkit-backdrop-filter:saturate(150%) blur(16px);backdrop-filter:saturate(150%) blur(16px);border:1px solid var(--g-bd);outline:var(--g-ol)}
+.tray{border-radius:32px;padding:12px}
+
+/* placeholders for Meera: visible, dashed, grep data-ph */
+.ph{outline:1px dashed rgba(7,81,251,.55);outline-offset:5px;border-radius:2px}
+.night .ph,:root[data-theme=dark] .ph{outline-color:rgba(110,155,255,.6)}
+.ph-tag{display:inline-block;margin-top:14px;padding:3px 8px;border:1px dashed currentColor;border-radius:6px;font:600 12px/16px var(--desc);letter-spacing:0;color:var(--chipc)}
+.night .ph-tag{color:#6E9BFF}
+
+/* header, from try.sportin.io/explore; glass once stuck */
+.hdr{position:sticky;top:0;z-index:70;border-bottom:1px solid transparent;transition:border-color .22s var(--S),background-color .22s var(--S)}
+html:not(.js) .hdr,.hdr.stuck{background:var(--g-bg);-webkit-backdrop-filter:saturate(150%) blur(16px);backdrop-filter:saturate(150%) blur(16px);border-bottom-color:var(--g-bd);outline:var(--g-ol)}
+.hdr-in{position:relative;max-width:var(--max);margin:0 auto;padding:0 var(--gut);height:var(--hh);display:flex;align-items:center;gap:16px}
+.hdr.on-night{--g-bg:rgba(10,13,22,.55);--g-bd:rgba(255,255,255,.10);--g-ol:0;--g-solid:#0A0D16;--ink:#EEF1F7;--navc:#9AA3B5;--line:rgba(255,255,255,.1);color:var(--ink)}
+.logo{display:flex;color:var(--blue);border-radius:8px}
+.hdr.on-night .logo{color:#fff}
+:root[data-theme=dark] .logo{color:#fff}
+.logo svg{width:34px;height:34px}
+.nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:2px;align-items:center;height:100%}
+.nav a{height:100%;padding:0 13px;display:inline-flex;align-items:center;font:600 15px/1 var(--body);letter-spacing:-.005em;color:var(--navc);text-decoration:none;transition:color .22s var(--S)}
+.nav a:hover{color:var(--ink)}
+.nav-ink{position:absolute;left:0;bottom:-1px;height:2px;border-radius:2px 2px 0 0;width:100px;transform-origin:left;transform:translateX(var(--x,0)) scaleX(var(--w,0));background:var(--blue);pointer-events:none;opacity:0;transition:opacity .22s var(--S)}
+.nav-ink.ready{transition:transform .22s var(--E),opacity .22s var(--S)}
+.hs{margin-left:auto;display:flex;align-items:center;gap:8px}
+.circ{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:transform .12s var(--S),background-color .22s var(--S)}
+.circ:hover{background:rgba(127,127,140,.08)}
+.circ svg{width:20px;height:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:8px;font:600 16px/1 var(--body);letter-spacing:0;text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap;transition:transform .12s var(--S),background-color .22s var(--S)}
+.btn.sm{height:44px;padding:0 18px;font-size:15px}
+.btn:active,.circ:active{transform:scale(.97)}
+.pri{background:var(--blue);color:#fff}.pri:hover{background:var(--blueh)}
+
+/* hero */
+main{position:relative;isolation:isolate;overflow-x:clip}
+/* background: pre-rendered flat chevrons over the blue ramp (proto/render/hero-squares.py) */
+.wash{position:absolute;left:0;right:0;top:calc(-1 * var(--hh) - 1px);height:760px;z-index:-1;pointer-events:none;
+  background:var(--bg) url(hero-squares.jpg) center top/max(1920px,100%) auto no-repeat}
+:root[data-theme=dark] .wash{background-image:url(hero-squares-dark.jpg)}
+.hero{position:relative}
+.hero-in{max-width:var(--max);margin:0 auto;padding:88px var(--gut) 112px}
+.copy{max-width:720px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
+.rot{display:inline-grid;justify-items:center;vertical-align:top;color:var(--rot);height:1.17em;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.rot.fit{transition:width .6s var(--E)}
+.rot span{grid-area:1/1;white-space:nowrap;transition:transform .6s var(--E),opacity .6s var(--E)}
+.rot span:not(.on){opacity:0;transform:translateY(100%)}
+.rot span.out{opacity:0;transform:translateY(-100%)}
+html:not(.js) .rot span:not(.on){display:none}
+.motto{margin:20px 0 0;max-width:540px;color:var(--ink3);text-wrap:pretty}
+.act{margin-top:32px}
+
+/* three live leaderboards in one glass tray (Adrian, 2026-12-07: Steps, Running, Cycling) */
+.boards{margin-top:64px}
+.boards>figure{margin:0}
+.btray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lb .bh b{font-size:15px;font-weight:700;color:var(--lb-ink)}
+.btray>.lb{container-type:inline-size}
+@container (max-width:319px){.btray .lb .row{padding:12px 10px}.btray .lb .av{margin-left:10px}.btray .lb .lnm{margin-left:10px}.btray .lb .val{margin-left:6px}}
+.lb .bh span{display:inline-flex;align-items:center;gap:10px}
+.lb .lvl{display:block;margin-top:3px;font-size:12px;line-height:14px;font-weight:500;color:var(--lb-ink2)}
+.lb .av img{transition:transform .5s var(--E)}
+.lb .av img.up{animation:lvlup .7s var(--E)}
+@keyframes lvlup{0%{transform:translateX(-50%) scale(.4);opacity:0}60%{transform:translateX(-50%) scale(1.25);opacity:1}100%{transform:translateX(-50%) scale(1)}}
+.lb .ch svg.u{color:var(--lb-hi)}
+.bfoot{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px}
+.bfoot .cap{margin:0;font:400 13px/18px var(--desc);letter-spacing:0;color:var(--ink3)}
+.pause{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:transform .12s var(--S),background-color .22s var(--S)}
+.pause:hover{background:rgba(127,127,140,.08)}.pause:active{transform:scale(.97)}
+.pause[hidden]{display:none}
+.pause svg{width:13px;height:13px}
+
+/* the League of Brands card, as the app draws it */
+.lob{margin:0}
+.card{position:relative;container-type:inline-size;border-radius:24px;overflow:hidden;color:var(--a-t1);font-family:var(--app);letter-spacing:0;
+  background:linear-gradient(90deg,rgba(7,81,251,.13),transparent 50%,rgba(255,59,48,.12)),var(--a-card);
+  border:1px solid var(--a-hair);outline:1px solid var(--ring);outline-offset:0}
+.ctop{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 0}
+.ctop b{font:600 13px/1 var(--app);color:var(--a-t2)}
+.live{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;font:800 12px/1 var(--app);letter-spacing:.02em;
+  color:var(--a-live);background:rgba(48,209,88,.08);box-shadow:inset 0 0 0 1px rgba(48,209,88,.58)}
+.teams{display:grid;grid-template-columns:1fr 58px 1fr}
+.team{display:flex;flex-direction:column;justify-content:space-between;min-height:154px;padding:14px}
+.team.a{align-items:flex-end;text-align:right}
+.id{display:flex;align-items:flex-start;gap:10px;width:100%}
+.team.a .id{flex-direction:row-reverse}
+.mark{position:relative;flex:none;width:46px;height:46px}
+.mark>svg:first-child{display:block;width:46px;height:46px;border-radius:6px}
+.flag{position:absolute;left:16px;bottom:-7px;width:14px;height:14px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1.5px var(--a-card)}
+.flag svg{display:block;width:14px;height:14px}
+.nm{display:flex;flex-direction:column;gap:4px;flex:1}
+.team.a .nm{align-items:flex-end}
+.nm b{font:700 15px/1.2 var(--app);color:#fff}
+.meta{display:flex;gap:8px;font:600 11px/1 var(--app);color:var(--a-t2)}
+.meta span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.meta svg{flex:none;width:10px;height:10px;fill:var(--a-t3)}
+.sc{display:flex;align-items:flex-start;gap:3px;margin-top:18px}
+.sc strong{font:800 40px/1 var(--app);letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.team.h .sc strong{color:var(--a-brand)}.team.a .sc strong{color:var(--a-danger)}
+.sc small{font:700 10px/1 var(--app);color:var(--a-t3);padding-top:5px}
+.card .mid{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0;background:rgba(0,0,0,.12)}
+.card .mid i{width:1px;height:22px;background:var(--a-hair)}
+.vs{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);font:800 11px/1 var(--app);color:#fff}
+.left{font:700 10px/1 var(--app);color:var(--a-live);transform:rotate(-90deg);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mom{border-top:1px solid var(--a-hair);padding:13px}
+.ctop+.mom{border-top:0;padding-top:18px}
+.mrow{display:flex;justify-content:space-between;font:800 11px/1 var(--app);color:var(--a-t2)}
+.mrow span:last-child{color:var(--a-t3)}
+.bar{position:relative;height:18px;margin:10px 0}
+.bar::before{content:'';position:absolute;left:0;right:0;top:4px;height:10px;border-radius:999px;background:linear-gradient(90deg,var(--a-brand),rgba(255,255,255,.44),var(--a-danger))}
+.bar .trk{position:absolute;inset:0}
+.bar i{position:absolute;top:0;left:calc(var(--m) - 2.5px);width:5px;height:18px;border-radius:2.5px;background:rgba(255,255,255,.95);box-shadow:0 1px 3px rgba(0,0,0,.42)}
+.pct{display:flex;justify-content:space-between;font:800 12px/1 var(--app);font-variant-numeric:tabular-nums}
+.pct span:first-child{color:var(--a-brand)}.pct span:last-child{color:var(--a-danger)}
+.com{border-top:1px solid var(--a-hair);padding:14px 14px 6px}
+.ctop+.com{border-top:0}
+.chd{display:flex;align-items:center;justify-content:space-between;min-height:42px;margin-bottom:4px}
+.chd h3,.chd b.h{margin:0;font:800 15px/1 var(--app);letter-spacing:0;color:#fff}
+.ev{padding:12px 0;border-top:1px solid var(--a-hair)}
+.chd+.ev{border-top:0;padding-top:6px}
+.evt{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tm{display:inline-flex;align-items:center;gap:6px;font:800 11px/1 var(--app);letter-spacing:1.4px;color:var(--a-t2)}
+.tm i{width:9px;height:9px;border-radius:50%}
+.tm.h i{background:var(--a-brand)}.tm.a i{background:var(--a-danger)}
+.ago{font:600 11px/1 var(--app);color:var(--a-t3)}
+.ev h4,.ev b.t{display:block;margin:8px 0 0;font:800 15px/1.3 var(--app);color:#fff}
+.ev p{margin:6px 0 0;font:400 13px/1.45 var(--app);color:var(--a-t2)}
+.note{margin:12px 0 0;font:400 13px/18px var(--desc);letter-spacing:0;color:var(--ink3)}
+.tray+.note{padding-left:12px}
+/* a narrow card puts the logo above the name */
+@container (max-width:359px){.id,.team.a .id{flex-direction:column;gap:14px}.team.a .id{align-items:flex-end}.meta{flex-wrap:wrap;row-gap:4px}}
+
+/* points leaderboard, from proto/hero-glass.html (LeaderboardRowView, RankBadgeView); scoped under .lb */
+.lb{--lb-sheet:#F2F3F7;--lb-sheetbd:rgba(0,0,0,.09);--lb-row:#FFFFFF;--lb-rowbd:rgba(0,0,0,.09);--lb-ink:#11131A;--lb-ink2:rgba(17,19,26,.6);--lb-suf:rgba(17,19,26,.66);
+  --lb-rkfill:rgba(0,0,0,.035);--lb-rktrack:rgba(0,0,0,.12);--lb-steady:rgba(17,19,26,.6);--lb-avbd:rgba(0,0,0,.09);--lb-me:rgba(7,81,251,.08);--lb-mebd:rgba(7,81,251,.4);--lb-live:#187534;
+  --lb-lo:#FF3B30;--lb-mid:#C76A00;--lb-hi:#187534;--lb-chip:rgba(0,0,0,.035);--lb-chipbd:rgba(17,19,26,.07);--lb-well:rgba(0,0,0,.1);--lb-dlo:#FF3B30;--lb-dmid:#187534;
+  padding:10px;border-radius:22px;background:var(--lb-sheet);border:1px solid var(--lb-sheetbd);color:var(--lb-ink);font-family:var(--app);letter-spacing:0}
+:root[data-theme=dark] .lb{--lb-sheet:#151515;--lb-sheetbd:rgba(255,255,255,.08);--lb-row:rgba(255,255,255,.06);--lb-rowbd:rgba(255,255,255,.08);--lb-ink:#FFFFFF;--lb-ink2:rgba(255,255,255,.62);--lb-suf:rgba(255,255,255,.5);
+  --lb-rkfill:rgba(255,255,255,.03);--lb-rktrack:rgba(255,255,255,.1);--lb-steady:rgba(255,255,255,.4);--lb-avbd:rgba(255,255,255,.1);--lb-live:#30D158;
+  --lb-mid:#FF9500;--lb-hi:#34C759;--lb-chip:rgba(0,0,0,.28);--lb-chipbd:rgba(255,255,255,.07);--lb-well:rgba(0,0,0,.32);--lb-dmid:#34C759}
+.lb .bh{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 10px;font-size:13px;line-height:18px;font-weight:600;color:var(--lb-ink2)}
+.lb .lv{display:inline-flex;align-items:center;gap:6px;color:var(--lb-live);font-size:11px;font-weight:800;letter-spacing:1px}
+.lb .lv i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.lb .rows{display:flex;flex-direction:column;gap:8px}
+.lb .row{position:relative;display:flex;align-items:center;padding:12px 14px;border-radius:14px;background:var(--lb-row);border:1px solid var(--lb-rowbd)}
+.lb .row.me{background:var(--lb-me);border:.5px solid var(--lb-mebd)}
+.lb .rk{position:relative;width:32px;height:46px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.lb .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lb .tr{fill:var(--lb-rkfill);stroke:var(--lb-rktrack)}
+.lb .pg{stroke-dasharray:var(--p) 100;stroke-dashoffset:0;transition:stroke-dashoffset 1s var(--E)}
+.lb .pg.mid{stroke:var(--lb-mid)}.lb .pg.hi{stroke:var(--lb-hi)}
+.lb .rk b{position:relative;font-size:13px;font-weight:600;line-height:1}
+.lb .ch{position:relative;height:8px;display:grid;place-items:center;color:var(--lb-steady)}
+.lb .ch svg{width:8px;height:6px}
+.lb .pro{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);width:30px;height:15px;border-radius:999px;padding:1.1px;background:conic-gradient(#4D88FF,#0751FB,#4D88FF)}
+.lb .pro span{display:grid;place-items:center;height:100%;border-radius:999px;background:linear-gradient(135deg,#7BB0FF,#3D78F2,#043AB8);font-size:9px;font-weight:700;line-height:1;color:#fff}
+.lb .dots{display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:4px 6px;border-radius:999px;background:var(--lb-chip);border:.75px solid var(--lb-chipbd)}
+.lb .dot{position:relative;width:12px;height:12px;border-radius:50%;overflow:hidden;background:var(--lb-well)}
+.lb .dot i{position:absolute;inset:0;background:var(--c);transform-origin:bottom;transform:scaleY(var(--f))}
+.lb .dot.lo{--c:var(--lb-dlo)}.lb .dot.mid{--c:var(--lb-dmid)}
+.lb .flame{display:none;width:12px;height:12px}.lb .dots.fire .flame{display:block}
+.lb .av{position:relative;width:44px;height:44px;margin-left:12px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid var(--lb-avbd);font-size:14px;font-weight:700;color:#fff}
+.lb .av img{position:absolute;left:50%;bottom:-8px;width:20px;height:20px;transform:translateX(-50%)}
+.lb .lnm{margin-left:12px;flex:1}
+.lb .lnm b{display:block;font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb .val{margin-left:8px;text-align:right;flex:none}
+.lb .v{display:flex;align-items:flex-start;justify-content:flex-end;gap:2px}
+.lb .v b{font:700 15px/1.2 ui-rounded,-apple-system,'SF Pro Rounded',sans-serif;font-variant-numeric:tabular-nums}
+.lb .v small{font-size:9px;font-weight:500;color:var(--lb-suf);line-height:1}
+.lb .s2{height:18px;margin-top:3px;display:flex;justify-content:flex-end;align-items:center}
+.lb .s2 img{width:18px;height:18px}
+
+/* How it works: three feature rows in one hairline frame */
+.sec{padding:var(--sec) 0}
+.head{max-width:640px}
+.frame{margin-top:56px;border:1px solid var(--line);border-radius:12px}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.feat+.feat{border-top:1px solid var(--line)}
+.ftxt{padding:56px;display:flex;flex-direction:column;justify-content:center}
+.chip{align-self:flex-start;display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:6px;font:600 12px/1 var(--desc);letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--chipc);background:var(--chipbg)}
+.ftxt h3{margin-top:20px}
+.ftxt p{margin-top:20px;max-width:440px;color:var(--ink3)}
+.fpc{margin:0;padding:56px;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center}
+.fpc .piece{width:100%;max-width:420px}
+.fpc .note{align-self:center;max-width:420px;width:100%}
+
+/* Stage: one flat dark section, one stage */
+.stage-sec{background:#0A0D16;color:var(--ink)}
+.stage{margin-top:56px;max-width:1120px;border-radius:32px;border:1px solid rgba(255,255,255,.08);background:#0D111C;padding:72px 48px 56px;display:flex;flex-direction:column;align-items:center}
+.stage .lob{width:460px;zoom:1.25}
+.stage .note{text-align:center}
+
+/* Formats */
+.fmts{margin-top:56px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fmts li{border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:8px;min-height:120px}
+.fmts b{font:600 16px/26px var(--desc);letter-spacing:-.4px}
+.fmts span{color:var(--ink3)}
+
+/* SLOT: proof (logo cells with crop marks), stats and voices go between the sections above; see the HTML comments. */
+
+/* closing call to action: mirrored band, glass tray with crop marks */
+.close{position:relative;padding-top:var(--sec)}
+.band{position:absolute;left:0;right:0;bottom:0;height:560px;z-index:-1;pointer-events:none;transform:scaleY(-1);
+  background:var(--bg) url(hero-squares.jpg) center top/max(1920px,100%) auto no-repeat}
+:root[data-theme=dark] .band{background-image:url(hero-squares-dark.jpg)}
+.ctray{position:relative;max-width:760px;margin:0 auto}
+.ctray .in{padding:56px 48px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.ctray h2{max-width:560px}
+.ctray .act{margin-top:32px}
+.cm{position:absolute;width:14px;height:14px;border:0 solid var(--cm);pointer-events:none}
+.cm.tl{left:-10px;top:-10px;border-left-width:1px;border-top-width:1px}
+.cm.tr{right:-10px;top:-10px;border-right-width:1px;border-top-width:1px}
+.cm.bl{left:-10px;bottom:-10px;border-left-width:1px;border-bottom-width:1px}
+.cm.br{right:-10px;bottom:-10px;border-right-width:1px;border-bottom-width:1px}
+.foot{margin-top:96px}
+.foot-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:96px;border-top:1px solid var(--g-bd);font:400 13px/18px var(--desc);letter-spacing:0;color:var(--ink)}
+.foot-in .logo{color:var(--ink)}
+.foot-in .logo svg{width:28px;height:28px}
+.foot-in nav{display:flex;gap:24px}
+.foot-in nav a{text-decoration:none;padding:12px 0}
+.foot-in nav a:hover{text-decoration:underline}
+
+/* Hero entrance: v4 as built (brief). Copy rises, the card follows: 14px, 70ms steps. */
+.pre .copy>*,.pre .hero .lobw{opacity:0;transform:translateY(14px)}
+.copy>*,.hero .lobw{transition:opacity .7s var(--E),transform .7s var(--E)}
+.copy>h1{transition-delay:60ms}.copy>.motto{transition-delay:130ms}.copy>.act{transition-delay:200ms}.hero .lobw{transition-delay:280ms}
+.done .copy>*,.done .hero .lobw{transition-delay:0s!important}
+
+/* Scroll reveal, once. Hidden only after the script has armed it, so no-JS shows everything.
+   One entrance per container: a feature row does not move as a block. Its text rises; the piece's frame fades in
+   place; the piece's own parts settle inside it (leaderboard rows and rank rings, the momentum marker, the entries). */
+.rv,.feat .ftxt,.feat .fpc{transition:opacity .6s var(--E),transform .6s var(--E)}
+.armed .rv:not(.feat):not(.seen){opacity:0;transform:translateY(12px)}
+.armed .feat:not(.seen) .ftxt{opacity:0;transform:translateY(12px)}
+.armed .feat:not(.seen) .fpc{opacity:0}
+.feat .fpc{transition-delay:60ms}
+.fmts .rv:nth-child(2){transition-delay:60ms}.fmts .rv:nth-child(3){transition-delay:110ms}.fmts .rv:nth-child(4){transition-delay:150ms}
+.lb .row{transition:opacity .5s var(--E),transform .5s var(--E)}
+.lb .row:nth-child(1){transition-delay:140ms}.lb .row:nth-child(2){transition-delay:200ms}.lb .row:nth-child(3){transition-delay:250ms}.lb .row:nth-child(4){transition-delay:290ms}
+.lb .row:nth-child(1) .pg{transition-delay:200ms}.lb .row:nth-child(2) .pg{transition-delay:260ms}.lb .row:nth-child(3) .pg{transition-delay:310ms}.lb .row:nth-child(4) .pg{transition-delay:350ms}
+.armed .feat:not(.seen) .lb .row{opacity:0;transform:translateY(8px)}
+.armed .feat:not(.seen) .lb .pg{stroke-dashoffset:var(--p)}
+.bar .trk{transition:transform 1.1s var(--E) .2s}
+.armed .feat:not(.seen) .bar .trk{transform:translateX(-2%)}
+.piece .ev{transition:opacity .5s var(--E),transform .5s var(--E)}
+.piece .ev:nth-of-type(1){transition-delay:140ms}.piece .ev:nth-of-type(2){transition-delay:200ms}
+.armed .feat:not(.seen) .piece .ev{opacity:0;transform:translateY(8px)}
+
+@media(max-width:1099px){.nav{display:none}}
+@media(max-width:1023px){
+  .boards{margin-top:48px}
+  .btray{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px}
+  .btray::-webkit-scrollbar{display:none}
+  .btray>.lb{flex:0 0 min(360px,calc(100% - 28px));scroll-snap-align:start}
+  .feat{grid-template-columns:1fr}
+  .fpc{border-left:0;border-top:1px solid var(--line)}
+  .stage .lob{zoom:1;width:min(460px,100%)}
+  .fmts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:767px){
+  :root{--hh:64px;--gut:16px;--sec:80px}
+  .wash{height:480px;background-size:1240px auto;background-image:url(hero-squares-m.jpg)}
+  :root[data-theme=dark] .wash{background-image:url(hero-squares-dark-m.jpg)}
+  .band{height:360px;background-size:1240px auto;background-image:url(hero-squares-m.jpg)}
+  :root[data-theme=dark] .band{background-image:url(hero-squares-dark-m.jpg)}
+  .hdr{background:var(--g-bg);-webkit-backdrop-filter:saturate(150%) blur(16px);backdrop-filter:saturate(150%) blur(16px);border-bottom-color:var(--g-bd);outline:var(--g-ol)}
+  .hdr .btn{display:none}
+  .hero-in{padding-top:40px;padding-bottom:72px}
+  h1{font-size:36px;line-height:42px;letter-spacing:-1px}
+  h2{font-size:30px;line-height:36px;letter-spacing:-.8px}
+  .act .btn{width:100%}
+  .boards{margin-top:40px}
+  .frame{margin-top:40px}
+  .ftxt{padding:32px 20px}
+  .fpc{padding:32px 12px 24px}
+  .stage{margin-top:40px;padding:12px 12px 20px;border-radius:24px}
+  .fmts{margin-top:40px;grid-template-columns:1fr;gap:12px}
+  .fmts li{min-height:0}
+  .ctray .in{padding:40px 20px}
+  .foot{margin-top:64px}
+  .foot-in{flex-wrap:wrap;padding:20px 0}
+}
+@media(max-width:359px){h1{font-size:31px;line-height:38px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-property:opacity!important;transition-duration:.2s!important;transition-delay:0s!important}
+  .pre .copy>*,.pre .hero .lobw{transform:none!important}
+  .armed .rv:not(.seen),.armed .feat:not(.seen) .ftxt,.armed .feat:not(.seen) .lb .row,.armed .feat:not(.seen) .piece .ev{transform:none!important}
+  .armed .feat:not(.seen) .lb .pg{stroke-dashoffset:0}
+  .armed .feat:not(.seen) .bar .trk{transform:none}
+}
+@media(prefers-reduced-transparency:reduce){
+  .glass,.hdr{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .glass,.hdr.stuck,html:not(.js) .hdr{background:var(--g-solid)}
+}
+@media(prefers-reduced-transparency:reduce) and (max-width:767px){.hdr{background:var(--g-solid)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="/" aria-label="SportIn home"><svg viewBox="46 44 122 126" aria-hidden="true"><path fill="currentColor" d="M155.297 47.8312C155.938 49.2677 155.626 49.7109 150.183 55.0829C147.579 57.6532 142.511 62.6569 138.92 66.2021C135.329 69.7474 129.746 75.2193 126.514 78.3627C123.281 81.5057 118.823 85.8567 116.607 88.0315C106.819 97.6379 104.218 100.179 99.3649 104.877C96.5287 107.622 93.4131 110.631 92.441 111.563C91.469 112.495 89.1124 114.793 87.2037 116.67C85.2951 118.547 83.3868 120.347 82.9633 120.669C80.9692 122.188 78.2204 122.838 75.8853 122.342C74.2387 121.992 72.9096 121.165 71.1589 119.4C69.5809 117.809 63.7293 111.716 61.1661 108.995C60.4606 108.247 59.0457 106.76 58.0214 105.692C52.7126 100.154 52.1769 99.5037 51.2742 97.4912C49.6343 93.8367 49.5699 88.5379 51.124 85.1966C51.911 83.5046 52.7081 82.3827 56.6665 77.3948C58.9242 74.5499 60.9882 71.9554 61.2537 71.6292C62.3985 70.2237 66.5265 64.9722 67.3568 63.8655C67.8553 63.2009 68.8435 61.9246 69.5525 61.0299C70.2616 60.1346 71.748 58.2176 72.8561 56.7692C76.7062 51.7368 77.4736 50.9108 79.7049 49.4005C81.93 47.8944 84.1706 46.9066 86.6342 46.3455C87.6414 46.116 91.2379 46.0818 120.234 46.0274C150.255 45.9703 152.759 45.9861 153.43 46.2349C154.287 46.5524 154.997 47.1599 155.297 47.8312Z"/><path fill="currentColor" d="M164.939 120.107C165.215 121.663 164.467 126.811 163.832 127.718C163.694 127.914 163.582 128.186 163.582 128.321C163.58 128.823 161.967 131.165 159.057 134.889C157.411 136.995 155.221 139.807 154.19 141.136C151.512 144.593 145.017 152.833 142.611 155.828C141.958 156.64 140.592 158.381 139.576 159.695C137.302 162.637 136 163.968 134.336 165.055C132.304 166.381 130.443 167.151 127.807 167.754C126.683 168.011 124.392 168.027 95.0134 167.98C64.8062 167.932 63.4033 167.917 62.8489 167.636C61.3454 166.872 61.143 164.974 62.4074 163.497C63.1677 162.61 82.266 143.398 112.27 113.338C127.579 98.0007 133.512 92.1568 134.188 91.7478C134.812 91.3704 135.569 91.0945 136.498 90.9043C138.207 90.5547 138.857 90.5482 140.089 90.8673C141.787 91.3072 142.519 91.8313 144.689 94.1611C145.804 95.3581 147.483 97.1392 148.421 98.1189C150.559 100.353 152.099 101.983 154.96 105.042C156.201 106.367 157.728 107.997 158.352 108.663C162.019 112.572 162.765 113.483 163.394 114.823C164.129 116.39 164.468 117.406 164.7 118.737C164.792 119.269 164.899 119.885 164.939 120.107Z"/></svg></a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="#how-it-works">How it works</a><a href="#formats">Formats</a><a href="#impact">Impact</a><span class="nav-ink" id="navInk" aria-hidden="true"></span></nav>
+    <div class="hs">
+      <button class="circ" id="theme" type="button" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path id="ticon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+      <a class="btn pri sm" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<div class="wash" aria-hidden="true"></div>
+
+<!-- 1. Hero: centred title, motto and action; three live leaderboards below in the glass tray (Adrian, 2026-12-07) -->
+<section class="hero" id="hero" aria-labelledby="h1">
+  <div class="hero-in">
+    <div class="copy">
+      <h1 id="h1"><span class="sr">Give every member, fan, client and employee a part to play.</span><span aria-hidden="true">Give every <span class="rot" id="rot"><span class="on">member</span><span>fan</span><span>client</span><span>employee</span></span><br>a part to play.</span></h1>
+      <p class="motto">SportIn turns fan communities into active ecosystems that generate new revenue and measurable impact by gamifying real-world movement.</p>
+      <div class="act"><a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a></div>
+    </div>
+
+    <div class="boards lobw">
+      <figure class="tray glass" aria-labelledby="boardsCap">
+        <div class="btray" aria-hidden="true">
+          <div class="lb" data-unit="steps" data-dp="0">
+            <div class="bh"><b>Steps</b><span>Today<span class="lv"><i></i>LIVE</span></span></div>
+            <div class="rows">
+<div class="row" data-k="r1" data-v="14820"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg hi" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:94"/></svg><b>1</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#297DF5,#0D389C)"><span class="in">AM</span><img src="../levels/diamond.png" alt=""></div><div class="lnm"><b>Ana M.</b><span class="lvl">Diamond</span></div><div class="val"><div class="v"><b>14,820</b><small>steps</small></div><div class="s2"><img src="../medals/gold.png" alt=""></div></div></div>
+<div class="row" data-k="r2" data-v="13960"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg mid" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:89"/></svg><b>2</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#00AB9E,#036170)"><span class="in">LR</span><img src="../levels/platinum.png" alt=""></div><div class="lnm"><b>Luca R.</b><span class="lvl">Platinum</span></div><div class="val"><div class="v"><b>13,960</b><small>steps</small></div><div class="s2"><img src="../medals/silver.png" alt=""></div></div></div>
+<div class="row" data-k="r3" data-v="12410"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg mid" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:79"/></svg><b>3</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#F58730,#B8470F)"><span class="in">MD</span><img src="../levels/gold.png" alt=""></div><div class="lnm"><b>Mara D.</b><span class="lvl">Gold</span></div><div class="val"><div class="v"><b>12,410</b><small>steps</small></div><div class="s2"><img src="../medals/bronze.png" alt=""></div></div></div>
+<div class="row me" data-k="me" data-v="11980"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg mid" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:76"/></svg><b>4</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#E84F75,#7A296E)"><span class="in">Y</span><img src="../levels/gold.png" alt=""></div><div class="lnm"><b>You</b><span class="lvl">Gold</span></div><div class="val"><div class="v"><b>11,980</b><small>steps</small></div><div class="s2"></div></div></div>
+            </div>
+          </div>
+          <div class="lb" data-unit="km" data-dp="1">
+            <div class="bh"><b>Running</b><span>This week<span class="lv"><i></i>LIVE</span></span></div>
+            <div class="rows">
+<div class="row" data-k="r1" data-v="42.6"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg hi" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:94"/></svg><b>1</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#297DF5,#0D389C)"><span class="in">IP</span><img src="../levels/platinum.png" alt=""></div><div class="lnm"><b>Ion P.</b><span class="lvl">Platinum</span></div><div class="val"><div class="v"><b>42.6</b><small>km</small></div><div class="s2"><img src="../medals/gold.png" alt=""></div></div></div>
+<div class="row" data-k="r2" data-v="38.1"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg mid" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:84"/></svg><b>2</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#00AB9E,#036170)"><span class="in">SK</span><img src="../levels/gold.png" alt=""></div><div class="lnm"><b>Sara K.</b><span class="lvl">Gold</span></div><div class="val"><div class="v"><b>38.1</b><small>km</small></div><div class="s2"><img src="../medals/silver.png" alt=""></div></div></div>
+<div class="row me" data-k="me" data-v="36.4"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg mid" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:80"/></svg><b>3</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#E84F75,#7A296E)"><span class="in">Y</span><img src="../levels/gold.png" alt=""></div><div class="lnm"><b>You</b><span class="lvl">Gold</span></div><div class="val"><div class="v"><b>36.4</b><small>km</small></div><div class="s2"><img src="../medals/bronze.png" alt=""></div></div></div>
+<div class="row" data-k="r3" data-v="33.0"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg mid" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:73"/></svg><b>4</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#F58730,#B8470F)"><span class="in">DT</span><img src="../levels/silver.png" alt=""></div><div class="lnm"><b>Dan T.</b><span class="lvl">Silver</span></div><div class="val"><div class="v"><b>33.0</b><small>km</small></div><div class="s2"></div></div></div>
+            </div>
+          </div>
+          <div class="lb" data-unit="km" data-dp="1">
+            <div class="bh"><b>Cycling</b><span>This week<span class="lv"><i></i>LIVE</span></span></div>
+            <div class="rows">
+<div class="row" data-k="r1" data-v="186.2"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg hi" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:94"/></svg><b>1</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#297DF5,#0D389C)"><span class="in">EV</span><img src="../levels/diamond.png" alt=""></div><div class="lnm"><b>Elena V.</b><span class="lvl">Diamond</span></div><div class="val"><div class="v"><b>186.2</b><small>km</small></div><div class="s2"><img src="../medals/gold.png" alt=""></div></div></div>
+<div class="row" data-k="r2" data-v="171.5"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg mid" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:87"/></svg><b>2</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#00AB9E,#036170)"><span class="in">RC</span><img src="../levels/platinum.png" alt=""></div><div class="lnm"><b>Radu C.</b><span class="lvl">Platinum</span></div><div class="val"><div class="v"><b>171.5</b><small>km</small></div><div class="s2"><img src="../medals/silver.png" alt=""></div></div></div>
+<div class="row" data-k="r3" data-v="158.9"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg mid" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:80"/></svg><b>3</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#F58730,#B8470F)"><span class="in">TB</span><img src="../levels/gold.png" alt=""></div><div class="lnm"><b>Teo B.</b><span class="lvl">Gold</span></div><div class="val"><div class="v"><b>158.9</b><small>km</small></div><div class="s2"><img src="../medals/bronze.png" alt=""></div></div></div>
+<div class="row me" data-k="me" data-v="150.3" data-lvlup="158" data-next="gold" data-next-name="Gold"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg mid" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:76"/></svg><b>4</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#E84F75,#7A296E)"><span class="in">Y</span><img src="../levels/silver.png" alt=""></div><div class="lnm"><b>You</b><span class="lvl">Silver</span></div><div class="val"><div class="v"><b>150.3</b><small>km</small></div><div class="s2"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </figure>
+      <div class="bfoot">
+        <button class="pause" id="pause" type="button" hidden aria-pressed="false" aria-label="Pause the live leaderboards"><svg viewBox="0 0 12 12" aria-hidden="true"><path id="picon" fill="currentColor" d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z"/></svg></button>
+        <p class="cap" id="boardsCap">Sample data, as shown in the SportIn app.<span class="sr"> Three leaderboards: Steps today, Running this week, Cycling this week. On each, your row climbs one place.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLOT: proof. Logo cells with corner crop marks, four per row (index.html on main, lines 3557-3563). Waiting on Adrian, question 1. -->
+
+<!-- 3. How it works: three feature rows, each with a real app piece -->
+<section class="sec" id="how-it-works" aria-labelledby="howT">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 id="howT">How it works</h2>
+    </div>
+    <div class="frame">
+      <article class="feat rv" aria-labelledby="f1">
+        <div class="ftxt">
+          <span class="chip"><span class="sr">Step </span>1/3</span>
+          <h3 id="f1">Professional Sport Formats</h3>
+          <p>Bring the structures of professional sport: leagues, cups, tours, championships, territorial conquest. All in a format your people can live inside.</p>
+        </div>
+        <figure class="fpc" aria-labelledby="f1n">
+          <div class="piece lb" aria-hidden="true">
+            <div class="bh"><span>Group B</span><span class="lv"><i></i>LIVE</span></div>
+            <div class="rows">
+<div class="row p1"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg hi" style="--p:93.67" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100"/></svg><b>1</b><span class="ch"><svg class="f" viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#297DF5,#0D389C)"><span class="in">6C</span><img src="../levels/diamond.png" alt=""></div><div class="lnm"><b>6am Crew</b><span class="dots fire"><span class="dot mid"><i style="--f:1"></i></span><span class="dot mid"><i style="--f:1"></i></span><span class="dot mid"><i style="--f:1"></i></span><span class="dot mid"><i style="--f:1"></i></span><span class="dot mid"><i style="--f:1"></i></span><svg class="flame" viewBox="0 0 12 12"><defs><linearGradient id="lbfl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC233"/><stop offset="1" stop-color="#FF6B26"/></linearGradient></defs><path fill="url(#lbfl)" d="M6 .5C6.6 2.8 9.5 4 9.5 7.3A3.5 3.5 0 0 1 2.5 7.3C2.5 5.6 3.5 4.6 4.2 3.9 4.3 5 4.8 5.7 5.5 6 5.3 4 5.6 2.2 6 .5Z"/></svg></span></div><div class="val"><div class="v"><b>1,124</b><small>pts</small></div><div class="s2"><img src="../medals/gold.png" alt=""></div></div></div>
+<div class="row p2"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg mid" style="--p:82.17" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100"/></svg><b>2</b><span class="ch"><svg class="f" viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#00AB9E,#036170)"><span class="in">SR</span><img src="../levels/platinum.png" alt=""></div><div class="lnm"><b>Spin Room</b><span class="dots"><span class="dot lo"><i style="--f:.92"></i></span><span class="dot mid"><i style="--f:1"></i></span><span class="dot lo"><i style="--f:.88"></i></span><span class="dot mid"><i style="--f:1"></i></span><span class="dot lo"><i style="--f:.96"></i></span><svg class="flame" viewBox="0 0 12 12"><path fill="url(#lbfl)" d="M6 .5C6.6 2.8 9.5 4 9.5 7.3A3.5 3.5 0 0 1 2.5 7.3C2.5 5.6 3.5 4.6 4.2 3.9 4.3 5 4.8 5.7 5.5 6 5.3 4 5.6 2.2 6 .5Z"/></svg></span></div><div class="val"><div class="v"><b>986</b><small>pts</small></div><div class="s2"><img src="../medals/silver.png" alt=""></div></div></div>
+<div class="row p3"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg mid" style="--p:67.67" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100"/></svg><b>3</b><span class="ch"><svg class="f" viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#F58730,#B8470F)"><span class="in">WC</span><img src="../levels/gold.png" alt=""></div><div class="lnm"><b>Weekend Club</b><span class="dots"><span class="dot lo"><i style="--f:.71"></i></span><span class="dot lo"><i style="--f:.84"></i></span><span class="dot lo"><i style="--f:.69"></i></span><span class="dot lo"><i style="--f:.92"></i></span><span class="dot lo"><i style="--f:.81"></i></span><svg class="flame" viewBox="0 0 12 12"><path fill="url(#lbfl)" d="M6 .5C6.6 2.8 9.5 4 9.5 7.3A3.5 3.5 0 0 1 2.5 7.3C2.5 5.6 3.5 4.6 4.2 3.9 4.3 5 4.8 5.7 5.5 6 5.3 4 5.6 2.2 6 .5Z"/></svg></span></div><div class="val"><div class="v"><b>812</b><small>pts</small></div><div class="s2"><img src="../medals/bronze.png" alt=""></div></div></div>
+<div class="row me"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg mid" style="--p:65.83" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100"/></svg><b>4</b><span class="ch"><svg class="f" viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#E84F75,#7A296E)"><span class="in">YT</span><span class="pro"><span>PRO</span></span></div><div class="lnm"><b>Your team</b><span class="dots"><span class="dot lo"><i style="--f:.78"></i></span><span class="dot lo"><i style="--f:.94"></i></span><span class="dot mid"><i style="--f:1"></i></span><span class="dot mid"><i style="--f:1"></i></span><span class="dot mid"><i style="--f:1"></i></span><svg class="flame" viewBox="0 0 12 12"><path fill="url(#lbfl)" d="M6 .5C6.6 2.8 9.5 4 9.5 7.3A3.5 3.5 0 0 1 2.5 7.3C2.5 5.6 3.5 4.6 4.2 3.9 4.3 5 4.8 5.7 5.5 6 5.3 4 5.6 2.2 6 .5Z"/></svg></span></div><div class="val"><div class="v"><b>790</b><small>pts</small></div><div class="s2"></div></div></div>
+            </div>
+          </div>
+          <figcaption class="note" id="f1n">Sample data, as shown in the SportIn app.<span class="sr"> A points leaderboard, Group B, this round: 6am Crew 1,124 points, Spin Room 986, Weekend Club 812, your team 790.</span></figcaption>
+        </figure>
+      </article>
+
+      <article class="feat rv" aria-labelledby="f2">
+        <div class="ftxt">
+          <span class="chip"><span class="sr">Step </span>2/3</span>
+          <h3 id="f2">Movement Index</h3>
+          <p>A proprietary signal that reads device data and reveals real effort, real health patterns, and a smarter way to understand activity.</p>
+        </div>
+        <figure class="fpc" aria-labelledby="f2n">
+          <div class="piece card" aria-hidden="true">
+            <div class="ctop"><b>League of Brands</b><span class="live">LIVE</span></div>
+            <div class="mom">
+              <div class="mrow"><span>Real-time momentum</span><span>0.5 MI gap</span></div>
+              <div class="bar" style="--m:52%"><span class="trk"><i></i></span></div>
+              <div class="pct"><span>52%</span><span>48%</span></div>
+            </div>
+          </div>
+          <figcaption class="note" id="f2n">Sample data, as shown in the SportIn app.<span class="sr"> The real-time momentum bar of a League of Brands match: Brightline 52%, Kestrel 48%, a 0.5 Movement Index gap.</span></figcaption>
+        </figure>
+      </article>
+
+      <article class="feat rv" aria-labelledby="f3">
+        <div class="ftxt">
+          <span class="chip"><span class="sr">Step </span>3/3</span>
+          <h3 id="f3">AI Storytelling</h3>
+          <p>Every effort deserves a story. SportIn turns movement into commentary, rivalry, momentum, and moments worth sharing.</p>
+        </div>
+        <figure class="fpc" aria-labelledby="f3n">
+          <div class="piece card">
+            <div class="com">
+              <div class="chd"><b class="h">Commentary</b></div>
+          <div class="ev">
+            <div class="evt"><span class="tm h"><i aria-hidden="true"></i>BRIGHTLINE</span><span class="ago">3 min ago</span></div>
+            <h4>Brightline pull ahead after the lunch walk</h4>
+            <p>Forty members were out together at midday, and the gap is now 0.5.</p>
+          </div>
+          <div class="ev">
+            <div class="evt"><span class="tm a"><i aria-hidden="true"></i>KESTREL</span><span class="ago">18 min ago</span></div>
+            <h4>Kestrel answer with the river path crew</h4>
+            <p>Their evening group is moving, with nearly three hours left to close it.</p>
+          </div>
+            </div>
+          </div>
+          <figcaption class="note" id="f3n">Sample data, as shown in the SportIn app.</figcaption>
+        </figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Stage: one flat dark section, the full League of Brands card at 1.25x -->
+<section class="sec stage-sec night" id="impact" aria-labelledby="stageT">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 id="stageT" class="ph" data-ph="stage-headline">Headline for the live round stage</h2>
+      <span class="ph-tag">Placeholder for Meera: one-line headline for this section</span>
+    </div>
+    <div class="stage rv">
+      <figure class="lob" aria-labelledby="stageCap">
+      <div class="card">
+        <div class="ctop"><b>League of Brands</b><span class="live">LIVE</span></div>
+        <div class="teams">
+          <div class="team h">
+            <div class="id">
+              <span class="mark" aria-hidden="true"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#F2F4F8"/><path d="M11 30 23 12l12 18h-7l-5-7.5-5 7.5z" fill="#0A2A6B"/><rect x="11" y="32" width="24" height="3" fill="#0A2A6B"/></svg><span class="flag"><svg viewBox="0 0 3 2" preserveAspectRatio="none"><rect width="1" height="2" fill="#002B7F"/><rect x="1" width="1" height="2" fill="#FCD116"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg></span></span>
+              <div class="nm"><b>Brightline</b><div class="meta"><span><svg viewBox="0 0 10 10"><circle cx="5" cy="3" r="2.2"/><path d="M1 10c0-2.4 1.8-4 4-4s4 1.6 4 4z"/></svg>1,248<span class="sr"> members</span></span><span><svg viewBox="0 0 10 10"><path d="M5 9 1.2 5.3a2.3 2.3 0 0 1 3.3-3.2L5 2.6l.5-.5a2.3 2.3 0 0 1 3.3 3.2z"/></svg>312<span class="sr"> likes</span></span></div></div>
+            </div>
+            <div class="sc"><strong>5.4</strong><small>mi<span class="sr"> Movement Index</span></small></div>
+          </div>
+          <div class="mid" aria-hidden="true"><i></i><span class="vs">VS</span><i></i><span class="left">2:48:10</span><i></i></div>
+          <div class="team a">
+            <div class="id">
+              <span class="mark" aria-hidden="true"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#1B1F27"/><circle cx="23" cy="23" r="11" fill="none" stroke="#F4F1EA" stroke-width="3"/><path d="M23 12v22M12 23h22" stroke="#F4F1EA" stroke-width="3"/></svg><span class="flag"><svg viewBox="0 0 3 2" preserveAspectRatio="none"><rect width="1" height="2" fill="#002B7F"/><rect x="1" width="1" height="2" fill="#FCD116"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg></span></span>
+              <div class="nm"><b>Kestrel</b><div class="meta"><span><svg viewBox="0 0 10 10"><circle cx="5" cy="3" r="2.2"/><path d="M1 10c0-2.4 1.8-4 4-4s4 1.6 4 4z"/></svg>986<span class="sr"> members</span></span><span><svg viewBox="0 0 10 10"><path d="M5 9 1.2 5.3a2.3 2.3 0 0 1 3.3-3.2L5 2.6l.5-.5a2.3 2.3 0 0 1 3.3 3.2z"/></svg>274<span class="sr"> likes</span></span></div></div>
+            </div>
+            <div class="sc"><strong>4.9</strong><small>mi<span class="sr"> Movement Index</span></small></div>
+          </div>
+        </div>
+        <div class="mom">
+          <div class="mrow"><span>Real-time momentum</span><span>0.5 MI gap</span></div>
+          <div class="bar" style="--m:52%" aria-hidden="true"><i></i></div>
+          <div class="pct"><span>52%</span><span>48%</span></div>
+        </div>
+        <div class="com">
+          <div class="chd"><h3>Commentary</h3></div>
+          <div class="ev">
+            <div class="evt"><span class="tm h"><i aria-hidden="true"></i>BRIGHTLINE</span><span class="ago">3 min ago</span></div>
+            <h4>Brightline pull ahead after the lunch walk</h4>
+            <p>Forty members were out together at midday, and the gap is now 0.5.</p>
+          </div>
+          <div class="ev">
+            <div class="evt"><span class="tm a"><i aria-hidden="true"></i>KESTREL</span><span class="ago">18 min ago</span></div>
+            <h4>Kestrel answer with the river path crew</h4>
+            <p>Their evening group is moving, with nearly three hours left to close it.</p>
+          </div>
+        </div>
+      </div>
+      </figure>
+      <!-- SLOT: commentary audio. When Adrian answers question 5, add <audio> and the Play/Pause control to this card
+           (as v4's script does: show the control only on canplay; each entry highlights as it is read; visible pause). -->
+      <p class="note" id="stageCap">Sample data, as shown in the SportIn app.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLOT: stats. Waiting on Adrian, question 2 (verified numbers or nothing). -->
+
+<!-- 5. Formats -->
+<section class="sec" id="formats" aria-labelledby="fmtT">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 id="fmtT">Formats</h2>
+    </div>
+    <ul class="fmts">
+      <li class="rv"><b>League</b><span class="ph" data-ph="format-league">One line on League, needed from Meera</span></li>
+      <li class="rv"><b>Cup</b><span class="ph" data-ph="format-cup">One line on Cup, needed from Meera</span></li>
+      <li class="rv"><b>Grand Tour</b><span class="ph" data-ph="format-grand-tour">One line on Grand Tour, needed from Meera</span></li>
+      <li class="rv"><b>Championship</b><span class="ph" data-ph="format-championship">One line on Championship, needed from Meera</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- SLOT: voices. Two or three real, attributed quotes. Waiting on Adrian, question 3. -->
+
+<!-- 7. Closing call to action, and 8. footer -->
+<section class="close" id="contact" aria-labelledby="closeT">
+  <div class="wrap">
+    <div class="ctray rv">
+      <span class="cm tl" aria-hidden="true"></span><span class="cm tr" aria-hidden="true"></span><span class="cm bl" aria-hidden="true"></span><span class="cm br" aria-hidden="true"></span>
+      <div class="tray glass">
+        <div class="in">
+          <h2 id="closeT" class="ph" data-ph="closing-headline">Let&#8217;s build your season</h2>
+          <span class="ph-tag">Placeholder for Meera: candidate closing headline, to confirm or replace</span>
+          <div class="act"><a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="band" aria-hidden="true"></div>
+<footer class="foot wrap">
+  <div class="foot-in">
+    <a class="logo" href="/" aria-label="SportIn home"><svg viewBox="46 44 122 126" aria-hidden="true"><path fill="currentColor" d="M155.297 47.8312C155.938 49.2677 155.626 49.7109 150.183 55.0829C147.579 57.6532 142.511 62.6569 138.92 66.2021C135.329 69.7474 129.746 75.2193 126.514 78.3627C123.281 81.5057 118.823 85.8567 116.607 88.0315C106.819 97.6379 104.218 100.179 99.3649 104.877C96.5287 107.622 93.4131 110.631 92.441 111.563C91.469 112.495 89.1124 114.793 87.2037 116.67C85.2951 118.547 83.3868 120.347 82.9633 120.669C80.9692 122.188 78.2204 122.838 75.8853 122.342C74.2387 121.992 72.9096 121.165 71.1589 119.4C69.5809 117.809 63.7293 111.716 61.1661 108.995C60.4606 108.247 59.0457 106.76 58.0214 105.692C52.7126 100.154 52.1769 99.5037 51.2742 97.4912C49.6343 93.8367 49.5699 88.5379 51.124 85.1966C51.911 83.5046 52.7081 82.3827 56.6665 77.3948C58.9242 74.5499 60.9882 71.9554 61.2537 71.6292C62.3985 70.2237 66.5265 64.9722 67.3568 63.8655C67.8553 63.2009 68.8435 61.9246 69.5525 61.0299C70.2616 60.1346 71.748 58.2176 72.8561 56.7692C76.7062 51.7368 77.4736 50.9108 79.7049 49.4005C81.93 47.8944 84.1706 46.9066 86.6342 46.3455C87.6414 46.116 91.2379 46.0818 120.234 46.0274C150.255 45.9703 152.759 45.9861 153.43 46.2349C154.287 46.5524 154.997 47.1599 155.297 47.8312Z"/><path fill="currentColor" d="M164.939 120.107C165.215 121.663 164.467 126.811 163.832 127.718C163.694 127.914 163.582 128.186 163.582 128.321C163.58 128.823 161.967 131.165 159.057 134.889C157.411 136.995 155.221 139.807 154.19 141.136C151.512 144.593 145.017 152.833 142.611 155.828C141.958 156.64 140.592 158.381 139.576 159.695C137.302 162.637 136 163.968 134.336 165.055C132.304 166.381 130.443 167.151 127.807 167.754C126.683 168.011 124.392 168.027 95.0134 167.98C64.8062 167.932 63.4033 167.917 62.8489 167.636C61.3454 166.872 61.143 164.974 62.4074 163.497C63.1677 162.61 82.266 143.398 112.27 113.338C127.579 98.0007 133.512 92.1568 134.188 91.7478C134.812 91.3704 135.569 91.0945 136.498 90.9043C138.207 90.5547 138.857 90.5482 140.089 90.8673C141.787 91.3072 142.519 91.8313 144.689 94.1611C145.804 95.3581 147.483 97.1392 148.421 98.1189C150.559 100.353 152.099 101.983 154.96 105.042C156.201 106.367 157.728 107.997 158.352 108.663C162.019 112.572 162.765 113.483 163.394 114.823C164.129 116.39 164.468 117.406 164.7 118.737C164.792 119.269 164.899 119.885 164.939 120.107Z"/></svg></a>
+    <nav aria-label="Legal"><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a></nav>
+    <span>&copy; 2026 SportIn</span>
+  </div>
+</footer>
+
+<script>
+{
+const root=document.documentElement,$=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* header: transparent at the top, glass from scrollY >= 8 (try.sportin.io/explore) */
+const hdr=$('hdr');
+const night=document.querySelector('.night');
+/* over the dark Stage the header takes the dark glass, so its text keeps contrast in the light theme */
+const stick=()=>{hdr.classList.toggle('stuck',scrollY>=8);if(night){const r=night.getBoundingClientRect(),h=hdr.offsetHeight;hdr.classList.toggle('on-night',r.top<h&&r.bottom>h/2)}};
+stick();addEventListener('scroll',stick,{passive:true});addEventListener('resize',stick);
+const nav=$('nav'),ink=$('navInk');
+nav.querySelectorAll('a').forEach(a=>{const go=()=>{ink.style.setProperty('--x',a.offsetLeft+'px');ink.style.setProperty('--w',a.offsetWidth/100);ink.style.opacity=1;requestAnimationFrame(()=>ink.classList.add('ready'))};a.addEventListener('mouseenter',go);a.addEventListener('focus',go)});
+nav.addEventListener('mouseleave',()=>{ink.style.opacity=0});nav.addEventListener('focusout',e=>{if(!nav.contains(e.relatedTarget))ink.style.opacity=0});
+
+/* theme */
+const moon='M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z',sun='M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z';
+const tb=$('theme'),ti=$('ticon');
+const setTheme=d=>{root.dataset.theme=d?'dark':'light';ti.setAttribute('d',d?sun:moon);tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')};
+tb.addEventListener('click',()=>setTheme(root.dataset.theme!=='dark'));
+if(/[?&]theme=dark/.test(location.search))setTheme(true);
+
+/* rotating word: one cycle, then rest on "member". Each word shows 1.2s, so the cycle ends within 5s
+   (WCAG 2.2.2: motion that lasts 5s or less needs no pause control). */
+const words=['member','fan','client','employee','member'],rot=$('rot'),spans=[...rot.children];let wi=0;
+/* centred headline: the word box takes the width of the word on show, so the line stays centred */
+const w0=document.createElement('span');w0.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';
+spans.forEach(sp=>{const c=w0.cloneNode();c.textContent=sp.textContent;rot.appendChild(c);sp._w=c.getBoundingClientRect().width;c.remove()});
+const fitW=sp=>{rot.style.width=sp._w+'px'};fitW(spans[0]);requestAnimationFrame(()=>rot.classList.add('fit'));
+document.fonts&&document.fonts.ready.then(()=>{spans.forEach(sp=>{const c=w0.cloneNode();c.textContent=sp.textContent;rot.appendChild(c);sp._w=c.getBoundingClientRect().width;c.remove()});fitW(rot.querySelector('.on'))});
+function nextWord(){wi++;const w=words[wi],cur=rot.querySelector('.on'),nx=spans.find(s=>s.textContent===w);
+ cur.classList.remove('on');cur.classList.add('out');setTimeout(()=>cur.classList.remove('out'),620);nx.classList.add('on');fitW(nx);
+ if(wi<words.length-1)setTimeout(nextWord,1200)}
+
+/* entrance */
+let shown=false;const show=()=>{if(shown)return;shown=true;root.classList.remove('pre');setTimeout(()=>root.classList.add('done'),1200)};
+requestAnimationFrame(()=>requestAnimationFrame(show));setTimeout(show,1000);
+if(!reduce)setTimeout(nextWord,900);
+
+/* live leaderboards: a fixed run of ticks across the three boards, then they rest. Your row climbs on each board,
+   and on Cycling your level goes up. Visible pause control (WCAG 2.2.2); stops while off screen; none under reduced motion. */
+{
+const E='cubic-bezier(.22,1,.28,1)',UP='<svg class="u" viewBox="0 0 8 6" aria-hidden="true"><path d="M1 5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const boards=[...document.querySelectorAll('.btray .lb')].map(b=>({el:b,rows:b.querySelector('.rows'),dp:+b.dataset.dp,unit:b.dataset.unit}));
+const fmt=(v,dp)=>v.toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});
+const val=r=>+r.dataset.v;
+/* [board, row key, gain] */
+const plan=[[0,'me',260],[1,'me',1.2],[2,'r2',3.4],[0,'r1',180],[2,'me',6.1],[1,'r1',.8],[0,'me',420],[1,'me',2.6],[2,'me',4.2],[0,'r3',90],[1,'r3',1.1],[2,'r1',2.0]];
+let tn=0,tickT=0,paused=false,visible=true,done=false;
+const pb=document.getElementById('pause'),pi=document.getElementById('picon'),PZ='M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z',PL='M3 1.5l7 4.5-7 4.5z';
+function swap(el,text){el.getAnimations().forEach(a=>a.cancel());
+ const a=el.animate([{transform:'none',opacity:1},{transform:'translateY(-.5em)',opacity:0}],{duration:200,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
+ a.onfinish=()=>{el.textContent=text;a.cancel();el.animate([{transform:'translateY(.5em)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:E})}}
+function order(b){const rows=[...b.rows.children],first=new Map(rows.map(r=>[r,r.getBoundingClientRect().top])),was=new Map(rows.map((r,i)=>[r,i]));
+ const sorted=rows.slice().sort((x,y)=>val(y)-val(x)),top=val(sorted[0]);
+ sorted.forEach((r,i)=>{b.rows.appendChild(r);r.querySelector('.rk b').textContent=i+1;
+  r.querySelector('.pg').style.setProperty('--p',Math.max(8,Math.round(100*val(r)/top*.94)));
+  const ch=r.querySelector('.ch');if(was.get(r)>i)ch.innerHTML=UP;
+  const s2=r.querySelector('.s2');s2.innerHTML=i<3?'<img src="../medals/'+['gold','silver','bronze'][i]+'.png" alt="">':''});
+ sorted.forEach(r=>{const dy=first.get(r)-r.getBoundingClientRect().top;if(dy)r.animate([{transform:'translateY('+dy+'px)'},{transform:'none'}],{duration:550,easing:E})})}
+function tick(){if(paused||!visible)return;const [bi,key,g]=plan[tn++],b=boards[bi],r=b.rows.querySelector('[data-k="'+key+'"]');
+ const v=Math.round((val(r)+g)*10**b.dp)/10**b.dp;r.dataset.v=v;swap(r.querySelector('.v b'),fmt(v,b.dp));setTimeout(()=>order(b),240);
+ const lv=r.dataset.lvlup;if(lv&&+lv<=v){delete r.dataset.lvlup;setTimeout(()=>{const im=r.querySelector('.av img');im.src='../levels/'+r.dataset.next+'.png';r.querySelector('.lvl').textContent=r.dataset.nextName;im.classList.remove('up');void im.offsetWidth;im.classList.add('up')},700)}
+ if(tn<plan.length)tickT=setTimeout(tick,2200);else{done=true;pb.hidden=true}}
+function setPaused(p){paused=p;clearTimeout(tickT);pb.setAttribute('aria-pressed',String(p));pb.setAttribute('aria-label',(p?'Play':'Pause')+' the live leaderboards');pi.setAttribute('d',p?PL:PZ);if(!p&&!done)tickT=setTimeout(tick,900)}
+pb.addEventListener('click',()=>setPaused(!paused));
+if(!reduce&&boards.length){pb.hidden=false;tickT=setTimeout(tick,2400);
+ new IntersectionObserver(([e])=>{const was=visible;visible=e.isIntersecting;if(visible&&!was&&!paused&&!done){clearTimeout(tickT);tickT=setTimeout(tick,900)}}).observe(document.querySelector('.btray'))}
+}
+
+/* scroll reveal, once: threshold .15. Anything already above the fold or passed shows at once. */
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.15});
+ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+ root.classList.add('armed');
+}
+}
+</script>
+</body>
+</html>
