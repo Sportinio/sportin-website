@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
 # Community story: four new idle poses ("bored doing different things"), one OpenAI image call each, no retries.
 # Adrian approved 4 paid images on 2026-12-07. Run from the repo root of this worktree:
-#   bash proto/tools/community-idle-poses.sh   (asks for the key, hidden)
+#   copy your OpenAI key, then: bash proto/tools/community-idle-poses.sh   (reads the clipboard, else asks)
 # Each call edits the person's current bored cut-out so the face and clothes stay the same.
 # Output: proto/media/community/<id>_idle.webp (transparent, trimmed). Raw PNGs stay in /tmp.
 set -euo pipefail
 if [ -z "${OPENAI_API_KEY:-}" ] || [ "$OPENAI_API_KEY" = "sk-..." ]; then
-  read -rs -p "Paste your OpenAI API key (hidden): " OPENAI_API_KEY; echo
+  # Copy the key first: the script takes it from the clipboard, then clears the clipboard.
+  CLIP="$(pbpaste 2>/dev/null | tr -d '[:space:]' || true)"
+  case "$CLIP" in
+    sk-*) OPENAI_API_KEY="$CLIP"; printf '' | pbcopy; echo "Key taken from clipboard (clipboard cleared).";;
+    *) read -rs -p "Paste your OpenAI API key (hidden): " OPENAI_API_KEY; echo;;
+  esac
 fi
 case "$OPENAI_API_KEY" in sk-*) ;; *) echo "That does not look like an OpenAI key (sk-...). Nothing was sent."; exit 1;; esac
 MODEL="${MODEL:-gpt-image-2.6-flare}"
