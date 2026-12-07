@@ -100,19 +100,68 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
 .mood{margin:12px 0 0;max-width:540px;font:400 13px/18px var(--desc);letter-spacing:0;color:var(--ink3);text-wrap:pretty}
 .act{margin-top:32px}
 
-/* three live leaderboards in one glass tray (Adrian, 2026-12-07: Steps, Running, Cycling) */
+/* three live leaderboards in one glass tray (Adrian, 2026-12-07: Steps, Running, Cycling).
+   One-to-one from rork-sportin-io: LeaderboardRowView, RankBadgeView, LeaderboardRunningRow, LeaderboardGlowOverlay,
+   tierCard, LeaderboardRaceCards, GlassStyle (flat variant), SportInIoDesign tokens. The app is dark only;
+   light theme uses the same alphas on ink. */
 .boards{margin-top:64px}
 .boards>figure{margin:0}
 .btray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.lb .bh b{font-size:15px;font-weight:700;color:var(--lb-ink)}
-.btray>.lb{container-type:inline-size}
-@container (max-width:319px){.btray .lb .row{padding:12px 10px}.btray .lb .av{margin-left:10px}.btray .lb .lnm{margin-left:10px}.btray .lb .val{margin-left:6px}}
-.lb .bh span{display:inline-flex;align-items:center;gap:10px}
-.lb .lvl{display:block;margin-top:3px;font-size:12px;line-height:14px;font-weight:500;color:var(--lb-ink2)}
-.lb .av img{transition:transform .5s var(--E)}
-.lb .av img.up{animation:lvlup .7s var(--E)}
-@keyframes lvlup{0%{transform:translateX(-50%) scale(.4);opacity:0}60%{transform:translateX(-50%) scale(1.25);opacity:1}100%{transform:translateX(-50%) scale(1)}}
-.lb .ch svg.u{color:var(--lb-hi)}
+.abh{margin:0;padding:2px 8px 10px;font:400 13px/18px var(--desc);color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.abh b{font-weight:600;color:var(--ink)}
+.ab{--ab-bg:#FFFFFF;--ab-gl:rgba(10,10,18,.07);--ab-gbd:rgba(10,10,18,.08);--ab-1:#0A0A12;--ab-2:rgba(10,10,18,.5);--ab-3:rgba(10,10,18,.3);
+  --ab-rkf:rgba(10,10,18,.04);--ab-rkt:rgba(10,10,18,.1);--ab-dash:rgba(10,10,18,.2);--ab-avbd:rgba(10,10,18,.1);--ab-sh:0 4px 16px rgba(10,10,18,.08);
+  border-radius:20px;background:var(--ab-bg);padding:16px 0;overflow:hidden;color:var(--ab-1);
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+:root[data-theme=dark] .ab{--ab-bg:#0A0A12;--ab-gl:rgba(255,255,255,.07);--ab-gbd:rgba(255,255,255,.08);--ab-1:#FFFFFF;--ab-2:rgba(255,255,255,.5);--ab-3:rgba(255,255,255,.3);
+  --ab-rkf:rgba(255,255,255,.04);--ab-rkt:rgba(255,255,255,.1);--ab-dash:rgba(255,255,255,.2);--ab-avbd:rgba(255,255,255,.1);--ab-sh:0 4px 16px rgba(0,0,0,.3)}
+.ab .rd,.ab .v b,.ab .cn b,.ab .dl{font-family:ui-rounded,'SF Pro Rounded',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums}
+/* tierCard / LeaderboardRaceCards: 100x110, radius 14, gap 10, 48pt badge */
+.ab .cds{display:flex;gap:10px;padding:0 16px;margin-bottom:16px;width:max-content}
+.ab .cd{width:100px;height:110px;flex:none;border-radius:14px;background:var(--ab-gl);border:1px solid var(--ab-gbd);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.ab .cd.sel{border:1.5px solid rgb(26,140,255)}
+.ab .cl{font-size:13px;line-height:16px;font-weight:500;color:var(--ab-2)}.ab .cd.sel .cl{color:var(--ab-1)}
+.ab .cd img{width:48px;height:48px}
+.ab .cn{font-size:11px;line-height:13px;color:var(--ab-3)}.ab .cd.sel .cn{color:var(--ab-2)}
+.ab .cn b{font-weight:500}
+/* LeaderboardRowView: padding 12/14, radius 11, glass, shadow black .3 r8 y4 */
+.ab .rs{display:flex;flex-direction:column;gap:8px;padding:0 12px}
+.ab .r{position:relative;display:flex;align-items:center;padding:12px 14px;border-radius:11px;background:var(--ab-gl);border:1px solid var(--ab-gbd);box-shadow:var(--ab-sh)}
+.ab .r::before{content:"";position:absolute;top:0;left:16px;right:16px;height:1.5px;border-radius:1px;background:linear-gradient(90deg,transparent,var(--gw,transparent),transparent)}
+.ab .r[data-i="0"]{--gw:rgb(255,215,0)}.ab .r[data-i="1"]{--gw:rgb(192,192,192)}.ab .r[data-i="2"]{--gw:rgb(205,127,50)}
+.ab .r.me{background:linear-gradient(rgba(7,81,251,.08),rgba(7,81,251,.08)),var(--ab-gl)}
+.ab .r.me::after{content:"";position:absolute;inset:-1px;border-radius:11px;pointer-events:none;border:.5px solid rgba(7,81,251,.4)}
+.ab .r.me[data-i="0"]::after,.ab .r.me[data-i="1"]::after,.ab .r.me[data-i="2"]::after{border:0;
+  background:linear-gradient(transparent,rgba(7,81,251,.5)) left/.5px 100% no-repeat,linear-gradient(transparent,rgba(7,81,251,.5)) right/.5px 100% no-repeat,linear-gradient(rgba(7,81,251,.5),rgba(7,81,251,.5)) bottom/100% .5px no-repeat}
+/* RankBadgeView: 32x46, fill .04, 2pt track .1, progress from top centre, rank 13 semibold */
+.ab .rk{position:relative;width:32px;height:46px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ab .rk svg{position:absolute;left:-1px;top:-1px;width:34px;height:48px;overflow:visible}
+.ab .rk .t{fill:var(--ab-rkf);stroke:var(--ab-rkt);stroke-width:2}
+.ab .rk .p{fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-dasharray:var(--p) 100;transition:stroke-dasharray .6s var(--E),stroke .3s}
+.ab .rk .p[style*="--p:0;"]{stroke:none}
+.ab .rk b{position:relative;font-size:13px;line-height:16px;font-weight:600}
+.ab .ch{position:relative;font-style:normal;font-size:8px;line-height:10px;height:10px;color:var(--ab-dash)}
+.ab .ch svg{position:static;width:8px;height:6px;display:block;margin-top:2px}
+.ab .ch.u{color:rgb(46,204,113)}.ab .ch.d{color:rgb(231,76,60)}
+/* GlassAvatar 44 + InitialsAvatarCircle (initials .29 semibold) + tier badge 20 at bottom, offset 8 */
+.ab .av{position:relative;width:44px;height:44px;margin-left:12px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:inset 0 0 0 1px var(--ab-avbd);font-size:12.76px;font-weight:600;color:rgba(255,255,255,.92)}
+.ab .av img{position:absolute;left:12px;bottom:-8px;width:20px;height:20px}
+.ab .pi{margin-left:12px;flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ab .nm{display:flex;align-items:center;gap:4px;min-width:0}
+.ab .fl{width:14.4px;height:14.4px;border-radius:50%;object-fit:cover;flex:none}
+.ab .nm b{font-size:15px;line-height:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab .sub{font-size:12px;line-height:14px;color:var(--ab-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab .pc{font-size:12px;line-height:14px;white-space:nowrap}.ab .pc b{font-weight:400}.ab .pc small{font-size:8.4px;color:var(--ab-3)}
+/* value column: 15 bold rounded + 9 medium suffix, top aligned; puma 39x16 below */
+.ab .vc{margin-left:8px;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.ab .v{display:flex;align-items:flex-start;gap:2px}
+.ab .v b{display:inline-block;font-size:15px;line-height:18px;font-weight:700}
+.ab .v small{font-size:9px;line-height:11px;font-weight:500;color:var(--ab-2);padding-top:1px}
+.ab .s2{height:16px;display:flex;align-items:center}
+.ab .pm{width:39px;height:16px;object-fit:contain}
+.ab .pm.in{animation:abin .5s var(--E)}
+@keyframes abin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.ab .dl{font-size:11px;line-height:13px;font-weight:600;color:var(--ab-3);min-height:13px}
 .bfoot{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px}
 .bfoot .cap{margin:0;font:400 13px/18px var(--desc);letter-spacing:0;color:var(--ink3)}
 .pause{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:transform .12s var(--S),background-color .22s var(--S)}
@@ -296,12 +345,16 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
 .piece .ev:nth-of-type(1){transition-delay:140ms}.piece .ev:nth-of-type(2){transition-delay:200ms}
 .armed .feat:not(.seen) .piece .ev{opacity:0;transform:translateY(8px)}
 
-@media(max-width:1099px){.nav{display:none}}
-@media(max-width:1023px){
+@media(max-width:1099px){
   .boards{margin-top:48px}
   .btray{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px}
   .btray::-webkit-scrollbar{display:none}
-  .btray>.lb{flex:0 0 min(360px,calc(100% - 28px));scroll-snap-align:start}
+  .btray>.abw{flex:0 0 min(359px,calc(100% - 28px));min-width:0;scroll-snap-align:start}
+}
+@media(max-width:419px){.btray .ab{zoom:.86}}
+@media(max-width:379px){.btray .ab{zoom:.8}}
+@media(max-width:1099px){.nav{display:none}}
+@media(max-width:1023px){
   .feat{grid-template-columns:1fr}
   .fpc{border-left:0;border-top:1px solid var(--line)}
   .stage .lob{zoom:1;width:min(460px,100%)}
@@ -375,38 +428,22 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
     <div class="boards lobw">
       <figure class="tray glass" aria-labelledby="boardsCap">
         <div class="btray" aria-hidden="true">
-          <div class="lb" data-unit="steps" data-dp="0">
-            <div class="bh"><b>Steps</b><span>Today<span class="lv"><i></i>LIVE</span></span></div>
-            <div class="rows">
-<div class="row" data-k="r1" data-v="14820"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg hi" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:94"/></svg><b>1</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#297DF5,#0D389C)"><span class="in">AM</span><img src="../levels/diamond.png" alt=""></div><div class="lnm"><b>Ana M.</b><span class="lvl">Diamond</span></div><div class="val"><div class="v"><b>14,820</b><small>steps</small></div><div class="s2"><img src="../medals/gold.png" alt=""></div></div></div>
-<div class="row" data-k="r2" data-v="13960"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg mid" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:89"/></svg><b>2</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#00AB9E,#036170)"><span class="in">LR</span><img src="../levels/platinum.png" alt=""></div><div class="lnm"><b>Luca R.</b><span class="lvl">Platinum</span></div><div class="val"><div class="v"><b>13,960</b><small>steps</small></div><div class="s2"><img src="../medals/silver.png" alt=""></div></div></div>
-<div class="row" data-k="r3" data-v="12410"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg mid" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:79"/></svg><b>3</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#F58730,#B8470F)"><span class="in">MD</span><img src="../levels/gold.png" alt=""></div><div class="lnm"><b>Mara D.</b><span class="lvl">Gold</span></div><div class="val"><div class="v"><b>12,410</b><small>steps</small></div><div class="s2"><img src="../medals/bronze.png" alt=""></div></div></div>
-<div class="row me" data-k="me" data-v="11980"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg mid" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:76"/></svg><b>4</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#E84F75,#7A296E)"><span class="in">Y</span><img src="../levels/gold.png" alt=""></div><div class="lnm"><b>You</b><span class="lvl">Gold</span></div><div class="val"><div class="v"><b>11,980</b><small>steps</small></div><div class="s2"></div></div></div>
-            </div>
-          </div>
-          <div class="lb" data-unit="km" data-dp="1">
-            <div class="bh"><b>Running</b><span>This week<span class="lv"><i></i>LIVE</span></span></div>
-            <div class="rows">
-<div class="row" data-k="r1" data-v="42.6"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg hi" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:94"/></svg><b>1</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#297DF5,#0D389C)"><span class="in">IP</span><img src="../levels/platinum.png" alt=""></div><div class="lnm"><b>Ion P.</b><span class="lvl">Platinum</span></div><div class="val"><div class="v"><b>42.6</b><small>km</small></div><div class="s2"><img src="../medals/gold.png" alt=""></div></div></div>
-<div class="row" data-k="r2" data-v="38.1"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg mid" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:84"/></svg><b>2</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#00AB9E,#036170)"><span class="in">SK</span><img src="../levels/gold.png" alt=""></div><div class="lnm"><b>Sara K.</b><span class="lvl">Gold</span></div><div class="val"><div class="v"><b>38.1</b><small>km</small></div><div class="s2"><img src="../medals/silver.png" alt=""></div></div></div>
-<div class="row me" data-k="me" data-v="36.4"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg mid" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:80"/></svg><b>3</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#E84F75,#7A296E)"><span class="in">Y</span><img src="../levels/gold.png" alt=""></div><div class="lnm"><b>You</b><span class="lvl">Gold</span></div><div class="val"><div class="v"><b>36.4</b><small>km</small></div><div class="s2"><img src="../medals/bronze.png" alt=""></div></div></div>
-<div class="row" data-k="r3" data-v="33.0"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg mid" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:73"/></svg><b>4</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#F58730,#B8470F)"><span class="in">DT</span><img src="../levels/silver.png" alt=""></div><div class="lnm"><b>Dan T.</b><span class="lvl">Silver</span></div><div class="val"><div class="v"><b>33.0</b><small>km</small></div><div class="s2"></div></div></div>
-            </div>
-          </div>
-          <div class="lb" data-unit="km" data-dp="1">
-            <div class="bh"><b>Cycling</b><span>This week<span class="lv"><i></i>LIVE</span></span></div>
-            <div class="rows">
-<div class="row" data-k="r1" data-v="186.2"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg hi" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:94"/></svg><b>1</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#297DF5,#0D389C)"><span class="in">EV</span><img src="../levels/diamond.png" alt=""></div><div class="lnm"><b>Elena V.</b><span class="lvl">Diamond</span></div><div class="val"><div class="v"><b>186.2</b><small>km</small></div><div class="s2"><img src="../medals/gold.png" alt=""></div></div></div>
-<div class="row" data-k="r2" data-v="171.5"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg mid" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:87"/></svg><b>2</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#00AB9E,#036170)"><span class="in">RC</span><img src="../levels/platinum.png" alt=""></div><div class="lnm"><b>Radu C.</b><span class="lvl">Platinum</span></div><div class="val"><div class="v"><b>171.5</b><small>km</small></div><div class="s2"><img src="../medals/silver.png" alt=""></div></div></div>
-<div class="row" data-k="r3" data-v="158.9"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg mid" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:80"/></svg><b>3</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#F58730,#B8470F)"><span class="in">TB</span><img src="../levels/gold.png" alt=""></div><div class="lnm"><b>Teo B.</b><span class="lvl">Gold</span></div><div class="val"><div class="v"><b>158.9</b><small>km</small></div><div class="s2"><img src="../medals/bronze.png" alt=""></div></div></div>
-<div class="row me" data-k="me" data-v="150.3" data-lvlup="158" data-next="gold" data-next-name="Gold"><div class="rk"><svg class="ring" viewBox="0 0 32 46"><path class="tr" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" stroke-width="2"/><path class="pg mid" d="M16 1H23A8 8 0 0 1 31 9V37A8 8 0 0 1 23 45H9A8 8 0 0 1 1 37V9A8 8 0 0 1 9 1Z" fill="none" stroke-width="2" stroke-linecap="round" pathLength="100" style="--p:76"/></svg><b>4</b><span class="ch"><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M2 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div><div class="av" style="background:linear-gradient(160deg,#E84F75,#7A296E)"><span class="in">Y</span><img src="../levels/silver.png" alt=""></div><div class="lnm"><b>You</b><span class="lvl">Silver</span></div><div class="val"><div class="v"><b>150.3</b><small>km</small></div><div class="s2"></div></div></div>
-            </div>
-          </div>
+          <div class="abw"><p class="abh"><b>Steps</b> · Today</p><div class="ab" data-kind="steps">
+            <div class="cds"><div class="cd"><span class="cl">Bronze</span><img src="app-assets/tier_bronze.png" alt=""><span class="cn"><b>412</b> users</span></div><div class="cd"><span class="cl">Silver</span><img src="app-assets/tier_silver.png" alt=""><span class="cn"><b>386</b> users</span></div><div class="cd"><span class="cl">Gold</span><img src="app-assets/tier_gold.png" alt=""><span class="cn"><b>241</b> users</span></div><div class="cd"><span class="cl">Platinum</span><img src="app-assets/tier_platinum.png" alt=""><span class="cn"><b>97</b> users</span></div><div class="cd"><span class="cl">Diamond</span><img src="app-assets/tier_diamond.png" alt=""><span class="cn"><b>38</b> users</span></div><div class="cd"><span class="cl">Master</span><img src="app-assets/tier_master.png" alt=""><span class="cn"><b>9</b> users</span></div></div>
+            <div class="rs"><div class="r" data-k="r1" data-v="14820" data-i="0"><div class="rk"><svg viewBox="-1 -1 34 48" aria-hidden="true"><path class="t" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z"/><path class="p" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z" pathLength="100" style="--p:100;--c:rgb(52,199,89)"/></svg><b>1</b><i class="ch">—</i></div><div class="av" style="--g1:#297DF5;--g2:#0D389C">AM<img src="app-assets/tier_platinum.png" alt=""></div><div class="pi"><div class="nm"><img class="fl" src="app-assets/flag_ro.png" alt=""><b>Ana M.</b></div><span class="sub">Romania</span></div><div class="vc"><div class="v"><b>14.820</b><small>st</small></div><div class="s2" data-t="platinum"><img class="pm" src="app-assets/puma_platinum.png" alt=""></div></div></div><div class="r" data-k="r2" data-v="13960" data-i="1"><div class="rk"><svg viewBox="-1 -1 34 48" aria-hidden="true"><path class="t" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z"/><path class="p" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z" pathLength="100" style="--p:100;--c:rgb(52,199,89)"/></svg><b>2</b><i class="ch">—</i></div><div class="av" style="--g1:#00AB9E;--g2:#03616F">LB<img src="app-assets/tier_gold.png" alt=""></div><div class="pi"><div class="nm"><img class="fl" src="app-assets/flag_it.png" alt=""><b>Luca B.</b></div><span class="sub">Italy</span></div><div class="vc"><div class="v"><b>13.960</b><small>st</small></div><div class="s2" data-t="gold"><img class="pm" src="app-assets/puma_gold.png" alt=""></div></div></div><div class="r" data-k="r3" data-v="12410" data-i="2"><div class="rk"><svg viewBox="-1 -1 34 48" aria-hidden="true"><path class="t" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z"/><path class="p" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z" pathLength="100" style="--p:100;--c:rgb(52,199,89)"/></svg><b>3</b><i class="ch">—</i></div><div class="av" style="--g1:#F58730;--g2:#B8470F">SR<img src="app-assets/tier_gold.png" alt=""></div><div class="pi"><div class="nm"><img class="fl" src="app-assets/flag_es.png" alt=""><b>Sofia R.</b></div><span class="sub">Spain</span></div><div class="vc"><div class="v"><b>12.410</b><small>st</small></div><div class="s2" data-t="gold"><img class="pm" src="app-assets/puma_gold.png" alt=""></div></div></div><div class="r me" data-k="me" data-v="8940" data-i="3"><div class="rk"><svg viewBox="-1 -1 34 48" aria-hidden="true"><path class="t" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z"/><path class="p" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z" pathLength="100" style="--p:89;--c:rgb(255,149,0)"/></svg><b>4</b><i class="ch">—</i></div><div class="av" style="--g1:#E84F75;--g2:#7A296E">MD<img src="app-assets/tier_silver.png" alt=""></div><div class="pi"><div class="nm"><img class="fl" src="app-assets/flag_nl.png" alt=""><b>Maya D.</b></div><span class="sub">Netherlands</span></div><div class="vc"><div class="v"><b>8.940</b><small>st</small></div><div class="s2" data-t="silver"></div></div></div></div>
+          </div></div>
+          <div class="abw"><p class="abh"><b>Running</b> · 5K</p><div class="ab" data-kind="run">
+            <div class="cds"><div class="cd"><span class="cl">3K</span><img src="app-assets/race_3k.png" alt=""><span class="cn">128 runners</span></div><div class="cd sel"><span class="cl">5K</span><img src="app-assets/race_5k.png" alt=""><span class="cn">214 runners</span></div><div class="cd"><span class="cl">10K</span><img src="app-assets/race_10k.png" alt=""><span class="cn">96 runners</span></div><div class="cd"><span class="cl">15K</span><img src="app-assets/race_15k.png" alt=""><span class="cn">41 runners</span></div><div class="cd"><span class="cl">21K</span><img src="app-assets/race_half.png" alt=""><span class="cn">37 runners</span></div><div class="cd"><span class="cl">42K</span><img src="app-assets/race_full.png" alt=""><span class="cn">12 runners</span></div></div>
+            <div class="rs"><div class="r" data-k="r1" data-v="1355" data-i="0"><div class="rk"><svg viewBox="-1 -1 34 48" aria-hidden="true"><path class="t" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z"/><path class="p" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z" pathLength="100" style="--p:0;--c:rgba(255,255,255,.3)"/></svg><b>1</b><i class="ch">—</i></div><div class="av" style="--g1:#7D66ED;--g2:#3D308F">IP</div><div class="pi"><div class="nm"><img class="fl" src="app-assets/flag_ro.png" alt=""><b>Ion P.</b></div><span class="pc"><b>4:31</b><small>/km</small></span></div><div class="vc"><div class="v"><b>22:35</b></div><div class="dl"></div></div></div><div class="r" data-k="r2" data-v="1410" data-i="1"><div class="rk"><svg viewBox="-1 -1 34 48" aria-hidden="true"><path class="t" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z"/><path class="p" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z" pathLength="100" style="--p:0;--c:rgba(255,255,255,.3)"/></svg><b>2</b><i class="ch">—</i></div><div class="av" style="--g1:#8FBD29;--g2:#4A7D12">EV</div><div class="pi"><div class="nm"><img class="fl" src="app-assets/flag_de.png" alt=""><b>Elena V.</b></div><span class="pc"><b>4:42</b><small>/km</small></span></div><div class="vc"><div class="v"><b>23:30</b></div><div class="dl">+0:55</div></div></div><div class="r" data-k="r3" data-v="1475" data-i="2"><div class="rk"><svg viewBox="-1 -1 34 48" aria-hidden="true"><path class="t" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z"/><path class="p" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z" pathLength="100" style="--p:0;--c:rgba(255,255,255,.3)"/></svg><b>3</b><i class="ch">—</i></div><div class="av" style="--g1:#297DF5;--g2:#0D389C">TH</div><div class="pi"><div class="nm"><img class="fl" src="app-assets/flag_gb.png" alt=""><b>Tom H.</b></div><span class="pc"><b>4:55</b><small>/km</small></span></div><div class="vc"><div class="v"><b>24:35</b></div><div class="dl">+2:00</div></div></div><div class="r me" data-k="me" data-v="1510" data-i="3"><div class="rk"><svg viewBox="-1 -1 34 48" aria-hidden="true"><path class="t" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z"/><path class="p" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z" pathLength="100" style="--p:0;--c:rgba(255,255,255,.3)"/></svg><b>4</b><i class="ch">—</i></div><div class="av" style="--g1:#E84F75;--g2:#7A296E">MD</div><div class="pi"><div class="nm"><img class="fl" src="app-assets/flag_nl.png" alt=""><b>Maya D.</b></div><span class="pc"><b>5:02</b><small>/km</small></span></div><div class="vc"><div class="v"><b>25:10</b></div><div class="dl">+2:35</div></div></div></div>
+          </div></div>
+          <div class="abw"><p class="abh"><b>Cycling</b> · This week</p><div class="ab" data-kind="cyc">
+            <div class="rs"><div class="r" data-k="r1" data-v="186.2" data-i="0"><div class="rk"><svg viewBox="-1 -1 34 48" aria-hidden="true"><path class="t" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z"/><path class="p" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z" pathLength="100" style="--p:0;--c:rgb(153,166,255)"/></svg><b>1</b><i class="ch">—</i></div><div class="av" style="--g1:#00AB9E;--g2:#03616F">RC<img src="app-assets/tier_diamond.png" alt=""></div><div class="pi"><div class="nm"><img class="fl" src="app-assets/flag_ro.png" alt=""><b>Radu C.</b></div><span class="sub">Romania</span></div><div class="vc"><div class="v"><b>186.20</b><small>km</small></div><div class="s2"></div></div></div><div class="r" data-k="r2" data-v="171.5" data-i="1"><div class="rk"><svg viewBox="-1 -1 34 48" aria-hidden="true"><path class="t" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z"/><path class="p" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z" pathLength="100" style="--p:0;--c:rgb(153,209,224)"/></svg><b>2</b><i class="ch">—</i></div><div class="av" style="--g1:#F58730;--g2:#B8470F">CF<img src="app-assets/tier_platinum.png" alt=""></div><div class="pi"><div class="nm"><img class="fl" src="app-assets/flag_fr.png" alt=""><b>Claire F.</b></div><span class="sub">France</span></div><div class="vc"><div class="v"><b>171.50</b><small>km</small></div><div class="s2"></div></div></div><div class="r" data-k="r3" data-v="158.9" data-i="2"><div class="rk"><svg viewBox="-1 -1 34 48" aria-hidden="true"><path class="t" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z"/><path class="p" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z" pathLength="100" style="--p:0;--c:rgb(255,194,8)"/></svg><b>3</b><i class="ch">—</i></div><div class="av" style="--g1:#8FBD29;--g2:#4A7D12">PA<img src="app-assets/tier_gold.png" alt=""></div><div class="pi"><div class="nm"><img class="fl" src="app-assets/flag_pt.png" alt=""><b>Pedro A.</b></div><span class="sub">Portugal</span></div><div class="vc"><div class="v"><b>158.90</b><small>km</small></div><div class="s2"></div></div></div><div class="r me" data-k="me" data-v="150.3" data-i="3"><div class="rk"><svg viewBox="-1 -1 34 48" aria-hidden="true"><path class="t" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z"/><path class="p" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z" pathLength="100" style="--p:0;--c:rgb(191,191,199)"/></svg><b>4</b><i class="ch">—</i></div><div class="av" style="--g1:#E84F75;--g2:#7A296E">MD<img src="app-assets/tier_silver.png" alt=""></div><div class="pi"><div class="nm"><img class="fl" src="app-assets/flag_nl.png" alt=""><b>Maya D.</b></div><span class="sub">Netherlands</span></div><div class="vc"><div class="v"><b>150.30</b><small>km</small></div><div class="s2"></div></div></div></div>
+          </div></div>
         </div>
       </figure>
       <div class="bfoot">
         <button class="pause" id="pause" type="button" hidden aria-pressed="false" aria-label="Pause the live leaderboards"><svg viewBox="0 0 12 12" aria-hidden="true"><path id="picon" fill="currentColor" d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z"/></svg></button>
-        <p class="cap" id="boardsCap">Sample data, as shown in the SportIn app.<span class="sr"> Three leaderboards: Steps today, Running this week, Cycling this week. On each, your row climbs one place.</span></p>
+        <p class="cap" id="boardsCap">Sample data in the SportIn app's leaderboard. Cycling is not in the app yet.<span class="sr"> Three leaderboards: Steps today, Running 5K, Cycling this week. On each, the highlighted row climbs.</span></p>
       </div>
     </div>
   </div>
@@ -614,30 +651,40 @@ if(/[?&]theme=dark/.test(location.search))setTheme(true);
 let shown=false;const show=()=>{if(shown)return;shown=true;root.classList.remove('pre');setTimeout(()=>root.classList.add('done'),1200)};
 requestAnimationFrame(()=>requestAnimationFrame(show));setTimeout(show,1000);
 
-/* live leaderboards: a fixed run of ticks across the three boards, then they rest. Your row climbs on each board,
-   and on Cycling your level goes up. Visible pause control (WCAG 2.2.2); stops while off screen; none under reduced motion. */
+/* live leaderboards: a fixed run of ticks across the three boards, then they rest. The highlighted row climbs on each.
+   Behaviour follows the app: steps count up over .6s (AnimatedStepNumber), the rank outline fills to 10.000 steps and
+   turns green, the puma appears at target, rows re-rank; running ranks by time with the gap to the leader.
+   Visible pause control (WCAG 2.2.2); stops while off screen; none under reduced motion. */
 {
-const E='cubic-bezier(.22,1,.28,1)',UP='<svg class="u" viewBox="0 0 8 6" aria-hidden="true"><path d="M1 5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const boards=[...document.querySelectorAll('.btray .lb')].map(b=>({el:b,rows:b.querySelector('.rows'),dp:+b.dataset.dp,unit:b.dataset.unit}));
-const fmt=(v,dp)=>v.toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});
+const E='cubic-bezier(.22,1,.28,1)';
+const CU='<svg viewBox="0 0 8 6" aria-hidden="true"><path d="M1 5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CD='<svg viewBox="0 0 8 6" aria-hidden="true"><path d="M1 1l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const boards=[...document.querySelectorAll('.btray .ab')].map(b=>({el:b,kind:b.dataset.kind,rows:b.querySelector('.rs')}));
+const dots=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const mmss=s=>s>=3600?Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'):Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const stepCol=v=>v<5000?'rgb(255,59,48)':v<10000?'rgb(255,149,0)':'rgb(52,199,89)';
 const val=r=>+r.dataset.v;
-/* [board, row key, gain] */
-const plan=[[0,'me',260],[1,'me',1.2],[2,'r2',3.4],[0,'r1',180],[2,'me',6.1],[1,'r1',.8],[0,'me',420],[1,'me',2.6],[2,'me',4.2],[0,'r3',90],[1,'r3',1.1],[2,'r1',2.0]];
+/* [board, row key, new value] */
+const plan=[[0,'me',9560],[2,'me',156.4],[1,'r3',1442],[0,'r2',14110],[0,'me',10440],[2,'r1',189.1],[1,'me',1392],[0,'me',12540],[2,'me',160.6],[0,'r1',15030]];
 let tn=0,tickT=0,paused=false,visible=true,done=false;
 const pb=document.getElementById('pause'),pi=document.getElementById('picon'),PZ='M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z',PL='M3 1.5l7 4.5-7 4.5z';
+function count(el,from,to){const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/600),e=1-Math.pow(1-k,3);el.textContent=dots(from+(to-from)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function swap(el,text){el.getAnimations().forEach(a=>a.cancel());
- const a=el.animate([{transform:'none',opacity:1},{transform:'translateY(-.5em)',opacity:0}],{duration:200,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
- a.onfinish=()=>{el.textContent=text;a.cancel();el.animate([{transform:'translateY(.5em)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:E})}}
+ const a=el.animate([{transform:'none',opacity:1},{transform:'translateY(-.5em)',opacity:0}],{duration:180,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
+ a.onfinish=()=>{el.textContent=text;a.cancel();el.animate([{transform:'translateY(.5em)',opacity:0},{transform:'none',opacity:1}],{duration:280,easing:E})}}
 function order(b){const rows=[...b.rows.children],first=new Map(rows.map(r=>[r,r.getBoundingClientRect().top])),was=new Map(rows.map((r,i)=>[r,i]));
- const sorted=rows.slice().sort((x,y)=>val(y)-val(x)),top=val(sorted[0]);
- sorted.forEach((r,i)=>{b.rows.appendChild(r);r.querySelector('.rk b').textContent=i+1;
-  r.querySelector('.pg').style.setProperty('--p',Math.max(8,Math.round(100*val(r)/top*.94)));
-  const ch=r.querySelector('.ch');if(was.get(r)>i)ch.innerHTML=UP;
-  const s2=r.querySelector('.s2');s2.innerHTML=i<3?'<img src="../medals/'+['gold','silver','bronze'][i]+'.png" alt="">':''});
+ const asc=b.kind==='run',sorted=rows.slice().sort((x,y)=>asc?val(x)-val(y):val(y)-val(x)),lead=val(sorted[0]);
+ sorted.forEach((r,i)=>{b.rows.appendChild(r);r.dataset.i=i;r.querySelector('.rk b').textContent=i+1;
+  if(asc){const d=r.querySelector('.dl'),t=val(r)===lead?'':'+'+mmss(val(r)-lead);if(d.textContent!==t)swap(d,t)}
+  else{const w=was.get(r),ch=r.querySelector('.ch');if(w>i){ch.className='ch u';ch.innerHTML=CU}else if(w<i){ch.className='ch d';ch.innerHTML=CD}}});
  sorted.forEach(r=>{const dy=first.get(r)-r.getBoundingClientRect().top;if(dy)r.animate([{transform:'translateY('+dy+'px)'},{transform:'none'}],{duration:550,easing:E})})}
-function tick(){if(paused||!visible)return;const [bi,key,g]=plan[tn++],b=boards[bi],r=b.rows.querySelector('[data-k="'+key+'"]');
- const v=Math.round((val(r)+g)*10**b.dp)/10**b.dp;r.dataset.v=v;swap(r.querySelector('.v b'),fmt(v,b.dp));setTimeout(()=>order(b),240);
- const lv=r.dataset.lvlup;if(lv&&+lv<=v){delete r.dataset.lvlup;setTimeout(()=>{const im=r.querySelector('.av img');im.src='../levels/'+r.dataset.next+'.png';r.querySelector('.lvl').textContent=r.dataset.nextName;im.classList.remove('up');void im.offsetWidth;im.classList.add('up')},700)}
+function tick(){if(paused||!visible)return;const [bi,key,v]=plan[tn++],b=boards[bi],r=b.rows.querySelector('[data-k="'+key+'"]'),old=val(r),vb=r.querySelector('.v b');
+ r.dataset.v=v;
+ if(b.kind==='steps'){count(vb,old,v);const p=r.querySelector('.rk .p');p.style.setProperty('--p',Math.min(100,Math.round(v/100)));p.style.setProperty('--c',stepCol(v));
+  const s2=r.querySelector('.s2');if(v>=10000&&!s2.firstChild)setTimeout(()=>{s2.innerHTML='<img class="pm in" src="app-assets/puma_'+s2.dataset.t+'.png" alt="">'},600)}
+ else if(b.kind==='run'){swap(vb,mmss(v));swap(r.querySelector('.pc b'),mmss(Math.round(v/5)))}
+ else swap(vb,v.toFixed(2));
+ setTimeout(()=>order(b),b.kind==='steps'?640:300);
  if(tn<plan.length)tickT=setTimeout(tick,2200);else{done=true;pb.hidden=true}}
 function setPaused(p){paused=p;clearTimeout(tickT);pb.setAttribute('aria-pressed',String(p));pb.setAttribute('aria-label',(p?'Play':'Pause')+' the live leaderboards');pi.setAttribute('d',p?PL:PZ);if(!p&&!done)tickT=setTimeout(tick,900)}
 pb.addEventListener('click',()=>setPaused(!paused));
