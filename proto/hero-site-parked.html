@@ -99,9 +99,7 @@ main{position:relative;isolation:isolate;overflow-x:clip}
 .hbg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .hbg svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .hbg .run{transition:stroke-dashoffset .5s var(--E)}
-.hbg .cb{stroke-dasharray:1 1;stroke-dashoffset:1}
-.hbg .cf,.hbg .cp{opacity:0}
-.hbg .cp{transform-box:fill-box;transform-origin:center}
+.hbg .tl path{stroke-width:1;stroke-linejoin:miter;stroke-linecap:butt}
 .hbg .km{transition:fill .3s var(--S)}
 .hbg .pop{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s var(--E)}
 .hbg .pop.on{transform:scale(1)}
@@ -130,15 +128,17 @@ main{position:relative;isolation:isolate;overflow-x:clip}
 @media(max-width:699px){.rmap .rt{stroke-opacity:.6}}
 .hero-in{max-width:var(--max);margin:0 auto;padding:88px var(--gut) 112px}
 .copy{max-width:760px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
-/* frosted glass behind the hero copy, every edge fading into the page (Adrian, 2026-12-07) */
+/* clear frosted glass behind the hero copy (Adrian, 2026-12-07, glassmorphism reference): the cubes and lines show through,
+   blurred, across the whole panel; only the outermost 12 px fade. The rim and inner glow sit on ::after, outside the mask, so they stay crisp. */
 .copy{position:relative;isolation:isolate;max-width:880px;padding:44px 56px 48px}
-.copy::before{content:"";position:absolute;inset:-28px;z-index:-1;border-radius:48px;pointer-events:none;
-  background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.5));
-  -webkit-backdrop-filter:saturate(170%) blur(28px);backdrop-filter:saturate(170%) blur(28px);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent),linear-gradient(transparent,#000 56px,#000 calc(100% - 56px),transparent);
-  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent),linear-gradient(transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-composite:intersect}
-:root[data-theme=dark] .copy::before{background:linear-gradient(rgba(10,13,22,.62),rgba(10,13,22,.5))}
-@media(max-width:699px){.copy{padding:28px 12px 32px}.copy::before{inset:-12px -4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent),linear-gradient(transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent),linear-gradient(transparent,#000 40px,#000 calc(100% - 40px),transparent)}}
+.copy::before,.copy::after{content:"";position:absolute;inset:-28px;z-index:-1;border-radius:32px;pointer-events:none}
+.copy::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E"),linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.26));
+  -webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent),linear-gradient(transparent,#000 12px,#000 calc(100% - 12px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent),linear-gradient(transparent,#000 12px,#000 calc(100% - 12px),transparent);mask-composite:intersect}
+.copy::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 24px rgba(255,255,255,.35)}
+:root[data-theme=dark] .copy::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E"),linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.03))}
+:root[data-theme=dark] .copy::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 24px rgba(255,255,255,.05)}
+@media(max-width:699px){.copy{padding:28px 12px 32px}.copy::before,.copy::after{inset:-12px -4px}.copy::before{-webkit-mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent),linear-gradient(transparent,#000 10px,#000 calc(100% - 10px),transparent);mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent),linear-gradient(transparent,#000 10px,#000 calc(100% - 10px),transparent)}}
 @media(prefers-reduced-transparency:reduce){.copy::before{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
 h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
 .desc{margin:20px 0 0;max-width:600px;color:var(--ink3);text-wrap:balance}
@@ -656,12 +656,130 @@ html:not([data-bg]) .bgx{display:none}
 const box=document.getElementById('hbg'),hero=document.getElementById('hero'),root=document.documentElement;
 if(box&&hero){
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let runLen=0,kms=[],pops=[],run=null,y0=0,y1=1,cubes=[];
+let runLen=0,kms=[],pops=[],run=null,y0=0,y1=1;
+// Travelling lines (Adrian, 2026-12-07): pens leave the blend band and run down the column edges and the slanted
+// chevron edges of the cube grid, outward; where a pen stops it leaves a whole cube outline behind. Scroll feeds
+// new cubes in reading order; when idle, one new pen every ~3 s draws a cube and the oldest one in view fades out.
+// One rAF loop, asleep when nothing moves. Only stroke-dashoffset and opacity change. Reduced motion: a finished set.
+const lines=(()=>{
+  const NS='http://www.w3.org/2000/svg',E3=t=>1-Math.pow(1-t,3),HL=16;
+  let G=null,layer=null,plan=[],cand=[],planI=0,depth=-1e9,queue=[],built=[],pens=[],fades=[],occ=new Set();
+  let lraf=0,lastT=0,lastSpawn=0,idleT=0,heroOn=true,vt=0,seed=7;
+  const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  const dk=()=>root.dataset.theme==='dark',col=a=>`rgba(${dk()?'110,155,255':'7,81,251'},${a})`;
+  const A=()=>dk()?{cube:.16,lead:.14,head:.17,fill:.05}:{cube:.12,lead:.1,head:.2,fill:.035};
+  // the cube grid of hero-squares.jpg, by absolute column c and row n (stable across resize)
+  const cx=c=>G.ox+(c-G.cb)*G.CW,sg=c=>((c%2)+2)%2===0?1:-1;
+  const yy=(c,n)=>G.top-G.RISE-((((c%4)+4)%4>1)?G.BH/2:0)+n*G.BH;
+  const yl=(c,n)=>yy(c,n)+(sg(c)>0?0:G.RISE),yr=(c,n)=>yy(c,n)+(sg(c)>0?G.RISE:0);
+  const hit=(x0,y0,x1,y1)=>G.blocks.some(b=>x0<b[2]&&x1>b[0]&&y0<b[3]&&y1>b[1]);
+  const bx=(c,n,h)=>{const x=cx(c),a=yl(c,n),b=yr(c,n);return [x,Math.min(a,b),x+G.CW,Math.max(a,b)+h*G.BH]};
+  const fits=(c,n,h)=>{const [x0,t,x1,b]=bx(c,n,h);return t>=G.lo&&b<=G.hi&&x0>=-12&&x1<=G.W+12&&!hit(x0-2,t-2,x1+2,b+2)};
+  const keys=(c,n,h)=>{const k=[];for(let j=0;j<Math.max(1,h);j++)k.push(c+':'+(n+j));return k};
+  const free=q=>[-1,0,1].every(d=>keys(q.c+d,q.n-1,q.h+2).every(k=>!occ.has(k)));   // no shared or touching edges
+  const kind=r=>r<.5?{h:1,f:0}:r<.68?{h:2,f:0}:r<.88?{h:.5,f:0}:{h:1,f:1};   // single, 2-stack, flat, filled
+  const D=pts=>'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+  const mk=(d,attrs)=>{const e=document.createElementNS(NS,'path');e.setAttribute('d',d);for(const k in attrs)e.setAttribute(k,attrs[k]);layer.appendChild(e);return e};
+  const shape=q=>{const {c,n,h}=q,x0=cx(c),x1=x0+G.CW,TL=[x0,yl(c,n)],TR=[x1,yr(c,n)],BL=[x0,TL[1]+h*G.BH],BR=[x1,TR[1]+h*G.BH],dir=q.dir;
+    return {TL,TR,BL,BR,loop:dir>0?[TL,TR,BR,BL,TL]:[TR,TL,BL,BR,TR],
+      mid:h===2?(dir>0?[[x0,TL[1]+G.BH],[x1,TR[1]+G.BH]]:[[x1,TR[1]+G.BH],[x0,TL[1]+G.BH]]):null}};
+  const cubeD=s=>D(s.loop)+(s.mid?D(s.mid):'');
+  const fillD=s=>D([s.TL,s.TR,s.BR,s.BL])+'Z';
+  const take=q=>keys(q.c,q.n,q.h).forEach(k=>occ.add(k)),give=q=>keys(q.c,q.n,q.h).forEach(k=>occ.delete(k));
+  const dirOf=c=>cx(c)+G.CW/2<G.W/2?-1:1;                              // outward, away from the centre
+  const still=q=>{const s=shape(q),a=A(),els=[mk(cubeD(s),{fill:'none',stroke:col(a.cube)})];
+    if(q.f)els.unshift(mk(fillD(s),{fill:col(a.fill),stroke:'none'}));take(q);q.els=els;q.t=bx(q.c,q.n,q.h)[1];built.push(q);return q};
+  // the lead: from the blend band (or a few rows up, for deep cubes) down a column edge, across 0-2 columns
+  // on their slanted edges, outward, to the cube's first corner
+  const leadPts=(c,dir,end)=>{
+    for(let m=Math.floor(Math.random()*(G.mob?2:3));m>=0;m--){
+      const k=2+(Math.random()<.5?1:0);let y=Math.max(G.band,end[1]-(k+m)*G.BH);
+      let x=dir>0?cx(c-m):cx(c+m)+G.CW,pts=[[x,y]],ok=true;
+      for(let i=0;i<m&&ok;i++){const ci=dir>0?c-m+i:c+m-i,ya=dir>0?yl:yr,yb=dir>0?yr:yl;
+        let n=Math.floor((y-G.top)/G.BH)-2;while(ya(ci,n)<y+4)n++;if(Math.random()<.3)n++;
+        pts.push([x,ya(ci,n)]);x+=dir*G.CW;y=yb(ci,n);pts.push([x,y])}
+      if(end[1]<y+4)continue;pts.push(end);
+      pts=pts.filter((p,i)=>!i||Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1])>.5);
+      for(let i=1;i<pts.length&&ok;i++){const a=pts[i-1],b=pts[i];
+        if(hit(Math.min(a[0],b[0])+1,Math.min(a[1],b[1]),Math.max(a[0],b[0])-1,Math.max(a[1],b[1])))ok=false}
+      if(ok&&pts.length>1)return pts}
+    const up=[end[0],end[1]-G.BH*.6];return hit(end[0]-1,up[1],end[0]+1,end[1])?[end]:[up,end]};
+  const spawn=(q,sp)=>{
+    if(!fits(q.c,q.n,q.h)||!free(q))return false;
+    while(built.length&&built.length+pens.length>=G.CAP)fadeOut(built[0]);
+    q.dir=dirOf(q.c);const s=shape(q),a=A(),lead=leadPts(q.c,q.dir,s.loop[0]);take(q);
+    const segs=[],add=(pts,part)=>{for(let i=1;i<pts.length;i++){const len=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+      if(len>.5)segs.push({len,part,dur:Math.max(600,Math.min(1200,(380+len*5.2)*sp))})}};
+    add(lead,0);add(s.loop,1);if(s.mid)add(s.mid,1);
+    const LT=segs.filter(g=>!g.part).reduce((t,g)=>t+g.len,0),ST=segs.reduce((t,g)=>t+g.len,0),CT=ST-LT;
+    const fill=q.f?mk(fillD(s),{fill:col(a.fill),stroke:'none',style:'opacity:0'}):null;
+    const p={q,segs,si:0,t:0,done:0,LT,CT,ST,phase:0,fill,
+      lead:lead.length>1?mk(D(lead),{fill:'none',stroke:col(a.lead),'stroke-dasharray':`${LT} ${LT+1}`,'stroke-dashoffset':LT}):null,
+      cube:mk(cubeD(s),{fill:'none',stroke:col(a.cube),'stroke-dasharray':`${CT} ${CT+1}`,'stroke-dashoffset':CT}),
+      head:mk(D(lead.concat(s.loop.slice(1)))+(s.mid?D(s.mid):''),{fill:'none',stroke:col(a.head),'stroke-dasharray':`${HL} ${ST+HL+1}`,'stroke-dashoffset':HL})};
+    pens.push(p);wake();return true};
+  const step=(p,dt)=>{
+    if(p.phase===0){p.t+=dt;let g=p.segs[p.si];
+      while(g&&p.t>=g.dur){p.t-=g.dur;p.done+=g.len;g=p.segs[++p.si]}
+      const d=g?p.done+g.len*E3(p.t/g.dur):p.ST;
+      if(p.lead)p.lead.style.strokeDashoffset=p.LT-Math.min(d,p.LT);
+      p.cube.style.strokeDashoffset=p.CT-Math.max(0,d-p.LT);p.head.style.strokeDashoffset=HL-d;
+      if(!g){p.phase=1;p.t=0}return false}
+    p.t+=dt;const k=Math.min(1,p.t/900);                                   // settle: lead and head let go, fill comes in
+    if(p.lead)p.lead.style.opacity=1-E3(k);p.head.style.opacity=1-E3(Math.min(1,p.t/260));if(p.fill)p.fill.style.opacity=E3(Math.min(1,p.t/600));
+    if(k<1)return false;
+    if(p.lead)p.lead.remove();p.head.remove();
+    p.cube.removeAttribute('stroke-dasharray');p.cube.removeAttribute('stroke-dashoffset');p.cube.style.strokeDashoffset='';
+    const q=p.q;q.els=p.fill?[p.fill,p.cube]:[p.cube];q.t=bx(q.c,q.n,q.h)[1];built.push(q);return true};
+  const fadeOut=q=>{built.splice(built.indexOf(q),1);fades.push({q,t:0});wake()};
+  const frame=now=>{lraf=0;const dt=Math.min(48,now-lastT);lastT=now;
+    if(!heroOn||document.hidden)return;                                    // asleep; IO / visibility wake it
+    while(queue.length&&pens.length<G.MAXT&&now-lastSpawn>=150){const q=queue.shift();
+      if(bx(q.c,q.n,q.h)[3]<vt-40)continue;if(spawn(q,.8))lastSpawn=now}
+    for(let i=pens.length-1;i>=0;i--)if(step(pens[i],dt))pens.splice(i,1);
+    for(let i=fades.length-1;i>=0;i--){const f=fades[i];f.t+=dt;const k=Math.min(1,f.t/700);
+      f.q.els.forEach(e=>e.style.opacity=1-E3(k));if(k>=1){f.q.els.forEach(e=>e.remove());give(f.q);fades.splice(i,1)}}
+    if(pens.length||fades.length||queue.length)lraf=requestAnimationFrame(frame)};
+  const wake=()=>{if(!lraf&&!reduce&&layer&&heroOn&&!document.hidden){lastT=performance.now();lraf=requestAnimationFrame(frame)}};
+  // idle: a new pen every 2.6-4 s somewhere in view; the oldest cube in view fades once there are enough
+  const idle=(ms)=>{clearTimeout(idleT);idleT=0;if(reduce||!heroOn||document.hidden||!G||!cand.length)return;
+    idleT=setTimeout(()=>{idleT=0;
+      const vb=vt+innerHeight,pool=cand.filter(([c,n])=>{const b=bx(c,n,.5);return b[1]>vt+24&&b[3]<vb-24&&free({c,n,h:.5})});
+      if(pens.length<G.MAXT&&pool.length){const [c,n]=pool[Math.floor(Math.random()*pool.length)],q={c,n,...kind(Math.random())};
+        if(!fits(c,n,q.h)||!free(q)){q.h=fits(c,n,1)&&free({c,n,h:1})?1:.5;q.f=0}
+        const vis=built.filter(b=>b.t>vt-20&&b.t<vb);if(vis.length>=G.VIS)fadeOut(vis[0]);
+        spawn(q,1)}
+      else if(!pool.length){const vis=built.filter(b=>b.t>vt-20&&b.t<vb);if(vis.length)fadeOut(vis[0])}   // full: make room for the next one
+      idle()},ms||2600+Math.random()*1400)};
+  return {
+    setup(g,el){
+      // a redraw (theme, resize) keeps every cube: pens in flight finish at once, fading ones go
+      pens.forEach(p=>{p.q.els=[];built.push(p.q)});pens=[];fades.forEach(f=>give(f.q));fades=[];
+      G=Object.assign(g,{MAXT:g.mob?2:6,CAP:g.mob?6:28,VIS:g.mob?4:10});layer=el;occ=new Set();
+      seed=7;plan=[];cand=[];const tmp=new Set(),dens=g.mob?.55:.3;
+      for(let c=g.cb+Math.floor(-g.ox/g.CW)-1;c<=g.cb+Math.ceil((g.W-g.ox)/g.CW);c++)for(let n=Math.floor((g.lo-g.top)/g.BH)-2;yy(c,n)<g.hi;n++){
+        if(fits(c,n,.5))cand.push([c,n]);
+        const q={c,n,...kind(R())};if(R()>dens||!fits(c,n,q.h))continue;
+        const ks=[-1,0,1].flatMap(d=>keys(c+d,n-1,q.h+2));if(ks.some(k=>tmp.has(k)))continue;ks.forEach(k=>tmp.add(k));q.t=bx(c,n,q.h)[1];plan.push(q)}
+      if(g.mob){plan=[];cand=[]}   // under 700 px the copy glass and the frame cover the whole width: no free canvas, so no pens
+      plan.sort((a,b)=>a.t-b.t);
+      const old=built;built=[];
+      if(reduce){plan.forEach(q=>{q.dir=dirOf(q.c);still({...q})});return}
+      if(!g.mob)old.forEach(q=>{if(fits(q.c,q.n,q.h)&&free(q))still({c:q.c,n:q.n,h:q.h,f:q.f,dir:dirOf(q.c)})});
+      planI=0;while(planI<plan.length&&plan[planI].t<depth)planI++;
+      if(!idleT)idle(1800);
+    },
+    scroll(y){vt=y;if(reduce||!G)return;const vb=y+innerHeight*.92;
+      if(vb>depth){depth=vb;while(planI<plan.length&&plan[planI].t<vb)queue.push({...plan[planI++]});if(queue.length)wake()}},
+    vis(on){heroOn=on;if(on){wake();idle(1200)}else{clearTimeout(idleT);idleT=0}},
+    resume(){if(heroOn&&!document.hidden){wake();idle(1200)}},
+  };
+})();
+if('IntersectionObserver' in window)new IntersectionObserver(es=>lines.vis(es[es.length-1].isIntersecting)).observe(hero);
+document.addEventListener('visibilitychange',()=>lines.resume());
 const draw=()=>{
   const W=hero.clientWidth,H=hero.clientHeight,dark=root.dataset.theme==='dark',L=dark?'110,155,255':'7,81,251';
   const c=a=>`rgba(${L},${Math.max(0,Math.min(1,a)).toFixed(3)})`,hb=hero.getBoundingClientRect();
-  const sm=(e0,e1,v)=>{const t=Math.max(0,Math.min(1,(v-e0)/(e1-e0)));return t*t*(3-2*t)};
-  let r=11;const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647};
   const hh=document.getElementById('hdr').offsetHeight;
   // the cube grid of hero-squares.jpg in CSS px: image centred, max(1920, W) wide, 104 px columns
   const IW=Math.max(1920,W),sc=IW/3840,left=(W-IW)/2,CW=208*sc,RISE=140*sc,BH=150*sc,ox=left+((3840/2)%208-208)*sc,top=-hh-1;
@@ -671,24 +789,10 @@ const draw=()=>{
   let s='';
   const cols=Math.ceil(W/CW)+3;
   for(let ci=-1;ci<cols;ci++){
-    const c0=Math.round((ox-left)/CW)+ci,x0=ox+ci*CW,x1=x0+CW,sg=(c0%2+2)%2===0?1:-1;
-    let yy=top-RISE-((((c0%4)+4)%4>1)?BH/2:0);
-    for(;yy<end+BH;yy+=BH){
-      if(yy+BH<start-BH)continue;
-      const a=sm(start-BH*1.5,start+BH*.8,yy)*(1-sm(start+BH*1.8,end,yy)),p=sm(start+BH*.4,end,yy);
-      const dl=sg>0?0:RISE,dr=sg>0?RISE:0,v=rnd();
-      if(a>.02&&rnd()>p*.9){
-        const d=Math.max(0,yy-start+BH)+Math.abs(x0+CW/2-W/2)*.35;
-        s+=`<path class="cb" data-d="${d|0}" pathLength="1" d="M${x0} ${yy+dl+BH}L${x0} ${yy+dl}L${x1} ${yy+dr}" fill="none" stroke="${c(.13*a)}" stroke-width="1"/>`;
-        if(v<.1)s+=`<path class="cf" data-d="${d|0}" d="M${x0} ${yy+dl}L${x1} ${yy+dr}L${x1} ${yy+dr+BH}L${x0} ${yy+dl+BH}Z" fill="${c(.05*a)}"/>`;
-      } else if(p>.05&&yy<end){ // the cell breaks into point pixels on an 8 px grid
-        const n=1+Math.floor(rnd()*3*(1-p*.5));
-        for(let k=0;k<n;k++){const q=rnd()<.3?8:5,px=Math.round((x0+rnd()*(CW-10))/8)*8,py=Math.round((yy+dl*.5+rnd()*BH)/8)*8;
-          s+=`<rect class="cp" data-d="${(Math.max(0,py-start)+Math.abs(px-W/2)*.35)|0}" x="${px}" y="${py}" width="${q}" height="${q}" fill="${c((rnd()<.25?.24:.1)*(1-p*.4))}"/>`}
-      }
-    }
+    const x0=ox+ci*CW;
     if(x0>0&&x0<W)s+=`<path d="M${x0} ${start}V${end+200}" stroke="${c(.05)}" stroke-width="1"/>`;
   }
+  s+='<g class="tl"></g>';
   // frame C around the leaderboard
   const pl=(x,y)=>`<path d="M${x-6} ${y}h12M${x} ${y-6}v12" stroke="${c(dark?.6:.5)}" stroke-width="1"/>`;
   s+=`<path d="M0 ${fy0}H${W}" stroke="${c(.13)}" stroke-width="1"/>`;
@@ -703,19 +807,17 @@ const draw=()=>{
   for(let i=1;i<=5;i++){const y=y1-span*i/5;s+=`<path d="M${fx1} ${y}h8" stroke="${c(.25)}" stroke-width="1"/>`;if(!mob)s+=`<text x="${fx1+12}" y="${y+4}" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="${c(.35)}">L${i}</text>`}
   s+=`<path class="run" d="M${fx0} ${y0}V${y1}" stroke="${c(dark?.95:.9)}" stroke-width="2" stroke-linecap="round" stroke-dasharray="${span} ${span}" stroke-dashoffset="${span}"/>`;
   box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${s}</svg>`;
-  cubes=[...box.querySelectorAll('.cb,.cf,.cp')].map(e=>[e,+e.dataset.d,e.classList[0]]);
+  const cr=document.querySelector('.hero .copy').getBoundingClientRect();
+  lines.setup({W,CW,RISE,BH,ox,top,cb:Math.round((ox-left)/CW),band:start,lo:start+BH*.35,hi:y1,mob,
+    blocks:[[fx0-(mob?10:44),fy0-10,fx1+(mob?10:44),1e9]].concat(mob?[]:[[cr.left-hb.left-4,cr.top-hb.top-4,cr.right-hb.left+4,cr.bottom-hb.top+4]])},box.querySelector('.tl'));
   run=box.querySelector('.run');runLen=span;kms=[...box.querySelectorAll('.km')];pops=[...box.querySelectorAll('.pop')];
   kms.forEach(k=>k.dataset.f=k.getAttribute('fill'));
   tick();
 };
 const tick=()=>{
   if(!run)return;const hb=hero.getBoundingClientRect(),dark=root.dataset.theme==='dark';
-  // cubes are built as you scroll: each outline draws, then its fill and points settle in
-  const sy=reduce?1e5:Math.max(0,-hb.top)*1.25;
-  for(const [e,d,k] of cubes){const t=Math.max(0,Math.min(1,(sy-d*.55)/140)),ez=1-Math.pow(1-t,3);
-    if(k==='cb')e.style.strokeDashoffset=1-ez;
-    else if(k==='cf')e.style.opacity=Math.max(0,(ez-.6)/.4);
-    else{e.style.opacity=ez;e.style.transform=`scale(${.2+.8*ez})`}}
+  // scrolling down feeds more cubes to the pens
+  lines.scroll(-hb.top);
   const p=reduce?1:Math.max(0,Math.min(1,(innerHeight*.62-(hb.top+y0))/(y1-y0)));
   run.style.strokeDashoffset=runLen*(1-p);
   const done=p*5+1e-6,on=dark?'#6E9BFF':'#0751FB';
