@@ -7,38 +7,23 @@
 <title>SportIn Hero, routes (prototype)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400&family=Fustat:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400&family=Fustat:wght@400&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('pre')</script>
 <style>
-/* Hero prototype v3, "routes". Reference: gojiberry.ai (pale band, square tiles, streamlines, bracket corners, product in a frame).
+/* Hero prototype v3, "routes". Reference: gojiberry.ai (pale band, square tiles, streamlines, bracket corners).
    The background is a still image of flat shapes. Brand fonts from assets/site/site.css, except the description,
    which is set in Inter, and the title, set in Fustat, both at gojiberry.ai's sizes at the founder's request (2026-12-06/07).
    Blue colour band at the top: a linear ramp, light blue on the left to deeper blue on the right, fading into the page,
    after gojiberry.ai (founder approved the band 2026-12-06 and the left-to-right ramp 2026-12-07). No radial light spots. */
 :root{--hh:80px;--max:1180px;--gut:28px;
   --bg:#F7F9FC;--ink:#0A1020;--ink3:#5A6377;--navc:#2E3547;--line:#E3E7EF;--blue:#0751FB;--rot:#0751FB;
-  --band:rgba(7,81,251,.46);--bandEnd:440px;--line2:rgba(7,81,251,.16);--route:7,81,251;--sq:7,81,251;--frame:#FFFFFF;--chrome:#F3F5F9;
+  --line2:rgba(7,81,251,.16);--frame:#FFFFFF;--wave:#858EA1;
   --hdrbg:rgba(255,255,255,.86);--hdrsolid:#fff;
-  --panelsh:0 1px 2px rgba(10,16,32,.06);
-  --display:'Archivo','Arial Black',Arial,sans-serif;--body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--desc:'Inter','Helvetica Neue',Arial,sans-serif;--title:'Fustat','Helvetica Neue',Arial,sans-serif;
-  --E:cubic-bezier(.22,1,.28,1);--S:cubic-bezier(.4,0,.2,1);
-  --a-sheet:#F2F3F7;--a-sheetbd:rgba(0,0,0,.09);
-  --a-row:#FFFFFF;--a-rowbd:rgba(0,0,0,.09);
-  --a-ink:#11131A;--a-ink2:rgba(17,19,26,.6);--a-suf:rgba(17,19,26,.66);
-  --a-rkfill:rgba(0,0,0,.035);--a-rktrack:rgba(0,0,0,.12);--a-steady:rgba(17,19,26,.6);--a-chev:#187534;
-  --a-avbd:rgba(0,0,0,.09);--a-me:rgba(7,81,251,.08);--a-mebd:rgba(7,81,251,.4);--a-live:#187534;
-  --pr-lo:#FF3B30;--pr-mid:#C76A00;--pr-hi:#187534;
-  --dot-chip:rgba(0,0,0,.035);--dot-chipbd:rgba(17,19,26,.07);--dot-well:rgba(0,0,0,.1);--dot-lo:#FF3B30;--dot-mid:#187534;--dot-hi:#007AFF}
+  --body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--desc:'Inter','Helvetica Neue',Arial,sans-serif;--title:'Fustat','Helvetica Neue',Arial,sans-serif;
+  --E:cubic-bezier(.22,1,.28,1);--S:cubic-bezier(.4,0,.2,1)}
 :root[data-theme=dark]{--bg:#0A0D16;--ink:#EEF1F7;--ink3:#9AA3B5;--navc:#9AA3B5;--line:rgba(255,255,255,.1);--rot:#6E9BFF;
-  --band:rgba(37,99,255,.3);--bandEnd:420px;--line2:rgba(110,155,255,.16);--route:110,155,255;--sq:110,155,255;--frame:#10141F;--chrome:#151A27;
-  --hdrbg:rgba(10,13,22,.8);--hdrsolid:#0A0D16;--panelsh:0 1px 2px rgba(0,0,0,.3);
-  --a-sheet:#151515;--a-sheetbd:rgba(255,255,255,.08);
-  --a-row:rgba(255,255,255,.06);--a-rowbd:rgba(255,255,255,.08);
-  --a-ink:#FFFFFF;--a-ink2:rgba(255,255,255,.62);--a-suf:rgba(255,255,255,.5);
-  --a-rkfill:rgba(255,255,255,.03);--a-rktrack:rgba(255,255,255,.1);--a-steady:rgba(255,255,255,.4);--a-chev:#2ECC71;
-  --a-avbd:rgba(255,255,255,.1);--a-live:#30D158;
-  --pr-mid:#FF9500;--pr-hi:#34C759;
-  --dot-chip:rgba(0,0,0,.28);--dot-chipbd:rgba(255,255,255,.07);--dot-well:rgba(0,0,0,.32);--dot-mid:#34C759}
+  --line2:rgba(110,155,255,.16);--frame:#10141F;--wave:#566075;
+  --hdrbg:rgba(10,13,22,.8);--hdrsolid:#0A0D16}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);color:var(--ink);transition:background-color .22s var(--S),color .22s var(--S)}
 body{margin:0;font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -60,14 +45,6 @@ a{color:inherit}
 .circ{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:transform .12s var(--S),background-color .22s var(--S)}
 .circ:hover{background:rgba(127,127,140,.08)}
 .circ svg{width:20px;height:20px}
-.x-btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:8px;font:600 17px/1 inherit;text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap;transition:transform .12s var(--S),background-color .22s var(--S),border-color .22s var(--S)}
-.btn.sm{height:40px;padding:0 18px;font-size:15px}
-.btn:active,.circ:active{transform:scale(.97)}
-.pri{background:var(--blue);color:#fff}
-.pri:hover{background:#0546DC}
-.sec{background:transparent;color:var(--ink);border-color:var(--line)}
-.sec:hover{border-color:var(--ink3)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
 
 /* hero */
@@ -99,7 +76,7 @@ main{position:relative;isolation:isolate;overflow-x:clip}
 .play svg{width:16px;height:16px}
 .play:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .wave{flex:1;height:44px;display:flex;align-items:center;gap:2px}
-.wave i{flex:1;min-width:1px;height:calc(var(--v) * 100%);border-radius:2px;background:var(--line);
+.wave i{flex:1;min-width:1px;height:calc(var(--v) * 100%);border-radius:2px;background:var(--wave);
   transform:scaleY(calc(.08 + .92 * var(--in,1)));transition:background-color .2s}
 .wave i.on{background:var(--blue)}
 .ltime{flex:none;min-width:40px;font:500 12px/1 var(--mono);color:var(--ink3);text-align:right}
@@ -107,11 +84,7 @@ main{position:relative;isolation:isolate;overflow-x:clip}
 @media(max-width:767px){.lob{padding:64px var(--gut) 80px}.duel{gap:12px}.side .cr{width:56px;height:56px;font-size:19px}.side b{font-size:15px}.player{gap:10px;padding:10px}}
 
 /* technical frame */
-.frame-l{display:none;position:absolute;top:var(--hh);bottom:0;left:50%;width:min(var(--max),100%);transform:translateX(-50%);border-left:1px solid var(--line);border-right:1px solid var(--line);pointer-events:none;z-index:-1}
 .hero-in{position:relative;max-width:var(--max);margin:0 auto;padding:72px var(--gut) 0;text-align:center}
-.cross{position:absolute;width:13px;height:13px;pointer-events:none;color:var(--ink3);opacity:.7}
-.cross::before,.cross::after{content:'';position:absolute;background:currentColor}
-.cross::before{left:6px;top:0;width:1px;height:13px}.cross::after{top:6px;left:0;height:1px;width:13px}
 h1{margin:26px auto 0;font:400 48px/56px var(--title);letter-spacing:-2.8px;text-wrap:balance}
 .rot{display:inline-grid;justify-items:start;vertical-align:top;color:var(--rot);height:1.17em;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
 .rot span{grid-area:1/1;transition:transform .6s var(--E),opacity .6s var(--E)}
@@ -154,7 +127,8 @@ h1{transition-delay:60ms}.motto{transition-delay:130ms}.brk{transition-delay:200
 
 @media(max-width:1099px){.nav{display:none}}
 @media(max-width:767px){
-.wash{height:480px;background-size:1240px auto}
+.wash{height:480px;background-size:1240px auto;background-image:url(hero-squares-m.jpg)}
+  :root[data-theme=dark] .wash{background-image:url(hero-squares-dark-m.jpg)}
   :root{--hh:64px;--gut:20px}
   .hdr{background:var(--hdrbg);-webkit-backdrop-filter:saturate(150%) blur(12px);backdrop-filter:saturate(150%) blur(12px);border-bottom-color:var(--line)}
   .hdr .btn,.hs .bk{display:none}
@@ -163,9 +137,8 @@ h1{transition-delay:60ms}.motto{transition-delay:130ms}.brk{transition-delay:200
   .motto{font-size:14px;line-height:18px}
   .brk{display:flex;flex-direction:column;width:100%;margin-top:28px}
   .brk .btn{width:100%}
-
-  .frame-l{display:none}
 }
+@media(max-width:359px){h1{font-size:31px;line-height:38px}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-property:opacity!important;transition-duration:.2s!important;transition-delay:0s!important}
   .pre h1,.pre .motto,.pre .brk{transform:none}
@@ -191,20 +164,20 @@ h1{transition-delay:60ms}.motto{transition-delay:130ms}.brk{transition-delay:200
 <svg class="lines l" id="linesL" viewBox="0 0 220 1100" aria-hidden="true"></svg>
 <svg class="lines r" id="linesR" viewBox="0 0 220 1100" aria-hidden="true"></svg>
 <section class="hero" id="hero">
-  <div class="frame-l" aria-hidden="true"></div>
   <div class="hero-in">
     <h1><span class="sr">Give every member, fan, client and employee a part to play.</span><span aria-hidden="true">Give every <span class="rot" id="rot"><span class="on">member</span><span>fan</span><span>client</span><span>employee</span></span><br>a part to play.</span></h1>
     <p class="motto">SportIn turns fan communities into active ecosystems that generate new revenue and measurable impact by gamifying real-world movement.</p>
     <div class="brk"><i></i><i></i><i></i><i></i><a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a><a class="btn sec" href="/#how-it-works">See how it works</a></div>
   </div>
 </section>
-<section class="lob" id="lob" aria-label="League of Brands sample match with English commentary">
+<section class="lob" id="lob" aria-labelledby="lobH">
   <div class="lob-in">
+    <h2 class="sr" id="lobH">League of Brands sample match with English commentary</h2>
     <p class="lob-k bk"><i></i><i></i><i></i><i></i>LEAGUE OF BRANDS, SAMPLE MATCH</p>
     <div class="duel">
-      <div class="side l"><div class="cr" aria-hidden="true">6C</div><b>6am Crew</b><span>5.4 MI</span></div>
+      <div class="side l"><div class="cr" aria-hidden="true">6C</div><b>6am Crew</b><span><span aria-hidden="true">5.4 MI</span><span class="sr">Movement Index 5.4</span></span></div>
       <div class="vs" aria-hidden="true">VS</div>
-      <div class="side r"><div class="cr" aria-hidden="true">SR</div><b>Spin Room</b><span>4.9 MI</span></div>
+      <div class="side r"><div class="cr" aria-hidden="true">SR</div><b>Spin Room</b><span><span aria-hidden="true">4.9 MI</span><span class="sr">Movement Index 4.9</span></span></div>
     </div>
     <div class="player">
       <button class="play" id="lobPlay" type="button" aria-pressed="false" aria-label="Play the English match commentary"><svg viewBox="0 0 12 12"><path id="lobIcon" fill="currentColor" d="M3 1.5l7 4.5-7 4.5z"/></svg></button>
@@ -219,10 +192,8 @@ h1{transition-delay:60ms}.motto{transition-delay:130ms}.brk{transition-delay:200
 
 <script>
 {
-const root=document.documentElement,hero=document.getElementById('hero'),$=id=>document.getElementById(id);
+const root=document.documentElement,$=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const E='cubic-bezier(.22,1,.28,1)';
-const fmt=n=>n.toLocaleString('en-US');
 
 /* header: transparent at the top, glass from scrollY >= 8 (try.sportin.io/explore) */
 const hdr=$('hdr');
@@ -242,8 +213,6 @@ const words=['member','fan','client','employee','member'],rot=$('rot'),spans=[..
 function nextWord(){wi++;const w=words[wi],cur=rot.querySelector('.on'),nx=spans.find(s=>s.textContent===w);
  cur.classList.remove('on');cur.classList.add('out');setTimeout(()=>cur.classList.remove('out'),620);nx.classList.add('on');
  if(wi<words.length-1)rotT=setTimeout(nextWord,1200)}
-/* any still state rests the headline on "member" (brand rule) */
-function restWord(){clearTimeout(rotT);wi=words.length-1;spans.forEach(s=>s.classList.remove('on','out'));spans.find(s=>s.textContent==='member').classList.add('on')}
 
 /* entrance */
 let shown=false;const show=()=>{if(shown)return;shown=true;root.classList.remove('pre');setTimeout(()=>root.classList.add('done'),1200)};
