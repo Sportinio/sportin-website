@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
 # Community story: four new idle poses ("bored doing different things"), one OpenAI image call each, no retries.
 # Adrian approved 4 paid images on 2026-12-07. Run from the repo root of this worktree:
-#   OPENAI_API_KEY=... bash proto/tools/community-idle-poses.sh
+#   bash proto/tools/community-idle-poses.sh   (asks for the key, hidden)
 # Each call edits the person's current bored cut-out so the face and clothes stay the same.
 # Output: proto/media/community/<id>_idle.webp (transparent, trimmed). Raw PNGs stay in /tmp.
 set -euo pipefail
-: "${OPENAI_API_KEY:?set OPENAI_API_KEY first}"
+if [ -z "${OPENAI_API_KEY:-}" ] || [ "$OPENAI_API_KEY" = "sk-..." ]; then
+  read -rs -p "Paste your OpenAI API key (hidden): " OPENAI_API_KEY; echo
+fi
+case "$OPENAI_API_KEY" in sk-*) ;; *) echo "That does not look like an OpenAI key (sk-...). Nothing was sent."; exit 1;; esac
 MODEL="${MODEL:-gpt-image-1}"
 DIR="proto/media/community"
 TMP="$(mktemp -d)"
