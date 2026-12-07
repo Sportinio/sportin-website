@@ -94,7 +94,9 @@ main{position:relative;isolation:isolate;overflow-x:clip}
 .hbg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .hbg svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .hbg .run{transition:stroke-dashoffset .5s var(--E)}
-.hbg .tl path{stroke-width:1;stroke-linejoin:miter;stroke-linecap:butt}
+.cfx{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.cfx svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cfx path{stroke-width:1;stroke-linejoin:miter;stroke-linecap:butt}
 .hbg .km{transition:fill .3s var(--S)}
 .hbg .pop{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s var(--E)}
 .hbg .pop.on{transform:scale(1)}
@@ -349,7 +351,7 @@ html:not(.js) .ab .sw,html:not(.js) .ab .dials{display:none}
 @media(max-width:699px){.where{padding:80px 0 96px}}
 .bgx{position:absolute;inset:0;z-index:-1;pointer-events:none;--l:7,81,251;--wash1:#F7F9FC;--wash2:#DCE6FF}
 :root[data-theme=dark] .bgx{--l:110,155,255;--wash1:#0A0D16;--wash2:#0E1D46}
-.bgx{background:linear-gradient(var(--wash1),var(--wash2) 70%,var(--wash1))}
+.bgx{background:linear-gradient(rgba(0,0,0,0),var(--wash2) 70%,var(--wash1))}
 .bgx svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 html:not([data-bg]) .bgx{display:none}
 .where .wrap{max-width:1640px}
@@ -444,6 +446,7 @@ html:not([data-bg]) .bgx{display:none}
 </header>
 
 <main id="main" tabindex="-1">
+<div class="cfx" id="cfx" aria-hidden="true" hidden></div>
 <div class="wash" aria-hidden="true"></div>
 
 <!-- 1. Hero: centred title, motto and action; the app's leaderboard below, straight on the page (Adrian, 2026-12-07) -->
@@ -497,126 +500,63 @@ const box=document.getElementById('hbg'),hero=document.getElementById('hero'),ro
 if(box&&hero){
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let runLen=0,kms=[],pops=[],run=null,y0=0,y1=1;
-// Travelling lines (Adrian, 2026-12-07): pens leave the blend band and run down the column edges and the slanted
-// chevron edges of the cube grid, outward; where a pen stops it leaves a whole cube outline behind. Scroll feeds
-// new cubes in reading order; when idle, one new pen every ~3 s draws a cube and the oldest one in view fades out.
-// One rAF loop, asleep when nothing moves. Only stroke-dashoffset and opacity change. Reduced motion: a finished set.
-const lines=(()=>{
-  const NS='http://www.w3.org/2000/svg',E3=t=>1-Math.pow(1-t,3),HL=16;
-  let G=null,layer=null,plan=[],cand=[],planI=0,depth=-1e9,queue=[],built=[],pens=[],fades=[],occ=new Set();
-  let lraf=0,lastT=0,lastSpawn=0,idleT=0,heroOn=true,vt=0,seed=7;
-  const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
-  const dk=()=>root.dataset.theme==='dark',col=a=>`rgba(${dk()?'110,155,255':'7,81,251'},${a})`;
-  const A=()=>dk()?{cube:.16,lead:.14,head:.17,fill:.05}:{cube:.12,lead:.1,head:.2,fill:.035};
-  // the cube grid of hero-squares.jpg, by absolute column c and row n (stable across resize)
-  const cx=c=>G.ox+(c-G.cb)*G.CW,sg=c=>((c%2)+2)%2===0?1:-1;
-  const yy=(c,n)=>G.top-G.RISE-((((c%4)+4)%4>1)?G.BH/2:0)+n*G.BH;
-  const yl=(c,n)=>yy(c,n)+(sg(c)>0?0:G.RISE),yr=(c,n)=>yy(c,n)+(sg(c)>0?G.RISE:0);
-  const hit=(x0,y0,x1,y1)=>G.blocks.some(b=>x0<b[2]&&x1>b[0]&&y0<b[3]&&y1>b[1]);
-  const bx=(c,n,h)=>{const x=cx(c),a=yl(c,n),b=yr(c,n);return [x,Math.min(a,b),x+G.CW,Math.max(a,b)+h*G.BH]};
-  const fits=(c,n,h)=>{const [x0,t,x1,b]=bx(c,n,h);return t>=G.lo&&b<=G.hi&&x0>=-12&&x1<=G.W+12&&!hit(x0-2,t-2,x1+2,b+2)};
-  const keys=(c,n,h)=>{const k=[];for(let j=0;j<Math.max(1,h);j++)k.push(c+':'+(n+j));return k};
-  const free=q=>[-1,0,1].every(d=>keys(q.c+d,q.n-1,q.h+2).every(k=>!occ.has(k)));   // no shared or touching edges
-  const kind=r=>r<.5?{h:1,f:0}:r<.68?{h:2,f:0}:r<.88?{h:.5,f:0}:{h:1,f:1};   // single, 2-stack, flat, filled
-  const D=pts=>'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
-  const mk=(d,attrs)=>{const e=document.createElementNS(NS,'path');e.setAttribute('d',d);for(const k in attrs)e.setAttribute(k,attrs[k]);layer.appendChild(e);return e};
-  const shape=q=>{const {c,n,h}=q,x0=cx(c),x1=x0+G.CW,TL=[x0,yl(c,n)],TR=[x1,yr(c,n)],BL=[x0,TL[1]+h*G.BH],BR=[x1,TR[1]+h*G.BH],dir=q.dir;
-    return {TL,TR,BL,BR,loop:dir>0?[TL,TR,BR,BL,TL]:[TR,TL,BL,BR,TR],
-      mid:h===2?(dir>0?[[x0,TL[1]+G.BH],[x1,TR[1]+G.BH]]:[[x1,TR[1]+G.BH],[x0,TL[1]+G.BH]]):null}};
-  const cubeD=s=>D(s.loop)+(s.mid?D(s.mid):'');
-  const fillD=s=>D([s.TL,s.TR,s.BR,s.BL])+'Z';
-  const take=q=>keys(q.c,q.n,q.h).forEach(k=>occ.add(k)),give=q=>keys(q.c,q.n,q.h).forEach(k=>occ.delete(k));
-  const dirOf=c=>cx(c)+G.CW/2<G.W/2?-1:1;                              // outward, away from the centre
-  const still=q=>{const s=shape(q),a=A(),els=[mk(cubeD(s),{fill:'none',stroke:col(a.cube)})];
-    if(q.f)els.unshift(mk(fillD(s),{fill:col(a.fill),stroke:'none'}));take(q);q.els=els;q.t=bx(q.c,q.n,q.h)[1];built.push(q);return q};
-  // the lead: from the blend band (or a few rows up, for deep cubes) down a column edge, across 0-2 columns
-  // on their slanted edges, outward, to the cube's first corner
-  const leadPts=(c,dir,end)=>{
-    for(let m=Math.floor(Math.random()*(G.mob?2:3));m>=0;m--){
-      const k=2+(Math.random()<.5?1:0);let y=Math.max(G.band,end[1]-(k+m)*G.BH);
-      let x=dir>0?cx(c-m):cx(c+m)+G.CW,pts=[[x,y]],ok=true;
-      for(let i=0;i<m&&ok;i++){const ci=dir>0?c-m+i:c+m-i,ya=dir>0?yl:yr,yb=dir>0?yr:yl;
-        let n=Math.floor((y-G.top)/G.BH)-2;while(ya(ci,n)<y+4)n++;if(Math.random()<.3)n++;
-        pts.push([x,ya(ci,n)]);x+=dir*G.CW;y=yb(ci,n);pts.push([x,y])}
-      if(end[1]<y+4)continue;pts.push(end);
-      pts=pts.filter((p,i)=>!i||Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1])>.5);
-      for(let i=1;i<pts.length&&ok;i++){const a=pts[i-1],b=pts[i];
-        if(hit(Math.min(a[0],b[0])+1,Math.min(a[1],b[1]),Math.max(a[0],b[0])-1,Math.max(a[1],b[1])))ok=false}
-      if(ok&&pts.length>1)return pts}
-    const up=[end[0],end[1]-G.BH*.6];return hit(end[0]-1,up[1],end[0]+1,end[1])?[end]:[up,end]};
-  const spawn=(q,sp)=>{
-    if(!fits(q.c,q.n,q.h)||!free(q))return false;
-    while(built.length&&built.length+pens.length>=G.CAP)fadeOut(built[0]);
-    q.dir=dirOf(q.c);const s=shape(q),a=A(),lead=leadPts(q.c,q.dir,s.loop[0]);take(q);
-    const segs=[],add=(pts,part)=>{for(let i=1;i<pts.length;i++){const len=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
-      if(len>.5)segs.push({len,part,dur:Math.max(600,Math.min(1200,(380+len*5.2)*sp))})}};
-    add(lead,0);add(s.loop,1);if(s.mid)add(s.mid,1);
-    const LT=segs.filter(g=>!g.part).reduce((t,g)=>t+g.len,0),ST=segs.reduce((t,g)=>t+g.len,0),CT=ST-LT;
-    const fill=q.f?mk(fillD(s),{fill:col(a.fill),stroke:'none',style:'opacity:0'}):null;
-    const p={q,segs,si:0,t:0,done:0,LT,CT,ST,phase:0,fill,
-      lead:lead.length>1?mk(D(lead),{fill:'none',stroke:col(a.lead),'stroke-dasharray':`${LT} ${LT+1}`,'stroke-dashoffset':LT}):null,
-      cube:mk(cubeD(s),{fill:'none',stroke:col(a.cube),'stroke-dasharray':`${CT} ${CT+1}`,'stroke-dashoffset':CT}),
-      head:mk(D(lead.concat(s.loop.slice(1)))+(s.mid?D(s.mid):''),{fill:'none',stroke:col(a.head),'stroke-dasharray':`${HL} ${ST+HL+1}`,'stroke-dashoffset':HL})};
-    pens.push(p);wake();return true};
-  const step=(p,dt)=>{
-    if(p.phase===0){p.t+=dt;let g=p.segs[p.si];
-      while(g&&p.t>=g.dur){p.t-=g.dur;p.done+=g.len;g=p.segs[++p.si]}
-      const d=g?p.done+g.len*E3(p.t/g.dur):p.ST;
-      if(p.lead)p.lead.style.strokeDashoffset=p.LT-Math.min(d,p.LT);
-      p.cube.style.strokeDashoffset=p.CT-Math.max(0,d-p.LT);p.head.style.strokeDashoffset=HL-d;
-      if(!g){p.phase=1;p.t=0}return false}
-    p.t+=dt;const k=Math.min(1,p.t/900);                                   // settle: lead and head let go, fill comes in
-    if(p.lead)p.lead.style.opacity=1-E3(k);p.head.style.opacity=1-E3(Math.min(1,p.t/260));if(p.fill)p.fill.style.opacity=E3(Math.min(1,p.t/600));
-    if(k<1)return false;
-    if(p.lead)p.lead.remove();p.head.remove();
-    p.cube.removeAttribute('stroke-dasharray');p.cube.removeAttribute('stroke-dashoffset');p.cube.style.strokeDashoffset='';
-    const q=p.q;q.els=p.fill?[p.fill,p.cube]:[p.cube];q.t=bx(q.c,q.n,q.h)[1];built.push(q);return true};
-  const fadeOut=q=>{built.splice(built.indexOf(q),1);fades.push({q,t:0});wake()};
-  const frame=now=>{lraf=0;const dt=Math.min(48,now-lastT);lastT=now;
-    if(!heroOn||document.hidden)return;                                    // asleep; IO / visibility wake it
-    while(queue.length&&pens.length<G.MAXT&&now-lastSpawn>=150){const q=queue.shift();
-      if(bx(q.c,q.n,q.h)[3]<vt-40)continue;if(spawn(q,.8))lastSpawn=now}
-    for(let i=pens.length-1;i>=0;i--)if(step(pens[i],dt))pens.splice(i,1);
-    for(let i=fades.length-1;i>=0;i--){const f=fades[i];f.t+=dt;const k=Math.min(1,f.t/700);
-      f.q.els.forEach(e=>e.style.opacity=1-E3(k));if(k>=1){f.q.els.forEach(e=>e.remove());give(f.q);fades.splice(i,1)}}
-    if(pens.length||fades.length||queue.length)lraf=requestAnimationFrame(frame)};
-  const wake=()=>{if(!lraf&&!reduce&&layer&&heroOn&&!document.hidden){lastT=performance.now();lraf=requestAnimationFrame(frame)}};
-  // idle: a new pen every 2.6-4 s somewhere in view; the oldest cube in view fades once there are enough
-  const idle=(ms)=>{clearTimeout(idleT);idleT=0;if(reduce||!heroOn||document.hidden||!G||!cand.length)return;
-    idleT=setTimeout(()=>{idleT=0;
-      const vb=vt+innerHeight,pool=cand.filter(([c,n])=>{const b=bx(c,n,.5);return b[1]>vt+24&&b[3]<vb-24&&free({c,n,h:.5})});
-      if(pens.length<G.MAXT&&pool.length){const [c,n]=pool[Math.floor(Math.random()*pool.length)],q={c,n,...kind(Math.random())};
-        if(!fits(c,n,q.h)||!free(q)){q.h=fits(c,n,1)&&free({c,n,h:1})?1:.5;q.f=0}
-        const vis=built.filter(b=>b.t>vt-20&&b.t<vb);if(vis.length>=G.VIS)fadeOut(vis[0]);
-        spawn(q,1)}
-      else if(!pool.length){const vis=built.filter(b=>b.t>vt-20&&b.t<vb);if(vis.length)fadeOut(vis[0])}   // full: make room for the next one
-      idle()},ms||2600+Math.random()*1400)};
-  return {
-    setup(g,el){
-      // a redraw (theme, resize) keeps every cube: pens in flight finish at once, fading ones go
-      pens.forEach(p=>{p.q.els=[];built.push(p.q)});pens=[];fades.forEach(f=>give(f.q));fades=[];
-      G=Object.assign(g,{MAXT:g.mob?2:6,CAP:g.mob?6:28,VIS:g.mob?4:10});layer=el;occ=new Set();
-      seed=7;plan=[];cand=[];const tmp=new Set(),dens=g.mob?.55:.3;
-      for(let c=g.cb+Math.floor(-g.ox/g.CW)-1;c<=g.cb+Math.ceil((g.W-g.ox)/g.CW);c++)for(let n=Math.floor((g.lo-g.top)/g.BH)-2;yy(c,n)<g.hi;n++){
-        if(fits(c,n,.5))cand.push([c,n]);
-        const q={c,n,...kind(R())};if(R()>dens||!fits(c,n,q.h))continue;
-        const ks=[-1,0,1].flatMap(d=>keys(c+d,n-1,q.h+2));if(ks.some(k=>tmp.has(k)))continue;ks.forEach(k=>tmp.add(k));q.t=bx(c,n,q.h)[1];plan.push(q)}
-      if(g.mob){plan=[];cand=[]}   // under 700 px the copy glass and the frame cover the whole width: no free canvas, so no pens
-      plan.sort((a,b)=>a.t-b.t);
-      const old=built;built=[];
-      if(reduce){plan.forEach(q=>{q.dir=dirOf(q.c);still({...q})});return}
-      if(!g.mob)old.forEach(q=>{if(fits(q.c,q.n,q.h)&&free(q))still({c:q.c,n:q.n,h:q.h,f:q.f,dir:dirOf(q.c)})});
-      planI=0;while(planI<plan.length&&plan[planI].t<depth)planI++;
-      if(!idleT)idle(1800);
-    },
-    scroll(y){vt=y;if(reduce||!G)return;const vb=y+innerHeight*.92;
-      if(vb>depth){depth=vb;while(planI<plan.length&&plan[planI].t<vb)queue.push({...plan[planI++]});if(queue.length)wake()}},
-    vis(on){heroOn=on;if(on){wake();idle(1200)}else{clearTimeout(idleT);idleT=0}},
-    resume(){if(heroOn&&!document.hidden){wake();idle(1200)}},
-  };
+// Cube layer (Adrian, 2026-12-07): fixed to the viewport and centred, it never moves on its own. Scrolling
+// down draws the cube outlines in, top to bottom, in mirrored pairs; scrolling up takes them back. As the
+// cards section arrives the layer fades into it. Only stroke-dashoffset and opacity change, in one rAF per
+// scroll frame. Under 700 px there is no free canvas beside the board: no cubes. Reduced motion: the finished set.
+const cubes=(()=>{
+  const fx=document.getElementById('cfx');
+  let items=[],prev=-1,on=false;
+  const setup=(fx0,fx1,mob)=>{
+    if(!fx)return;const W=innerWidth,H=innerHeight,dark=root.dataset.theme==='dark',L=dark?'110,155,255':'7,81,251';
+    const c=a=>`rgba(${L},${a})`,A=dark?{cube:.2,line:.05,fill:.05}:{cube:.16,line:.05,fill:.04};
+    on=!mob;fx.hidden=!on;items=[];prev=-1;if(!on){fx.innerHTML='';return}
+    // the cube grid of hero-squares.jpg: centred, max(1920, W) wide
+    const IW=Math.max(1920,W),sc=IW/3840,left=(W-IW)/2,CW=208*sc,RISE=140*sc,BH=150*sc,ox=left+((3840/2)%208-208)*sc;
+    const mid=W/2,gap=Math.max(mid-fx0,fx1-mid)+40;              // keep clear of the frame around the board
+    const sg=k=>k%2===0?1:-1,yy=(k,n)=>-RISE-(k%4>1?BH/2:0)+n*BH;
+    const yl=(k,n)=>yy(k,n)+(sg(k)>0?0:RISE),yr=(k,n)=>yy(k,n)+(sg(k)>0?RISE:0);
+    let seed=11;const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+    const K0=Math.floor(-ox/CW)-1,K1=Math.ceil((W-ox)/CW);
+    let s='';
+    for(let k=K0;k<=K1;k++){const x=ox+k*CW;if(x>4&&x<W-4&&Math.abs(x-mid)>=gap-1)s+=`<path d="M${x} 0V${H}" stroke="${c(A.line)}"/>`}
+    // left half picks, the right half mirrors it across the centre line
+    const pick=[];
+    for(let k=K0;k<=K1;k++){const x0=ox+k*CW,x1=x0+CW;if(x1>mid-gap||x0<-CW*.3)continue;
+      // every free column fills down the screen: stacked cubes with the odd empty row between them
+      for(let n=(k%2?1:0)+(R()<.5?1:0);yy(k,n)<H+BH;){
+        const r=R(),h=r<.5?1:r<.72?2:r<.88?.5:1,f=r>=.88;
+        pick.push({k,n,h,f});n+=Math.ceil(h)+(R()<.45?1:0)}}
+    const shape=(x0,k,n,h,flip)=>{const x1=x0+CW;let a=yl(k,n),b=yr(k,n);if(flip)[a,b]=[b,a];
+      const TL=[x0,a],TR=[x1,b],BL=[x0,a+h*BH],BR=[x1,b+h*BH],P=q=>q.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1));
+      // drawn from the corner nearest the centre, outward
+      const loop=flip?[TL,TR,BR,BL,TL]:[TR,TL,BL,BR,TR];let d='M'+P(loop).join('L');
+      if(h===2)d+='M'+P(flip?[[x0,a+BH],[x1,b+BH]]:[[x1,b+BH],[x0,a+BH]]).join('L');
+      return {d,fill:'M'+P([TL,TR,BR,BL]).join('L')+'Z',top:Math.min(a,b)}};
+    const all=[];
+    pick.forEach(q=>{const x0=ox+q.k*CW,mx=2*mid-x0-CW;
+      [shape(x0,q.k,q.n,q.h,false),shape(mx,q.k,q.n,q.h,true)].forEach(g=>all.push({...g,f:q.f,top:g.top}))});
+    all.sort((a,b)=>a.top-b.top);
+    s+='<g class="cq">';all.forEach(g=>{if(g.f)s+=`<path class="cf" d="${g.fill}" fill="${c(A.fill)}" style="opacity:0"/>`;s+=`<path class="cl" d="${g.d}" fill="none" stroke="${c(A.cube)}"/>`});s+='</g>';
+    fx.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${s}</svg>`;
+    const ls=[...fx.querySelectorAll('.cl')],fs=[...fx.querySelectorAll('.cf')];let fi=0;
+    // each mirrored pair shares one slice of the scroll; slices overlap so the fill reads as one wave
+    const N=Math.ceil(all.length/2);
+    all.forEach((g,i)=>{const el=ls[i],len=el.getTotalLength(),j=Math.floor(i/2),a=j/N*.8;
+      el.style.strokeDasharray=`${len} ${len+1}`;
+      items.push({el,len,a,b:a+.2+.2/N,fe:g.f?fs[fi++]:null})});
+    scroll()};
+  const scroll=()=>{
+    if(!on||!items.length)return;
+    const nx=document.getElementById('where'),y=scrollY,nt=nx?nx.getBoundingClientRect().top:1e9,H=innerHeight;
+    const reach=Math.max(1,y+nt-H*.35);                          // full once the cards section is near the top
+    const p=reduce?1:Math.max(0,Math.min(1,(y-40)/reach));
+    if(p!==prev){prev=p;items.forEach(t=>{const k=Math.max(0,Math.min(1,(p-t.a)/(t.b-t.a))),e=1-Math.pow(1-k,3);
+      t.el.style.strokeDashoffset=(t.len*(1-e)).toFixed(1);if(t.fe)t.fe.style.opacity=k>=1?1:Math.max(0,(k-.7)/.3)})}
+    // blend into the cards: fade as their section rises from the bottom of the screen to the top third
+    fx.style.opacity=Math.max(0,Math.min(1,(nt-H*.18)/(H*.6))).toFixed(3)};
+  return {setup,scroll};
 })();
-if('IntersectionObserver' in window)new IntersectionObserver(es=>lines.vis(es[es.length-1].isIntersecting)).observe(hero);
-document.addEventListener('visibilitychange',()=>lines.resume());
 const draw=()=>{
   const W=hero.clientWidth,H=hero.clientHeight,dark=root.dataset.theme==='dark',L=dark?'110,155,255':'7,81,251';
   const c=a=>`rgba(${L},${Math.max(0,Math.min(1,a)).toFixed(3)})`,hb=hero.getBoundingClientRect();
@@ -627,12 +567,6 @@ const draw=()=>{
   const mob=W<700,g=mob?10:22,fx0=Math.max(mob?6:16,bx0-g),fx1=Math.min(W-(mob?6:16),bx1+g),fy0=by0-g,fy1=by1+g;
   const start=top+330,end=fy0+60;            // outlines start as the blue fades, pixels by the frame
   let s='';
-  const cols=Math.ceil(W/CW)+3;
-  for(let ci=-1;ci<cols;ci++){
-    const x0=ox+ci*CW;
-    if(x0>0&&x0<W)s+=`<path d="M${x0} ${start}V${end+200}" stroke="${c(.05)}" stroke-width="1"/>`;
-  }
-  s+='<g class="tl"></g>';
   // frame C around the leaderboard
   const pl=(x,y)=>`<path d="M${x-6} ${y}h12M${x} ${y-6}v12" stroke="${c(dark?.6:.5)}" stroke-width="1"/>`;
   s+=`<path d="M0 ${fy0}H${W}" stroke="${c(.13)}" stroke-width="1"/>`;
@@ -647,17 +581,14 @@ const draw=()=>{
   for(let i=1;i<=5;i++){const y=y1-span*i/5;s+=`<path d="M${fx1} ${y}h8" stroke="${c(.25)}" stroke-width="1"/>`;if(!mob)s+=`<text x="${fx1+12}" y="${y+4}" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="${c(.35)}">L${i}</text>`}
   s+=`<path class="run" d="M${fx0} ${y0}V${y1}" stroke="${c(dark?.95:.9)}" stroke-width="2" stroke-linecap="round" stroke-dasharray="${span} ${span}" stroke-dashoffset="${span}"/>`;
   box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${s}</svg>`;
-  const cr=document.querySelector('.hero .copy').getBoundingClientRect();
-  lines.setup({W,CW,RISE,BH,ox,top,cb:Math.round((ox-left)/CW),band:start,lo:start+BH*.35,hi:y1,mob,
-    blocks:[[fx0-(mob?10:44),fy0-10,fx1+(mob?10:44),1e9]].concat(mob?[]:[[cr.left-hb.left-4,cr.top-hb.top-4,cr.right-hb.left+4,cr.bottom-hb.top+4]])},box.querySelector('.tl'));
+  cubes.setup(fx0,fx1,mob);
   run=box.querySelector('.run');runLen=span;kms=[...box.querySelectorAll('.km')];pops=[...box.querySelectorAll('.pop')];
   kms.forEach(k=>k.dataset.f=k.getAttribute('fill'));
   tick();
 };
 const tick=()=>{
   if(!run)return;const hb=hero.getBoundingClientRect(),dark=root.dataset.theme==='dark';
-  // scrolling down feeds more cubes to the pens
-  lines.scroll(-hb.top);
+  cubes.scroll();
   const p=reduce?1:Math.max(0,Math.min(1,(innerHeight*.62-(hb.top+y0))/(y1-y0)));
   run.style.strokeDashoffset=runLen*(1-p);
   const done=p*5+1e-6,on=dark?'#6E9BFF':'#0751FB';
