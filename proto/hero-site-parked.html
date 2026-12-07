@@ -158,24 +158,18 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-1.6px}
    (legacy presentation), LeaderboardGlowOverlay, LeaderboardTierCard, LeaderboardRaceCards, RowSurface, ProBadge.
    Tokens are the app's ThemedColor light/dark pairs (SportInBrand+Surfaces/Text/Identity/Data). */
 .boards{margin-top:64px}
-/* partners strip between the hero action and the board (Adrian, 2026-12-07: "the gojiberry approach with glass placeholder", "only 2 rows").
-   4 + 3 cells at every width, row two centred. Each cell uses the hero panel's glass (noise, white fill, blur, 1px white rim),
-   square corners, thin crop marks in the page's crop-mark colour (--cm), logos in their own colours, never recoloured.
-   Dark: every cell gets the same pale glass so the dark-ink logos read; no per-logo chips. */
+/* partners strip between the hero action and the board (Adrian, 2026-12-07, after gojiberry.ai). Audit v1 (fix all):
+   one-colour logos on the page, no tiles, no tint, no motion. Logos are masks (proto/media/partners) painted in --ink3. */
 .pstrip{margin-top:56px;text-align:center}
 .pl{margin:0 0 20px;font:400 13px/18px var(--desc);letter-spacing:0;color:var(--ink3)}
-.plist{list-style:none;margin:0 auto;padding:0;max-width:936px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.plist li{position:relative;flex:0 0 calc((100% - 36px)/4);height:84px;display:grid;place-items:center;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E"),linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,.5));
-  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(10,16,32,.04)}
-.plist li::before{content:"";position:absolute;inset:10px;pointer-events:none;--k:linear-gradient(var(--cm),var(--cm));
-  background:var(--k) 0 0/8px 1px,var(--k) 0 0/1px 8px,var(--k) 100% 0/8px 1px,var(--k) 100% 0/1px 8px,
-    var(--k) 0 100%/8px 1px,var(--k) 0 100%/1px 8px,var(--k) 100% 100%/8px 1px,var(--k) 100% 100%/1px 8px;background-repeat:no-repeat}
-:root[data-theme=dark] .plist li{--cm:rgba(10,16,32,.32);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E"),linear-gradient(rgba(240,243,249,.96),rgba(240,243,249,.92));
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 1px 0 rgba(255,255,255,.8)}
-@media(prefers-reduced-transparency:reduce){.plist li{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}:root[data-theme=dark] .plist li{background:#ECF0F7}}
-.plogo{display:block;height:var(--h);width:auto;max-width:72%;object-fit:contain}
-@media(max-width:699px){.pstrip{margin-top:40px}.plist{gap:6px}.plist li{flex-basis:calc((100% - 18px)/4);height:56px}.plist li::before{inset:5px;background-size:5px 1px,1px 5px,5px 1px,1px 5px,5px 1px,1px 5px,5px 1px,1px 5px}.plogo{height:calc(var(--h) * .62);max-width:80%}}
+/* three per row at every width (Adrian, 2026-12-07): 3 + 3 + 1, the last one centred */
+.plist{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(3,168px);justify-content:center;justify-items:center;align-items:center;gap:28px 40px}
+.plist li{display:flex;align-items:center;justify-content:center;height:36px}
+.plist li:last-child:nth-child(3n+1){grid-column:2}
+.plogo{display:block;height:calc(var(--h) * 1.15);aspect-ratio:var(--ar);background:var(--ink3);opacity:.8;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+:root[data-theme=dark] .plogo{background:#9AA3B5}
+@media(max-width:699px){.pstrip{margin-top:40px}.plist{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px}.plist li{height:28px}.plogo{height:calc(var(--h) * .8)}}
+@media(forced-colors:active){.plogo{background:CanvasText;opacity:1}}
 
 .boards>figure{margin:0}
 .ab{--bg:#F2F3F7;--row:#FFFFFF;--rowbd:rgba(0,0,0,.09);--t1:#11131A;--t2:rgba(17,19,26,.66);--t3:rgba(17,19,26,.6);--t3s:rgba(17,19,26,.6);--tile:#FFFFFF;
@@ -687,10 +681,10 @@ html:not([data-bg]) .bgx{display:none}
       <p class="desc">Start your community. Invite your people. Play all year with challenges, competitions and rewards.</p>
       <div class="act"><a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a></div>
     </div>
-    <!-- partners: the logos from the live homepage strip (index.html on main), in their own colours, on glass cells after gojiberry.ai (Adrian, 2026-12-07) -->
+    <!-- partners: the logos from the live homepage strip (index.html on main), one colour, still; layout after gojiberry.ai (Adrian, 2026-12-07) -->
     <div class="pstrip" role="group" aria-labelledby="pT">
       <p class="pl" id="pT">Trusted by brands, clubs &amp; communities</p>
-      <ul class="plist" role="list"><li><img class="plogo" src="media/partners/garmin.png" alt="Garmin" width="446" height="120" style="--h:26px" decoding="async"></li><li><img class="plogo" src="media/partners/google.png" alt="Google" width="364" height="120" style="--h:28px" decoding="async"></li><li><img class="plogo" src="media/partners/pirelli.png" alt="Pirelli" width="563" height="120" style="--h:22px" decoding="async"></li><li><img class="plogo" src="media/partners/bosch.png" alt="Bosch" width="538" height="120" style="--h:23px" decoding="async"></li><li><img class="plogo" src="media/partners/decathlon.png" alt="Decathlon" width="797" height="120" style="--h:20px" decoding="async"></li><li><img class="plogo" src="media/partners/carrefour.png" alt="Carrefour" width="150" height="120" style="--h:38px" decoding="async"></li><li><img class="plogo" src="media/partners/emag.png" alt="eMAG" width="452" height="120" style="--h:24px" decoding="async"></li></ul>
+      <ul class="plist" role="list"><li><span class="plogo" role="img" aria-label="Garmin" style="--m:url(media/partners/garmin.png);--ar:357/96;--h:22px"></span></li><li><span class="plogo" role="img" aria-label="Google" style="--m:url(media/partners/google.png);--ar:291/96;--h:24px"></span></li><li><span class="plogo" role="img" aria-label="Pirelli" style="--m:url(media/partners/pirelli.png);--ar:451/96;--h:18px"></span></li><li><span class="plogo" role="img" aria-label="Bosch" style="--m:url(media/partners/bosch.png);--ar:431/96;--h:20px"></span></li><li><span class="plogo" role="img" aria-label="Decathlon" style="--m:url(media/partners/decathlon.png);--ar:637/96;--h:18px"></span></li><li><span class="plogo" role="img" aria-label="Carrefour" style="--m:url(media/partners/carrefour.png);--ar:120/96;--h:30px"></span></li><li><span class="plogo" role="img" aria-label="eMAG" style="--m:url(media/partners/emag.png);--ar:361/96;--h:22px"></span></li></ul>
     </div>
 
     <div class="boards lobw" id="boards"><div class="bpin"><div class="bstick">
