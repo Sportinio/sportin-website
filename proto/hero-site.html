@@ -109,6 +109,14 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
  .ab .sw:hover{filter:brightness(1.08)}
 }
 @media (prefers-reduced-motion:reduce){.ab .cd:hover,.ab .r:hover{transform:none}}
+/* Walking / Running tabs under the board: the app's GlassSegmentedControl (padding 4, radius 14; buttons 14 medium,
+   10pt vertical; selected brandBlue on brandBlue 12%, radius 10; easeInOut .2) (Adrian, 2026-12-07) */
+.ab .seg{display:flex;width:260px;margin:20px auto 0;padding:4px;border-radius:14px;background:var(--gfl);box-shadow:inset 0 0 0 1px var(--rowbd),var(--lift)}
+.ab .sgb{flex:1;padding:10px 0;border:0;border-radius:10px;background:none;font:500 14px/17px -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;color:var(--t2);cursor:pointer;transition:color .2s ease-in-out,background-color .2s ease-in-out}
+.ab .sgb[aria-pressed=true]{color:var(--blu);background:rgba(26,140,255,.12)}
+@media (hover:hover) and (pointer:fine){.ab .sgb[aria-pressed=false]:hover{color:var(--t1);background:var(--sunk)}}
+.ab .sgb:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+html:not(.js) .ab .seg{display:none}
 /* every level at once, on one line, at the app's own card size (100x110, gap 10); the board is wide enough for
    all six (Adrian, 2026-12-07). Narrower screens scroll the line sideways instead of shrinking the cards. */
 .ab .cds{display:grid;grid-template-columns:repeat(6,100px);justify-content:center;gap:10px;margin:0 12px 16px;padding:2px 0 6px;overflow-x:auto;scrollbar-width:none}
@@ -191,7 +199,7 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
 .ab .dlb:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
 /* ScrubWheel: 76pt tall, 5pt knurled rails (2pt at .32, 1pt at .12, 6pt pitch), 48pt label lane, edge mask 20%/80% */
 .ab .dials{position:relative;height:76px;margin-bottom:12px}
-.ab .dials.none{display:none} /* a Space with one view has no wheel, as in the app */
+.ab .dials.none{visibility:hidden} /* a Space with one view has no wheel, as in the app; its space stays so the tabs below do not jump */
 .ab .dial{position:absolute;inset:0;display:none;flex-direction:column}
 .ab .dial.on{display:flex}
 .ab .rail{display:block;height:5px;flex:none;
@@ -367,10 +375,11 @@ html:not(.js) .ab .sw,html:not(.js) .ab .dials{display:none}
               <div class="rs"><div class="r run" data-k="r1" data-v="1450" data-i="0"><div class="rk sem"><svg viewBox="-1 -1 34 48" aria-hidden="true"><path class="t" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z"/><path class="p " d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z" pathLength="100" style="--p:0"/></svg><b>1</b><i class="ch">—</i></div><div class="av" style="--g1:#7D66ED;--g2:#3D308F"><span>AA</span><img class="rb" src="app-assets/race_5k.png" alt=""></div><div class="pi"><div class="nm"><img class="fl" src="app-assets/flag_ro.png" alt=""><b>Asan A.</b></div><span class="pc"><i class="shoe"></i><b>4:50</b><small>/km</small></span></div><div class="vc"><div class="v"><b>24:10</b></div><div class="dl"></div></div></div><div class="r run" data-k="r2" data-v="1835" data-i="1"><div class="rk sem"><svg viewBox="-1 -1 34 48" aria-hidden="true"><path class="t" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z"/><path class="p " d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z" pathLength="100" style="--p:0"/></svg><b>2</b><i class="ch">—</i></div><div class="av" style="--g1:#8FBD29;--g2:#4A7D12"><span>BL</span><img class="rb" src="app-assets/race_5k.png" alt=""></div><div class="pi"><div class="nm"><img class="fl" src="app-assets/flag_ro.png" alt=""><b>Bogdan L.</b></div><span class="pc"><i class="shoe"></i><b>6:07</b><small>/km</small></span></div><div class="vc"><div class="v"><b>30:35</b></div><div class="dl">+6:25</div></div></div><div class="r run" data-k="r3" data-v="1942" data-i="2"><div class="rk sem"><svg viewBox="-1 -1 34 48" aria-hidden="true"><path class="t" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z"/><path class="p " d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z" pathLength="100" style="--p:0"/></svg><b>3</b><i class="ch">—</i></div><div class="av" style="--g1:#297DF5;--g2:#0D389C"><span>AP</span><img class="rb" src="app-assets/race_5k.png" alt=""></div><div class="pi"><div class="nm"><img class="fl" src="app-assets/flag_ro.png" alt=""><b>Ana P.</b></div><span class="pc"><i class="shoe"></i><b>6:28</b><small>/km</small></span></div><div class="vc"><div class="v"><b>32:22</b></div><div class="dl">+8:12</div></div></div><div class="r run" data-k="r4" data-v="2055" data-i="3"><div class="rk sem"><svg viewBox="-1 -1 34 48" aria-hidden="true"><path class="t" d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z"/><path class="p " d="M16 0H24A8 8 0 0 1 32 8V38A8 8 0 0 1 24 46H8A8 8 0 0 1 0 38V8A8 8 0 0 1 8 0Z" pathLength="100" style="--p:0"/></svg><b>4</b><i class="ch">—</i></div><div class="av" style="--g1:#E84F75;--g2:#7A296E"><span>LS</span><img class="rb" src="app-assets/race_5k.png" alt=""></div><div class="pi"><div class="nm"><img class="fl" src="app-assets/flag_ro.png" alt=""><b>Liviu S.</b></div><span class="pc"><i class="shoe"></i><b>6:51</b><small>/km</small></span></div><div class="vc"><div class="v"><b>34:15</b></div><div class="dl">+10:05</div></div></div></div>
             </div>
           </div>
+          <div class="seg" role="group" aria-label="Activity"><button class="sgb" type="button" data-m="0" aria-pressed="true">Walking</button><button class="sgb" type="button" data-m="1" aria-pressed="false">Running</button></div>
         </div>
       </figure>
       <div class="bfoot">
-        <p class="sr" id="boardsCap">The SportIn app's leaderboard: Individuals, Countries, Target and Medals for Walking, and the 5K runners for Running. The wheel turns by itself through every view, Walking then Running, and also as you scroll.</p>
+        <p class="sr" id="boardsCap">The SportIn app's leaderboard: Individuals, Countries, Target and Medals for Walking, and the 5K runners for Running. The wheel turns by itself through every view, Walking then Running, and also as you scroll; the Walking and Running buttons below it switch between them.</p>
       </div>
     </div></div></div>
   </div>
@@ -413,7 +422,7 @@ requestAnimationFrame(()=>requestAnimationFrame(show));setTimeout(show,1000);
 const ab=document.querySelector('.boards .ab');
 if(ab){
 const pin=document.querySelector('.bpin'),stick=document.querySelector('.bstick');
-const sw=ab.querySelector('.sw'),dials=[...ab.querySelectorAll('.dial')],pages=[...ab.querySelectorAll('.pg')];
+const sw=ab.querySelector('.sw'),segs=[...ab.querySelectorAll('.sgb')],dials=[...ab.querySelectorAll('.dial')],pages=[...ab.querySelectorAll('.pg')];
 const E='cubic-bezier(.22,1,.28,1)';
 /* spring sampled into a CSS linear() easing (unit step, underdamped) */
 function springEase(resp,zeta){const w=2*Math.PI/resp,wd=w*Math.sqrt(1-zeta*zeta);let T=0;const x=t=>1-Math.exp(-zeta*w*t)*(Math.cos(wd*t)+zeta*w/wd*Math.sin(wd*t));
@@ -447,8 +456,9 @@ function swapPage(next){const cur=ab.querySelector('.pg.on');if(cur===next)retur
 function setStop(m,s,instant){const w=dialOf(m);s=Math.max(0,Math.min(stopsOf(m)-1,s));
  if(w){w.idx=s;springTo(w,-w.c[s],instant);w.btn.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===s)))}
  if(m!==mode||s!==stop||instant){mode=m;stop=s;swapPage(pageOf(m,s))}}
-function setMode(m,s){if(sw){sw.dataset.t=m===0?'run':'walk';sw.setAttribute('aria-label','Switch to '+(m===0?'Running':'Walking'))}dials.forEach(d=>d.classList.toggle('on',+d.dataset.m===m));
+function setMode(m,s){segs.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===m)));if(sw){sw.dataset.t=m===0?'run':'walk';sw.setAttribute('aria-label','Switch to '+(m===0?'Running':'Walking'))}dials.forEach(d=>d.classList.toggle('on',+d.dataset.m===m));
  const w=dialOf(m);ab.querySelector('.dials').classList.toggle('none',!w);if(w){measure(w);springTo(w,-w.c[w.idx],true)}setStop(m,s==null?Math.floor(prog()*stopsOf(m)):s,false);if(w)W.forEach(x=>{if(x!==w)paint(x)})}
+segs.forEach(b=>b.addEventListener('click',()=>{lastInput=performance.now();const m=+b.dataset.m;if(m!==mode)setMode(m,0)}));
 if(sw)sw.addEventListener('click',()=>{if(!reduce)sw.animate([{transform:'scale(1)'},{transform:'scale(.86)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});setMode(1-mode)});
 /* tier cards: a slider of whole cards that walks through every level, three at a time (pauses with the board) */
 let slideT=0,slideHold=0;
