@@ -501,7 +501,7 @@ if(box&&hero){
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let runLen=0,kms=[],pops=[],run=null,y0=0,y1=1;
 // Cube layer (Adrian, 2026-12-07): fixed to the viewport and centred, it never moves on its own. Scrolling
-// down draws the cube outlines in, top to bottom, in mirrored pairs; scrolling up takes them back. As the
+// down draws lines that make part of a cube, top to bottom, in mirrored pairs; behind the front they fade. As the
 // cards section arrives the layer fades into it. Only stroke-dashoffset and opacity change, in one rAF per
 // scroll frame. Under 700 px there is no free canvas beside the board: no cubes. Reduced motion: the finished set.
 const cubes=(()=>{
@@ -527,32 +527,35 @@ const cubes=(()=>{
       for(let n=(k%2?1:0)+(R()<.5?1:0);yy(k,n)<H+BH;){
         const r=R(),h=r<.5?1:r<.72?2:r<.88?.5:1,f=r>=.88;
         pick.push({k,n,h,f});n+=Math.ceil(h)+(R()<.45?1:0)}}
-    const shape=(x0,k,n,h,flip)=>{const x1=x0+CW;let a=yl(k,n),b=yr(k,n);if(flip)[a,b]=[b,a];
-      const TL=[x0,a],TR=[x1,b],BL=[x0,a+h*BH],BR=[x1,b+h*BH],P=q=>q.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1));
-      // drawn from the corner nearest the centre, outward
-      const loop=flip?[TL,TR,BR,BL,TL]:[TR,TL,BL,BR,TR];let d='M'+P(loop).join('L');
-      if(h===2)d+='M'+P(flip?[[x0,a+BH],[x1,b+BH]]:[[x1,b+BH],[x0,a+BH]]).join('L');
-      return {d,fill:'M'+P([TL,TR,BR,BL]).join('L')+'Z',top:Math.min(a,b)}};
+    // each cube gives only a part of itself: 2 or 3 of its edges in a row, from a corner picked per cube
+    const part=(x0,k,n,q,flip)=>{const x1=x0+CW;let a=yl(k,n),b=yr(k,n);if(flip)[a,b]=[b,a];
+      const TL=[x0,a],TR=[x1,b],BL=[x0,a+q.h*BH],BR=[x1,b+q.h*BH];
+      const ring=flip?[TL,TR,BR,BL]:[TR,TL,BL,BR],pts=[];        // the mirror walks the same way, mirrored
+      for(let i=0;i<=q.m;i++)pts.push(ring[(q.s0+i)%4]);
+      return {d:'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'),top:Math.min(a,b)}};
     const all=[];
-    pick.forEach(q=>{const x0=ox+q.k*CW,mx=2*mid-x0-CW;
-      [shape(x0,q.k,q.n,q.h,false),shape(mx,q.k,q.n,q.h,true)].forEach(g=>all.push({...g,f:q.f,top:g.top}))});
+    pick.forEach(q=>{q.s0=Math.floor(R()*4);q.m=R()<.6?2:3;const x0=ox+q.k*CW,mx=2*mid-x0-CW;
+      all.push(part(x0,q.k,q.n,q,false),part(mx,q.k,q.n,q,true))});
     all.sort((a,b)=>a.top-b.top);
-    s+='<g class="cq">';all.forEach(g=>{if(g.f)s+=`<path class="cf" d="${g.fill}" fill="${c(A.fill)}" style="opacity:0"/>`;s+=`<path class="cl" d="${g.d}" fill="none" stroke="${c(A.cube)}"/>`});s+='</g>';
+    s+='<g class="cq">';all.forEach(g=>{s+=`<path class="cl" d="${g.d}" fill="none" stroke="${c(A.cube)}" style="opacity:0"/>`});s+='</g>';
     fx.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${s}</svg>`;
-    const ls=[...fx.querySelectorAll('.cl')],fs=[...fx.querySelectorAll('.cf')];let fi=0;
-    // each mirrored pair shares one slice of the scroll; slices overlap so the fill reads as one wave
+    const ls=[...fx.querySelectorAll('.cl')];
+    // a moving front: each mirrored pair draws in over its own slice of the scroll, holds a moment,
+    // then lets go as the front moves on, so only a band of half-built cubes is ever on screen
     const N=Math.ceil(all.length/2);
-    all.forEach((g,i)=>{const el=ls[i],len=el.getTotalLength(),j=Math.floor(i/2),a=j/N*.8;
-      el.style.strokeDasharray=`${len} ${len+1}`;
-      items.push({el,len,a,b:a+.2+.2/N,fe:g.f?fs[fi++]:null})});
+    all.forEach((g,i)=>{const el=ls[i],len=el.getTotalLength(),a=Math.floor(i/2)/N*.86;
+      el.style.strokeDasharray=`${len} ${len+1}`;items.push({el,len,a})});
     scroll()};
   const scroll=()=>{
     if(!on||!items.length)return;
     const nx=document.getElementById('where'),y=scrollY,nt=nx?nx.getBoundingClientRect().top:1e9,H=innerHeight;
     const reach=Math.max(1,y+nt-H*.35);                          // full once the cards section is near the top
     const p=reduce?1:Math.max(0,Math.min(1,(y-40)/reach));
-    if(p!==prev){prev=p;items.forEach(t=>{const k=Math.max(0,Math.min(1,(p-t.a)/(t.b-t.a))),e=1-Math.pow(1-k,3);
-      t.el.style.strokeDashoffset=(t.len*(1-e)).toFixed(1);if(t.fe)t.fe.style.opacity=k>=1?1:Math.max(0,(k-.7)/.3)})}
+    const DR=.09,HO=.03,FA=.12,cl=v=>Math.max(0,Math.min(1,v));
+    if(p!==prev){prev=p;items.forEach(t=>{
+      if(reduce){t.el.style.strokeDashoffset=0;t.el.style.opacity=1;return}   // reduced motion: the parts, still
+      const k=cl((p-t.a)/DR),e=1-Math.pow(1-k,3),o=k<=0?0:1-cl((p-t.a-DR-HO)/FA);
+      t.el.style.strokeDashoffset=(t.len*(1-e)).toFixed(1);t.el.style.opacity=o.toFixed(3)})}
     // blend into the cards: fade as their section rises from the bottom of the screen to the top third
     fx.style.opacity=Math.max(0,Math.min(1,(nt-H*.18)/(H*.6))).toFixed(3)};
   return {setup,scroll};
