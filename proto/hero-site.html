@@ -151,11 +151,13 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-1.6px}
    one-colour logos on the page, no tiles, no tint, no motion. Logos are masks (proto/media/partners) painted in --ink3. */
 .pstrip{margin-top:56px;text-align:center}
 .pl{margin:0 0 20px;font:400 13px/18px var(--desc);letter-spacing:0;color:var(--ink3)}
-.plist{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px 48px}
-.plist li{display:flex;align-items:center;height:32px}
-.plogo{display:block;height:var(--h);aspect-ratio:var(--ar);background:var(--ink3);opacity:.8;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+/* three per row at every width (Adrian, 2026-12-07): 3 + 3 + 1, the last one centred */
+.plist{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(3,168px);justify-content:center;justify-items:center;align-items:center;gap:28px 40px}
+.plist li{display:flex;align-items:center;justify-content:center;height:36px}
+.plist li:last-child:nth-child(3n+1){grid-column:2}
+.plogo{display:block;height:calc(var(--h) * 1.15);aspect-ratio:var(--ar);background:var(--ink3);opacity:.8;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 :root[data-theme=dark] .plogo{background:#9AA3B5}
-@media(max-width:699px){.pstrip{margin-top:40px}.plist{gap:16px 20px}.plist li{height:26px}.plogo{height:calc(var(--h) * .75)}}
+@media(max-width:699px){.pstrip{margin-top:40px}.plist{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px}.plist li{height:28px}.plogo{height:calc(var(--h) * .8)}}
 @media(forced-colors:active){.plogo{background:CanvasText;opacity:1}}
 
 .boards>figure{margin:0}
