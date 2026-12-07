@@ -319,7 +319,7 @@ html:not(.js) .ab .sw,html:not(.js) .ab .dials{display:none}
 .lb .s2{height:18px;margin-top:3px;display:flex;justify-content:flex-end;align-items:center}
 .lb .s2 img{width:18px;height:18px}
 
-/* Who: one question, four tabs (Adrian, 2026-12-07). Draft copy carries data-ph for Meera. */
+/* Who: one question, three tabs (Adrian, 2026-12-07). Draft copy carries data-ph for Meera. */
 .who .head{max-width:none;text-align:center}
 .who .head h2{margin:0 auto;max-width:640px}
 .wtabs{position:relative;display:flex;width:max-content;max-width:100%;margin:32px auto 0;padding:4px;border-radius:12px;border:1px solid var(--line);background:var(--g-solid)}
@@ -470,11 +470,11 @@ html:not(.js) .wpane[hidden]{display:grid;margin-top:72px}
   <p class="osm" hidden>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors<span class="sr"> (opens in a new tab)</span></a></p>
 </section>
 
-<!-- 2. Who: one question, four tabs (Adrian, 2026-12-07). Draft copy for Meera carries data-ph. -->
+<!-- 2. Who: one question, three tabs (Adrian, 2026-12-07). Draft copy for Meera carries data-ph. -->
 <section class="sec who" id="who" aria-labelledby="whoT">
   <div class="wrap">
     <div class="head"><h2 id="whoT">What do you want to see?</h2></div>
-    <div class="wtabs" id="wtabs" role="tablist" aria-label="Who you bring together"><span class="wpill" aria-hidden="true"></span><button class="wtab" role="tab" id="wt-fans" aria-controls="wp-fans" aria-selected="true" tabindex="0">Fans</button><button class="wtab" role="tab" id="wt-communities" aria-controls="wp-communities" aria-selected="false" tabindex="-1">Communities</button><button class="wtab" role="tab" id="wt-clients" aria-controls="wp-clients" aria-selected="false" tabindex="-1">Clients</button><button class="wtab" role="tab" id="wt-employers" aria-controls="wp-employers" aria-selected="false" tabindex="-1">Employers</button></div>
+    <div class="wtabs" id="wtabs" role="tablist" aria-label="Who you bring together"><span class="wpill" aria-hidden="true"></span><button class="wtab" role="tab" id="wt-fans" aria-controls="wp-fans" aria-selected="true" tabindex="0">Fans</button><button class="wtab" role="tab" id="wt-communities" aria-controls="wp-communities" aria-selected="false" tabindex="-1">Communities</button><button class="wtab" role="tab" id="wt-employees" aria-controls="wp-employees" aria-selected="false" tabindex="-1">Employees</button></div>
     <div class="wpanes">
       <div class="wpane" role="tabpanel" id="wp-fans" aria-labelledby="wt-fans" tabindex="0">
         <div class="who-l"><h3 data-ph>Fans who play for their team all year, not only when it plays.</h3><p data-ph>Turn the people who follow you into a league that moves. Every walk and run counts for the team they love.</p><a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a></div>
@@ -484,11 +484,7 @@ html:not(.js) .wpane[hidden]{display:grid;margin-top:72px}
         <div class="who-l"><h3 data-ph>A reason to show up, all year.</h3><p data-ph>Give your members something to play for between events. Challenges keep the group moving and talking.</p><a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a></div>
         <ol class="wpts" data-ph><li><span class="n">01</span><b>Seasons and rounds</b><span>A calendar of challenges that never runs out.</span></li><li><span class="n">02</span><b>Teams inside your community</b><span>Groups, cities or chapters play against each other.</span></li><li><span class="n">03</span><b>Impact in one number</b><span>The Movement Index shows how much your community moved.</span></li></ol>
       </div>
-      <div class="wpane" role="tabpanel" id="wp-clients" aria-labelledby="wt-clients" tabindex="0" hidden>
-        <div class="who-l"><h3 data-ph>Clients who come back, because the game keeps going.</h3><p data-ph>Run branded challenges for the people who buy from you. They move, earn points and return for the reward.</p><a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a></div>
-        <ol class="wpts" data-ph><li><span class="n">01</span><b>Your brand, your challenge</b><span>Name it, set the goal and choose the prize.</span></li><li><span class="n">02</span><b>Rewards that bring them back</b><span>Points turn into offers in your store, gym or app.</span></li><li><span class="n">03</span><b>Engagement you can report</b><span>Who joined, who stayed, and what they earned.</span></li></ol>
-      </div>
-      <div class="wpane" role="tabpanel" id="wp-employers" aria-labelledby="wt-employers" tabindex="0" hidden>
+      <div class="wpane" role="tabpanel" id="wp-employees" aria-labelledby="wt-employees" tabindex="0" hidden>
         <div class="who-l"><h3 data-ph>Teams that move together, across every office.</h3><p data-ph>Bring people together through movement. Departments and offices play side by side, wherever they work.</p><a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a></div>
         <ol class="wpts" data-ph><li><span class="n">01</span><b>Office against office</b><span>Friendly competition across teams and locations.</span></li><li><span class="n">02</span><b>Wellbeing you can measure</b><span>The Movement Index tracks progress for the whole company.</span></li><li><span class="n">03</span><b>Rewards your people want</b><span>Prizes and recognition for the teams that move most.</span></li></ol>
       </div>
