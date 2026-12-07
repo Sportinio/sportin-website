@@ -39,7 +39,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 
 /* header */
 .top{position:fixed;inset:0 0 auto;z-index:30;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--gut);background:var(--bg)}
-.logo{font:600 19px/1 var(--body);letter-spacing:-.5px;color:var(--ink);text-decoration:none}
+.logo{display:flex;color:var(--blue);border-radius:8px}
+:root[data-theme=dark] .logo{color:#fff}
+.logo svg{width:34px;height:34px}
 .tools{display:flex;gap:8px;align-items:center}
 .ib{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer}
 .ib svg{width:14px;height:14px}
@@ -50,8 +52,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 /* story */
 .story{position:relative;height:560vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.cap{position:absolute;left:0;right:0;top:calc(64px + 3.2vh);z-index:6;text-align:center;padding:0 var(--gut);opacity:0;transition:opacity .35s var(--S)}
-.cap.on{opacity:1}
+.cap{position:absolute;left:0;right:0;top:calc(64px + 3.2vh);z-index:6;text-align:center;padding:0 var(--gut);opacity:0;visibility:hidden;transition:opacity .35s var(--S),visibility 0s .35s}
+.cap.on{opacity:1;visibility:visible;transition:opacity .35s var(--S)}
 .cap h2{margin:0 auto;max-width:720px;font:400 clamp(26px,3vw,40px)/1.18 var(--title);letter-spacing:-1.2px;text-wrap:balance}
 .cap p{margin:12px auto 0;max-width:520px;color:var(--ink3);font-size:16px;line-height:24px}
 .cap .btn{margin-top:20px}
@@ -135,7 +137,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 html.static .story{height:auto}
 html.static .stage{position:relative;height:auto;min-height:100svh;padding:calc(64px + 32px) 0 48px;display:flex;flex-direction:column;align-items:center;gap:32px}
 html.static .cap{position:static;opacity:0;display:none}
-html.static .cap.final,html.static .cap.end{display:block;opacity:1}
+html.static .cap.final,html.static .cap.end{display:block;opacity:1;visibility:visible}
 html.static .cap.end{order:3}
 html.static .board{position:relative;left:auto;transform:none;top:auto!important}
 html.static .fig,html.static .floor,html.static .cue,html.static #pause{display:none}
@@ -146,13 +148,15 @@ html.static .slot{opacity:0}
   .cap h2{font-size:clamp(22px,6.4vw,30px);letter-spacing:-.8px}
   .cap p{font-size:15px;line-height:22px;margin-top:8px}
   .ping{font-size:11px;padding:4px 8px}
+  .fig.edge .ping{left:auto;right:-6px;transform:none}
   .cue{bottom:10px}
 }
 </style>
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="./">SportIn</a>
+  <a class="logo" href="./" aria-label="SportIn home"><svg viewBox="46 44 122 126" aria-hidden="true"><path fill="currentColor" d="M155.297 47.8312C155.938 49.2677 155.626 49.7109 150.183 55.0829C147.579 57.6532 142.511 62.6569 138.92 66.2021C135.329 69.7474 129.746 75.2193 126.514 78.3627C123.281 81.5057 118.823 85.8567 116.607 88.0315C106.819 97.6379 104.218 100.179 99.3649 104.877C96.5287 107.622 93.4131 110.631 92.441 111.563C91.469 112.495 89.1124 114.793 87.2037 116.67C85.2951 118.547 83.3868 120.347 82.9633 120.669C80.9692 122.188 78.2204 122.838 75.8853 122.342C74.2387 121.992 72.9096 121.165 71.1589 119.4C69.5809 117.809 63.7293 111.716 61.1661 108.995C60.4606 108.247 59.0457 106.76 58.0214 105.692C52.7126 100.154 52.1769 99.5037 51.2742 97.4912C49.6343 93.8367 49.5699 88.5379 51.124 85.1966C51.911 83.5046 52.7081 82.3827 56.6665 77.3948C58.9242 74.5499 60.9882 71.9554 61.2537 71.6292C62.3985 70.2237 66.5265 64.9722 67.3568 63.8655C67.8553 63.2009 68.8435 61.9246 69.5525 61.0299C70.2616 60.1346 71.748 58.2176 72.8561 56.7692C76.7062 51.7368 77.4736 50.9108 79.7049 49.4005C81.93 47.8944 84.1706 46.9066 86.6342 46.3455C87.6414 46.116 91.2379 46.0818 120.234 46.0274C150.255 45.9703 152.759 45.9861 153.43 46.2349C154.287 46.5524 154.997 47.1599 155.297 47.8312Z"/><path fill="currentColor" d="M164.939 120.107C165.215 121.663 164.467 126.811 163.832 127.718C163.694 127.914 163.582 128.186 163.582 128.321C163.58 128.823 161.967 131.165 159.057 134.889C157.411 136.995 155.221 139.807 154.19 141.136C151.512 144.593 145.017 152.833 142.611 155.828C141.958 156.64 140.592 158.381 139.576 159.695C137.302 162.637 136 163.968 134.336 165.055C132.304 166.381 130.443 167.151 127.807 167.754C126.683 168.011 124.392 168.027 95.0134 167.98C64.8062 167.932 63.4033 167.917 62.8489 167.636C61.3454 166.872 61.143 164.974 62.4074 163.497C63.1677 162.61 82.266 143.398 112.27 113.338C127.579 98.0007 133.512 92.1568 134.188 91.7478C134.812 91.3704 135.569 91.0945 136.498 90.9043C138.207 90.5547 138.857 90.5482 140.089 90.8673C141.787 91.3072 142.519 91.8313 144.689 94.1611C145.804 95.3581 147.483 97.1392 148.421 98.1189C150.559 100.353 152.099 101.983 154.96 105.042C156.201 106.367 157.728 107.997 158.352 108.663C162.019 112.572 162.765 113.483 163.394 114.823C164.129 116.39 164.468 117.406 164.7 118.737C164.792 119.269 164.899 119.885 164.939 120.107Z"/></svg></a>
+
   <div class="tools">
     <button class="ib" id="theme" type="button" aria-label="Switch to dark mode"><svg viewBox="0 0 14 14" aria-hidden="true"><path id="ticon" fill="currentColor" d="M7 1a6 6 0 1 0 6 6A4.6 4.6 0 0 1 7 1z"/></svg></button>
     <button class="ib" id="pause" type="button" aria-pressed="false" aria-label="Pause the motion"><svg viewBox="0 0 12 12" aria-hidden="true"><path id="picon" fill="currentColor" d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z"/></svg></button>
@@ -183,7 +187,7 @@ html.static .slot{opacity:0}
           <div class="rs" id="rs" aria-live="off"></div>
         </div>
       </div>
-      <div class="foot"><span id="cnt">0 of 4 moving</span><span>Walking · steps</span></div>
+      <div class="foot"><span id="cnt">0 of 4 moving</span><span id="unit">Walking · steps</span></div>
     </figure>
 
     <div class="floor" id="floor"></div>
@@ -229,7 +233,8 @@ const PEOPLE = [
 ];
 const FIXED = [8412, 8655, 7980, 8231];
 const UNIT = 'st'; /* Adrian, 2026-12-07: "her steps start counting". Brand guard bans step counters: one switch to move to 'pts'. */
-const TARGET = 1000; /* rank ring fills toward the round's leader band */
+const TARGET = 1000;
+$('unit').textContent = UNIT === 'st' ? 'Walking · steps' : 'Walking · points'; /* rank ring fills toward the round's leader band */
 
 /* build figures and rows */
 const figs = PEOPLE.map((c, i) => {
@@ -267,7 +272,7 @@ function measure() {
   const avX = b.left - s.left + 12 + 14 + 32 + 12 + 22;
   let fh, ground, X;
   if (mob) {
-    ground = H - 30; fh = clamp(ground - (b.bottom - s.top) - 34, 150, 270);
+    ground = H - 24; fh = clamp(ground - (b.bottom - s.top) - 34, 200, 270); /* short phones: people stand in front of the lower open places */
     /* order on the lineup: left people first */
     X = [W * .125, W * .625, W * .375, W * .875];
   } else {
@@ -304,7 +309,7 @@ function placeFig(i) {
   el.style.width = fh * .7 + 'px'; el.style.height = fh + 'px';
   el.style.transform = `translate(${(x - fh * .35).toFixed(1)}px,${(cy - fh / 2).toFixed(1)}px) scale(${s.toFixed(3)})`;
   el.style.opacity = o;
-  el.className = 'fig ' + pose + (flip ? ' flip' : '');
+  el.className = 'fig ' + pose + (flip ? ' flip' : '') + (mob && X[i] > G.W * .8 ? ' edge' : '');
 }
 
 function frame(now) {
@@ -323,13 +328,13 @@ function frame(now) {
   if (!paused && visible) {
     const lead = Math.max(0, ...order.map(j => val[j]));
     order.forEach(j => {
-      const c = PEOPLE[j], wave = 1 + .35 * Math.sin(simT * (.55 + j * .13) + j * 1.7);
-      const chase = clamp((lead - val[j]) * .045, 0, 9);
+      const c = PEOPLE[j], wave = 1 + .7 * Math.sin(simT * (.3 + j * .07) + j * 1.7);
+      const chase = clamp((lead - val[j]) * .02, 0, 14);
       val[j] += (c.base * wave + chase) * dt;
     });
   }
-  /* order with a margin: a row moves up only when clearly ahead (6 steps), one swap at a time, 450 ms apart */
-  if (simT - swapAt > .45) for (let r = 1; r < order.length; r++) {
+  /* order with a margin: a row moves up only when clearly ahead (6 steps), one swap at a time, 900 ms apart */
+  if (simT - swapAt > .9) for (let r = 1; r < order.length; r++) {
     if (val[order[r]] - val[order[r - 1]] > 6) { [order[r - 1], order[r]] = [order[r], order[r - 1]]; swapAt = simT; break }
   }
   render();
