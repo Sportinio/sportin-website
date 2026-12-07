@@ -158,14 +158,18 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.3)}
 @media(prefers-reduced-transparency:reduce){.plist li{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
 /* frozen glass cells (Adrian, 2026-12-07): the hero's column lines blur behind them, never cross a logo crisply */
-.plogo{display:block;height:var(--h);max-width:104px;background:var(--ink3);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.plogo{display:block;height:var(--h);width:auto;max-width:104px;object-fit:contain}
+/* brand colours (Adrian, 2026-12-07). In dark, the logos whose ink is black or deep navy sit on a small white chip so they stay legible; never recoloured */
+:root[data-theme=dark] .plogo.chip{box-sizing:content-box;padding:6px 9px;border-radius:8px;background:#fff}
+/* jelly hover, mouse only: the tile squashes and stretches once per hover (script below); reduced motion gets a 2px lift instead */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){.plist li{transition:transform .2s var(--S)}.plist li:hover{transform:translateY(-2px)}}
 @media(max-width:699px){
   .pstrip{margin-top:40px}
   .plist{display:flex;flex-wrap:wrap;justify-content:center}
   .plist li{flex:0 0 calc((100% - 16px)/3);height:64px}
   .plogo{max-width:84px;height:calc(var(--h) * .85)}
 }
-@media(forced-colors:active){.plogo{background:CanvasText}}
+
 .boards>figure{margin:0}
 .ab{--bg:#F2F3F7;--row:#FFFFFF;--rowbd:rgba(0,0,0,.09);--t1:#11131A;--t2:rgba(17,19,26,.66);--t3:rgba(17,19,26,.6);--t3s:rgba(17,19,26,.6);--tile:#FFFFFF;
   --rkf:rgba(17,19,26,.04);--rkt:rgba(17,19,26,.1);--dash:rgba(17,19,26,.6);--sunk:rgba(0,0,0,.035);--ebd:rgba(0,0,0,.12);--sdash:rgba(17,19,26,.6);
@@ -518,8 +522,16 @@ html:not([data-bg]) .bgx{display:none}
     <!-- partners: the logos from the live homepage strip (index.html on main), one colour, still; layout after gojiberry.ai (Adrian, 2026-12-07) -->
     <div class="pstrip" role="group" aria-labelledby="pT">
       <p class="pl" id="pT">Trusted by brands, clubs &amp; communities</p>
-      <ul class="plist" role="list"><li><span class="plogo" role="img" aria-label="Garmin" style="--m:url(media/partners/garmin.png);--h:26px;aspect-ratio:357/96"></span></li><li><span class="plogo" role="img" aria-label="Google" style="--m:url(media/partners/google.png);--h:26px;aspect-ratio:291/96"></span></li><li><span class="plogo" role="img" aria-label="Pirelli" style="--m:url(media/partners/pirelli.png);--h:20px;aspect-ratio:451/96"></span></li><li><span class="plogo" role="img" aria-label="Bosch" style="--m:url(media/partners/bosch.png);--h:22px;aspect-ratio:431/96"></span></li><li><span class="plogo" role="img" aria-label="Decathlon" style="--m:url(media/partners/decathlon.png);--h:19px;aspect-ratio:637/96"></span></li><li><span class="plogo" role="img" aria-label="Carrefour" style="--m:url(media/partners/carrefour.png);--h:36px;aspect-ratio:120/96"></span></li><li><span class="plogo" role="img" aria-label="eMAG" style="--m:url(media/partners/emag.png);--h:22px;aspect-ratio:361/96"></span></li></ul>
+      <ul class="plist" role="list"><li><img class="plogo chip" src="media/partners/garmin.png" alt="Garmin" width="446" height="120" style="--h:24px" decoding="async"></li><li><img class="plogo" src="media/partners/google.png" alt="Google" width="364" height="120" style="--h:26px" decoding="async"></li><li><img class="plogo" src="media/partners/pirelli.png" alt="Pirelli" width="563" height="120" style="--h:20px" decoding="async"></li><li><img class="plogo chip" src="media/partners/bosch.png" alt="Bosch" width="538" height="120" style="--h:21px" decoding="async"></li><li><img class="plogo chip" src="media/partners/decathlon.png" alt="Decathlon" width="797" height="120" style="--h:18px" decoding="async"></li><li><img class="plogo chip" src="media/partners/carrefour.png" alt="Carrefour" width="150" height="120" style="--h:34px" decoding="async"></li><li><img class="plogo" src="media/partners/emag.png" alt="eMAG" width="452" height="120" style="--h:22px" decoding="async"></li></ul>
     </div>
+<script>
+/* partners jelly: squash and stretch on pointer enter; a new hover restarts it, never stacks */
+{
+const ok=matchMedia('(hover:hover) and (pointer:fine)'),rm=matchMedia('(prefers-reduced-motion: reduce)');
+const K=[{transform:'scale(1,1)'},{transform:'scale(1.12,.9)',offset:.3},{transform:'scale(.95,1.05)',offset:.5},{transform:'scale(1.04,.97)',offset:.68},{transform:'scale(.99,1.01)',offset:.84},{transform:'scale(1,1)'}];
+document.querySelectorAll('.plist li').forEach(li=>{let a=null;li.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||!ok.matches||rm.matches)return;if(a)a.cancel();a=li.animate(K,{duration:720,easing:'ease-in-out'})})});
+}
+</script>
 
     <div class="boards lobw" id="boards"><div class="bpin"><div class="bstick">
       <figure class="board" aria-labelledby="boardsCap">
