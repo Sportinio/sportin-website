@@ -100,14 +100,23 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
   --lo:#FF3B30;--mid:#FF9500;--hi:#34C759;--up:#2ECC71;--dn:#E74C3C;--g1m:#FFD700;--g2m:#C0C0C0;--g3m:#CD7F32;--r5:rgba(47,128,237,.95);--mat:rgba(40,40,40,.7);--lift:0 1px 3px rgba(0,0,0,.35)}
 .ab .v b,.ab .cn b,.ab .dl{font-family:ui-rounded,'SF Pro Rounded',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums}
 /* LeaderboardTierCard / LeaderboardRaceCards: 100x110, radius 14, gap 10, shortcutTileFill, 48pt badge */
-/* every level at once: six cards, three to a row (Adrian, 2026-12-07) */
-.ab .cds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 12px 16px}
-.ab .cd{width:auto;height:110px;border-radius:14px;background:var(--tile);box-shadow:var(--lift);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+/* hover: a card or row lifts 2px and its shadow deepens a little; mouse only, transform and shadow only */
+.ab .cd,.ab .r{transition:transform .2s cubic-bezier(.22,1,.28,1),box-shadow .2s cubic-bezier(.22,1,.28,1)}
+.ab{--lift2:0 4px 12px rgba(17,19,26,.10)}:root[data-theme=dark] .ab{--lift2:0 4px 14px rgba(0,0,0,.45)}
+@media (hover:hover) and (pointer:fine){
+ .ab .cd:hover{transform:translateY(-2px);box-shadow:var(--lift2)}
+ .ab .r:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--rowbd),var(--lift2)}
+ .ab .sw:hover{filter:brightness(1.08)}
+}
+@media (prefers-reduced-motion:reduce){.ab .cd:hover,.ab .r:hover{transform:none}}
+/* every level at once, on one line (Adrian, 2026-12-07): six compact cards share the row */
+.ab .cds{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 12px 16px}
+.ab .cd{width:auto;min-width:0;height:88px;border-radius:12px;background:var(--tile);box-shadow:var(--lift);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .ab .cd.sel{background:linear-gradient(rgba(47,128,237,.1),rgba(47,128,237,.1)),var(--tile);box-shadow:inset 0 0 0 1.5px var(--r5)}
-.ab .cl{font-size:13px;line-height:16px;font-weight:500;color:var(--t2)}.ab .cd.sel .cl{color:var(--t1)}
+.ab .cl{font-size:11px;line-height:13px;letter-spacing:-.1px;font-weight:500;color:var(--t2)}.ab .cd.sel .cl{color:var(--t1)}
 .ab [data-kind=run] .cl{font-size:12px}
-.ab .cd img{width:48px;height:48px}
-.ab .cn{font-size:11px;line-height:13px;color:var(--t3)}.ab .cd.sel .cn{color:var(--t2)}
+.ab .cd img{width:34px;height:34px}
+.ab .cn{font-size:10px;line-height:12px;white-space:nowrap;color:var(--t3)}.ab .cd.sel .cn{color:var(--t2)}
 .ab .cn b{font-weight:500}
 /* row: padding 12/14, rowSurface radius 14 (fill + 1pt glassBorder), no shadow */
 .ab .rs{display:flex;flex-direction:column;gap:8px;padding:0 12px}
@@ -169,7 +178,7 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
    hairline, white title2-semibold glyph showing the Space a tap goes TO (figure.run from Walking, shoeprints from
    Running). Two live Spaces, so a tap switches straight across (rev 5.3). Floats bottom-trailing over the list. */
 .ab{position:relative}
-.js .ab .pg .rs{padding-bottom:68px} /* the list's bottom inset keeps the last row clear of the switcher, as in the app */
+/* no list inset: the Space switcher and pause control are off the board (Adrian, 2026-12-07) */ /* the list's bottom inset keeps the last row clear of the switcher, as in the app */
 .ab .sw{position:absolute;right:20px;bottom:8px;z-index:2;width:56px;height:56px;border:0;border-radius:50%;padding:0;cursor:pointer;color:#fff;
  background:rgb(155,89,182);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
 :root[data-theme=dark] .ab .sw{background:rgba(155,89,182,.55);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4)}
@@ -333,7 +342,6 @@ html:not(.js) .ab .sw,html:not(.js) .ab .dials{display:none}
     <div class="boards lobw" id="boards"><div class="bpin"><div class="bstick">
       <figure class="board" aria-labelledby="boardsCap">
         <div class="ab">
-          <button class="sw" id="spaceSw" type="button" aria-label="Switch to Running" data-t="run"><svg class="g g-run" viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="4" r="2.2" fill="currentColor"/><path d="M7.5 10.5l3.6-2.6 3.4.6 1.9 3.2 3 1.1M11.1 7.9l-1.6 6.2 3.7 2.6-.9 5.1M9.5 14.1l-1.9 3.3-4.1.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="g g-prt" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 2.5c2 0 3.1 2.2 3.1 5 0 2.4-.8 4-1 5.6H5.2C5 11.5 4.1 9.9 4.1 7.5c0-2.8 1.1-5 3.1-5zM5.3 14.6h4l-.1 1.6c-.1 1.2-.9 2-1.9 2s-1.9-.8-2-2z" fill="currentColor"/><path d="M16.8 5.5c2 0 3.1 2.2 3.1 5 0 2.4-.9 4-1.1 5.6h-4c-.2-1.6-1.1-3.2-1.1-5.6 0-2.8 1.1-5 3.1-5zM14.8 17.6h4l-.1 1.6c-.1 1.2-.9 2-1.9 2s-1.9-.8-2-2z" fill="currentColor"/></svg></button>
           <div class="dials"><div class="dial on" data-m="0" role="group" aria-label="Walking leaderboard"><i class="rail"></i><div class="dla"><button class="dlb" type="button" data-s="0" aria-pressed="true">Individuals</button><button class="dlb" type="button" data-s="1" aria-pressed="false">Countries</button><button class="dlb" type="button" data-s="2" aria-pressed="false">Target</button><button class="dlb" type="button" data-s="3" aria-pressed="false">Medals</button></div><i class="rail"></i></div></div>
           <div class="pages" aria-hidden="true">
             <div class="pg on" data-m="0" data-s="0" data-kind="indiv">
@@ -360,8 +368,7 @@ html:not(.js) .ab .sw,html:not(.js) .ab .dials{display:none}
         </div>
       </figure>
       <div class="bfoot">
-        <button class="pause" id="pause" type="button" hidden aria-pressed="false" aria-label="Pause the leaderboard motion"><svg viewBox="0 0 12 12" aria-hidden="true"><path id="picon" fill="currentColor" d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z"/></svg></button>
-        <p class="sr" id="boardsCap">The SportIn app's leaderboard: Individuals, Countries, Target and Medals for Walking, and the 5K runners for Running. The wheel turns by itself or as you scroll; the purple button switches between Walking and Running.</p>
+        <p class="sr" id="boardsCap">The SportIn app's leaderboard: Individuals, Countries, Target and Medals for Walking, and the 5K runners for Running. The wheel turns by itself through every view, Walking then Running, and also as you scroll.</p>
       </div>
     </div></div></div>
   </div>
@@ -438,9 +445,9 @@ function swapPage(next){const cur=ab.querySelector('.pg.on');if(cur===next)retur
 function setStop(m,s,instant){const w=dialOf(m);s=Math.max(0,Math.min(stopsOf(m)-1,s));
  if(w){w.idx=s;springTo(w,-w.c[s],instant);w.btn.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===s)))}
  if(m!==mode||s!==stop||instant){mode=m;stop=s;swapPage(pageOf(m,s))}}
-function setMode(m,s){sw.dataset.t=m===0?'run':'walk';sw.setAttribute('aria-label','Switch to '+(m===0?'Running':'Walking'));dials.forEach(d=>d.classList.toggle('on',+d.dataset.m===m));
+function setMode(m,s){if(sw){sw.dataset.t=m===0?'run':'walk';sw.setAttribute('aria-label','Switch to '+(m===0?'Running':'Walking'))}dials.forEach(d=>d.classList.toggle('on',+d.dataset.m===m));
  const w=dialOf(m);ab.querySelector('.dials').classList.toggle('none',!w);if(w){measure(w);springTo(w,-w.c[w.idx],true)}setStop(m,s==null?Math.floor(prog()*stopsOf(m)):s,false);if(w)W.forEach(x=>{if(x!==w)paint(x)})}
-sw.addEventListener('click',()=>{if(!reduce)sw.animate([{transform:'scale(1)'},{transform:'scale(.86)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});setMode(1-mode)});
+if(sw)sw.addEventListener('click',()=>{if(!reduce)sw.animate([{transform:'scale(1)'},{transform:'scale(.86)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});setMode(1-mode)});
 /* tier cards: a slider of whole cards that walks through every level, three at a time (pauses with the board) */
 let slideT=0,slideHold=0;
 function slideNext(){slideT=0;if(reduce||paused||!visible||performance.now()<slideHold){slideQ();return}const c=ab.querySelector('.pg.on .cds');
@@ -486,14 +493,17 @@ function tick(){tickT=0;if(paused||!visible)return;const pg=ab.querySelector('.p
   if(extra){const mc=[...r.querySelectorAll('.mc')].find(m=>m.querySelector('img').src.includes('podium_'+extra));if(mc){const b=mc.querySelector('b');swap(b,'×'+(+b.textContent.slice(1)+1))}}}
  setTimeout(()=>order(pg),kind==='teams'||kind==='countries'?640:300);queue(2200)}
 function queue(ms){clearTimeout(tickT);tickT=0;if(reduce||paused)return;const q=PLAN[ab.querySelector('.pg.on').dataset.kind];if(q&&q.length)tickT=setTimeout(tick,ms||1400)}
-function setPaused(p){paused=p;pb.setAttribute('aria-pressed',String(p));pb.setAttribute('aria-label',(p?'Play':'Pause')+' the leaderboard motion');pi.setAttribute('d',p?PL:PZ);if(p){clearTimeout(tickT);tickT=0}else queue(900)}
-pb.addEventListener('click',()=>setPaused(!paused));slideQ();
+function setPaused(p){paused=p;if(!pb)return;pb.setAttribute('aria-pressed',String(p));pb.setAttribute('aria-label',(p?'Play':'Pause')+' the leaderboard motion');pi.setAttribute('d',p?PL:PZ);if(p){clearTimeout(tickT);tickT=0}else queue(900)}
+if(pb)pb.addEventListener('click',()=>setPaused(!paused));
 /* autoplay: with the board in view and no scrolling for 3.5 s, the wheel turns by itself through every view,
    Walking then Running, every 3.2 s; scrolling or a click takes over. Pausable with the same control. */
 let autoT=0;function autoStep(){autoT=0;if(!reduce){if(!paused&&visible&&performance.now()-lastInput>3500){
  if(stop<stopsOf(mode)-1)setStop(mode,stop+1);else setMode(mode===0?1:0,0)}autoT=setTimeout(autoStep,3200)}}
 ab.addEventListener('pointerdown',()=>{lastInput=performance.now()});
-if(!reduce){pb.hidden=false;queue(2400);autoT=setTimeout(autoStep,3200);new IntersectionObserver(([e])=>{const was=visible;visible=e.isIntersecting;if(visible&&!was)queue(900)}).observe(ab)}
+/* the wheel holds still while the mouse is over the board, so nothing changes under the pointer */
+ab.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')lastInput=performance.now()});
+ab.addEventListener('focusin',()=>{lastInput=performance.now()});
+if(!reduce){if(pb)pb.hidden=false;queue(2400);autoT=setTimeout(autoStep,3200);new IntersectionObserver(([e])=>{const was=visible;visible=e.isIntersecting;if(visible&&!was)queue(900)}).observe(ab)}
 }
 }
 
