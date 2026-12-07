@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>SportIn, parked sections (prototype, not live)</title>
+<meta name="description" content="SportIn turns fan communities into active ecosystems that generate new revenue and measurable impact by gamifying real-world movement.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,15 +94,10 @@ main{position:relative;isolation:isolate;overflow-x:clip}
 :root[data-theme=dark] .wash{background-image:url(hero-squares-dark.jpg)}
 .hero{position:relative}
 .hero-in{max-width:var(--max);margin:0 auto;padding:88px var(--gut) 112px}
-.copy{max-width:720px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+.copy{max-width:760px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
 h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
-.rot{display:inline-grid;justify-items:center;vertical-align:top;color:var(--rot);height:1.17em;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
-.rot.fit{transition:width .6s var(--E)}
-.rot span{grid-area:1/1;white-space:nowrap;transition:transform .6s var(--E),opacity .6s var(--E)}
-.rot span:not(.on){opacity:0;transform:translateY(100%)}
-.rot span.out{opacity:0;transform:translateY(-100%)}
-html:not(.js) .rot span:not(.on){display:none}
-.motto{margin:20px 0 0;max-width:540px;color:var(--ink3);text-wrap:pretty}
+.desc{margin:20px 0 0;max-width:540px;color:var(--ink3);text-wrap:pretty}
+.mood{margin:12px 0 0;max-width:540px;font:400 13px/18px var(--desc);letter-spacing:0;color:var(--ink3);text-wrap:pretty}
 .act{margin-top:32px}
 
 /* three live leaderboards in one glass tray (Adrian, 2026-12-07: Steps, Running, Cycling) */
@@ -277,7 +273,7 @@ html:not(.js) .rot span:not(.on){display:none}
 /* Hero entrance: v4 as built (brief). Copy rises, the card follows: 14px, 70ms steps. */
 .pre .copy>*,.pre .hero .lobw{opacity:0;transform:translateY(14px)}
 .copy>*,.hero .lobw{transition:opacity .7s var(--E),transform .7s var(--E)}
-.copy>h1{transition-delay:60ms}.copy>.motto{transition-delay:130ms}.copy>.act{transition-delay:200ms}.hero .lobw{transition-delay:280ms}
+.copy>h1{transition-delay:60ms}.copy>.desc{transition-delay:130ms}.copy>.mood{transition-delay:165ms}.copy>.act{transition-delay:200ms}.hero .lobw{transition-delay:280ms}
 .done .copy>*,.done .hero .lobw{transition-delay:0s!important}
 
 /* Scroll reveal, once. Hidden only after the script has armed it, so no-JS shows everything.
@@ -321,6 +317,7 @@ html:not(.js) .rot span:not(.on){display:none}
   .hdr .btn{display:none}
   .hero-in{padding-top:40px;padding-bottom:72px}
   h1{font-size:36px;line-height:42px;letter-spacing:-1px}
+  .desc{font-size:16px}
   h2{font-size:30px;line-height:36px;letter-spacing:-.8px}
   .act .btn{width:100%}
   .boards{margin-top:40px}
@@ -369,8 +366,9 @@ html:not(.js) .rot span:not(.on){display:none}
 <section class="hero" id="hero" aria-labelledby="h1">
   <div class="hero-in">
     <div class="copy">
-      <h1 id="h1"><span class="sr">Give every member, fan, client and employee a part to play.</span><span aria-hidden="true">Give every <span class="rot" id="rot"><span class="on">member</span><span>fan</span><span>client</span><span>employee</span></span><br>a part to play.</span></h1>
-      <p class="motto">SportIn turns fan communities into active ecosystems that generate new revenue and measurable impact by gamifying real-world movement.</p>
+      <h1 id="h1">Turn your community into revenue, with gamification that gets people moving.</h1>
+      <p class="desc">Screens connect us. Movement brings us together.</p>
+      <p class="mood">Movement lifts the mood. Doing it together lifts it twice.</p>
       <div class="act"><a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a></div>
     </div>
 
@@ -612,22 +610,9 @@ const setTheme=d=>{root.dataset.theme=d?'dark':'light';ti.setAttribute('d',d?sun
 tb.addEventListener('click',()=>setTheme(root.dataset.theme!=='dark'));
 if(/[?&]theme=dark/.test(location.search))setTheme(true);
 
-/* rotating word: one cycle, then rest on "member". Each word shows 1.2s, so the cycle ends within 5s
-   (WCAG 2.2.2: motion that lasts 5s or less needs no pause control). */
-const words=['member','fan','client','employee','member'],rot=$('rot'),spans=[...rot.children];let wi=0;
-/* centred headline: the word box takes the width of the word on show, so the line stays centred */
-const w0=document.createElement('span');w0.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';
-spans.forEach(sp=>{const c=w0.cloneNode();c.textContent=sp.textContent;rot.appendChild(c);sp._w=c.getBoundingClientRect().width;c.remove()});
-const fitW=sp=>{rot.style.width=sp._w+'px'};fitW(spans[0]);requestAnimationFrame(()=>rot.classList.add('fit'));
-document.fonts&&document.fonts.ready.then(()=>{spans.forEach(sp=>{const c=w0.cloneNode();c.textContent=sp.textContent;rot.appendChild(c);sp._w=c.getBoundingClientRect().width;c.remove()});fitW(rot.querySelector('.on'))});
-function nextWord(){wi++;const w=words[wi],cur=rot.querySelector('.on'),nx=spans.find(s=>s.textContent===w);
- cur.classList.remove('on');cur.classList.add('out');setTimeout(()=>cur.classList.remove('out'),620);nx.classList.add('on');fitW(nx);
- if(wi<words.length-1)setTimeout(nextWord,1200)}
-
 /* entrance */
 let shown=false;const show=()=>{if(shown)return;shown=true;root.classList.remove('pre');setTimeout(()=>root.classList.add('done'),1200)};
 requestAnimationFrame(()=>requestAnimationFrame(show));setTimeout(show,1000);
-if(!reduce)setTimeout(nextWord,900);
 
 /* live leaderboards: a fixed run of ticks across the three boards, then they rest. Your row climbs on each board,
    and on Cycling your level goes up. Visible pause control (WCAG 2.2.2); stops while off screen; none under reduced motion. */
