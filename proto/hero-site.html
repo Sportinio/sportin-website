@@ -80,6 +80,8 @@ main{position:relative;isolation:isolate;overflow-x:clip}
 .hero-in{max-width:var(--max);margin:0 auto;padding:88px var(--gut) 112px}
 .copy{max-width:760px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
 h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
+/* line above the title (Adrian, 2026-12-07): sentence case, no eyebrow styling */
+.hintro{margin:0 0 16px;max-width:600px;font:500 16px/24px var(--desc);letter-spacing:0;color:var(--ink2,var(--ink3));text-wrap:balance}
 .desc{margin:20px 0 0;max-width:540px;color:var(--ink3);text-wrap:pretty}
 .mood{margin:8px 0 0;max-width:540px;font:400 13px/18px var(--desc);letter-spacing:0;color:var(--ink3);text-wrap:pretty}
 .act{margin-top:32px}
@@ -290,7 +292,7 @@ html:not(.js) .ab .sw,html:not(.js) .ab .dials{display:none}
 /* Hero entrance: v4 as built (brief). Copy rises, the card follows: 14px, 70ms steps. */
 .pre .copy>*,.pre .hero .lobw{opacity:0;transform:translateY(14px)}
 .copy>*,.hero .lobw{transition:opacity .7s var(--E),transform .7s var(--E)}
-.copy>h1{transition-delay:60ms}.copy>.desc{transition-delay:130ms}.copy>.mood{transition-delay:200ms}.copy>.act{transition-delay:270ms}.hero .lobw{transition-delay:280ms}
+.copy>.hintro{transition-delay:0ms}.copy>h1{transition-delay:60ms}.copy>.desc{transition-delay:130ms}.copy>.mood{transition-delay:200ms}.copy>.act{transition-delay:270ms}.hero .lobw{transition-delay:280ms}
 .done .copy>*,.done .hero .lobw{transition-delay:0s!important}
 
 @media(max-width:1099px){
@@ -344,6 +346,7 @@ html:not(.js) .ab .sw,html:not(.js) .ab .dials{display:none}
 <section class="hero" id="hero" aria-labelledby="h1">
   <div class="hero-in">
     <div class="copy">
+      <p class="hintro">Start your community. Invite your people. Play all year with challenges, competitions and rewards.</p>
       <h1 id="h1">Turn your community into revenue, with gamification that gets people moving.</h1>
       <p class="desc">Screens connect us. Movement brings us together.</p>
       <p class="mood">Movement lifts the mood. Doing it together lifts it twice.</p>
