@@ -94,6 +94,9 @@ main{position:relative;isolation:isolate;overflow-x:clip}
 .hbg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .hbg svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .hbg .run{transition:stroke-dashoffset .5s var(--E)}
+.hbg .cb{stroke-dasharray:1 1;stroke-dashoffset:1}
+.hbg .cf,.hbg .cp{opacity:0}
+.hbg .cp{transform-box:fill-box;transform-origin:center}
 .hbg .km{transition:fill .3s var(--S)}
 .hbg .pop{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s var(--E)}
 .hbg .pop.on{transform:scale(1)}
@@ -122,6 +125,10 @@ main{position:relative;isolation:isolate;overflow-x:clip}
 @media(max-width:699px){.rmap .rt{stroke-opacity:.6}}
 .hero-in{max-width:var(--max);margin:0 auto;padding:88px var(--gut) 112px}
 .copy{max-width:760px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+/* glass behind the hero copy so it reads over the cubes (Adrian, 2026-12-07) */
+.copy{max-width:880px;padding:44px 56px 48px;border-radius:32px;background:var(--g-bg);-webkit-backdrop-filter:saturate(150%) blur(16px);backdrop-filter:saturate(150%) blur(16px);border:1px solid var(--g-bd);outline:var(--g-ol)}
+@media(max-width:699px){.copy{padding:28px 12px 32px;border-radius:24px}}
+@media(prefers-reduced-transparency:reduce){.copy{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
 h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
 .desc{margin:20px 0 0;max-width:600px;color:var(--ink3);text-wrap:balance}
 .act{margin-top:32px}
@@ -484,7 +491,7 @@ html:not([data-bg]) .bgx{display:none}
 const box=document.getElementById('hbg'),hero=document.getElementById('hero'),root=document.documentElement;
 if(box&&hero){
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let runLen=0,kms=[],pops=[],run=null,y0=0,y1=1;
+let runLen=0,kms=[],pops=[],run=null,y0=0,y1=1,cubes=[];
 const draw=()=>{
   const W=hero.clientWidth,H=hero.clientHeight,dark=root.dataset.theme==='dark',L=dark?'110,155,255':'7,81,251';
   const c=a=>`rgba(${L},${Math.max(0,Math.min(1,a)).toFixed(3)})`,hb=hero.getBoundingClientRect();
@@ -506,12 +513,13 @@ const draw=()=>{
       const a=sm(start-BH*1.5,start+BH*.8,yy)*(1-sm(start+BH*1.8,end,yy)),p=sm(start+BH*.4,end,yy);
       const dl=sg>0?0:RISE,dr=sg>0?RISE:0,v=rnd();
       if(a>.02&&rnd()>p*.9){
-        s+=`<path d="M${x0} ${yy+dl+BH}L${x0} ${yy+dl}L${x1} ${yy+dr}" fill="none" stroke="${c(.26*a)}" stroke-width="1"/>`;
-        if(v<.1)s+=`<path d="M${x0} ${yy+dl}L${x1} ${yy+dr}L${x1} ${yy+dr+BH}L${x0} ${yy+dl+BH}Z" fill="${c(.07*a)}"/>`;
+        const d=Math.max(0,yy-start+BH)+Math.abs(x0+CW/2-W/2)*.35;
+        s+=`<path class="cb" data-d="${d|0}" pathLength="1" d="M${x0} ${yy+dl+BH}L${x0} ${yy+dl}L${x1} ${yy+dr}" fill="none" stroke="${c(.13*a)}" stroke-width="1"/>`;
+        if(v<.1)s+=`<path class="cf" data-d="${d|0}" d="M${x0} ${yy+dl}L${x1} ${yy+dr}L${x1} ${yy+dr+BH}L${x0} ${yy+dl+BH}Z" fill="${c(.05*a)}"/>`;
       } else if(p>.05&&yy<end){ // the cell breaks into point pixels on an 8 px grid
         const n=1+Math.floor(rnd()*3*(1-p*.5));
         for(let k=0;k<n;k++){const q=rnd()<.3?8:5,px=Math.round((x0+rnd()*(CW-10))/8)*8,py=Math.round((yy+dl*.5+rnd()*BH)/8)*8;
-          s+=`<rect x="${px}" y="${py}" width="${q}" height="${q}" fill="${c((rnd()<.25?.3:.13)*(1-p*.4))}"/>`}
+          s+=`<rect class="cp" data-d="${(Math.max(0,py-start)+Math.abs(px-W/2)*.35)|0}" x="${px}" y="${py}" width="${q}" height="${q}" fill="${c((rnd()<.25?.24:.1)*(1-p*.4))}"/>`}
       }
     }
     if(x0>0&&x0<W)s+=`<path d="M${x0} ${start}V${end+200}" stroke="${c(.05)}" stroke-width="1"/>`;
@@ -530,12 +538,19 @@ const draw=()=>{
   for(let i=1;i<=5;i++){const y=y1-span*i/5;s+=`<path d="M${fx1} ${y}h8" stroke="${c(.25)}" stroke-width="1"/>`;if(!mob)s+=`<text x="${fx1+12}" y="${y+4}" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="${c(.35)}">L${i}</text>`}
   s+=`<path class="run" d="M${fx0} ${y0}V${y1}" stroke="${c(dark?.95:.9)}" stroke-width="2" stroke-linecap="round" stroke-dasharray="${span} ${span}" stroke-dashoffset="${span}"/>`;
   box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${s}</svg>`;
+  cubes=[...box.querySelectorAll('.cb,.cf,.cp')].map(e=>[e,+e.dataset.d,e.classList[0]]);
   run=box.querySelector('.run');runLen=span;kms=[...box.querySelectorAll('.km')];pops=[...box.querySelectorAll('.pop')];
   kms.forEach(k=>k.dataset.f=k.getAttribute('fill'));
   tick();
 };
 const tick=()=>{
   if(!run)return;const hb=hero.getBoundingClientRect(),dark=root.dataset.theme==='dark';
+  // cubes are built as you scroll: each outline draws, then its fill and points settle in
+  const sy=reduce?1e5:Math.max(0,-hb.top)*1.25;
+  for(const [e,d,k] of cubes){const t=Math.max(0,Math.min(1,(sy-d*.55)/140)),ez=1-Math.pow(1-t,3);
+    if(k==='cb')e.style.strokeDashoffset=1-ez;
+    else if(k==='cf')e.style.opacity=Math.max(0,(ez-.6)/.4);
+    else{e.style.opacity=ez;e.style.transform=`scale(${.2+.8*ez})`}}
   const p=reduce?1:Math.max(0,Math.min(1,(innerHeight*.62-(hb.top+y0))/(y1-y0)));
   run.style.strokeDashoffset=runLen*(1-p);
   const done=p*5+1e-6,on=dark?'#6E9BFF':'#0751FB';
