@@ -145,6 +145,25 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
    (legacy presentation), LeaderboardGlowOverlay, LeaderboardTierCard, LeaderboardRaceCards, RowSurface, ProBadge.
    Tokens are the app's ThemedColor light/dark pairs (SportInBrand+Surfaces/Text/Identity/Data). */
 .boards{margin-top:64px}
+/* partners strip between the hero action and the board (Adrian, 2026-12-07, after gojiberry.ai): a small label, then logo cells
+   with corner crop marks. Logos are one-colour masks (proto/media/partners) painted in --ink3; nothing moves, so no pause control. */
+.pstrip{margin-top:56px;text-align:center}
+.pl{margin:0 0 16px;font:400 13px/18px var(--desc);letter-spacing:0;color:var(--ink3)}
+.plist{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,148px));justify-content:center;gap:8px}
+.plist li{height:72px;display:grid;place-items:center;
+  background:linear-gradient(var(--cm),var(--cm)) 0 0/10px 1px no-repeat,linear-gradient(var(--cm),var(--cm)) 0 0/1px 10px no-repeat,
+  linear-gradient(var(--cm),var(--cm)) 100% 0/10px 1px no-repeat,linear-gradient(var(--cm),var(--cm)) 100% 0/1px 10px no-repeat,
+  linear-gradient(var(--cm),var(--cm)) 0 100%/10px 1px no-repeat,linear-gradient(var(--cm),var(--cm)) 0 100%/1px 10px no-repeat,
+  linear-gradient(var(--cm),var(--cm)) 100% 100%/10px 1px no-repeat,linear-gradient(var(--cm),var(--cm)) 100% 100%/1px 10px no-repeat,var(--bg)}
+/* the cells sit on the page colour, so the hero's column lines pass behind them, never through a logo */
+.plogo{display:block;height:var(--h);max-width:104px;background:var(--ink3);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+@media(max-width:699px){
+  .pstrip{margin-top:40px}
+  .plist{display:flex;flex-wrap:wrap;justify-content:center}
+  .plist li{flex:0 0 calc((100% - 16px)/3);height:64px}
+  .plogo{max-width:84px;height:calc(var(--h) * .85)}
+}
+@media(forced-colors:active){.plogo{background:CanvasText}}
 .boards>figure{margin:0}
 .ab{--bg:#F2F3F7;--row:#FFFFFF;--rowbd:rgba(0,0,0,.09);--t1:#11131A;--t2:rgba(17,19,26,.66);--t3:rgba(17,19,26,.6);--t3s:rgba(17,19,26,.6);--tile:#FFFFFF;
   --rkf:rgba(17,19,26,.04);--rkt:rgba(17,19,26,.1);--dash:rgba(17,19,26,.6);--sunk:rgba(0,0,0,.035);--ebd:rgba(0,0,0,.12);--sdash:rgba(17,19,26,.6);
@@ -410,10 +429,10 @@ html:not([data-bg]) .bgx{display:none}
 }
 
 /* Hero entrance: v4 as built (brief). Copy rises, the card follows: 14px, 70ms steps. */
-.pre .copy>*,.pre .hero .lobw{opacity:0;transform:translateY(14px)}
-.copy>*,.hero .lobw{transition:opacity .7s var(--E),transform .7s var(--E)}
-.copy>h1{transition-delay:0ms}.copy>.desc{transition-delay:70ms}.copy>.act{transition-delay:140ms}.hero .lobw{transition-delay:210ms}
-.done .copy>*,.done .hero .lobw{transition-delay:0s!important}
+.pre .copy>*,.pre .hero .pstrip,.pre .hero .lobw{opacity:0;transform:translateY(14px)}
+.copy>*,.hero .pstrip,.hero .lobw{transition:opacity .7s var(--E),transform .7s var(--E)}
+.copy>h1{transition-delay:0ms}.copy>.desc{transition-delay:70ms}.copy>.act{transition-delay:140ms}.hero .pstrip{transition-delay:175ms}.hero .lobw{transition-delay:210ms}
+.done .copy>*,.done .hero .pstrip,.done .hero .lobw{transition-delay:0s!important}
 
 /* Scroll reveal, once. Hidden only after the script has armed it, so no-JS shows everything.
    One entrance per container: a feature row does not move as a block. Its text rises; the piece's frame fades in
@@ -458,7 +477,7 @@ html:not([data-bg]) .bgx{display:none}
 @media(max-width:359px){h1{font-size:31px;line-height:38px}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-property:opacity!important;transition-duration:.2s!important;transition-delay:0s!important}
-  .pre .copy>*,.pre .hero .lobw{transform:none!important}
+  .pre .copy>*,.pre .hero .pstrip,.pre .hero .lobw{transform:none!important}
 }
 @media(prefers-reduced-transparency:reduce){
   .glass,.hdr{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -493,6 +512,11 @@ html:not([data-bg]) .bgx{display:none}
       <h1 id="h1">Turn your community into revenue, with gamification that gets people moving.</h1>
       <p class="desc">Start your community. Invite your people. Play all year with challenges, competitions and rewards.</p>
       <div class="act"><a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a></div>
+    </div>
+    <!-- partners: the logos from the live homepage strip (index.html on main), one colour, still; layout after gojiberry.ai (Adrian, 2026-12-07) -->
+    <div class="pstrip" role="group" aria-labelledby="pT">
+      <p class="pl" id="pT">Trusted by brands, clubs &amp; communities</p>
+      <ul class="plist" role="list"><li><span class="plogo" role="img" aria-label="Garmin" style="--m:url(media/partners/garmin.png);--h:26px;aspect-ratio:357/96"></span></li><li><span class="plogo" role="img" aria-label="Google" style="--m:url(media/partners/google.png);--h:26px;aspect-ratio:291/96"></span></li><li><span class="plogo" role="img" aria-label="Pirelli" style="--m:url(media/partners/pirelli.png);--h:20px;aspect-ratio:451/96"></span></li><li><span class="plogo" role="img" aria-label="Bosch" style="--m:url(media/partners/bosch.png);--h:22px;aspect-ratio:431/96"></span></li><li><span class="plogo" role="img" aria-label="Decathlon" style="--m:url(media/partners/decathlon.png);--h:19px;aspect-ratio:637/96"></span></li><li><span class="plogo" role="img" aria-label="Carrefour" style="--m:url(media/partners/carrefour.png);--h:36px;aspect-ratio:120/96"></span></li><li><span class="plogo" role="img" aria-label="eMAG" style="--m:url(media/partners/emag.png);--h:22px;aspect-ratio:361/96"></span></li></ul>
     </div>
 
     <div class="boards lobw" id="boards"><div class="bpin"><div class="bstick">
