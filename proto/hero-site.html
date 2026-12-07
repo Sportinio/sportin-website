@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-bg="a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -321,6 +321,15 @@ html:not(.js) .ab .sw,html:not(.js) .ab .dials{display:none}
 
 /* Where: three photo cards (Adrian, 2026-12-07, from his reference). Each card opens its tab in "What do you want to see?". */
 .where h2{max-width:none}
+/* Section background under the hero, three trial versions (Adrian, 2026-12-07, after gojiberry.ai):
+   A track lanes, B chevron columns with points, C frame with a 5K ruler and level steps. html[data-bg] picks one. */
+.where{position:relative;isolation:isolate;overflow:hidden;padding:120px 0 136px}
+@media(max-width:699px){.where{padding:80px 0 96px}}
+.bgx{position:absolute;inset:0;z-index:-1;pointer-events:none;--l:7,81,251;--wash1:#F7F9FC;--wash2:#DCE6FF}
+:root[data-theme=dark] .bgx{--l:110,155,255;--wash1:#0A0D16;--wash2:#0E1D46}
+.bgx{background:linear-gradient(var(--wash1),var(--wash2) 70%,var(--wash1))}
+.bgx svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+html:not([data-bg]) .bgx{display:none}
 .where .wrap{max-width:1640px}
 .wcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
 .wcard{position:relative;display:block;aspect-ratio:4/5;border-radius:16px;overflow:hidden;color:#fff;text-decoration:none;background:#0A0D16;isolation:isolate}
@@ -464,6 +473,7 @@ html:not(.js) .ab .sw,html:not(.js) .ab .dials{display:none}
 
 <!-- 3. Where: four photo cards; each books a demo for now (Adrian, 2026-12-07) -->
 <section class="sec where" id="where" aria-labelledby="whereT">
+  <div class="bgx" id="bgx" aria-hidden="true"></div>
   <div class="wrap">
     <h2 id="whereT">Where does your community play?</h2>
     <div class="wcards">
@@ -473,6 +483,69 @@ html:not(.js) .ab .sw,html:not(.js) .ab .dials{display:none}
       <a class="wcard" href="https://calendly.com/sportin" target="_blank" rel="noopener" aria-label="Employees: book a demo (opens in a new tab)"><img src="media/hv-employee.jpg" alt="Colleagues running together through a city street" loading="lazy" decoding="async"><span class="wt"><h3>Employees</h3><p>Teams that compete in your colours.</p></span><span class="go"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
   </div>
+<script>
+{
+const box=document.getElementById('bgx'),root=document.documentElement;
+if(box){
+const NS='http://www.w3.org/2000/svg';
+const draw=()=>{
+  const mode=root.dataset.bg;if(!mode)return;
+  const W=box.clientWidth,H=box.clientHeight,dark=root.dataset.theme==='dark';
+  const L=dark?'110,155,255':'7,81,251',K=1.7,c=a=>`rgba(${L},${Math.min(1,a*K).toFixed(3)})`;
+  let s='',r=7;const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647};
+  const wrap=document.querySelector('.where .wrap'),wr=wrap.getBoundingClientRect(),br=box.getBoundingClientRect();
+  const fx0=wr.left-br.left+(W<700?16:28)-14,fx1=wr.right-br.left-(W<700?16:28)+14;
+  const plus=(x,y)=>`<path d="M${x-6} ${y}h12M${x} ${y-6}v12" stroke="${c(dark?.55:.45)}" stroke-width="1"/>`;
+  if(mode==='a'){ // running track: stadium lanes, start line, lane numbers, finish checker
+    const n=W<700?6:8,g=W<700?18:26,top=H*.16,x0=-W*.02,x1=W*1.02,R=Math.max(H*.9,320);
+    for(let i=0;i<=n;i++){const k=i*g,rr=R-k;
+      s+=`<rect x="${x0+k}" y="${top+k}" width="${x1-x0-2*k}" height="${H*2}" rx="${rr}" fill="none" stroke="${c(i===0||i===n?.22:.13)}" stroke-width="${i===0||i===n?1.5:1}"/>`;
+      if(i<n&&i%2===0){const m=k+g/2;s+=`<rect x="${x0+m}" y="${top+m}" width="${x1-x0-2*m}" height="${H*2}" rx="${R-m}" fill="none" stroke="${c(.035)}" stroke-width="${g}"/>`}
+    }
+    const hr=document.createRange();hr.selectNodeContents(document.getElementById('whereT'));const hw=hr.getBoundingClientRect();
+    const sx=W<700?W*.7:Math.min(hw.right-br.left+56,W*.6);
+    s+=`<path d="M${sx} ${top}v${n*g}" stroke="${c(.4)}" stroke-width="2"/>`;
+    for(let i=0;i<n;i++)s+=`<text x="${sx+10}" y="${top+i*g+g*.68}" font-family="Inter,sans-serif" font-size="${W<700?9:11}" font-weight="600" fill="${c(.45)}">${i+1}</text>`;
+    const fxp=W*(W<700?.9:.86),q=g/3;
+    for(let i=0;i<n*3;i++)for(let j=0;j<2;j++)if((i+j)%2===0)s+=`<rect x="${fxp+j*q}" y="${top+i*q}" width="${q}" height="${q}" fill="${c(.22)}"/>`;
+  }
+  if(mode==='b'){ // chevron columns, the hero's geometry in lines; filled cells are points, a streak runs up-right
+    const CW=W<700?72:104,RISE=CW*.67,BH=CW*.72,cols=Math.ceil(W/CW)+2,ox=(W/2)%CW-CW;
+    const fade=y=>Math.max(0,Math.min(1,1-Math.abs(y/H-.45)*1.6));
+    for(let ci=0;ci<cols;ci++){const x0=ox+ci*CW,sg=ci%2===0?1:-1,off=(ci%4>1)?BH/2:0;
+      for(let y=-RISE-off;y<H+BH;y+=BH){const ya=y+(sg>0?RISE:0),yb=y+(sg>0?0:RISE);
+        const a=fade(y);if(a<=0)continue;
+        s+=`<path d="M${x0} ${ya}L${x0+CW} ${yb}" stroke="${c(.16*a)}" stroke-width="1"/>`;
+        const v=rnd();
+        if(v<.16)s+=`<path d="M${x0} ${ya}L${x0+CW} ${yb}L${x0+CW} ${yb+BH}L${x0} ${ya+BH}Z" fill="${c((v<.04?.16:.06)*a)}"/>`;
+      }
+      s+=`<path d="M${x0} 0V${H}" stroke="${c(.06)}" stroke-width="1"/>`;
+    }
+    s+=plus(fx0,40)+plus(fx1,40)+plus(fx0,H-40)+plus(fx1,H-40);
+    s+=`<rect x="${fx0}" y="40" width="${fx1-fx0}" height="${H-80}" fill="none" stroke="${c(.14)}" stroke-width="1"/>`;
+  }
+  if(mode==='c'){ // frame with + corners, 5K ruler on top, level steps rising at the bottom, point pixels
+    const hr=document.createRange();hr.selectNodeContents(document.getElementById('whereT'));const hd=hr.getBoundingClientRect(),cg=document.querySelector('.wcards').getBoundingClientRect(),yt=cg.top-br.top-20,yb=cg.bottom-br.top+24,cards=[...document.querySelectorAll('.wcard')].map(e=>e.getBoundingClientRect());
+    s+=`<path d="M0 ${yt}H${W}M0 ${yb}H${W}M${fx0} 0V${H}M${fx1} 0V${H}" stroke="${c(.14)}" stroke-width="1"/>`;
+    const seen=new Set();cards.forEach(rc=>{[rc.left-br.left-6,rc.right-br.left+6].forEach(x=>{x=Math.round(x);if(W>=700&&!seen.has(x)){seen.add(x);s+=`<path d="M${x} ${yt}V${yb}" stroke="${c(.08)}" stroke-width="1" stroke-dasharray="2 4"/>`}})});
+    [[fx0,yt],[fx1,yt],[fx0,yb],[fx1,yb]].forEach(p=>s+=plus(...p));
+    const span=fx1-fx0;
+    for(let i=0;i<=50;i++){const x=fx0+span*i/50,big=i%10===0;s+=`<path d="M${x} ${yb}v${big?12:5}" stroke="${c(big?.4:.2)}" stroke-width="1"/>`;
+      if(big)s+=`<text x="${x+(i===50?-4:4)}" y="${yb+26}" text-anchor="${i===50?'end':'start'}" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="${c(.5)}">${i/10}K</text>`}
+    const steps=W<700?4:7,sx0=W<700?fx0+span*.35:Math.max(hd.right-br.left+40,fx0+span*.5),sw=(fx1-sx0)/steps,base=yt-2,top0=W<700?hd.top-br.top:40;let d=`M${sx0} ${base}`;
+    for(let i=0;i<steps;i++){const h=(base-top0)*(i+1)/steps;d+=`V${base-h}H${sx0+sw*(i+1)}`}
+    d+=`V${base}Z`;s+=`<path d="${d}" fill="${c(.05)}" stroke="${c(.18)}" stroke-width="1"/>`;
+    for(let i=0;i<steps;i++)s+=`<text x="${sx0+sw*i+8}" y="${base-(base-top0)*(i+1)/steps+16}" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="${c(.4)}">L${i+1}</text>`;
+    for(let i=0;i<40;i++){const x=fx0+rnd()*span,y=yb+40+rnd()*Math.max(10,H-yb-60),q=rnd()<.25?8:5;s+=`<rect x="${x|0}" y="${y|0}" width="${q}" height="${q}" fill="${c(rnd()<.3?.22:.09)}"/>`}
+  }
+  box.innerHTML=`<svg xmlns="${NS}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${s}</svg>`;
+};
+const m=location.search.match(/[?&]bg=([abc])/);if(m)root.dataset.bg=m[1];
+draw();addEventListener('resize',draw);new MutationObserver(draw).observe(root,{attributes:true,attributeFilter:['data-theme','data-bg']});
+if(document.fonts)document.fonts.ready.then(draw);
+}}
+</script>
+
 </section>
 
 <!-- SLOT: proof. Logo cells with corner crop marks, four per row (index.html on main, lines 3557-3563). Waiting on Adrian, question 1. -->
