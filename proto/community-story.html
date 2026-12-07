@@ -240,7 +240,7 @@ $('unit').textContent = UNIT === 'st' ? 'Walking · steps' : 'Walking · points'
 const figs = PEOPLE.map((c, i) => {
   const el = document.createElement('div');
   el.className = 'fig bored';
-  el.innerHTML = `<img class="pb" src="media/community/${c.id}_bored.webp" alt="" decoding="async"><img class="pa" src="media/community/${c.id}_alert.webp" alt="" decoding="async"><img class="pr" src="media/community/${c.id}_run.webp" alt="" decoding="async">`
+  el.innerHTML = `<img class="pb" src="media/community/${c.id}_idle.webp" onerror="this.onerror=null;this.src='media/community/${c.id}_bored.webp'" alt="" decoding="async"><img class="pa" src="media/community/${c.id}_alert.webp" alt="" decoding="async"><img class="pr" src="media/community/${c.id}_run.webp" alt="" decoding="async">`
     + (i ? `<span class="ping"><img src="media/community/${PEOPLE[i - 1].id}_face.webp" alt="">${PEOPLE[i - 1].name.split(' ')[0]} is moving</span>` : '');
   peopleEl.appendChild(el); return el;
 });
