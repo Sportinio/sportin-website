@@ -100,7 +100,7 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
 .mood{margin:8px 0 0;max-width:540px;font:400 13px/18px var(--desc);letter-spacing:0;color:var(--ink3);text-wrap:pretty}
 .act{margin-top:32px}
 
-/* the app's leaderboard as one board in the glass tray (Adrian, 2026-12-07: Walking and Running; Cycling stays out).
+/* the app's leaderboard, cards and rows straight on the page background with one small shadow (Adrian, 2026-12-07: Walking and Running; Cycling stays out).
    One-to-one from rork-sportin-io origin/testing-ios c46ae63bb: LeaderboardRowView, RankBadgeView, LeaderboardRunningRow
    (legacy presentation), LeaderboardGlowOverlay, LeaderboardTierCard, LeaderboardRaceCards, RowSurface, ProBadge.
    Tokens are the app's ThemedColor light/dark pairs (SportInBrand+Surfaces/Text/Identity/Data). */
@@ -109,17 +109,16 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
 .ab{--bg:#F2F3F7;--row:#FFFFFF;--rowbd:rgba(0,0,0,.09);--t1:#11131A;--t2:rgba(17,19,26,.66);--t3:rgba(17,19,26,.6);--t3s:rgba(17,19,26,.6);--tile:#FFFFFF;
   --rkf:rgba(17,19,26,.04);--rkt:rgba(17,19,26,.1);--dash:rgba(17,19,26,.6);--sunk:rgba(0,0,0,.035);--ebd:rgba(0,0,0,.12);--sdash:rgba(17,19,26,.6);
   --lo:#FF3B30;--mid:#C76A00;--hi:#187534;--up:#187534;--dn:#C0392B;--g1m:#A87F0A;--g2m:#7C848E;--g3m:#A0622D;--r5:#2F80ED;--mat:rgba(255,255,255,.7);
-  border-radius:20px;background:var(--bg);padding:16px 0;overflow:hidden;color:var(--t1);
+  --lift:0 1px 3px rgba(17,19,26,.08);padding:4px 0 8px;overflow:hidden;color:var(--t1);
   font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
 :root[data-theme=dark] .ab{--bg:#151515;--row:rgba(255,255,255,.06);--rowbd:rgba(255,255,255,.08);--t1:#FFFFFF;--t2:rgba(255,255,255,.5);--t3:rgba(255,255,255,.3);--t3s:rgba(255,255,255,.4);--tile:rgba(255,255,255,.07);
   --rkf:rgba(255,255,255,.04);--rkt:rgba(255,255,255,.1);--dash:rgba(255,255,255,.2);--sunk:rgba(255,255,255,.03);--ebd:rgba(255,255,255,.1);--sdash:rgba(255,255,255,.4);
-  --lo:#FF3B30;--mid:#FF9500;--hi:#34C759;--up:#2ECC71;--dn:#E74C3C;--g1m:#FFD700;--g2m:#C0C0C0;--g3m:#CD7F32;--r5:rgba(47,128,237,.95);--mat:rgba(40,40,40,.7)}
+  --lo:#FF3B30;--mid:#FF9500;--hi:#34C759;--up:#2ECC71;--dn:#E74C3C;--g1m:#FFD700;--g2m:#C0C0C0;--g3m:#CD7F32;--r5:rgba(47,128,237,.95);--mat:rgba(40,40,40,.7);--lift:0 1px 3px rgba(0,0,0,.35)}
 .ab .v b,.ab .cn b,.ab .dl{font-family:ui-rounded,'SF Pro Rounded',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums}
 /* LeaderboardTierCard / LeaderboardRaceCards: 100x110, radius 14, gap 10, shortcutTileFill, 48pt badge */
-.ab .cds{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 20px)/3);gap:10px;margin:0 16px 16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
-.ab .cds::-webkit-scrollbar{display:none}
-.ab .cds>.cd{scroll-snap-align:start}
-.ab .cd{width:auto;height:110px;border-radius:14px;background:var(--tile);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+/* every level at once: six cards, three to a row (Adrian, 2026-12-07) */
+.ab .cds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 12px 16px}
+.ab .cd{width:auto;height:110px;border-radius:14px;background:var(--tile);box-shadow:var(--lift);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .ab .cd.sel{background:linear-gradient(rgba(47,128,237,.1),rgba(47,128,237,.1)),var(--tile);box-shadow:inset 0 0 0 1.5px var(--r5)}
 .ab .cl{font-size:13px;line-height:16px;font-weight:500;color:var(--t2)}.ab .cd.sel .cl{color:var(--t1)}
 .ab [data-kind=run] .cl{font-size:12px}
@@ -128,7 +127,7 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
 .ab .cn b{font-weight:500}
 /* row: padding 12/14, rowSurface radius 14 (fill + 1pt glassBorder), no shadow */
 .ab .rs{display:flex;flex-direction:column;gap:8px;padding:0 12px}
-.ab .r{position:relative;display:flex;align-items:center;padding:12px 14px;border-radius:14px;background:var(--row);box-shadow:inset 0 0 0 1px var(--rowbd)}
+.ab .r{position:relative;display:flex;align-items:center;padding:12px 14px;border-radius:14px;background:var(--row);box-shadow:inset 0 0 0 1px var(--rowbd),var(--lift)}
 .ab .r::before{content:"";position:absolute;top:0;left:16px;right:16px;height:1.5px;border-radius:1px;background:linear-gradient(90deg,transparent,var(--gw,transparent),transparent)}
 .ab .r[data-i="0"]{--gw:var(--g1m)}.ab .r[data-i="1"]{--gw:var(--g2m)}.ab .r[data-i="2"]{--gw:var(--g3m)}
 .ab .r.me:not(.run){background:linear-gradient(rgba(7,81,251,.08),rgba(7,81,251,.08)),var(--row)}
@@ -186,8 +185,8 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
    hairline, white title2-semibold glyph showing the Space a tap goes TO (figure.run from Walking, shoeprints from
    Running). Two live Spaces, so a tap switches straight across (rev 5.3). Floats bottom-trailing over the list. */
 .ab{position:relative}
-.js .ab .pg .rs{padding-bottom:84px} /* the list's bottom inset keeps the last row clear of the switcher, as in the app */
-.ab .sw{position:absolute;right:20px;bottom:20px;z-index:2;width:56px;height:56px;border:0;border-radius:50%;padding:0;cursor:pointer;color:#fff;
+.js .ab .pg .rs{padding-bottom:68px} /* the list's bottom inset keeps the last row clear of the switcher, as in the app */
+.ab .sw{position:absolute;right:20px;bottom:8px;z-index:2;width:56px;height:56px;border:0;border-radius:50%;padding:0;cursor:pointer;color:#fff;
  background:rgb(155,89,182);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
 :root[data-theme=dark] .ab .sw{background:rgba(155,89,182,.55);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4)}
 .ab .sw .g{grid-area:1/1;width:24px;height:24px;transition:opacity .35s ease-in-out,transform .35s ease-in-out}
@@ -486,7 +485,7 @@ html:not(.js) .ab .sw,html:not(.js) .ab .dials{display:none}
 <main id="main" tabindex="-1">
 <div class="wash" aria-hidden="true"></div>
 
-<!-- 1. Hero: centred title, motto and action; the app's leaderboard below in the glass tray (Adrian, 2026-12-07) -->
+<!-- 1. Hero: centred title, motto and action; the app's leaderboard below, straight on the page (Adrian, 2026-12-07) -->
 <section class="hero" id="hero" aria-labelledby="h1">
   <div class="hero-in">
     <div class="copy">
@@ -497,7 +496,7 @@ html:not(.js) .ab .sw,html:not(.js) .ab .dials{display:none}
     </div>
 
     <div class="boards lobw" id="boards"><div class="bpin"><div class="bstick">
-      <figure class="tray glass" aria-labelledby="boardsCap">
+      <figure class="board" aria-labelledby="boardsCap">
         <div class="ab">
           <button class="sw" id="spaceSw" type="button" aria-label="Switch to Running" data-t="run"><svg class="g g-run" viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="4" r="2.2" fill="currentColor"/><path d="M7.5 10.5l3.6-2.6 3.4.6 1.9 3.2 3 1.1M11.1 7.9l-1.6 6.2 3.7 2.6-.9 5.1M9.5 14.1l-1.9 3.3-4.1.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="g g-prt" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 2.5c2 0 3.1 2.2 3.1 5 0 2.4-.8 4-1 5.6H5.2C5 11.5 4.1 9.9 4.1 7.5c0-2.8 1.1-5 3.1-5zM5.3 14.6h4l-.1 1.6c-.1 1.2-.9 2-1.9 2s-1.9-.8-2-2z" fill="currentColor"/><path d="M16.8 5.5c2 0 3.1 2.2 3.1 5 0 2.4-.9 4-1.1 5.6h-4c-.2-1.6-1.1-3.2-1.1-5.6 0-2.8 1.1-5 3.1-5zM14.8 17.6h4l-.1 1.6c-.1 1.2-.9 2-1.9 2s-1.9-.8-2-2z" fill="currentColor"/></svg></button>
           <div class="dials"><div class="dial on" data-m="0" role="group" aria-label="Walking leaderboard"><i class="rail"></i><div class="dla"><button class="dlb" type="button" data-s="0" aria-pressed="true">Individuals</button><button class="dlb" type="button" data-s="1" aria-pressed="false">Countries</button><button class="dlb" type="button" data-s="2" aria-pressed="false">Target</button><button class="dlb" type="button" data-s="3" aria-pressed="false">Medals</button></div><i class="rail"></i></div></div>
@@ -786,7 +785,7 @@ sw.addEventListener('click',()=>{if(!reduce)sw.animate([{transform:'scale(1)'},{
 let slideT=0,slideHold=0;
 function slideNext(){slideT=0;if(reduce||paused||!visible||performance.now()<slideHold){slideQ();return}const c=ab.querySelector('.pg.on .cds');
  if(c){const step=c.firstElementChild.getBoundingClientRect().width+10,end=c.scrollWidth-c.clientWidth-2;c.scrollTo({left:c.scrollLeft>=end?0:c.scrollLeft+step,behavior:'smooth'})}slideQ()}
-function slideQ(){clearTimeout(slideT);if(!reduce)slideT=setTimeout(slideNext,2600)}
+function slideQ(){} /* the level cards no longer slide: all six show at once */
 ab.querySelectorAll('.cds').forEach(c=>['pointerdown','wheel','touchstart'].forEach(e=>c.addEventListener(e,()=>{slideHold=performance.now()+6000},{passive:true})));
 /* --- scroll drives the wheel --- */
 const TRAVEL=()=>Math.round(innerHeight*1.6);
