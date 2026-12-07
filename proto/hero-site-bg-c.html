@@ -146,16 +146,18 @@ h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-2.8px}
    Tokens are the app's ThemedColor light/dark pairs (SportInBrand+Surfaces/Text/Identity/Data). */
 .boards{margin-top:64px}
 /* partners strip between the hero action and the board (Adrian, 2026-12-07, after gojiberry.ai): a small label, then logo cells
-   with corner crop marks. Logos are one-colour masks (proto/media/partners) painted in --ink3; nothing moves, so no pause control. */
+   in frozen glass. Logos are one-colour masks (proto/media/partners) painted in --ink3; nothing moves, so no pause control. */
 .pstrip{margin-top:56px;text-align:center}
 .pl{margin:0 0 16px;font:400 13px/18px var(--desc);letter-spacing:0;color:var(--ink3)}
 .plist{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,148px));justify-content:center;gap:8px}
-.plist li{height:72px;display:grid;place-items:center;
-  background:linear-gradient(var(--cm),var(--cm)) 0 0/10px 1px no-repeat,linear-gradient(var(--cm),var(--cm)) 0 0/1px 10px no-repeat,
-  linear-gradient(var(--cm),var(--cm)) 100% 0/10px 1px no-repeat,linear-gradient(var(--cm),var(--cm)) 100% 0/1px 10px no-repeat,
-  linear-gradient(var(--cm),var(--cm)) 0 100%/10px 1px no-repeat,linear-gradient(var(--cm),var(--cm)) 0 100%/1px 10px no-repeat,
-  linear-gradient(var(--cm),var(--cm)) 100% 100%/10px 1px no-repeat,linear-gradient(var(--cm),var(--cm)) 100% 100%/1px 10px no-repeat,var(--bg)}
-/* the cells sit on the page colour, so the hero's column lines pass behind them, never through a logo */
+.plist li{height:72px;display:grid;place-items:center;border-radius:14px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"),linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.42));
+  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),inset 0 1px 0 rgba(255,255,255,1),0 0 0 1px rgba(10,16,32,.06)}
+:root[data-theme=dark] .plist li{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"),linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.03));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.3)}
+@media(prefers-reduced-transparency:reduce){.plist li{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* frozen glass cells (Adrian, 2026-12-07): the hero's column lines blur behind them, never cross a logo crisply */
 .plogo{display:block;height:var(--h);max-width:104px;background:var(--ink3);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 @media(max-width:699px){
   .pstrip{margin-top:40px}
