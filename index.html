@@ -1093,8 +1093,29 @@ html:not([data-bg]) .bgx{display:none}
 @media(max-width:767px){.hero .desc{font-size:17px;line-height:26px}}
 @media(max-width:767px){.hero .desc .dbr{display:none}}
 
-.hero .act{display:flex;flex-direction:column;align-items:center;gap:12px}
-.hero .afree{margin:0;font:400 15px/22px var(--desc);letter-spacing:-.1px;color:var(--ink3)}
+.btn.cc{height:52px;gap:12px;padding:0 10px 0 24px;font-size:17px;letter-spacing:-.2px}
+.btn.cc .cf{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:7px;
+  background:rgba(255,255,255,.18);font:600 13px/1 var(--body);letter-spacing:0}
+
+.hero .act{position:relative;top:48px}
+@media(max-width:699px){.hero .act{top:20px}}
+
+.hero .cgl{position:absolute;left:50%;top:50%;width:calc(100% + 160px);max-width:640px;height:120px;z-index:-1;pointer-events:none;
+  transform:translate(-50%,-55%);-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent);background:radial-gradient(closest-side,rgba(7,81,251,.16),rgba(7,81,251,.07) 55%,rgba(7,81,251,0));
+  filter:blur(6px);animation:cglow 5s ease-in-out infinite alternate}
+@keyframes cglow{from{opacity:.75}to{opacity:1}}
+.hero .act{min-width:280px}
+.hero .ced{position:absolute;left:50%;top:calc(100% + 27px);width:420px;max-width:100%;height:1px;pointer-events:none;
+  transform:translateX(-50%);background:linear-gradient(90deg,rgba(7,81,251,0),rgba(7,81,251,.45),rgba(7,81,251,0))}
+@media(max-width:699px){.hero .ced{top:calc(100% + 23px)}}
+@media(prefers-reduced-motion:reduce){.hero .cgl{animation:none}}
+
+.btn.cc{transition:color .4s var(--E)}
+.btn.cc.hhold{color:transparent}
+.btn.cc .cf{transition:opacity .4s var(--E) .08s}
+.btn.cc.hhold .cf{opacity:0}
+.hero .cgl,.hero .ced{transition:opacity .8s var(--E) .1s}
+.hero .act:has(.cc.hhold) .cgl,.hero .act:has(.cc.hhold) .ced{opacity:0;animation-play-state:paused}
 
 .sfoot{height:auto;padding:56px 24px 24px}
 .sfoot .fpanel{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:680px;border-radius:24px;
@@ -1218,8 +1239,8 @@ html:not([data-bg]) .bgx{display:none}
   <div class="hero-in">
     <div class="copy">
       <h1 id="h1">Turn your community into revenue,<br class="h1br"> with gamification that gets people moving.</h1>
-      <p class="desc">Start your community. Invite your people.<br class="dbr"> Play all year with challenges, competitions and rewards.</p>
-      <div class="act"><button class="btn pri" type="button" data-todo="start-page">Start your community</button><p class="afree">Create your own community for free.</p></div>
+      <p class="desc">Invite your people.<br class="dbr"> Play all year with challenges, competitions and rewards.</p>
+      <div class="act"><button class="btn pri cc" type="button" data-todo="start-page">Create your community<span class="cf">Free</span></button><span class="cgl" aria-hidden="true"></span><span class="ced" aria-hidden="true"></span></div>
     </div>
 
     <div class="boards lobw" id="boards">
@@ -2131,6 +2152,17 @@ document.addEventListener('visibilitychange',sync);
   },100);
   show(0);
 });
+</script>
+<script>
+/* hero button build: once the hero has come in, spBuild() (build-v4.html) draws the button like the rows, the tiles,
+   the cards and the footer. Pressing or focusing it while it is being drawn opens it at once. Reduced motion: none. */
+(function(){
+  var b=document.querySelector('.hero .btn.cc'),host=b&&b.parentNode;
+  if(!b||!window.spBuild||!window.requestAnimationFrame||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var bd=spBuild({el:b,host:host,guides:'hv',labelIn:true,dur:700,gap:90,rdur:360});
+  b.addEventListener('focus',bd.finish);b.addEventListener('pointerdown',bd.finish);
+  setTimeout(bd.start,650);
+})();
 </script>
 </body>
 </html>
