@@ -1088,6 +1088,11 @@ html:not([data-bg]) .bgx{display:none}
 /* no pause control on the rows (Adrian, 2026-12-08) */
 .plays .ppz{display:none!important}
 @media(min-width:960px){.plays.vh .plate{padding-bottom:40px}}
+/* hero sub line bigger (Adrian, 2026-12-08): 20/30 on desktop, a clear step under the 48 px title, body ink3 kept
+   for 4.5:1; the measure stays near 60 characters; phones 17/26 */
+.hero .desc{max-width:620px;font-size:20px;line-height:30px;letter-spacing:-.2px}
+@media(max-width:767px){.hero .desc{font-size:17px;line-height:26px}}
+@media(max-width:767px){.hero .desc .dbr{display:none}}
 /* Footer, full version (2026-12-08). Appended after the page CSS; every rule is scoped under .sfoot.
    One large panel (Adrian, 2026-12-08, second reference picture: "double the size and like this"): inset from the page
    edges, filled with the hero's cubes, strongest in the top-left and bottom-right corners and frosted to white in the
@@ -1206,7 +1211,7 @@ html:not([data-bg]) .bgx{display:none}
   <div class="hero-in">
     <div class="copy">
       <h1 id="h1">Turn your community into revenue,<br class="h1br"> with gamification that gets people moving.</h1>
-      <p class="desc">Start your community. Invite your people. Play all year with challenges, competitions and rewards.</p>
+      <p class="desc">Start your community. Invite your people.<br class="dbr"> Play all year with challenges, competitions and rewards.</p>
       <div class="act"><a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a></div>
     </div>
 

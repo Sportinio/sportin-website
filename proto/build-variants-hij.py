@@ -814,6 +814,8 @@ def build_partners():
             t = must_replace(t, slots["1"], (proto / "rows-v4-p1.html").read_text().strip().replace("{{MI}}", mi[0]))
             t = must_replace(t, slots["2"], (proto / "rows-v4-p2.html").read_text().strip())
             t = must_replace(t, "loops.push(loop(3200,()=>showF((fi+1)%fds.length)));", "")
+            # hero sub line (Adrian, 2026-12-08): bigger (rows-v4.css); on desktop it breaks between its sentences
+            t = must_replace(t, "Invite your people. Play all year", 'Invite your people.<br class="dbr"> Play all year')
             t = must_replace(t, "</style>\n</head>", (proto / "rows-v4.css").read_text() + "</style>\n</head>")
             t = must_replace(t, "</body>\n</html>", (proto / "rows-v4.html").read_text() + "</body>\n</html>")
             t = must_replace(t, "</style>\n</head>", (proto / "footer-v4.css").read_text() + "</style>\n</head>")
