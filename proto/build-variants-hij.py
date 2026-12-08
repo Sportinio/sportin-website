@@ -859,9 +859,10 @@ def build_partners():
             t = must_replace(t, "Start your community. Invite your people. Play all year", 'Invite your people.<br class="dbr"> Play all year')
             # hero action (Adrian, 2026-12-08): one button, "Create your community" with a "Free" tag, inside the glass at
             # its bottom; its blue on the glass (.cgl pool, .ced edge line); drawn by spBuild (rows-v4.css, rows-v4.html).
-            # The start page does not exist yet, so the button goes nowhere for now (data-todo marks it).
+            # The start page does not exist yet, so the button goes nowhere for now (data-todo marks it). aria-label: the
+            # words and the tag touch, so without it screen readers say "communityFree".
             t = must_replace(t, '<div class="act"><a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a></div>',
-                             '<div class="act"><button class="btn pri cc" type="button" data-todo="start-page">Create your community'
+                             '<div class="act"><button class="btn pri cc" type="button" data-todo="start-page" aria-label="Create your community, free">Create your community'
                              '<span class="cf">Free</span></button><span class="cgl" aria-hidden="true"></span><span class="ced" aria-hidden="true"></span></div>')
             t = must_replace(t, "</style>\n</head>", (proto / "rows-v4.css").read_text() + "</style>\n</head>")
             t = must_replace(t, "</body>\n</html>", (proto / "rows-v4.html").read_text() + "</body>\n</html>")
