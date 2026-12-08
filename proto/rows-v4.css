@@ -102,3 +102,5 @@
  @keyframes sstrike{from{text-decoration-color:transparent}}
  .plays.paused .sl .spn *,.plays.paused .sl .spn li::after,.plays .slot.hhold .sl .spn *,.plays .slot.hhold .sl .spn li::after{animation-play-state:paused}}
 @media(max-width:767px){.lad .ladr img{width:calc(30px + var(--i) * 5px)}.lad .ladt img{width:44px;height:44px}.lad .ladt{height:180px}.lad .ladt li{margin-bottom:calc(var(--i) * 16px)}.plays .sl .stab{font-size:13px}}
+/* no pause control on the rows (Adrian, 2026-12-08) */
+.plays .ppz{display:none!important}
