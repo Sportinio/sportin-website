@@ -91,6 +91,10 @@ corners (`--gl-r`) like the tiles and rows; the glass is more frosted (fill .58 
 the panel is built like the rows and tiles (line, box, build layer with size label, then content), once, by time, when
 the footer is a third on screen (`DUR=1100` ms, `LINE=.45`, in the script at the end of `footer-v4.html`).
 
+Then (Adrian: full width was "too boxy"): the panel takes the rows' column (max 1240 px, same edges at 1440), their
+hairline frame (rgba(7,81,251,.18)) and four corner plus marks; inner padding 56 px like the rows; shorter
+(directory top 48 px, small print 56 px high).
+
 ### 2. Footer content (done 2026-12-08, second chat)
 
 The footer text now matches the live footer (`index.html` on `origin/main`): the line "Your fans, in motion.", sentence-case
