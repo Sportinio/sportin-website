@@ -1167,6 +1167,18 @@ html:not([data-bg]) .bgx{display:none}
 .sfoot .fstore>span:not(.sr){display:flex;flex-direction:column;font:600 17px/20px var(--body);letter-spacing:-.2px}
 .sfoot .fstore small{font:400 11px/13px var(--desc);letter-spacing:0;color:rgba(255,255,255,.85)}
 
+@media(max-width:600px){
+  .sfoot{padding:40px 12px 12px}
+  .sfoot .fpanel{min-height:0}
+  .sfoot .fpanel::after{width:calc(100% - 16px)}
+  .sfoot .fdir::before{display:none}
+  .sfoot .fpanel>.wrap{padding-top:48px;padding-bottom:40px}
+  .sfoot .fbrand .logo svg{width:64px;height:64px}
+  .sfoot .fpanel .sbar{height:auto}
+  .sfoot .fpanel .sbar .wrap{height:auto;flex-direction:column;align-items:flex-start;gap:4px;padding-top:16px;padding-bottom:12px}
+  .sfoot .sbar nav{flex-wrap:wrap;gap:0 20px}
+}
+
 .plays.vh .p4 .plate{padding:28px 24px}
 .plays.vh .pv.ugc{position:static;display:flex;gap:12px;justify-content:center;align-items:center;min-height:384px}
 .plays.vh .pv.ugc img,.plays.vh .pv.ugc .u1,.plays.vh .pv.ugc .u2,.plays.vh .pv.ugc .u3{position:static;transform:none;flex:0 1 198px;min-width:0;width:198px;height:auto}
