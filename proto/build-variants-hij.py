@@ -856,6 +856,12 @@ def build_partners():
             t = must_replace(t, "loops.push(loop(3200,()=>showF((fi+1)%fds.length)));", "")
             # hero sub line (Adrian, 2026-12-08): bigger (rows-v4.css); on desktop it breaks between its sentences
             t = must_replace(t, "Invite your people. Play all year", 'Invite your people.<br class="dbr"> Play all year')
+            # hero action (Adrian, 2026-12-08): "Start your community" only, the demo button removed; a line under it says it is
+            # free (Adrian's words). The start page with
+            # the steps does not exist yet, so the button goes nowhere for now (data-todo marks it).
+            t = must_replace(t, '<div class="act"><a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a></div>',
+                             '<div class="act"><button class="btn pri" type="button" data-todo="start-page">Start your community</button>'
+                             '<p class="afree">Create your own community for free.</p></div>')
             t = must_replace(t, "</style>\n</head>", (proto / "rows-v4.css").read_text() + "</style>\n</head>")
             t = must_replace(t, "</body>\n</html>", (proto / "rows-v4.html").read_text() + "</body>\n</html>")
             t = must_replace(t, "</style>\n</head>", (proto / "footer-v4.css").read_text() + "</style>\n</head>")
