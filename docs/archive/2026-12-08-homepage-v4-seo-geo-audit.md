@@ -54,10 +54,17 @@ Not touched: rows 3 and 4 (another chat's uncommitted work; the rewards still us
 - **Hero fade**: the h1 starts at opacity 0 until the script runs, which can delay the largest paint; animate movement
   only. A motion choice, so Adrian's.
 
+## Decided by Adrian
+
+- **Legal entity: SportIn SL, Valencia** (2026-12-08). Version 4's footer already says so, and the page now carries
+  Organization, WebSite and MobileApplication JSON-LD (`proto/jsonld-v4.html`) with `legalName` SportIn SL and address
+  Valencia, ES; facts from the page only (motto, contact emails, app store links), no price, rating or social profiles.
+  Still naming SportIn.io SRL, Romania, and to change at launch: the live footer (`index.html`), `classic.html`
+  JSON-LD, and the legal pages. `terms/` and `privacy-policy/` name SportIn.io SRL as the contracting party and data
+  controller under Romanian law: those are legal texts, so they change with legal review, not as a copy edit.
+
 ## Facts needed from Adrian
 
-- Legal entity: the new footer says SportIn SL, Valencia, Spain; the live footer, terms, privacy policy and
-  `classic.html` JSON-LD say SportIn.io SRL, Romania. One name must be used everywhere.
 - Anti-cheat name: Sentry (this page) or SafeGuard AI (terms, League of Brands page).
 - What each strip logo is (customer, partner or integration). "Trusted by" plus Google and Bosch will be quoted as
   customers.

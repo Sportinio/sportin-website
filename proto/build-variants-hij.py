@@ -817,6 +817,9 @@ def build_partners():
             # real favicon instead of the empty data: one (SEO audit, 2026-12-08)
             t = must_replace(t, '<link rel="icon" href="data:,">',
                              '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">')
+            # who SportIn is, for search engines and AI answers: SportIn SL, Valencia (Adrian, 2026-12-08). Facts from the page only.
+            t = must_replace(t, '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+                             '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n' + (proto / "jsonld-v4.html").read_text().strip())
             t = must_replace(t, slots["2"], (proto / "rows-v4-p2.html").read_text().strip())
             t = must_replace(t, "loops.push(loop(3200,()=>showF((fi+1)%fds.length)));", "")
             # hero sub line (Adrian, 2026-12-08): bigger (rows-v4.css); on desktop it breaks between its sentences
