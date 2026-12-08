@@ -1,30 +1,39 @@
 /* Footer, full version (2026-12-08). Appended after the page CSS; every rule is scoped under .sfoot.
-   Floating glass panel (Adrian, 2026-12-08, reference picture): one rounded panel, inset from the page edges, hovers over the
-   footer's cube image; the cubes show through it, blurred. Inside: the mark, the line
-   and the link groups of the main page footer (index.html on origin/main, <footer class="foot block">); the small print.
-   Glass recipe from the hero panel (.copy::before/::after), a little more opaque so grey text keeps 4.5:1 over the blue cubes.
-   Desktop, light theme only: no dark or phone rules are added here. */
-.sfoot{height:auto;padding:88px 24px 48px}
-/* cube image the right way up, so the cubes sit behind the top of the panel; its top edge fades into the page */
-.sfoot .sband{transform:none;background-position:center top;
-  -webkit-mask:linear-gradient(transparent,#000 140px);mask:linear-gradient(transparent,#000 140px)}
-/* the panel takes the rows' column (1240 px, same left and right edges), their hairline frame and corner plus marks
-   (Adrian, 2026-12-08: the full-width panel was "too boxy") */
-.sfoot .fpanel{position:relative;isolation:isolate;max-width:1240px;margin:0 auto;border-radius:var(--gl-r);
-  --plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13'%3E%3Cpath d='M6.5 0v13M0 6.5h13' stroke='%230751FB' stroke-opacity='.55'/%3E%3C/svg%3E")}
-.sfoot .fpanel::after{content:"";position:absolute;inset:-7.5px;pointer-events:none;z-index:1;
-  background:var(--plus) left top/13px no-repeat,var(--plus) right top/13px no-repeat,var(--plus) left bottom/13px no-repeat,var(--plus) right bottom/13px no-repeat}
-.sfoot .fpanel>.wrap,.sfoot .fpanel .sbar .wrap{max-width:none;padding:0 56px}
-.sfoot .fpanel::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E"),linear-gradient(rgba(255,255,255,.58),rgba(255,255,255,.72));
-  -webkit-backdrop-filter:blur(40px) saturate(115%);backdrop-filter:blur(40px) saturate(115%);
-  box-shadow:0 0 0 1px rgba(7,81,251,.18),inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.9),0 10px 14px -12px rgba(10,16,32,.26)}
-@media(prefers-reduced-transparency:reduce){.sfoot .fpanel::before{background:var(--gl-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
-/* small print: the last row inside the panel, on a hairline, no longer pinned to the page bottom */
-.sfoot .fpanel .sbar{position:relative;height:56px;margin-top:40px;background:none;border-top:1px solid rgba(7,81,251,.12)}
+   One large panel (Adrian, 2026-12-08, second reference picture: "double the size and like this"): inset from the page
+   edges, filled with the hero's cubes, strongest in the top-left and bottom-right corners and frosted to white in the
+   middle, where the footer content sits. Two faint upright guide lines and corner marks frame the content, the way the
+   reference frames its centre. Inside: the mark, the line and the link groups of the main page footer (index.html on
+   origin/main, <footer class="foot block">); the small print along the bottom. Straight corners (--gl-r), like the
+   tiles and rows. Desktop, light theme only: no dark or phone rules are added here. */
+.sfoot{height:auto;padding:56px 24px 24px}
+.sfoot .fpanel{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:680px;border-radius:var(--gl-r);
+  background:#fff;box-shadow:0 0 0 1px rgba(7,81,251,.12),0 10px 14px -12px rgba(10,16,32,.26)}
+/* the cubes: the hero image twice, once the right way up from the top, once flipped from the bottom, each masked
+   to one diagonal corner, a little blurred (the frost) */
+.sfoot .fcube{position:absolute;inset:0;z-index:-2;overflow:hidden;border-radius:inherit;pointer-events:none}
+.sfoot .fcube::before{content:"";position:absolute;inset:-8px;filter:blur(2px);
+  background:url(hero-squares.jpg) center top/max(1920px,100%) auto no-repeat}
+.sfoot .fcube.ft{-webkit-mask:linear-gradient(160deg,#000 0%,rgba(0,0,0,.85) 32%,transparent 62%);mask:linear-gradient(160deg,#000 0%,rgba(0,0,0,.85) 32%,transparent 62%)}
+.sfoot .fcube.fb{transform:scaleY(-1);-webkit-mask:linear-gradient(20deg,transparent 38%,rgba(0,0,0,.85) 68%,#000 100%);mask:linear-gradient(20deg,transparent 38%,rgba(0,0,0,.85) 68%,#000 100%)}
+.sfoot .fcube.fb::before{background-position:center top}
+/* frost: a white wash over the middle so the content reads on a calm field */
+.sfoot .fpanel::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 56% 52% at 50% 50%,rgba(255,255,255,.94) 0%,rgba(255,255,255,.8) 55%,rgba(255,255,255,0) 100%)}
+@media(prefers-reduced-transparency:reduce){.sfoot .fcube{display:none}}
+/* two faint upright guides at the content frame's edges, the full height of the panel */
+.sfoot .fpanel::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:min(1244px,calc(100% - 96px));transform:translateX(-50%);
+  border:solid rgba(7,81,251,.12);border-width:0 1px;pointer-events:none;z-index:1}
+.sfoot .fpanel>.wrap{flex:1;display:flex;align-items:center;width:100%}
+.sfoot .fpanel .sbar .wrap{max-width:var(--max)}
+/* corner marks around the content, as in the reference */
+.sfoot .fdir::before{content:"";position:absolute;inset:-48px -60px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M.5 9V.5H9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") left top/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M0 .5h8.5V9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") right top/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M.5 0v8.5H9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") left bottom/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M0 8.5h8.5V0' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") right bottom/9px no-repeat}
+/* small print: the last row inside the panel, on a hairline */
+.sfoot .fpanel .sbar{position:relative;height:56px;background:none;border-top:1px solid rgba(7,81,251,.12)}
 
 /* directory: the brand column and the link groups */
-.sfoot .fdir{position:relative;display:flex;flex-wrap:wrap;gap:40px 48px;padding-top:48px}
+.sfoot .fdir{position:relative;display:flex;flex-wrap:wrap;gap:40px 48px;width:100%}
 
 /* brand column: the mark and the line under it */
 .sfoot .fbrand{flex:1.7 1 280px;display:flex;flex-direction:column;align-items:flex-start}
@@ -59,15 +68,15 @@
 .sfoot .hbs{border:1px solid var(--rot)}
 .sfoot .hbh{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:var(--bg);border:1px solid var(--rot)}
 .sfoot .hbd{padding:2px 6px;border-radius:4px;background:var(--rot);color:#fff;font:600 11px/16px "Instrument Sans",sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}
-.sfoot .fpanel.hhold>*{opacity:0}
+.sfoot .fpanel.hhold>.wrap,.sfoot .fpanel.hhold>.sbar{opacity:0}
 /* clipped while drawn, which would cut its shadow: none until it opens, then it fades in (as the rows do) */
-.sfoot .fpanel.hhold::before{box-shadow:0 0 0 1px rgba(7,81,251,.18),inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.9),0 10px 14px -12px transparent}
+.sfoot .fpanel.hhold{box-shadow:0 0 0 1px rgba(7,81,251,.12),0 10px 14px -12px transparent}
 @media(prefers-reduced-motion:no-preference){
- .sfoot .fpanel::before{transition:box-shadow .6s var(--S)}
+ .sfoot .fpanel{transition:box-shadow .6s var(--S)}
  .sfoot .fpanel.hin .fbrand{animation:hrise .6s var(--E) .05s backwards}
  .sfoot .fpanel.hin .fcol:nth-child(1){animation:hrise .6s var(--E) .13s backwards}
  .sfoot .fpanel.hin .fcol:nth-child(2){animation:hrise .6s var(--E) .21s backwards}
  .sfoot .fpanel.hin .fcol:nth-child(3){animation:hrise .6s var(--E) .29s backwards}
  .sfoot .fpanel.hin .sbar{animation:hfade .5s linear .4s backwards}
 }
-@media print{.sfoot .fpanel{clip-path:none!important}.sfoot .fpanel.hhold>*{opacity:1}.sfoot .hbx{display:none}}
+@media print{.sfoot .fpanel{clip-path:none!important}.sfoot .fpanel.hhold>.wrap,.sfoot .fpanel.hhold>.sbar{opacity:1}.sfoot .hbx{display:none}}

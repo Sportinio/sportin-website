@@ -95,6 +95,13 @@ Then (Adrian: full width was "too boxy"): the panel takes the rows' column (max 
 hairline frame (rgba(7,81,251,.18)) and four corner plus marks; inner padding 56 px like the rows; shorter
 (directory top 48 px, small print 56 px high).
 
+Then (Adrian, second reference picture: "double the size and like this"): the panel is full width again (24 px from
+the edges), 680 px tall, white, with the hero cubes inside it: once from the top masked to the top-left, once flipped
+from the bottom masked to the bottom-right, blurred 2 px, under a white wash that keeps the middle calm. Two faint
+upright guide lines and four corner marks frame the content; the content sits centred in height. The cube band behind
+the footer (`.sband`) is gone; the page colour shows around the panel. Corners stay straight; the reference's rounded
+corners would be one value (`--gl-r` on `.fpanel`). Small print over the bottom-right cubes measures about 4.95:1.
+
 ### 2. Footer content (done 2026-12-08, second chat)
 
 The footer text now matches the live footer (`index.html` on `origin/main`): the line "Your fans, in motion.", sentence-case
