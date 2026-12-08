@@ -1,23 +1,33 @@
 /* Footer, full version (2026-12-08). Appended after the page CSS; every rule is scoped under .sfoot.
-   The closing line and Book a demo stay centred. Under them, on page colour: the mark, the motto and the link groups
-   of the main page footer (index.html on main, lines 3834-3892). The cube image still rises under the directory
-   into the small-print bar. Desktop, light theme only: no dark or phone rules are added here. */
-/* 64px bar + the open image. The band's image grows with the viewport past 1920px (max(1920px,100%)), so the open
-   zone grows at the same rate and the last text rows stay on the same pale part of the image. Up to 1920px it is 184px. */
-.sfoot{height:auto;padding-bottom:calc(64px + max(184px,9.58vw))}
-.sfoot .sfoot-in{grid-template-columns:minmax(0,1fr)}
+   Floating glass panel (Adrian, 2026-12-08, reference picture): one rounded panel, inset from the page edges, hovers over the
+   footer's cube image; the cubes show through it, blurred. Inside: the closing line and Book a demo, centred; the mark, the line
+   and the link groups of the main page footer (index.html on origin/main, <footer class="foot block">); the small print.
+   Glass recipe from the hero panel (.copy::before/::after), a little more opaque so grey text keeps 4.5:1 over the blue cubes.
+   Desktop, light theme only: no dark or phone rules are added here. */
+.sfoot{height:auto;padding:88px 24px 24px}
+/* cube image the right way up, so the cubes sit behind the top of the panel; its top edge fades into the page */
+.sfoot .sband{transform:none;background-position:center top;
+  -webkit-mask:linear-gradient(transparent,#000 140px);mask:linear-gradient(transparent,#000 140px)}
+.sfoot .fpanel{position:relative;isolation:isolate;border-radius:32px}
+.sfoot .fpanel::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E"),linear-gradient(rgba(255,255,255,.46),rgba(255,255,255,.62));
+  -webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.9),0 10px 14px -12px rgba(10,16,32,.26)}
+@media(prefers-reduced-transparency:reduce){.sfoot .fpanel::before{background:var(--gl-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
+.sfoot .sfoot-in{grid-template-columns:minmax(0,1fr);padding-top:72px}
+/* small print: the last row inside the panel, on a hairline, no longer pinned to the page bottom */
+.sfoot .fpanel .sbar{position:relative;height:64px;margin-top:56px;background:none;border-top:1px solid rgba(7,81,251,.12)}
 
 /* directory: one hairline in the page's frame colour, plus marks on its two ends (the frame language of the rows above) */
 .sfoot .fdir{--plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13'%3E%3Cpath d='M6.5 0v13M0 6.5h13' stroke='%230751FB' stroke-opacity='.55'/%3E%3C/svg%3E");
-  position:relative;display:flex;flex-wrap:wrap;gap:40px 48px;margin-top:64px;padding-top:40px;border-top:1px solid rgba(7,81,251,.18)}
+  position:relative;display:flex;flex-wrap:wrap;gap:40px 48px;margin-top:56px;padding-top:40px;border-top:1px solid rgba(7,81,251,.18)}
 .sfoot .fdir::before{content:"";position:absolute;left:-6.5px;right:-6.5px;top:-7px;height:13px;pointer-events:none;
   background:var(--plus) left center/13px no-repeat,var(--plus) right center/13px no-repeat}
 
-/* brand column: the mark, the motto, the two profiles */
+/* brand column: the mark and the line under it */
 .sfoot .fbrand{flex:1.7 1 280px;display:flex;flex-direction:column;align-items:flex-start}
 .sfoot .fbrand p{margin-top:20px;max-width:340px;font:400 15px/24px var(--desc);letter-spacing:-.2px;color:var(--ink3);text-wrap:pretty}
 .sfoot .fbrand p span{white-space:nowrap}
-.sfoot .fsoc{display:flex;flex-wrap:wrap;gap:4px 24px;margin:14px 0 0;padding:0;list-style:none}
 
 /* link groups */
 .sfoot .fnav{flex:3 1 560px;display:flex;flex-wrap:wrap;gap:40px 48px}

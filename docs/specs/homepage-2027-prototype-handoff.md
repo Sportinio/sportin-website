@@ -77,25 +77,21 @@ Key values, each one edit in the generator:
 
 ## Next steps, in order
 
-### 1. Footer as a floating glass panel (asked, not started)
+### 1. Footer as a floating glass panel (done 2026-12-08, second chat)
 
-Adrian's last design request, with a reference picture: the footer should stand in a placeholder, a rounded panel inset from the page edges that hovers over the background, with a glass effect so the cubes show behind it. The reference showed one large rounded panel with a soft cube pattern behind it, a centred headline, one line of text and one action. Starting points: the hero panel's glass (`.copy::before` and `::after` in G) and the cube image the footer already has (`.sband`).
+The footer is one rounded panel (`.fpanel`, radius 32px) inset 24px from the page edges, 88px below the last row.
+Behind it the footer's cube image (`.sband`) now sits the right way up, so the cubes rise behind the panel top; its
+top edge fades in over 140px. The panel glass is the hero recipe (noise, white fill .46 to .62, blur 24px, white rim)
+plus the glass tiles' small drop shadow. The small print is the panel's last row, on a hairline.
+No extra line of text was added under the headline: the reference had one, but no approved line exists. Adrian to supply one if wanted.
+Measured at 1440x900, light: grey text on the panel 5.8:1, headline 14.6:1, no horizontal overflow, console clean.
 
-### 2. Footer content came from a stale copy of the main page
+### 2. Footer content (done 2026-12-08, second chat)
 
-The footer agent read `index.html` from a local `main` that was 38 commits behind `origin/main`. The live footer (`index.html` on `origin/main`, `<footer class="foot block">`) differs. Bring the fragment in line with it:
-
-| item | prototype footer now | live footer |
-|---|---|---|
-| Line under the logo | the locked motto | "Your fans, in motion." |
-| Group headings | The Four Runs, For Partners, Book a Call | The four runs, For partners, Book a call |
-| Partner links | Brand Managers, Heads of Community, Pro Club Directors, all to `#why` | Pro club directors `#pay`, Brand managers `#ugc`, Heads of community `#formats` |
-| Media kit | 2026 Media Kit | 2026 media kit |
-| Copyright | © SportIn.io SRL · Romania | © 2026 SportIn.io SRL · Romania |
-| Legal label | Trophies Rewards Terms | Trophies and rewards terms |
-| Health Signals link | `https://sportin.io/#signals` | `https://www.sportin.io/#signals` |
-
-LinkedIn and Instagram links in the prototype footer came from the old page's structured data. The live `index.html` on `origin/main` has neither link (checked 2026-12-08), so they need Adrian's yes or they go.
+The footer text now matches the live footer (`index.html` on `origin/main`): the line "Your fans, in motion.", sentence-case
+headings and labels, the partner links in live order to `https://www.sportin.io/#pay`, `#ugc`, `#formats`, "© 2026",
+"Trophies and rewards terms", `www.` on Health Signals. The contact rows keep their address sub line (prototype only).
+LinkedIn and Instagram were removed: the live footer has neither.
 
 ### 3. Questions waiting on Adrian
 
