@@ -74,6 +74,6 @@ window.spBuild=function(o){
     bs.forEach(function(b,i){setTimeout(b[0].start,i*170)});
   }
   addEventListener('scroll',check,{passive:true});addEventListener('resize',check);
-  g.addEventListener('focusin',function(){bs.forEach(function(b){b[0].finish();if(b[1])b[1].finish()})});
+  g.addEventListener('focusin',function(){bs.forEach(function(b){if(b[1])b[1].finish();b[0].finish()})});
 })();
 </script>

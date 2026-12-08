@@ -27,7 +27,7 @@
 .wcard h3{color:var(--ink)}
 .wcard p{color:var(--navc)}
 .wcard .go{background:var(--blue);color:#fff}
-@media(prefers-reduced-transparency:reduce){.wcard .wt::before{background:var(--gl-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){.wcard .wt::before{background:light-dark(#FFFFFF,#101626);-webkit-backdrop-filter:none;backdrop-filter:none}}
 .wcard .wt.hhold>*{opacity:0}
 @media(prefers-reduced-motion:no-preference){
  .wcard .wt.hin h3{animation:hrise .5s var(--E) .02s backwards}

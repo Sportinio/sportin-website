@@ -78,6 +78,7 @@
 .sfoot .fstore{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 16px 0 12px;border-radius:10px;background:#0A1020;color:#fff;text-decoration:none;
   border:1px solid rgba(255,255,255,.14);transition:background .2s var(--S)}
 .sfoot .fstore:hover{background:#000}
+.sfoot .fstore:focus-visible{border-radius:10px} /* the footer focus rule would set 4 px */
 .sfoot .fstore svg{flex:none;width:24px;height:24px}
 .sfoot .fstore>span:not(.sr){display:flex;flex-direction:column;font:600 17px/20px var(--body);letter-spacing:-.2px}
 .sfoot .fstore small{font:400 11px/13px var(--desc);letter-spacing:0;color:rgba(255,255,255,.85)}

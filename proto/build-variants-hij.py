@@ -626,7 +626,7 @@ V4_STRIP_JS = """<script>
   function finish(){
     if(over)return;over=true;
     tiles.forEach(function(t){if(!t.open)open(t)});
-    removeEventListener('scroll',start);
+    removeEventListener('scroll',start);removeEventListener('resize',start);
     if(sh){drop(sh);sh=null;}
   }
   function tick(now){
@@ -653,7 +653,7 @@ V4_STRIP_JS = """<script>
     began=true;sh=make();sh.gt=sh.add('i','hbg gh');sh.gb=sh.add('i','hbg gh');sh.gb.style.opacity=0;
     requestAnimationFrame(tick);
   }
-  addEventListener('scroll',start,{passive:true});
+  addEventListener('scroll',start,{passive:true});addEventListener('resize',start);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(start,250)});
   else setTimeout(start,250);
 })();
@@ -731,6 +731,10 @@ def build_partners():
             t = must_replace(t, "</style>\n</head>", (proto / "build-v4.css").read_text() + "</style>\n</head>")
             t = must_replace(t, "\n  </div>\n<script>\n/* card videos: play while",
                              "\n" + (proto / "build-v4.html").read_text() + "  </div>\n<script>\n/* card videos: play while")
+            # row build fixes (audit 2026-12-08, known H item 6), version 4 only: a finished row drops its build layer
+            # before it is redrawn (no "1240 x 0" label), and keyboard focus opens a held row at once (no invisible pause button)
+            t = must_replace(t, "draw(row);build(row);\n      if(done(row))unbuild(row);", "draw(row);\n      if(done(row))unbuild(row);else build(row);")
+            t = must_replace(t, "row.force=true;kick();", "row.force=true;row.p=1;kick();")
             t = must_replace(t, "</style>\n</head>", (proto / "footer-v4.css").read_text() + "</style>\n</head>")
             t = must_replace(t, (proto / "footer-v4-old.txt").read_text(), (proto / "footer-v4.html").read_text())
         t = must_replace(t, "</body>\n</html>", pnav("-p" + n) + "</body>\n</html>")

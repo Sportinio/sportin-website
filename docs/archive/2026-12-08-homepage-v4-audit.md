@@ -98,6 +98,13 @@ broken there). Real frame rate: the test browser ran at about 30 fps on every pa
 backdrop blurs over four playing videos could not be measured. The new floating header, which another session was
 building during this audit, was not reviewed.
 
+## Fixed the same day (Adrian: "yes, apply them")
+
+Fixed with no visible change, each checked in the browser: 1 (caption fill under reduced transparency), 2 (rows fade
+with their full size label; a focused pause button opens its row at once, measured 10 ms), 6 (hidden footer h2),
+7 (store badge keeps 10 px corners on focus), 9 (focusing a held card leaves no stray build layer), 10 (tiles also
+start on resize). The rest stays open.
+
 ## Recommended order
 
 1. P1 items 1 and 2, then P2 items 4, 6, 7, 9 and 10: code fixes, nothing visible changes except the footer frame
