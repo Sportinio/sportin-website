@@ -1041,12 +1041,14 @@ html:not([data-bg]) .bgx{display:none}
  .plays.paused .ch *{animation-play-state:paused}}
 
 /* row 2, levels: a slider like row 1. First steps (tiers as a stair), runner levels (the app's own medals), Sentry */
-.plays .sl .lad,.plays .sl .snt{align-self:center}
+.plays .p2 .spn{display:flex;flex-direction:column;justify-content:center}
 .lad .ladh,.snt .ladh{display:flex;align-items:center;gap:8px;margin:0 0 22px;font:600 13px/16px var(--body);color:var(--ink3)}
 .snt .ladh svg{flex:none;width:16px;height:16px;color:var(--rot)}
 .lad .ladr,.lad .ladt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
 .lad li{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-width:0}
-.lad .ladr img{width:72px;height:72px}
+.lad .ladr{align-items:end;margin-top:24px}
+/* runner levels grow with the distance: 3K is the smallest medal, 42K the biggest, all on one baseline */
+.lad .ladr img{width:calc(48px + var(--i) * 8px);height:auto;aspect-ratio:1}
 .lad .ladr b{margin-top:2px;font:700 15px/1 Inter,sans-serif;color:var(--ink)}
 .lad li span{font:500 13px/16px var(--body);color:var(--ink3)}
 .lad .ladt{align-items:end;height:236px}
@@ -1073,10 +1075,14 @@ html:not([data-bg]) .bgx{display:none}
  .spn.run .lad .ladt li{animation:lstep .55s var(--E) backwards;animation-delay:calc(150ms + var(--i) * 160ms)}
  @keyframes lstep{from{opacity:0;transform:translateY(24px)}}
  /* runner levels: each medal lifts in turn, its distance going blue */
- .spn.run .lad .ladr img{animation:lclimb 7.2s var(--E) infinite;animation-delay:calc(var(--i) * 1s)}
- .spn.run .lad .ladr b{animation:lcol 7.2s var(--E) infinite;animation-delay:calc(var(--i) * 1s)}
- @keyframes lclimb{0%,20%,100%{transform:none}5%,14%{transform:translateY(-6px) scale(1.06)}}
- @keyframes lcol{0%,20%,100%{color:var(--ink)}5%,14%{color:var(--rot)}}
+ /* runner levels: the medals scale up one after another, small to big, from the baseline; then each distance lights in turn */
+ .spn.run .lad .ladr img{transform-origin:50% 100%;animation:lgrow .6s var(--E) backwards;animation-delay:calc(150ms + var(--i) * 180ms)}
+ .spn.run .lad .ladr li>span{animation:hfade .4s linear backwards;animation-delay:calc(350ms + var(--i) * 180ms)}
+ @keyframes lgrow{from{opacity:0;transform:scale(.3)}}
+ .spn.run .lad .ladr b{animation:lcol 4.8s var(--E) 1.6s infinite}
+ .spn.run .lad .ladr li:nth-child(2) b{animation-delay:2.4s}.spn.run .lad .ladr li:nth-child(3) b{animation-delay:3.2s}
+ .spn.run .lad .ladr li:nth-child(4) b{animation-delay:4s}.spn.run .lad .ladr li:nth-child(5) b{animation-delay:4.8s}.spn.run .lad .ladr li:nth-child(6) b{animation-delay:5.6s}
+ @keyframes lcol{0%,15%{color:var(--rot)}17%,100%{color:var(--ink)}}
  /* Sentry: a scan runs across each result, then the verdict lands */
  .spn.run .snt li::after{animation:sscan .9s cubic-bezier(.45,0,.25,1) calc(300ms + var(--i) * 1.3s)}
  @keyframes sscan{0%{opacity:1;transform:translateX(-100%)}90%{opacity:1}100%{opacity:0;transform:translateX(340%)}}
@@ -1085,7 +1091,7 @@ html:not([data-bg]) .bgx{display:none}
  .spn.run .snt li:has(.no) .snm b{animation:sstrike .4s var(--E) backwards;animation-delay:2.45s}
  @keyframes sstrike{from{text-decoration-color:transparent}}
  .plays.paused .sl .spn *,.plays.paused .sl .spn li::after,.plays .slot.hhold .sl .spn *,.plays .slot.hhold .sl .spn li::after{animation-play-state:paused}}
-@media(max-width:767px){.lad .ladr img,.lad .ladt img{width:44px;height:44px}.lad .ladt{height:180px}.lad .ladt li{margin-bottom:calc(var(--i) * 16px)}.plays .sl .stab{font-size:13px}}
+@media(max-width:767px){.lad .ladr img{width:calc(30px + var(--i) * 5px)}.lad .ladt img{width:44px;height:44px}.lad .ladt{height:180px}.lad .ladt li{margin-bottom:calc(var(--i) * 16px)}.plays .sl .stab{font-size:13px}}
 /* Footer, full version (2026-12-08). Appended after the page CSS; every rule is scoped under .sfoot.
    One large panel (Adrian, 2026-12-08, second reference picture: "double the size and like this"): inset from the page
    edges, filled with the hero's cubes, strongest in the top-left and bottom-right corners and frosted to white in the
