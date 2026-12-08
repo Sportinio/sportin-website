@@ -577,6 +577,7 @@ html:not([data-bg]) .bgx{display:none}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.boards .pstrip::before{background:light-dark(#0546DC,#0A2A9A)}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.boards .pstrip::before{background:light-dark(#0546DC,#0A2A9A);-webkit-backdrop-filter:none;backdrop-filter:none}.boards .pstrip::after{box-shadow:none}}
 
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.zf .fc{fill-opacity:1}}
 /* G, Season in Three Plays (Galadriel, 2026-12-07): heading, three steps on the left, a sticky stage on the right that
    swaps between three glass plates by CSS scroll-driven animation (no scroll-jacking). One column below 1100 px and
    under reduced motion. The cube field runs unbroken under all of it. */
@@ -1127,7 +1128,7 @@ function draw(){
  const k2=[W,H,Math.round(P.top-z.top),Math.round(K.width),lis.map(l=>{const r=l.getBoundingClientRect();return Math.round(r.left)+','+Math.round(r.top-z.top)}).join(';')].join('|');if(k2===key)return;key=k2;
  zf.style.height=H+'px';svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
  const band=700*s*(mob?904/1400*1400/904:1);/* the band image height in CSS px: 700 at 1920, scaled */
- const m0=.36*band,m1=.62*band,m2=Math.max(m1+40,H-560),m3=H-24;
+ const FK=.6,RAMP=0,m0=.36*band,m1=.62*band,m2=Math.max(m1+40,H-560),m3=H-24;
  zf.style.setProperty('--m0',m0+'px');zf.style.setProperty('--m1',m1+'px');zf.style.setProperty('--m2',Math.min(m2,m3-1)+'px');zf.style.setProperty('--m3',m3+'px');
  const cells=lis.map(l=>{const r=l.getBoundingClientRect(),mx=(r.left+r.right)/2,my=(r.top+r.bottom)/2-z.top;return {l:mx-cw,r:mx+cw,t:my-bh/2,b:my+bh/2}});
  const hit=(x0,x1,y0,y1,q)=>x1>q.l&&x0<q.r&&y1>q.t&&y0<q.b;
@@ -1139,7 +1140,7 @@ function draw(){
    const p=[[x0,yy+dl],[x1,yy+dr],[x1,yy+dr+hb],[x0,yy+dl+hb]];const y0=Math.min(p[0][1],p[1][1]),y1=Math.max(p[2][1],p[3][1]);
    if(y1>m0&&!cells.some(q=>hit(x0,x1,y0,y1,q))){
     const d='M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z';
-    lights+='<path d="'+d+'"/>';if(!empty)faces+='<path class="fc '+(a<.3?'n'+Math.min(2,Math.floor(a/.1)):'f'+Math.min(5,Math.floor((a-.3)/.7*6)))+'" d="'+d+'"/>';
+    lights+='<path d="'+d+'"/>';const yc=(y0+y1)/2,ko=RAMP>0?1-(1-FK)*Math.max(0,Math.min(1,(yc-m1)/RAMP)):FK;if(!empty)faces+='<path fill-opacity="'+ko.toFixed(3)+'" class="fc '+(a<.3?'n'+Math.min(2,Math.floor(a/.1)):'f'+Math.min(5,Math.floor((a-.3)/.7*6)))+'" d="'+d+'"/>';
     et+='M'+p[0][0].toFixed(1)+' '+p[0][1].toFixed(1)+'L'+p[1][0].toFixed(1)+' '+p[1][1].toFixed(1);
     es+='M'+p[0][0].toFixed(1)+' '+p[0][1].toFixed(1)+'L'+p[3][0].toFixed(1)+' '+p[3][1].toFixed(1)}
    yy+=hb}}
