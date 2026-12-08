@@ -1,0 +1,37 @@
+{
+ "garmin": {
+  "file": "garmin.png",
+  "w": 536,
+  "h": 144
+ },
+ "google": {
+  "file": "google.png",
+  "w": 437,
+  "h": 144
+ },
+ "pirelli": {
+  "file": "pirelli.png",
+  "w": 676,
+  "h": 144
+ },
+ "bosch": {
+  "file": "bosch.png",
+  "w": 646,
+  "h": 144
+ },
+ "decathlon": {
+  "file": "decathlon.svg",
+  "w": 1958,
+  "h": 389
+ },
+ "carrefour": {
+  "file": "carrefour.svg",
+  "w": 1000,
+  "h": 802
+ },
+ "emag": {
+  "file": "emag.png",
+  "w": 542,
+  "h": 144
+ }
+}

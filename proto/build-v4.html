@@ -1,0 +1,79 @@
+<script>
+/* spBuild: draws one element the way a design tool draws a shape (version 4, 2026-12-08). A line runs along its top
+   edge, the box opens down with straight corners, a build layer rides on top (guides, selection outline, square
+   handles, size label). Then all four corners are pulled round together from 0 to the element's own CSS radius: round
+   dots leave the corner handles and ride the arcs, the label reads the radius. Then the element opens (class hin) and
+   onOpen runs. The element is held (class hhold, clipped) from the call until it opens. Callers skip it under reduced
+   motion. Options: el, host (positioned box the layer lives in), guides ('hv', 'v' or ''), labelIn (keep the label
+   inside the box at the end), dur, gap, rdur (ms), onOpen. */
+window.spBuild=function(o){
+  var el=o.el,host=o.host,R=parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,LINE=.45,k=null,t0=0,over=false,started=false;
+  var DUR=o.dur||900,GAP=R?(o.gap||100):0,RDUR=R?(o.rdur||420):0,G=o.guides||'';
+  el.classList.add('hhold');el.style.clipPath='inset(50%)';if(R)el.style.borderRadius='0px';
+  function clamp(v){return v<0?0:v>1?1:v}
+  function px(v){return v.toFixed(1)+'px'}
+  function io(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function out(t){return 1-Math.pow(1-t,3)}
+  function layer(){
+    var e=document.createElement('div');e.className='sbl';e.setAttribute('aria-hidden','true');host.appendChild(e);
+    function add(tag,cls){var n=document.createElement(tag);n.className=cls;e.appendChild(n);return n}
+    k={el:e,sel:add('i','hbs'),h:[],rd:[]};
+    if(G.indexOf('h')>-1){k.gt=add('i','hbg gh');k.gb=add('i','hbg gh');}
+    if(G.indexOf('v')>-1){k.gl=add('i','hbg gv');k.gr=add('i','hbg gv');}
+    for(var i=0;i<4;i++){k.h.push(add('i','hbh'));if(R)k.rd.push(add('i','hbr'));}
+    k.dim=add('b','hbd');
+  }
+  function finish(){
+    if(over)return;over=true;
+    el.style.clipPath='';el.style.borderRadius='';el.classList.remove('hhold');el.classList.add('hin');
+    if(k){var e=k.el;e.classList.add('hbo');setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},260);k=null;}
+    if(o.onOpen)o.onOpen();
+  }
+  function tick(now){
+    if(over)return;
+    if(!t0)t0=now;
+    var p=clamp((now-t0)/DUR),q=RDUR?clamp((now-t0-DUR-GAP)/RDUR):(p>=1?1:0);
+    var hb=host.getBoundingClientRect(),r=el.getBoundingClientRect(),w=r.width,H=r.height;
+    var a=io(clamp(p/LINE)),b=out(clamp((p-LINE)/(1-LINE))),sx=a*w,sy=b*H,rr=io(q)*R;
+    el.style.clipPath='inset(0 '+px(Math.max(0,w-sx))+' '+px(Math.max(0,H-sy-1))+' 0 round '+px(rr)+')';
+    if(R)el.style.borderRadius=px(rr);
+    var s=k.el.style;s.left=px(r.left-hb.left);s.top=px(r.top-hb.top);s.opacity=clamp(p/.05).toFixed(2);
+    if(k.gt){[k.gt,k.gb].forEach(function(n){n.style.left=px(hb.left-r.left);n.style.width=px(hb.width)});
+      k.gb.style.transform='translateY('+px(sy)+')';k.gb.style.opacity=b>0?1:0;}
+    if(k.gl){[k.gl,k.gr].forEach(function(n){n.style.height=px(H+80)});k.gr.style.transform='translateX('+px(sx)+')';}
+    var c=k.sel.style;c.width=px(sx);c.height=px(sy);c.borderWidth=sy<2?'1px 0 0 0':'1px';c.borderRadius=px(rr);
+    [[0,0],[sx,0],[0,sy],[sx,sy]].forEach(function(v,i){
+      k.h[i].style.transform='translate('+px(v[0])+','+px(v[1])+')';k.h[i].style.opacity=i>1&&sy<4?0:1;
+    });
+    if(R){var d=rr*(1-Math.SQRT1_2),ro=q>0?clamp(q/.15)*(1-clamp((q-.85)/.15)):0;
+      [[d,d],[sx-d,d],[d,sy-d],[sx-d,sy-d]].forEach(function(v,i){
+        k.rd[i].style.transform='translate('+px(v[0])+','+px(v[1])+')';k.rd[i].style.opacity=ro.toFixed(2);
+      });}
+    k.dim.style.transform='translate('+px(sx/2)+','+px(o.labelIn?Math.min(sy+10,H-30):sy+10)+') translateX(-50%)';
+    var x=q>0?'Radius '+Math.round(rr):Math.round(sx)+' × '+Math.round(sy);if(k.t!==x){k.t=x;k.dim.textContent=x;}
+    if(q>=1){setTimeout(finish,120);return;}
+    requestAnimationFrame(tick);
+  }
+  return {start:function(){if(started||over)return;started=true;layer();requestAnimationFrame(tick)},finish:finish};
+};
+/* the four audience cards: each card is drawn (straight, then its 16 px corners pulled round), left to right, then its
+   glass caption is drawn inside it the same way and the words and button come in. Once, by time, when the cards are
+   70% down the screen or passed. Cards already on screen at load are left alone. Keyboard focus on a held card opens all. */
+(function(){
+  var g=document.querySelector('.wcards');
+  if(!g||!window.requestAnimationFrame||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  if(g.getBoundingClientRect().top<innerHeight*.9)return;
+  var bs=[].slice.call(g.querySelectorAll('.wcard')).map(function(c){
+    var w=c.querySelector('.wt'),bw=w?spBuild({el:w,host:g,labelIn:true,dur:560,gap:80,rdur:320}):null;
+    return [spBuild({el:c,host:g,guides:'v',dur:900,gap:100,rdur:420,onOpen:function(){if(bw)bw.start()}}),bw];
+  });
+  /* start once the cards' top passes 70% of the screen height, also when a jump (Home, End, a link) skips past them */
+  function check(){
+    if(g.getBoundingClientRect().top>innerHeight*.7)return;
+    removeEventListener('scroll',check);removeEventListener('resize',check);
+    bs.forEach(function(b,i){setTimeout(b[0].start,i*170)});
+  }
+  addEventListener('scroll',check,{passive:true});addEventListener('resize',check);
+  g.addEventListener('focusin',function(){bs.forEach(function(b){if(b[1])b[1].finish();b[0].finish()})});
+})();
+</script>

@@ -1,0 +1,1257 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-bg="c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>SportIn — 2027 version G (prototype)</title>
+<meta name="description" content="SportIn turns fan communities into active ecosystems that generate new revenue and measurable impact by gamifying real-world movement.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Inter:wght@400;600;700;800&family=Fustat:wght@400;600&display=swap" rel="stylesheet">
+<script>/* theme before first paint: ?theme= wins, then a saved choice, then the system setting */
+(function(){var d=document.documentElement,q=/[?&]theme=(dark|light)/.exec(location.search),s=null;try{s=localStorage.getItem('sportin-theme')}catch(e){}
+var t=q?q[1]:(s==='dark'||s==='light')?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.setAttribute('data-theme',t);d.style.colorScheme=t;d.classList.add('pre','js')})()</script>
+<style>
+/* SportIn page prototype, grown from proto/hero-routes.html (hero v4). Design direction: Galadriel, 2026-12-07.
+   Delivered one section at a time (Adrian, 2026-12-07): this file holds the accepted sections plus the one under review.
+   Sections not yet shown live in proto/hero-site-parked.html, which this page does not load.
+   Glass in three places only (stuck header, hero tray, closing tray). The chevron band under the hero, and mirrored at the close.
+   One shadow: the momentum marker. App pieces keep their own app tokens (--a-* CompetitionTheme.swift, --lb-* leaderboard rows).
+   Placeholders for Meera carry data-ph. Slots for Proof, stats, Voices and the commentary audio are HTML comments ("SLOT:"). */
+:root{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--hh:80px;--max:1180px;--gut:28px;--sec:128px;
+  --bg:#F7F9FC;--ink:#0A1020;--ink3:#5A6377;--navc:#2E3547;--line:#E3E7EF;--blue:#0751FB;--blueh:#0546DC;--rot:#0751FB;
+  --chipc:#0751FB;--chipbg:rgba(7,81,251,.08);--cm:rgba(10,16,32,.32);
+  --ring:rgba(10,16,32,.10);
+  --g-bg:rgba(255,255,255,.55);--g-bd:rgba(255,255,255,.7);--g-ol:1px solid rgba(10,16,32,.06);--g-solid:#FFFFFF;
+  --body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;--desc:'Instrument Sans','Helvetica Neue',Arial,sans-serif;--title:'Fustat','Helvetica Neue',Arial,sans-serif;
+  --app:-apple-system,BlinkMacSystemFont,'Inter','Helvetica Neue',Arial,sans-serif;
+  /* app values, CompetitionTheme.swift */
+  --a-brand:#0751FB;--a-danger:#FF3B30;--a-live:#30D158;--a-card:#0D1219;
+  --a-t1:rgba(255,255,255,.98);--a-t2:rgba(255,255,255,.62);--a-t3:rgba(255,255,255,.40);--a-hair:rgba(255,255,255,.08);
+  --E:cubic-bezier(.22,1,.28,1);--S:cubic-bezier(.4,0,.2,1)}
+:root[data-theme=dark]{--bg:#0A0D16;--ink:#EEF1F7;--ink3:#9AA3B5;--navc:#9AA3B5;--line:rgba(255,255,255,.1);--rot:#6E9BFF;
+  --chipc:#6E9BFF;--chipbg:rgba(110,155,255,.12);--cm:rgba(255,255,255,.34);--ring:transparent;
+  --g-bg:rgba(10,13,22,.55);--g-bd:rgba(255,255,255,.10);--g-ol:0;--g-solid:#0A0D16}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);color:var(--ink);transition:background-color .22s var(--S),color .22s var(--S)}
+body{position:relative;margin:0;font:400 16px/26px var(--desc);letter-spacing:-.4px;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+p{margin:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:80;padding:12px 16px;border-radius:8px;background:var(--blue);color:#fff;font:600 15px/1 var(--body);text-decoration:none}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+:root[data-theme=dark] a:focus-visible,:root[data-theme=dark] button:focus-visible{outline-color:#6E9BFF}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+section[id]{scroll-margin-top:var(--hh)}
+h1,h2,h3{text-wrap:balance}
+h2{margin:0;font:400 40px/48px var(--title);letter-spacing:-1.2px}
+h3{margin:0;font:400 26px/32px var(--title);letter-spacing:-.6px}
+.lede{margin-top:20px;max-width:560px;color:var(--ink3)}
+.small{font:400 13px/18px var(--desc);letter-spacing:0;color:var(--ink3)}
+
+/* glass: three places only */
+.glass{background:var(--g-bg);-webkit-backdrop-filter:saturate(150%) blur(16px);backdrop-filter:saturate(150%) blur(16px);border:1px solid var(--g-bd);outline:var(--g-ol)}
+.tray{border-radius:32px;padding:12px}
+
+/* placeholders for Meera: visible, dashed, grep data-ph */
+.ph{outline:1px dashed rgba(7,81,251,.55);outline-offset:5px;border-radius:2px}
+.night .ph,:root[data-theme=dark] .ph{outline-color:rgba(110,155,255,.6)}
+.ph-tag{display:inline-block;margin-top:14px;padding:3px 8px;border:1px dashed currentColor;border-radius:6px;font:600 12px/16px var(--desc);letter-spacing:0;color:var(--chipc)}
+.night .ph-tag{color:#6E9BFF}
+
+/* header, from try.sportin.io/explore; glass once stuck */
+.hdr{position:sticky;top:0;z-index:70;border-bottom:1px solid transparent;transition:border-color .22s var(--S),background-color .22s var(--S)}
+html:not(.js) .hdr,.hdr.stuck{background:var(--g-bg);-webkit-backdrop-filter:saturate(150%) blur(16px);backdrop-filter:saturate(150%) blur(16px);border-bottom-color:var(--g-bd);outline:var(--g-ol)}
+.hdr-in{position:relative;max-width:var(--max);margin:0 auto;padding:0 var(--gut);height:var(--hh);display:flex;align-items:center;gap:16px}
+.logo{display:flex;color:var(--blue);border-radius:8px}
+:root[data-theme=dark] .logo{color:#fff}
+.logo svg{width:34px;height:34px}
+/* audit v1: the nav links point at sections this page does not have yet, so the nav stays hidden until they exist */
+.nav{display:none!important}
+.nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:2px;align-items:center;height:100%}
+.nav a{height:100%;padding:0 13px;display:inline-flex;align-items:center;font:600 15px/1 var(--body);letter-spacing:-.005em;color:var(--navc);text-decoration:none;transition:color .22s var(--S)}
+.nav a:hover{color:var(--ink)}
+.nav-ink{position:absolute;left:0;bottom:-1px;height:2px;border-radius:2px 2px 0 0;width:100px;transform-origin:left;transform:translateX(var(--x,0)) scaleX(var(--w,0));background:var(--blue);pointer-events:none;opacity:0;transition:opacity .22s var(--S)}
+.nav-ink.ready{transition:transform .22s var(--E),opacity .22s var(--S)}
+.hs{margin-left:auto;display:flex;align-items:center;gap:8px}
+.circ{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:transform .12s var(--S),background-color .22s var(--S)}
+.circ:hover{background:rgba(127,127,140,.08)}
+.circ svg{width:20px;height:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:8px;font:600 16px/1 var(--body);letter-spacing:0;text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap;transition:transform .12s var(--S),background-color .22s var(--S)}
+.btn.sm{height:44px;padding:0 18px;font-size:15px}
+.btn:active,.circ:active{transform:scale(.97)}
+.pri{background:var(--blue);color:#fff}.pri:hover{background:var(--blueh)}
+
+/* hero */
+main{position:relative;isolation:isolate;overflow-x:clip}
+/* background: pre-rendered flat chevrons over the blue ramp (proto/render/hero-squares.py) */
+.wash{position:absolute;left:0;right:0;top:calc(-1 * var(--hh) - 1px);height:760px;z-index:-1;pointer-events:none;
+  background:var(--bg) url(hero-squares.jpg) center top/max(1920px,100%) auto no-repeat}
+:root[data-theme=dark] .wash{background-image:url(hero-squares-dark.jpg)}
+.hero{position:relative}
+/* Hero background below the blue cubes (Adrian, 2026-12-07): the cube columns carry on as blue outlines,
+   break into point pixels, then settle into the frame of background C around the leaderboard.
+   A 0K-5K ruler on the frame fills as you scroll. The blue image above is unchanged. */
+.hbg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.hbg svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.hbg .run{transition:stroke-dashoffset .5s var(--E)}
+.cfx{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.cfx svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cfx path{stroke-width:1;stroke-linejoin:miter;stroke-linecap:butt}
+.hbg .km{transition:fill .3s var(--S)}
+.hbg .pop{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s var(--E)}
+.hbg .pop.on{transform:scale(1)}
+@media(prefers-reduced-motion:reduce){.hbg .run,.hbg .km,.hbg .pop{transition:none}}
+/* two runners from the top corners, drawn along real streets (central Bucharest, OpenStreetMap) as you scroll (Adrian, 2026-12-07).
+   The streets are baked into the page (no map service at run time); the line heads follow the scroll, a little ahead of the reader. */
+.rmap{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 48px),transparent);mask-image:linear-gradient(#000 calc(100% - 48px),transparent)}
+.rmap svg{display:block;width:100%;height:100%}
+.rmap .st{fill:none;stroke:var(--ink);stroke-opacity:.035;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.rmap .av{stroke-width:2.5;stroke-opacity:.035}
+.rmap .pk{fill:var(--ink);fill-opacity:.015}.rmap .wt{fill:var(--blue);fill-opacity:.03}
+.rmap .rv{fill:none;stroke:var(--blue);stroke-opacity:.035;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme=dark] .rmap .pk{fill-opacity:.018}:root[data-theme=dark] .rmap .wt{fill:var(--rot);fill-opacity:.035}:root[data-theme=dark] .rmap .rv{stroke:var(--rot);stroke-opacity:.045}
+/* OpenStreetMap credit, required by the ODbL wherever the map shows */
+.osm{position:absolute;right:var(--gut);bottom:12px;margin:0;font:400 11px/16px var(--desc);letter-spacing:0;color:var(--ink3)}
+.osm a{color:inherit}
+.rmap .rt{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rmap .ra{stroke:var(--rot)}.rmap .rb{stroke:var(--ink3);stroke-opacity:.5}
+/* dark rows and tiles are see-through in the app; here they sit on the page colour so the street map does not show through them */
+:root[data-theme=dark] .ab .r:not(.me),:root[data-theme=dark] .ab .cd:not(.sel){background:linear-gradient(var(--row),var(--row)),#0A0D16}
+:root[data-theme=dark] .ab .seg{background:linear-gradient(var(--gfl),var(--gfl)),#0A0D16}
+.rmap .hd{stroke:var(--bg);stroke-width:2.5}.rmap .ha{fill:var(--rot)}.rmap .hb{fill:var(--ink3);fill-opacity:.5}
+:root[data-theme=dark] .rmap .st{stroke-opacity:.045}
+:root[data-theme=dark] .rmap .hd.hb{stroke:var(--bg)}
+@media(max-width:699px){.rmap .rt{stroke-opacity:.6}}
+.hero-in{max-width:var(--max);margin:0 auto;padding:88px var(--gut) 112px}
+.copy{max-width:760px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+/* clear frosted glass behind the hero copy (Adrian, 2026-12-07, glassmorphism reference): the cubes and lines show through,
+   blurred, across the whole panel; only the outermost 12 px fade. The rim and inner glow sit on ::after, outside the mask, so they stay crisp. */
+.copy{position:relative;isolation:isolate;max-width:880px;padding:44px 56px 48px}
+.copy::before,.copy::after{content:"";position:absolute;inset:-28px;z-index:-1;border-radius:32px;pointer-events:none}
+.copy::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E"),linear-gradient(rgba(255,255,255,.10),rgba(255,255,255,.16));
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);}
+.copy::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.9)}
+:root[data-theme=dark] .copy::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E"),linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.02))}
+:root[data-theme=dark] .copy::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.22)}
+@media(max-width:699px){.copy{padding:28px 12px 32px}.copy::before,.copy::after{inset:-12px -4px}}
+@media(prefers-reduced-transparency:reduce){.copy::before{background:var(--g-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
+h1{margin:0;font:400 48px/56px var(--title);letter-spacing:-1.6px}
+/* the title in two rows on wide screens (Adrian, 2026-12-07): break after the comma; the h1 reaches 32px into the panel padding so line two fits */
+.h1br{display:none}
+@media(min-width:960px){.h1br{display:inline}.copy>h1{margin-inline:-32px;white-space:nowrap}}
+.desc{margin:20px 0 0;max-width:600px;color:var(--ink3);text-wrap:balance}
+.act{margin-top:32px}
+
+/* the app's leaderboard, cards and rows straight on the page background with one small shadow (Adrian, 2026-12-07: Walking and Running; Cycling stays out).
+   One-to-one from rork-sportin-io origin/testing-ios c46ae63bb: LeaderboardRowView, RankBadgeView, LeaderboardRunningRow
+   (legacy presentation), LeaderboardGlowOverlay, LeaderboardTierCard, LeaderboardRaceCards, RowSurface, ProBadge.
+   Tokens are the app's ThemedColor light/dark pairs (SportInBrand+Surfaces/Text/Identity/Data). */
+.boards{margin-top:64px}
+/* partners strip between the hero action and the board (Adrian, 2026-12-07, after gojiberry.ai). Audit v1 (fix all):
+   one-colour logos on the page, no tiles, no tint, no motion. Logos are masks (proto/media/partners) painted in --ink3. */
+.pstrip{margin-top:56px;text-align:center}
+.pl{margin:0 0 20px;font:400 13px/18px var(--desc);letter-spacing:0;color:var(--ink3)}
+/* three per row at every width (Adrian, 2026-12-07): 3 + 3 + 1, the last one centred */
+.plist{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(3,168px);justify-content:center;justify-items:center;align-items:center;gap:28px 40px}
+.plist li{display:flex;align-items:center;justify-content:center;height:36px}
+.plist li:last-child:nth-child(3n+1){grid-column:2}
+.plogo{display:block;height:calc(var(--h) * 1.15);aspect-ratio:var(--ar);background:var(--ink3);opacity:.8;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+:root[data-theme=dark] .plogo{background:#9AA3B5}
+@media(max-width:699px){.pstrip{margin-top:40px}.plist{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px}.plist li{height:28px}.plogo{height:calc(var(--h) * .8)}}
+@media(forced-colors:active){.plogo{background:CanvasText;opacity:1}}
+
+.boards>figure{margin:0}
+.ab{--bg:#F2F3F7;--row:#FFFFFF;--rowbd:rgba(0,0,0,.09);--t1:#11131A;--t2:rgba(17,19,26,.66);--t3:rgba(17,19,26,.6);--t3s:rgba(17,19,26,.6);--tile:#FFFFFF;
+  --rkf:rgba(17,19,26,.04);--rkt:rgba(17,19,26,.1);--dash:rgba(17,19,26,.6);--sunk:rgba(0,0,0,.035);--ebd:rgba(0,0,0,.12);--sdash:rgba(17,19,26,.6);
+  --lo:#FF3B30;--mid:#C76A00;--hi:#187534;--up:#187534;--dn:#C0392B;--g1m:#A87F0A;--g2m:#7C848E;--g3m:#A0622D;--r5:var(--blue);--mat:#FFFFFF;
+  --lift:0 1px 3px rgba(17,19,26,.08);padding:4px 0 8px;overflow:hidden;color:var(--t1);
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+:root[data-theme=dark] .ab{--bg:#151515;--row:rgba(255,255,255,.06);--rowbd:rgba(255,255,255,.08);--t1:#FFFFFF;--t2:rgba(255,255,255,.5);--t3:rgba(255,255,255,.6);--t3s:rgba(255,255,255,.6);--tile:rgba(255,255,255,.07);
+  --rkf:rgba(255,255,255,.04);--rkt:rgba(255,255,255,.1);--dash:rgba(255,255,255,.2);--sunk:rgba(255,255,255,.03);--ebd:rgba(255,255,255,.1);--sdash:rgba(255,255,255,.4);
+  --lo:#FF3B30;--mid:#FF9500;--hi:#34C759;--up:#2ECC71;--dn:#E74C3C;--g1m:#FFD700;--g2m:#C0C0C0;--g3m:#CD7F32;--r5:#6E9BFF;--mat:#282828;--lift:0 1px 3px rgba(0,0,0,.35)}
+.ab .v b,.ab .cn b,.ab .dl{font-family:ui-rounded,'SF Pro Rounded',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums}
+/* LeaderboardTierCard / LeaderboardRaceCards: 100x110, radius 14, gap 10, shortcutTileFill, 48pt badge */
+/* hover: a card or row lifts 2px and its shadow deepens a little; mouse only, transform and shadow only */
+.ab .cd,.ab .r{transition:transform .2s cubic-bezier(.22,1,.28,1),box-shadow .2s cubic-bezier(.22,1,.28,1)}
+.ab{--lift2:0 4px 12px rgba(17,19,26,.10)}:root[data-theme=dark] .ab{--lift2:0 4px 14px rgba(0,0,0,.45)}
+@media (hover:hover) and (pointer:fine){
+ .ab .cd:hover{transform:translateY(-2px);box-shadow:var(--lift2)}
+ .ab .r:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--rowbd),var(--lift2)}
+ .ab .sw:hover{filter:brightness(1.08)}
+}
+@media (prefers-reduced-motion:reduce){.ab .cd:hover,.ab .r:hover{transform:none}}
+/* Walking / Running tabs under the board: the app's GlassSegmentedControl (padding 4, radius 14; buttons 14 medium,
+   10pt vertical; selected brandBlue on brandBlue 12%, radius 10; easeInOut .2) (Adrian, 2026-12-07) */
+.ab .seg{display:flex;width:260px;margin:20px auto 0;padding:4px;border-radius:14px;background:var(--gfl);box-shadow:inset 0 0 0 1px var(--rowbd),var(--lift)}
+.ab .sgb{flex:1;padding:10px 0;border:0;border-radius:10px;background:none;font:500 14px/17px -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;color:var(--t2);cursor:pointer;transition:color .2s ease-in-out,background-color .2s ease-in-out}
+.ab .sgb[aria-pressed=true]{color:var(--blu);background:var(--blut)}
+@media (hover:hover) and (pointer:fine){.ab .sgb[aria-pressed=false]:hover{color:var(--t1);background:var(--sunk)}}
+.ab .sgb:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+html:not(.js) .ab .seg{display:none}
+/* every level at once, on one line, at the app's own card size (100x110, gap 10); the board is wide enough for
+   all six (Adrian, 2026-12-07). Narrower screens scroll the line sideways instead of shrinking the cards. */
+.ab .cds{display:grid;grid-template-columns:repeat(6,100px);justify-content:center;gap:10px;margin:0 12px 16px;padding:2px 0 6px;overflow-x:auto;scrollbar-width:none}
+.ab .cds::-webkit-scrollbar{display:none}
+@media(max-width:699px){.ab .cds{justify-content:start;-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}}
+.ab .cd{width:auto;min-width:0;height:110px;border-radius:14px;background:var(--tile);box-shadow:var(--lift);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.ab .cd.sel{background:linear-gradient(var(--blut),var(--blut)),var(--tile);box-shadow:inset 0 0 0 1.5px var(--r5)}
+.ab .cl{font-size:13px;line-height:16px;font-weight:500;color:var(--t2)}.ab .cd.sel .cl{color:var(--t1)}
+.ab [data-kind=run] .cl{font-size:12px}
+.ab .cd img{width:48px;height:48px}
+.ab .cn{font-size:11px;line-height:13px;white-space:nowrap;color:var(--t3)}.ab .cd.sel .cn{color:var(--t2)}
+.ab .cn b{font-weight:500}
+/* row: padding 12/14, rowSurface radius 14 (fill + 1pt glassBorder), no shadow */
+.ab .rs{display:flex;flex-direction:column;gap:8px;padding:0 12px}
+.ab .r{position:relative;display:flex;align-items:center;padding:12px 14px;border-radius:14px;background:var(--row);box-shadow:inset 0 0 0 1px var(--rowbd),var(--lift)}
+.ab .r::before{content:"";position:absolute;top:0;left:16px;right:16px;height:1.5px;border-radius:1px;background:linear-gradient(90deg,transparent,var(--gw,transparent),transparent)}
+.ab .r[data-i="0"]{--gw:var(--g1m)}.ab .r[data-i="1"]{--gw:var(--g2m)}.ab .r[data-i="2"]{--gw:var(--g3m)}
+.ab .r.me:not(.run){background:linear-gradient(rgba(7,81,251,.08),rgba(7,81,251,.08)),var(--row)}
+.ab .r.me:not(.run)::after{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;box-shadow:inset 0 0 0 .5px rgba(7,81,251,.4)}
+.ab .r.me:not(.run):is([data-i="0"],[data-i="1"],[data-i="2"])::after{box-shadow:none;
+  background:linear-gradient(transparent,rgba(7,81,251,.5)) left/.5px 100% no-repeat,linear-gradient(transparent,rgba(7,81,251,.5)) right/.5px 100% no-repeat,linear-gradient(rgba(7,81,251,.5),rgba(7,81,251,.5)) bottom/100% .5px no-repeat}
+.ab .r.run.me::after{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;box-shadow:inset 0 0 0 1.5px var(--blu)}
+/* RankBadgeView 32x46: legacy fill ink .04 / track ink .1; semantic (running) surfaceSunken / surfaceElevatedBorder */
+.ab .rk{position:relative;width:32px;height:46px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ab .rk svg{position:absolute;left:-1px;top:-1px;width:34px;height:48px;overflow:visible}
+/* rank outlines are neutral, never a progress fill (audit 2026-12-07: no activity rings) */
+.ab .rk .t{fill:var(--rkf);stroke:var(--rkt);stroke-width:2}
+.ab .rk.sem .t{fill:var(--sunk);stroke:var(--ebd)}
+.ab .rk .p{display:none;fill:none;stroke:var(--c,transparent);stroke-width:2;stroke-linecap:round;stroke-dasharray:var(--p) 100;transition:stroke-dasharray .6s var(--E),stroke .3s}
+.ab .rk .p.lo{--c:var(--lo)}.ab .rk .p.mid{--c:var(--mid)}.ab .rk .p.hi{--c:var(--hi)}
+.ab .rk b{position:relative;font-size:13px;line-height:16px;font-weight:600}
+.ab .ch{position:relative;font-style:normal;font-size:8px;line-height:10px;height:10px;color:var(--dash)}
+.ab .rk.sem .ch{color:var(--sdash)}
+.ab .ch svg{position:static;width:8px;height:6px;display:block;margin-top:2px}
+.ab .ch.u{color:var(--up)}.ab .ch.d{color:var(--dn)}
+/* GlassAvatar 44 (stroke white .1) + InitialsAvatarCircle; tier badge 20 offset 8; ProBadge 30x15 offset 4; race medal 20 bottom-trailing +3 */
+.ab .av{position:relative;width:44px;height:44px;margin-left:12px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:12.76px;font-weight:600;color:rgba(255,255,255,.92)}
+.ab .tb{position:absolute;left:12px;bottom:-8px;width:20px;height:20px}
+.ab .rb{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:var(--mat)}
+.ab .pro{position:absolute;left:7px;bottom:-4px;width:30px;height:15px;border-radius:999px;padding:1.1px;background:conic-gradient(#4D88FF,#0751FB,#4D88FF)}
+.ab .pro span{display:grid;place-items:center;height:100%;border-radius:999px;background:linear-gradient(135deg,#7BB0FF,#3D78F2,#043AB8);font-size:9px;font-weight:700;line-height:1;color:#fff}
+.ab .pi{margin-left:12px;flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ab .nm{display:flex;align-items:center;gap:4px;min-width:0}
+.ab .fl{width:14.4px;height:14.4px;border-radius:50%;object-fit:cover;flex:none}
+.ab .nm b{font-size:15px;line-height:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab .r.run .nm b{font-size:17px;line-height:22px}
+.ab .sub{font-size:12px;line-height:14px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab .pc{display:flex;align-items:center;gap:3px;font-size:12px;line-height:14px;white-space:nowrap}
+.ab .pc b{font-weight:400;font-variant-numeric:tabular-nums}.ab .pc small{font-size:8.4px;color:var(--t3s);margin-left:-3px}
+.ab .shoe{width:9.5px;height:9.5px;background:var(--t3s);-webkit-mask:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAADwUlEQVR42q1YLZPcRhDtGSl7B8yMwg6lkqow/4DQ4DCjMKOg+wOLwoIMTYKuUhVokzCbhB1NlbMkIVsHDt0GSDvT3S9Aau3seLQ7cu1UTUm7mo+n119vRHTBBsD6KxEBAEgUpM/ONXdpQM45YmY456bfRERN0zgDZP+Vmr80GADkvSevSm3bOmZ+R+RJRGBAapi6pLneA0Df9z/ZxgD+hAAiy8y3ZNNiJyISETAz8v8BbIELgqqZ3HXdDwDAzEjnpGAvAsom7Xa7AwMR2O/3rwG8AHDLzBARjJtSgaFnKaAU1KIomyb8RaTfKD5xZFtivHjvpzXTSLPIG6MNI2PUtq1Lo7GaHWMgNQOAdQjhHwB36ZuW7oUPvkVEFGMEAHBgLIq8dEFhOTm55BPpC5lvPTw8TP+VfK6aIXubGiB5SwHZ+MTnEGMEEVFb69jOOfJfeLJFx+xrz9wp1lL/mMYpwXxOVeG9JwDPFmVqVZ02qHbC5IWsqyqUlLz3N865IRBAxKz/VZssxjj50OekDBnnW8YG8DLPUcyCapN57y35vbq+vl4RURgfvTnH1rjpv0R0o6rEzG+urq5+SyOWmalt2mVODQAc49DH3xbHJR/KSwoA7Pf7uzyLj4DALHBLJYX3/gMRma1XRPR9LjXSDZ1zU6Vn5r9Xq9XX6Vi7T3NcFUNpvljiOxiIQQhhO5c0ESeyPy5zahHYNckhL2az82imEAJmwQCvVXWqbct9aExwwgOgvu9v03H39/dH40s+loD5NddJ1RpIopw1WQ7esq+BTMeEgN4YrJYieZSUpEWueXIwJWassGKpLipU+uenCqiZKAeTzikV1EXM2CZzFfnURkRE6/X6E5ZL7FXJB3AdmDnQmbmM5T+IiHCPes2cTJ7NxAfnDB9PgclkxrfVzIzXuyzH0Ckwfd/flvTxDBhaBGZyXAG6rvtx7rSRLPylsBwdlefAbDabZQfEyTzxMGOz2dCpEM+ZKT0fywbV9KnFQ+X+uQZ813UvMbPZCOb5qWPO2ZbkmF2MEXk35sA4rmG/F8F8NcPc+7TsWE+jc1IHJiuO9C+OtTBouDeR5sYHqcQA8J2qfih96bDdVITIJAqGdZumIRGhpmnc0WlgiZ0LzLwtfUz4nKNyOxw6l4n2TIhBVadvQOe+/5yVyn3f35AbIi3GCATsQgi7EMJjCOERAcN1+Hox9DjYXURgJxEzE4BfrJ6ltS3GiESIHfso8Lher4+/WkwOywKVsasCCqjq1LPEiaenp6IoW9I4MrbbLQGg/wE7+ZI9G6isPAAAAABJRU5ErkJggg==) center/contain no-repeat;mask:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAADwUlEQVR42q1YLZPcRhDtGSl7B8yMwg6lkqow/4DQ4DCjMKOg+wOLwoIMTYKuUhVokzCbhB1NlbMkIVsHDt0GSDvT3S9Aau3seLQ7cu1UTUm7mo+n119vRHTBBsD6KxEBAEgUpM/ONXdpQM45YmY456bfRERN0zgDZP+Vmr80GADkvSevSm3bOmZ+R+RJRGBAapi6pLneA0Df9z/ZxgD+hAAiy8y3ZNNiJyISETAz8v8BbIELgqqZ3HXdDwDAzEjnpGAvAsom7Xa7AwMR2O/3rwG8AHDLzBARjJtSgaFnKaAU1KIomyb8RaTfKD5xZFtivHjvpzXTSLPIG6MNI2PUtq1Lo7GaHWMgNQOAdQjhHwB36ZuW7oUPvkVEFGMEAHBgLIq8dEFhOTm55BPpC5lvPTw8TP+VfK6aIXubGiB5SwHZ+MTnEGMEEVFb69jOOfJfeLJFx+xrz9wp1lL/mMYpwXxOVeG9JwDPFmVqVZ02qHbC5IWsqyqUlLz3N865IRBAxKz/VZssxjj50OekDBnnW8YG8DLPUcyCapN57y35vbq+vl4RURgfvTnH1rjpv0R0o6rEzG+urq5+SyOWmalt2mVODQAc49DH3xbHJR/KSwoA7Pf7uzyLj4DALHBLJYX3/gMRma1XRPR9LjXSDZ1zU6Vn5r9Xq9XX6Vi7T3NcFUNpvljiOxiIQQhhO5c0ESeyPy5zahHYNckhL2az82imEAJmwQCvVXWqbct9aExwwgOgvu9v03H39/dH40s+loD5NddJ1RpIopw1WQ7esq+BTMeEgN4YrJYieZSUpEWueXIwJWassGKpLipU+uenCqiZKAeTzikV1EXM2CZzFfnURkRE6/X6E5ZL7FXJB3AdmDnQmbmM5T+IiHCPes2cTJ7NxAfnDB9PgclkxrfVzIzXuyzH0Ckwfd/flvTxDBhaBGZyXAG6rvtx7rSRLPylsBwdlefAbDabZQfEyTzxMGOz2dCpEM+ZKT0fywbV9KnFQ+X+uQZ813UvMbPZCOb5qWPO2ZbkmF2MEXk35sA4rmG/F8F8NcPc+7TsWE+jc1IHJiuO9C+OtTBouDeR5sYHqcQA8J2qfih96bDdVITIJAqGdZumIRGhpmnc0WlgiZ0LzLwtfUz4nKNyOxw6l4n2TIhBVadvQOe+/5yVyn3f35AbIi3GCATsQgi7EMJjCOERAcN1+Hox9DjYXURgJxEzE4BfrJ6ltS3GiESIHfso8Lher4+/WkwOywKVsasCCqjq1LPEiaenp6IoW9I4MrbbLQGg/wE7+ZI9G6isPAAAAABJRU5ErkJggg==) center/contain no-repeat}
+/* value column: 15 bold rounded + 9 medium suffix, top aligned; daily medal 20 circle */
+.ab .vc{margin-left:8px;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.ab .v{display:flex;align-items:flex-start;gap:2px}
+.ab .v b{display:inline-block;font-size:15px;line-height:18px;font-weight:700}
+.ab .v small{font-size:9px;line-height:11px;font-weight:500;color:var(--t2);padding-top:1px}
+.ab .s2{height:20px;display:flex;align-items:center}
+.ab .dm{width:20px;height:20px;border-radius:50%;object-fit:cover;transform:scale(1.15);clip-path:circle(43.5%)}
+.ab .dm.in{animation:abin .5s var(--E)}
+@keyframes abin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1.15)}}
+.ab .dl{font-size:11px;line-height:13px;font-weight:600;color:var(--t3s);min-height:13px}
+/* one board, as the app's leaderboard: the floating Space switcher (Walking, Running), then the ScrubWheel
+   (Walking: Medals, Target; Running: Runners only, so no wheel), then tier or race cards, then rows.
+   Page scroll turns the wheel while the board stays pinned. No visible caption: the board shows what members
+   already see on try.sportin.io (Adrian, 2026-12-07); its name is screen-reader text. */
+.boards>.bpin>.bstick>figure{margin:0 auto;max-width:674px}
+.bstick{position:relative}
+.js .bstick{position:sticky;top:var(--st,96px)}
+.js .bstick.nopin{position:relative;top:auto}
+.ab{max-width:674px;margin:0 auto;--fg:rgba(17,19,26,.92);--gfl:rgba(255,255,255,.92);--blu:var(--blue);--blut:rgba(7,81,251,.1)}
+:root[data-theme=dark] .ab{--fg:rgba(255,255,255,.9);--gfl:rgba(255,255,255,.07);--blu:#6E9BFF;--blut:rgba(110,155,255,.14)}
+/* LeaderboardSpaceSwitcherButton: 56pt circle, statPurple (solid in light, .55 in dark) on glass with a white 12%
+   hairline, white title2-semibold glyph showing the Space a tap goes TO (figure.run from Walking, shoeprints from
+   Running). Two live Spaces, so a tap switches straight across (rev 5.3). Floats bottom-trailing over the list. */
+.ab{position:relative}
+/* no list inset: the Space switcher and pause control are off the board (Adrian, 2026-12-07) */ /* the list's bottom inset keeps the last row clear of the switcher, as in the app */
+.ab .sw{position:absolute;right:20px;bottom:8px;z-index:2;width:56px;height:56px;border:0;border-radius:50%;padding:0;cursor:pointer;color:#fff;
+ background:var(--blue);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+
+.ab .sw .g{grid-area:1/1;width:24px;height:24px;transition:opacity .35s ease-in-out,transform .35s ease-in-out}
+.ab .sw[data-t=run] .g-prt,.ab .sw[data-t=walk] .g-run{opacity:0;transform:scale(.6)}
+.ab .sw:focus-visible{outline:2px solid var(--blu);outline-offset:3px}
+.ab .dlb:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+/* ScrubWheel: 76pt tall, 5pt knurled rails (2pt at .32, 1pt at .12, 6pt pitch), 48pt label lane, edge mask 20%/80% */
+.ab .dials{position:relative;height:76px;margin-bottom:12px}
+.ab .dials.none{visibility:hidden} /* a Space with one view has no wheel, as in the app; its space stays so the tabs below do not jump */
+.ab .dial{position:absolute;inset:0;display:none;flex-direction:column}
+.ab .dial.on{display:flex}
+.ab .rail{display:block;height:5px;flex:none;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--fg) 32%,transparent) 0 2px,transparent 2px 3px,color-mix(in srgb,var(--fg) 12%,transparent) 3px 4px,transparent 4px 6px) 0 0/6px 5px repeat-x;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+/* labels one step from centre stay readable (4.5:1, lead fixes 2026-12-07): .72 opacity, no blur, and a narrower edge fade */
+.ab .dla{position:relative;flex:1;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ab .dial .rail:first-child{margin-top:9px}.ab .dial .rail:last-child{margin-bottom:9px}
+.ab .dlb{position:absolute;left:50%;top:0;height:48px;padding:0;border:0;background:none;cursor:pointer;white-space:nowrap;
+  font:500 17px/48px -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;letter-spacing:-.2px;color:var(--fg)}
+html:not(.js) .ab .sw,html:not(.js) .ab .dials{display:none}
+/* pages share one cell; height is the tallest page, so the board never jumps */
+.ab .pages{display:grid}
+.ab .pg{grid-area:1/1;visibility:hidden}
+.ab .pg.on,.ab .pg.out{visibility:visible}
+/* LeaderboardTeamRowView: 50pt rounded-7 avatar, brand blue .6 to .3, initials .35 semibold; members; "average" */
+.ab .tav{width:50px;height:50px;margin-left:12px;flex:none;border-radius:7px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(7,81,251,.6),rgba(7,81,251,.3));font-size:17.5px;font-weight:600;color:var(--fg)}
+/* LeaderboardCountryRowView: 50pt square flag radius 7, TierBadge 20 offset 8 */
+.ab .cfl{position:relative;width:50px;height:50px;margin-left:12px;flex:none}
+.ab .cfl .sq{width:50px;height:50px;border-radius:7px;object-fit:cover;display:block}
+.ab .cfl .tb{left:15px}
+.ab .mem{display:flex;align-items:center;gap:4px;color:var(--t3);font-size:12px;line-height:14px}
+.ab .mem b{font-weight:400;font-family:ui-rounded,'SF Pro Rounded',-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+.ab .ppl{width:13px;height:10px;fill:currentColor}
+.ab .avg{font:600 11px/13px ui-rounded,'SF Pro Rounded',-apple-system,sans-serif;color:var(--t3)}
+.ab .r.cty .vc,.ab [data-kind=teams] .vc{gap:1px}
+/* target: negative points dangerMuted, zero inkText(.5) */
+.ab .v b.neg{color:#C0392B}.ab .v b.zero{color:rgba(17,19,26,.6)}
+:root[data-theme=dark] .ab .v b.neg{color:rgba(226,75,74,.85)}:root[data-theme=dark] .ab .v b.zero{color:rgba(255,255,255,.5)}
+/* medals: 15pt icons, "×n" 11 semibold rounded, spacing 5/2 */
+.ab .mcs{display:flex;gap:5px;padding-top:2px}
+.ab .mc{display:flex;align-items:center;gap:2px}.ab .mc img{width:15px;height:15px}
+.ab .mc b{font:600 11px/13px ui-rounded,'SF Pro Rounded',-apple-system,sans-serif;color:var(--t2)}
+/* LeaderboardTierMarks.rankOutline */
+.ab .rk .p.t-bronze{--c:#A0622D}.ab .rk .p.t-silver{--c:#737B87}.ab .rk .p.t-gold{--c:#977200}.ab .rk .p.t-platinum{--c:#24829C}.ab .rk .p.t-diamond{--c:#5468E0}.ab .rk .p.t-master{--c:#D93A3A}
+:root[data-theme=dark] .ab .rk .p.t-bronze{--c:rgb(204,128,51)}:root[data-theme=dark] .ab .rk .p.t-silver{--c:rgb(191,191,199)}:root[data-theme=dark] .ab .rk .p.t-gold{--c:rgb(255,194,8)}
+:root[data-theme=dark] .ab .rk .p.t-platinum{--c:rgb(153,209,224)}:root[data-theme=dark] .ab .rk .p.t-diamond{--c:rgb(153,166,255)}:root[data-theme=dark] .ab .rk .p.t-master{--c:rgb(255,77,77)}
+/* running Teams pane: messageState (headline, caption, 48pt top) */
+.ab .msg{display:flex;flex-direction:column;align-items:center;gap:12px;padding:48px 24px 0;text-align:center}
+.ab .msg b{font-size:17px;line-height:22px;font-weight:600}.ab .msg span{font-size:12px;line-height:16px;color:var(--t3s)}
+/* one visible line above the wheel (audit v1) */
+.bcap{margin:0 auto 16px;max-width:60ch;text-align:center;font:400 15px/22px var(--desc);letter-spacing:0;color:var(--ink3)}
+.bfoot{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px}
+.bfoot .cap{margin:0;font:400 13px/18px var(--desc);letter-spacing:0;color:var(--ink3)}
+.pause{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:transform .12s var(--S),background-color .22s var(--S)}
+.pause:hover{background:rgba(127,127,140,.08)}.pause:active{transform:scale(.97)}
+.pause[hidden]{display:none}
+.pause svg{width:13px;height:13px}
+
+/* points leaderboard, from proto/hero-glass.html (LeaderboardRowView, RankBadgeView); scoped under .lb */
+.lb{--lb-sheet:#F2F3F7;--lb-sheetbd:rgba(0,0,0,.09);--lb-row:#FFFFFF;--lb-rowbd:rgba(0,0,0,.09);--lb-ink:#11131A;--lb-ink2:rgba(17,19,26,.6);--lb-suf:rgba(17,19,26,.66);
+  --lb-rkfill:rgba(0,0,0,.035);--lb-rktrack:rgba(0,0,0,.12);--lb-steady:rgba(17,19,26,.6);--lb-avbd:rgba(0,0,0,.09);--lb-me:rgba(7,81,251,.08);--lb-mebd:rgba(7,81,251,.4);--lb-live:#187534;
+  --lb-lo:#FF3B30;--lb-mid:#C76A00;--lb-hi:#187534;--lb-chip:rgba(0,0,0,.035);--lb-chipbd:rgba(17,19,26,.07);--lb-well:rgba(0,0,0,.1);--lb-dlo:#FF3B30;--lb-dmid:#187534;
+  padding:10px;border-radius:22px;background:var(--lb-sheet);border:1px solid var(--lb-sheetbd);color:var(--lb-ink);font-family:var(--app);letter-spacing:0}
+:root[data-theme=dark] .lb{--lb-sheet:#151515;--lb-sheetbd:rgba(255,255,255,.08);--lb-row:rgba(255,255,255,.06);--lb-rowbd:rgba(255,255,255,.08);--lb-ink:#FFFFFF;--lb-ink2:rgba(255,255,255,.62);--lb-suf:rgba(255,255,255,.5);
+  --lb-rkfill:rgba(255,255,255,.03);--lb-rktrack:rgba(255,255,255,.1);--lb-steady:rgba(255,255,255,.4);--lb-avbd:rgba(255,255,255,.1);--lb-live:#30D158;
+  --lb-mid:#FF9500;--lb-hi:#34C759;--lb-chip:rgba(0,0,0,.28);--lb-chipbd:rgba(255,255,255,.07);--lb-well:rgba(0,0,0,.32);--lb-dmid:#34C759}
+.lb .bh{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 10px;font-size:13px;line-height:18px;font-weight:600;color:var(--lb-ink2)}
+.lb .lv{display:inline-flex;align-items:center;gap:6px;color:var(--lb-live);font-size:11px;font-weight:800;letter-spacing:1px}
+.lb .lv i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.lb .rows{display:flex;flex-direction:column;gap:8px}
+.lb .row{position:relative;display:flex;align-items:center;padding:12px 14px;border-radius:14px;background:var(--lb-row);border:1px solid var(--lb-rowbd)}
+.lb .row.me{background:var(--lb-me);border:.5px solid var(--lb-mebd)}
+.lb .rk{position:relative;width:32px;height:46px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.lb .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lb .tr{fill:var(--lb-rkfill);stroke:var(--lb-rktrack)}
+.lb .pg{stroke-dasharray:var(--p) 100;stroke-dashoffset:0;transition:stroke-dashoffset 1s var(--E)}
+.lb .pg.mid{stroke:var(--lb-mid)}.lb .pg.hi{stroke:var(--lb-hi)}
+.lb .rk b{position:relative;font-size:13px;font-weight:600;line-height:1}
+.lb .ch{position:relative;height:8px;display:grid;place-items:center;color:var(--lb-steady)}
+.lb .ch svg{width:8px;height:6px}
+.lb .pro{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);width:30px;height:15px;border-radius:999px;padding:1.1px;background:conic-gradient(#4D88FF,#0751FB,#4D88FF)}
+.lb .pro span{display:grid;place-items:center;height:100%;border-radius:999px;background:linear-gradient(135deg,#7BB0FF,#3D78F2,#043AB8);font-size:9px;font-weight:700;line-height:1;color:#fff}
+.lb .dots{display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:4px 6px;border-radius:999px;background:var(--lb-chip);border:.75px solid var(--lb-chipbd)}
+.lb .dot{position:relative;width:12px;height:12px;border-radius:50%;overflow:hidden;background:var(--lb-well)}
+.lb .dot i{position:absolute;inset:0;background:var(--c);transform-origin:bottom;transform:scaleY(var(--f))}
+.lb .dot.lo{--c:var(--lb-dlo)}.lb .dot.mid{--c:var(--lb-dmid)}
+.lb .flame{display:none;width:12px;height:12px}.lb .dots.fire .flame{display:block}
+.lb .av{position:relative;width:44px;height:44px;margin-left:12px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid var(--lb-avbd);font-size:14px;font-weight:700;color:#fff}
+.lb .av img{position:absolute;left:50%;bottom:-8px;width:20px;height:20px;transform:translateX(-50%)}
+.lb .lnm{margin-left:12px;flex:1}
+.lb .lnm b{display:block;font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb .val{margin-left:8px;text-align:right;flex:none}
+.lb .v{display:flex;align-items:flex-start;justify-content:flex-end;gap:2px}
+.lb .v b{font:700 15px/1.2 ui-rounded,-apple-system,'SF Pro Rounded',sans-serif;font-variant-numeric:tabular-nums}
+.lb .v small{font-size:9px;font-weight:500;color:var(--lb-suf);line-height:1}
+.lb .s2{height:18px;margin-top:3px;display:flex;justify-content:flex-end;align-items:center}
+.lb .s2 img{width:18px;height:18px}
+
+/* Where: three photo cards (Adrian, 2026-12-07, from his reference). Each card opens its tab in "What do you want to see?". */
+.where h2{max-width:none}
+/* Section background under the hero, three trial versions (Adrian, 2026-12-07, after gojiberry.ai):
+   A track lanes, B chevron columns with points, C frame with a 5K ruler and level steps. html[data-bg] picks one. */
+.where{position:relative;isolation:isolate;overflow:hidden;padding:120px 0 136px}
+@media(max-width:699px){.where{padding:80px 0 96px}}
+.bgx{position:absolute;inset:0;z-index:-1;pointer-events:none;--l:7,81,251;--wash1:#F7F9FC;--wash2:#DCE6FF}
+:root[data-theme=dark] .bgx{--l:110,155,255;--wash1:#0A0D16;--wash2:#0E1D46}
+.bgx{background:linear-gradient(rgba(0,0,0,0),var(--wash2) 70%,var(--wash1))}
+.bgx svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+html:not([data-bg]) .bgx{display:none}
+.where .wrap{max-width:1640px}
+.wcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.wcard{position:relative;display:block;aspect-ratio:4/5;border-radius:16px;overflow:hidden;color:#fff;text-decoration:none;background:#0A0D16;isolation:isolate}
+.wcard img,.wcard video{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--E)}
+/* one colour story per audience (Adrian, 2026-12-07: "different creative ideas for colors"): a diagonal two-colour wash over
+   video and poster, blended as colour so the footage keeps its light; the same in both themes. The dark bottom gradient keeps the text at 4.5:1+. */
+.wcard::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(155deg,var(--c1),var(--c2));opacity:var(--co,.62);mix-blend-mode:color;pointer-events:none}
+.wcard.w-com{--c1:#0751FB;--c2:#19C6E6}
+.wcard.w-cli{--c1:#FF5A36;--c2:#FFB238}
+.wcard.w-fan{--c1:#7A3CFF;--c2:#F0359A}
+.wcard.w-emp{--c1:#00A86B;--c2:#C6E83A}
+.wcard::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(transparent 35%,rgba(5,8,16,.55) 60%,rgba(5,8,16,.85))}
+.wcard:hover img,.wcard:hover video{transform:scale(1.03)}
+.wcard .wt{position:absolute;left:24px;right:24px;bottom:24px;z-index:1}
+.wcard h3{font:400 32px/36px var(--title);letter-spacing:-.9px;color:#fff}
+.wcard p{margin-top:8px;font:400 15px/22px var(--desc);letter-spacing:-.2px;color:rgba(255,255,255,.95)}
+.wcard .go{margin-top:16px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:#fff;color:#0A1020;font:600 14px/1 var(--body);letter-spacing:0;transition:transform .2s var(--E)}
+.wcard .go svg{width:16px;height:16px}
+.wcard:hover .go{transform:translateX(3px)}
+.wcard:active{transform:scale(.99)}
+.wcard:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+:root[data-theme=dark] .wcard:focus-visible{outline-color:#6E9BFF}
+@media(max-width:1099px){.wcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:599px){.wcards{grid-template-columns:1fr}.wcard{aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){.wcard img,.wcard video,.wcard .go{transition:none}.wcard:hover img,.wcard:hover video{transform:none}}
+/* card videos (Adrian, 2026-12-07): muted loops that play only while on screen. One visible Pause control for all four (WCAG 2.2.2);
+   under reduced motion they never start, so the poster shows, and the control stays hidden. */
+.whead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* SLOT: proof (logo cells with crop marks), stats and voices go between the sections above; see the HTML comments. */
+
+/* Footer: the header approach (Adrian, 2026-12-07; direction Galadriel). The hero's cube image, flipped, rises into the footer.
+   Logo, links and Book a demo sit above the blue on page colour; the small print sits in a glass bar on the blue, like the stuck header. */
+.sfoot{position:relative;isolation:isolate;overflow:hidden;height:400px}
+.sband{position:absolute;inset:0;z-index:-1;pointer-events:none;transform:scaleY(-1);background:var(--bg) url(hero-squares.jpg) center -80px/max(1920px,100%) auto no-repeat}
+:root[data-theme=dark] .sband{background-image:url(hero-squares-dark.jpg)}
+.sfoot-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:24px;padding-top:56px}
+.sfoot-in .logo{justify-self:start;margin-top:8px}
+/* closing line and the one action (audit v1) */
+.fcta{display:flex;flex-direction:column;align-items:center;text-align:center}
+.fcta .act{margin-top:24px}
+.sfoot .logo svg{width:28px;height:28px}
+.sfoot a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}:root[data-theme=dark] .sfoot a:focus-visible{outline-color:#6E9BFF}
+.sbar{position:absolute;left:0;right:0;bottom:0;height:64px;background:var(--bg);border-top:1px solid var(--line)}
+.sbar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;font:400 13px/18px var(--desc);letter-spacing:0;color:var(--navc)}
+:root[data-theme=dark] .sbar .wrap{color:#C9D0DC}
+.sbar nav{display:flex;gap:20px}
+.sbar a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.sbar a:hover{text-decoration:underline}
+.sfoot .sbar a:focus-visible{outline-color:#0A1020}:root[data-theme=dark] .sfoot .sbar a:focus-visible{outline-color:#6E9BFF}
+@media(max-width:767px){
+  .sfoot{height:480px}
+  .sfoot-in{display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding-top:48px}
+  .sfoot-in .logo{margin-top:0}
+  .fcta{align-self:stretch;align-items:flex-start;text-align:left}
+  .fcta .act{align-self:stretch}
+  .sfoot-in .btn{width:100%}
+  .sbar{height:56px}
+}
+
+/* Hero entrance: v4 as built (brief). Copy rises, the card follows: 14px, 70ms steps. */
+.pre .copy>*,.pre .hero .pstrip,.pre .hero .lobw{opacity:0;transform:translateY(14px)}
+.copy>*,.hero .pstrip,.hero .lobw{transition:opacity .7s var(--E),transform .7s var(--E)}
+.copy>h1{transition-delay:0ms}.copy>.desc{transition-delay:70ms}.copy>.act{transition-delay:140ms}.hero .pstrip{transition-delay:175ms}.hero .lobw{transition-delay:210ms}
+.done .copy>*,.done .hero .pstrip,.done .hero .lobw{transition-delay:0s!important}
+
+/* Scroll reveal, once. Hidden only after the script has armed it, so no-JS shows everything.
+   One entrance per container: a feature row does not move as a block. Its text rises; the piece's frame fades in
+   place; the piece's own parts settle inside it (leaderboard rows and rank rings, the momentum marker, the entries). */
+.rv,.feat .ftxt,.feat .fpc{transition:opacity .6s var(--E),transform .6s var(--E)}
+.armed .rv:not(.feat):not(.seen){opacity:0;transform:translateY(12px)}
+.armed .feat:not(.seen) .ftxt{opacity:0;transform:translateY(12px)}
+.armed .feat:not(.seen) .fpc{opacity:0}
+.feat .fpc{transition-delay:60ms}
+.fmts .rv:nth-child(2){transition-delay:60ms}.fmts .rv:nth-child(3){transition-delay:110ms}.fmts .rv:nth-child(4){transition-delay:150ms}
+.lb .row{transition:opacity .5s var(--E),transform .5s var(--E)}
+.lb .row:nth-child(1){transition-delay:140ms}.lb .row:nth-child(2){transition-delay:200ms}.lb .row:nth-child(3){transition-delay:250ms}.lb .row:nth-child(4){transition-delay:290ms}
+.lb .row:nth-child(1) .pg{transition-delay:200ms}.lb .row:nth-child(2) .pg{transition-delay:260ms}.lb .row:nth-child(3) .pg{transition-delay:310ms}.lb .row:nth-child(4) .pg{transition-delay:350ms}
+.armed .feat:not(.seen) .lb .row{opacity:0;transform:translateY(8px)}
+.armed .feat:not(.seen) .lb .pg{stroke-dashoffset:var(--p)}
+.bar .trk{transition:transform 1.1s var(--E) .2s}
+.armed .feat:not(.seen) .bar .trk{transform:translateX(-2%)}
+.piece .ev{transition:opacity .5s var(--E),transform .5s var(--E)}
+.piece .ev:nth-of-type(1){transition-delay:140ms}.piece .ev:nth-of-type(2){transition-delay:200ms}
+.armed .feat:not(.seen) .piece .ev{opacity:0;transform:translateY(8px)}
+
+@media(max-width:1099px){
+  .boards{margin-top:48px}
+}
+/* no zoom on phones: the board keeps the app's own sizes (Adrian, 2026-12-07) */
+@media(max-width:1099px){.nav{display:none}}
+@media(max-width:1023px){
+}
+@media(max-width:767px){
+  :root{--hh:64px;--gut:16px;--sec:80px}
+  .wash{height:480px;background-size:1240px auto;background-image:url(hero-squares-m.jpg)}
+  :root[data-theme=dark] .wash{background-image:url(hero-squares-dark-m.jpg)}
+  .hdr{background:var(--g-bg);-webkit-backdrop-filter:saturate(150%) blur(16px);backdrop-filter:saturate(150%) blur(16px);border-bottom-color:var(--g-bd);outline:var(--g-ol)}
+  .hdr .btn.sm{height:40px;padding:0 14px;font-size:14px}
+  .hero-in{padding-top:40px;padding-bottom:72px}
+  h1{font-size:36px;line-height:42px;letter-spacing:-1px}
+  .desc{font-size:16px}
+  h2{font-size:30px;line-height:36px;letter-spacing:-.8px}
+  .act .btn{width:100%}
+  .boards{margin-top:40px}
+}
+@media(max-width:359px){h1{font-size:31px;line-height:38px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-property:opacity!important;transition-duration:.2s!important;transition-delay:0s!important}
+  .pre .copy>*,.pre .hero .pstrip,.pre .hero .lobw{transform:none!important}
+}
+@media(prefers-reduced-transparency:reduce){
+  .glass,.hdr{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .glass,.hdr.stuck,html:not(.js) .hdr{background:var(--g-solid)}
+}
+@media(prefers-reduced-transparency:reduce) and (max-width:767px){.hdr{background:var(--g-solid)}}
+/* ---- 2027 zone variant ---- */
+
+/* A, Facet Field (Galadriel, 2026-12-07): the band's cubes carry on below it as faint faces on the same grid (proto/render/hero-squares.py:
+   column 104, rise 70, band 75 at 1920; scaled like the band image). Drawn by script as one SVG; each face fades in as it enters the view. */
+:root{--cw:max(104px,5.4167vw);--rise:calc(var(--cw)*.673);--bh:calc(var(--cw)*.721)}
+@media(max-width:767px){:root{--cw:67.2px}}
+.zf{position:absolute;left:0;right:0;top:calc(-1 * var(--hh) - 1px);z-index:-1;pointer-events:none;overflow:hidden;
+  -webkit-mask:linear-gradient(transparent var(--m0,0px),#000 var(--m1,0px),#000 var(--m2,0px),transparent var(--m3,0px));
+  mask:linear-gradient(transparent var(--m0,0px),#000 var(--m1,0px),#000 var(--m2,0px),transparent var(--m3,0px))}
+.zf svg{position:absolute;left:0;top:0;display:block;overflow:visible}
+.zf .f0{fill:light-dark(rgba(7,81,251,.035),rgba(110,155,255,.03))}
+.zf .f1{fill:light-dark(rgba(7,81,251,.046),rgba(110,155,255,.04))}
+.zf .f2{fill:light-dark(rgba(7,81,251,.057),rgba(110,155,255,.05))}
+.zf .f3{fill:light-dark(rgba(7,81,251,.068),rgba(110,155,255,.06))}
+.zf .f4{fill:light-dark(rgba(7,81,251,.079),rgba(110,155,255,.07))}
+.zf .f5{fill:light-dark(rgba(7,81,251,.09),rgba(110,155,255,.08))}
+.zf .et{fill:none;stroke:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.07));stroke-width:1;vector-effect:non-scaling-stroke}
+.zf .es{fill:none;stroke:light-dark(rgba(7,81,251,.10),rgba(255,255,255,.07));stroke-width:1;vector-effect:non-scaling-stroke}
+.zf .fc{animation:zfin linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+@keyframes zfin{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.zf .fc{animation:none}}
+@media(prefers-contrast:more){.zf{--k:1.5}.zf .f0{fill:light-dark(rgba(7,81,251,.053),rgba(110,155,255,.045))}.zf .f1{fill:light-dark(rgba(7,81,251,.069),rgba(110,155,255,.06))}
+  .zf .f2{fill:light-dark(rgba(7,81,251,.086),rgba(110,155,255,.075))}.zf .f3{fill:light-dark(rgba(7,81,251,.102),rgba(110,155,255,.09))}
+  .zf .f4{fill:light-dark(rgba(7,81,251,.119),rgba(110,155,255,.105))}.zf .f5{fill:light-dark(rgba(7,81,251,.135),rgba(110,155,255,.12))}
+  .zf .et,.zf .es{stroke:var(--line)}}
+@media(prefers-reduced-transparency:reduce){.zf .f0,.zf .f1,.zf .f2{fill:light-dark(#EEF2FB,#0F1523)}.zf .f3,.zf .f4,.zf .f5{fill:light-dark(#E8EEFB,#111A2C)}}
+/* board: in the empty rectangle on one solid sheet; pin travel 600 px */
+.bpin{--travel:600px}
+.boards{--bz:1;margin-top:calc(var(--bh) * 1.2)}
+@media(min-width:1100px){.boards{--bz:1.13}}
+@media(min-width:1920px){.boards{--bz:1.28}}
+.boards figure.board{zoom:var(--bz)}
+.boards>.bpin>.bstick{max-width:calc(674px * var(--bz) + 64px);margin:0 auto;padding:28px 32px 20px;background:light-dark(#FFFFFF,#10141F);
+  border-radius:28px;border:1px solid var(--line);box-shadow:0 24px 64px -24px rgba(10,16,32,.18)}
+@media(max-width:767px){.boards>.bpin>.bstick{margin-inline:calc(-1 * var(--gut) + 4px);padding:16px calc(var(--gut) - 4px) 12px;border-radius:24px}}
+/* top bar: a solid #0546DC strip so the white logos and the caption read (white on the light end of the ramp would be 1.6:1) */
+.boards .pstrip{margin:0 0 40px;padding:20px 32px 24px;background:light-dark(#0546DC,#0A2A9A)}
+.boards .pl{color:rgba(255,255,255,.92);margin-bottom:14px}
+.boards .plist{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));justify-items:stretch;gap:0;width:100%;max-width:none}
+.boards .plist li{height:40px;border-left:1px solid rgba(255,255,255,.25)}
+.boards .plist li:first-child{border-left:0}
+.boards .plist li:last-child:nth-child(3n+1){grid-column:auto}
+.boards .plogo{background:#fff;opacity:.9}
+@media(max-width:1099px){.boards .plist{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px}.boards .plist li:nth-child(4n+1){border-left:0}}
+@media(max-width:599px){.boards .pstrip{padding:16px 20px 20px}.boards .plist{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:0}
+  .boards .plist li{height:44px;border-left:0;border-top:1px solid rgba(255,255,255,.25)}.boards .plist li:nth-child(odd){border-right:1px solid rgba(255,255,255,.25)}
+  .boards .plist li:nth-child(-n+2){border-top:0}.boards .plist li:last-child{grid-column:1/-1;border-right:0}}
+
+/* D (Adrian, 2026-12-07: "between A and B", "the cubes background from A but animated, reacting to the mouse"):
+   A's facet field and white board sheet, B's blue partner strip standing on its own above the board. */
+.boards .pstrip{--sw:min(1240px,calc(100vw - 48px));width:var(--sw);margin:0 0 32px calc(50% - var(--sw) / 2);border-radius:24px}
+@media(min-width:1920px){.boards .pstrip{--sw:1480px}}
+@media(max-width:767px){.boards .pstrip{--sw:calc(100vw - 16px);border-radius:20px;margin-bottom:20px}}
+.zf .zl path{fill:light-dark(rgba(7,81,251,1),rgba(110,155,255,1));opacity:0}
+@media(max-width:599px){.boards .plist li:last-child:nth-child(3n+1){grid-column:1/-1}}
+
+/* E (Adrian, 2026-12-07, with a crop of the band's faded part: "more like this after the main hero banner"): the field
+   reads as the band fading out. Taller, uneven faces on the band's columns, tonal fills only, no outlines. */
+.zf .f0{fill:light-dark(rgba(80,100,240,.018),rgba(110,140,255,.020))}
+.zf .f1{fill:light-dark(rgba(80,100,240,.028),rgba(110,140,255,.030))}
+.zf .f2{fill:light-dark(rgba(80,100,240,.038),rgba(110,140,255,.040))}
+.zf .f3{fill:light-dark(rgba(80,100,240,.050),rgba(110,140,255,.050))}
+.zf .f4{fill:light-dark(rgba(80,100,240,.062),rgba(110,140,255,.060))}
+.zf .f5{fill:light-dark(rgba(80,100,240,.078),rgba(110,140,255,.072))}
+.zf .n0{fill:light-dark(rgba(255,255,255,.35),rgba(255,255,255,.012))}
+.zf .n1{fill:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.020))}
+.zf .n2{fill:light-dark(rgba(150,160,190,.035),rgba(255,255,255,.028))}
+.zf .zl path{fill:light-dark(rgba(80,100,240,1),rgba(110,140,255,1))}
+@media(prefers-contrast:more){.zf .f0,.zf .f1,.zf .f2{fill:light-dark(rgba(80,100,240,.05),rgba(110,140,255,.05))}.zf .f3,.zf .f4,.zf .f5{fill:light-dark(rgba(80,100,240,.1),rgba(110,140,255,.1))}}
+@media(prefers-reduced-transparency:reduce){.zf .f0,.zf .f1,.zf .f2,.zf .n2{fill:light-dark(#F1F3FB,#0D1220)}.zf .f3,.zf .f4,.zf .f5{fill:light-dark(#ECEFFB,#101628)}.zf .n0,.zf .n1{fill:light-dark(#FAFBFD,#0B0F19)}}
+
+/* F (Adrian, 2026-12-07: "make the blue placeholder with logo glass also"): the partner strip in the hero panel's glass
+   family: grain, a faint top highlight, the light rim, tinted brand blue. The tint is .92 in light (not .72) so the white
+   caption and logos hold 4.5:1 over the palest page behind it; the solid E strip stays as the fallback.
+   Frosted (Adrian, "frozen"): blur 28, a white veil (.10 light, .08 dark), grain .06, a crisp rim and a faint inner top
+   highlight, no outer glow. The light tint is a deeper blue (#0330B6) at .95 so the veil does not cost contrast. */
+.boards .pstrip{position:relative;isolation:isolate;background:transparent}
+.boards .pstrip::before,.boards .pstrip::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none}
+.boards .pstrip::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E"),linear-gradient(rgba(255,255,255,.10),rgba(255,255,255,0) 40%),linear-gradient(light-dark(rgba(255,255,255,.10),rgba(255,255,255,.08)),light-dark(rgba(255,255,255,.10),rgba(255,255,255,.08))),light-dark(rgba(3,48,182,.95),rgba(10,42,154,.72));
+  -webkit-backdrop-filter:blur(28px) saturate(140%);backdrop-filter:blur(28px) saturate(140%)}
+.boards .pstrip::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.18),inset 0 10px 18px -14px rgba(255,255,255,.35)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.boards .pstrip::before{background:light-dark(#0546DC,#0A2A9A)}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.boards .pstrip::before{background:light-dark(#0546DC,#0A2A9A);-webkit-backdrop-filter:none;backdrop-filter:none}.boards .pstrip::after{box-shadow:none}}
+
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.zf .fc{fill-opacity:1}}
+/* G, Season in Three Plays (Galadriel, 2026-12-07): heading, three steps on the left, a sticky stage on the right that
+   swaps between three glass plates by CSS scroll-driven animation (no scroll-jacking). One column below 1100 px and
+   under reduced motion. The cube field runs unbroken under all of it. */
+:root{--pw:1240px}
+@media(min-width:1700px){:root{--pw:1480px}}
+.hero-in{padding-bottom:0}
+.boards .pstrip{margin-bottom:0}
+.plays{position:relative;width:min(var(--pw),calc(100vw - 48px));margin:96px auto 128px}
+.plh{margin:0 auto;text-align:center;font:400 48px/56px var(--title);letter-spacing:-1.2px;color:var(--ink);text-wrap:balance}
+@media(min-width:1700px){.plh{font-size:56px;line-height:64px}}
+.plg{display:grid;grid-template-columns:460px minmax(0,1fr);column-gap:56px;margin-top:72px;timeline-scope:--s1,--s2,--s3}
+@media(min-width:1700px){.plg{grid-template-columns:560px minmax(0,1fr);column-gap:64px}}
+.step{grid-column:1;min-height:80vh;display:flex;align-items:center}
+.s1{grid-row:1;view-timeline:--s1 block}.s2{grid-row:2;view-timeline:--s2 block}.s3{grid-row:3;view-timeline:--s3 block}
+.stx{position:relative;isolation:isolate}
+.stx::before{content:"";position:absolute;inset:-48px -64px;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,color-mix(in oklab,var(--bg) 85%,transparent),transparent)}
+.chip{display:inline-block;font:600 12px/16px "Instrument Sans",sans-serif;padding:4px 10px;border-radius:999px;color:var(--rot);
+  background:light-dark(rgba(7,81,251,.08),rgba(110,155,255,.14))}
+.step h3{margin:16px 0 0;font:600 32px/40px var(--title);letter-spacing:-.6px;color:var(--ink);text-wrap:balance}
+.step p{margin:16px 0 0;font:400 18px/28px var(--body);color:var(--ink3);max-width:46ch}
+.slot{grid-column:2;grid-row:1/4;position:sticky;top:calc(var(--hh) + 64px);height:540px;align-self:start;display:grid;place-items:center;min-width:0}
+@media(min-width:1700px){.slot{height:600px}}
+.plate{position:relative;width:100%;max-width:720px;margin:0;padding:32px 32px 76px;border-radius:28px;
+  background:light-dark(rgba(255,255,255,.72),rgba(16,22,38,.62));-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);
+  box-shadow:inset 0 0 0 1px light-dark(rgba(10,16,32,.06),rgba(255,255,255,.08)),0 24px 48px -32px rgba(10,16,32,.18)}
+@media(prefers-reduced-transparency:reduce){.plate{background:light-dark(#FFFFFF,#101626);-webkit-backdrop-filter:none;backdrop-filter:none}}
+.ppz{position:absolute;right:16px;bottom:16px;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  color:var(--ink);background:light-dark(rgba(10,16,32,.06),rgba(255,255,255,.1));transition:background .2s var(--E)}
+.ppz:hover{background:light-dark(rgba(10,16,32,.1),rgba(255,255,255,.16))}
+.ppz:focus-visible{outline:2px solid var(--rot);outline-offset:2px}
+.ppz[hidden]{display:none}
+.ppz svg{width:12px;height:12px}
+/* switching: each plate lives on its step's view timeline */
+@supports (animation-timeline:view()){
+ @media(min-width:1100px) and (prefers-reduced-motion:no-preference){
+  .slot{animation:plate linear both;animation-range:cover 25% cover 75%}
+  .p1{animation-name:plate1;animation-timeline:--s1}.p2{animation-timeline:--s2}.p3{animation-name:plate3;animation-timeline:--s3}
+  .step h3{animation:sth linear both;animation-range:cover 25% cover 75%}
+  .s1 h3{animation-name:sth1;animation-timeline:--s1}.s2 h3{animation-timeline:--s2}.s3 h3{animation-name:sth3;animation-timeline:--s3}}}
+@keyframes plate{0%{opacity:0;transform:translateY(12px);visibility:hidden}20%,80%{opacity:1;transform:none;visibility:visible}100%{opacity:0;transform:none;visibility:hidden}}
+@keyframes plate1{0%,80%{opacity:1;transform:none;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes plate3{0%{opacity:0;transform:translateY(12px);visibility:hidden}20%,100%{opacity:1;transform:none;visibility:visible}}
+/* inactive step headings go to --ink3 (not opacity .45), so every state keeps 4.5:1 */
+@keyframes sth{0%,100%{color:var(--ink3)}20%,80%{color:var(--ink)}}
+@keyframes sth1{0%,80%{color:var(--ink)}100%{color:var(--ink3)}}
+@keyframes sth3{0%{color:var(--ink3)}20%,100%{color:var(--ink)}}
+/* fallback without scroll-driven animation: an observer marks the step in the middle of the screen */
+@media(min-width:1100px) and (prefers-reduced-motion:no-preference){
+ .plays.io .slot{opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .5s var(--E),transform .5s var(--E),visibility 0s .5s}
+ .plays.io .slot.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s var(--E),transform .5s var(--E)}
+ .plays.io .step h3{color:var(--ink3);transition:color .4s var(--E)}.plays.io .step.on h3{color:var(--ink)}}
+/* one column: below 1100 px, and at every width under reduced motion */
+@media(max-width:1099px),(prefers-reduced-motion:reduce){
+ .plg{grid-template-columns:minmax(0,1fr);margin-top:48px}
+ .step,.slot{grid-column:1;grid-row:auto}
+ .step{min-height:0}.s2,.s3{margin-top:56px}
+ .stx{max-width:640px}
+ .slot{position:static;height:auto;margin-top:24px;place-items:start}}
+@media(prefers-reduced-motion:reduce) and (min-width:1100px){.stx{margin-inline:auto;width:720px}.slot{place-items:center}}
+@media(max-width:1099px){
+ .plays{width:calc(100vw - 32px);margin:64px auto 96px}
+ .plh{font-size:32px;line-height:40px;letter-spacing:-.6px}
+ .plate{border-radius:20px;padding:20px 20px 72px}}
+@media(max-width:767px){.step h3{font-size:24px;line-height:32px}.step p{font-size:16px;line-height:24px}}
+
+/* plate 1, formats: four chips and one diagram per format */
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fc{font:600 13px/16px var(--body);padding:8px 14px;border-radius:999px;color:var(--ink3);background:light-dark(rgba(10,16,32,.05),rgba(255,255,255,.07));transition:color .6s var(--E),background-color .6s var(--E)}
+.fc.on{color:#fff;background:var(--blue)}
+.fstage{position:relative;height:280px;margin-top:24px}
+@media(max-width:767px){.fstage{height:200px;margin-top:16px}}
+.fd{position:absolute;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden}
+.fd.on{opacity:1;visibility:visible}
+.fdl{display:none}
+.gt{position:relative;display:flex;justify-content:space-between;width:min(100%,520px)}
+.gt .gl{position:absolute;left:24px;right:24px;top:50%;height:2px;margin-top:-1px;background:light-dark(rgba(7,81,251,.18),rgba(110,155,255,.24))}
+.gt b{position:relative;width:min(84px,17%);height:40px;border-radius:999px;display:grid;place-items:center;font:600 15px/1 var(--body);
+  color:#fff;background:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.fd.run .gt b{animation:gtf .5s var(--E) backwards;animation-delay:calc(200ms + var(--i) * 360ms)}
+@keyframes gtf{from{color:var(--rot);background:light-dark(#fff,#141b2e)}}
+.lg{display:grid;grid-template-columns:repeat(8,16px);grid-auto-flow:column;grid-template-rows:repeat(5,16px);gap:14px 22px}
+.lg i{border-radius:50%;background:var(--blue);opacity:var(--o)}
+.fd.run .lg i{animation:lgf .4s var(--E) backwards;animation-delay:calc(100ms + var(--i) * 40ms)}
+@keyframes lgf{from{opacity:.12;transform:scale(.6)}}
+.cup{width:min(100%,520px);height:auto;overflow:visible}
+.cup .bl{fill:none;stroke:var(--rot);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1}
+.fd.run .cup .bl{animation:bld .9s var(--E) backwards;animation-delay:calc(150ms + var(--i) * 120ms)}
+@keyframes bld{from{stroke-dashoffset:1}}
+.cup .fn{fill:var(--blue);stroke:var(--blue);stroke-width:2}
+.fd.run .cup .fn{animation:fnf .5s var(--E) backwards;animation-delay:1.2s}
+@keyframes fnf{from{fill:transparent;transform:scale(.8)}}
+.cup .fn{transform-box:fill-box;transform-origin:center}
+.chm{display:flex;align-items:flex-end;gap:10px;height:200px}
+.chm img{width:min(64px,calc((100vw - 140px) / 6));height:auto;margin-bottom:calc(var(--i) * 18px)}
+.fd.run .chm img{animation:chp .5s var(--E) backwards;animation-delay:calc(100ms + var(--i) * 120ms)}
+@keyframes chp{from{opacity:0;transform:translateY(12px) scale(.8)}}
+
+/* plate 2, Movement Index */
+.mi{position:relative}
+.mt{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.tm{display:flex;align-items:center;gap:12px;min-width:0}.tm.a{justify-content:flex-end}
+.mk{flex:none;width:46px;height:46px}.mk svg{display:block;width:46px;height:46px;border-radius:8px}
+.tm b{font:600 17px/1.2 var(--body);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vs{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 Inter,sans-serif;color:var(--ink3);background:light-dark(rgba(10,16,32,.05),rgba(255,255,255,.07))}
+.ms{display:flex;justify-content:space-between;margin-top:28px}
+.sc{display:flex;align-items:flex-start;gap:4px}
+.rl{display:inline-grid;overflow:hidden;vertical-align:top}.rl>span{grid-area:1/1}
+.sc .rl{font:800 64px/1 Inter,sans-serif;letter-spacing:-1.5px;font-variant-numeric:tabular-nums;height:64px}
+.sc.h .rl{color:var(--rot)}.sc.a .rl{color:var(--ink)}
+.sc small{font:700 12px/1 Inter,sans-serif;color:var(--ink3);padding-top:8px}
+.mrow{display:flex;justify-content:space-between;margin-top:28px;font:600 13px/16px var(--body);color:var(--ink3)}
+.mrow .rl{height:16px}
+.bar{position:relative;height:20px;margin:12px 0}
+.bar::before{content:"";position:absolute;left:0;right:0;top:5px;height:10px;border-radius:999px;
+  background:linear-gradient(90deg,var(--rot),light-dark(rgba(10,16,32,.08),rgba(255,255,255,.18)),light-dark(rgba(90,99,119,.55),rgba(154,163,181,.55)))}
+.bar i{position:absolute;top:0;left:calc(var(--m) - 3px);width:6px;height:20px;border-radius:3px;background:light-dark(#fff,#EEF1F7);
+  box-shadow:0 0 0 1px light-dark(rgba(10,16,32,.12),rgba(0,0,0,.3)),0 2px 6px rgba(10,16,32,.25);transition:left 1.2s var(--E)}
+.pct{display:flex;justify-content:space-between;font:800 14px/1 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.pct .rl{height:14px}.pct .h{color:var(--rot)}.pct .a{color:var(--ink3)}
+.fly{position:absolute;inset:0;pointer-events:none}
+.fly i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:1px;background:var(--rot)}
+@media(max-width:767px){.sc .rl{font-size:48px;height:48px}.mk,.mk svg{width:38px;height:38px}.tm b{font-size:15px}}
+
+/* plate 3, AI Storytelling */
+.cmh{margin:0 0 8px;font:600 13px/16px var(--body);color:var(--ink3)}
+.evs{display:flex;flex-direction:column}
+.ev{padding:18px 0}.ev+.ev{border-top:1px solid var(--line)}
+.evt{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tg{display:inline-flex;align-items:center;gap:8px;font:700 11px/1 Inter,sans-serif;letter-spacing:1.4px;color:var(--ink3)}
+.tg i{width:9px;height:9px;border-radius:50%}.tg.h i{background:var(--rot)}.tg.a i{background:var(--ink3)}
+.ago{font:600 12px/1 var(--body);color:var(--ink3)}
+.ev h4{margin:10px 0 0;font:600 20px/28px var(--body);color:var(--ink)}
+.ev p{margin:6px 0 0;font:400 15px/22px var(--body);color:var(--ink3)}
+.plays.paused .fd.run *{animation-play-state:paused}
+/* reduced motion: every plate in its final state; the four formats side by side */
+@media(prefers-reduced-motion:reduce){
+ .fchips{display:none}.fstage{height:auto;margin-top:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+ .fd{position:relative;inset:auto;opacity:1;visibility:visible;display:flex;flex-direction:column;align-items:flex-start;gap:16px;min-height:150px}
+ .fdl{display:inline-block;font:600 13px/16px var(--body);padding:8px 14px;border-radius:999px;color:var(--ink3);background:light-dark(rgba(10,16,32,.05),rgba(255,255,255,.07))}
+ .lg{grid-template-columns:repeat(8,10px);grid-template-rows:repeat(5,10px);gap:8px 10px}
+ .gt b{height:30px;font-size:13px}.chm{height:auto}.chm img{width:36px;margin-bottom:calc(var(--i) * 8px)}
+ .cup{width:100%}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="/" aria-label="SportIn home"><svg viewBox="46 44 122 126" aria-hidden="true"><path fill="currentColor" d="M155.297 47.8312C155.938 49.2677 155.626 49.7109 150.183 55.0829C147.579 57.6532 142.511 62.6569 138.92 66.2021C135.329 69.7474 129.746 75.2193 126.514 78.3627C123.281 81.5057 118.823 85.8567 116.607 88.0315C106.819 97.6379 104.218 100.179 99.3649 104.877C96.5287 107.622 93.4131 110.631 92.441 111.563C91.469 112.495 89.1124 114.793 87.2037 116.67C85.2951 118.547 83.3868 120.347 82.9633 120.669C80.9692 122.188 78.2204 122.838 75.8853 122.342C74.2387 121.992 72.9096 121.165 71.1589 119.4C69.5809 117.809 63.7293 111.716 61.1661 108.995C60.4606 108.247 59.0457 106.76 58.0214 105.692C52.7126 100.154 52.1769 99.5037 51.2742 97.4912C49.6343 93.8367 49.5699 88.5379 51.124 85.1966C51.911 83.5046 52.7081 82.3827 56.6665 77.3948C58.9242 74.5499 60.9882 71.9554 61.2537 71.6292C62.3985 70.2237 66.5265 64.9722 67.3568 63.8655C67.8553 63.2009 68.8435 61.9246 69.5525 61.0299C70.2616 60.1346 71.748 58.2176 72.8561 56.7692C76.7062 51.7368 77.4736 50.9108 79.7049 49.4005C81.93 47.8944 84.1706 46.9066 86.6342 46.3455C87.6414 46.116 91.2379 46.0818 120.234 46.0274C150.255 45.9703 152.759 45.9861 153.43 46.2349C154.287 46.5524 154.997 47.1599 155.297 47.8312Z"/><path fill="currentColor" d="M164.939 120.107C165.215 121.663 164.467 126.811 163.832 127.718C163.694 127.914 163.582 128.186 163.582 128.321C163.58 128.823 161.967 131.165 159.057 134.889C157.411 136.995 155.221 139.807 154.19 141.136C151.512 144.593 145.017 152.833 142.611 155.828C141.958 156.64 140.592 158.381 139.576 159.695C137.302 162.637 136 163.968 134.336 165.055C132.304 166.381 130.443 167.151 127.807 167.754C126.683 168.011 124.392 168.027 95.0134 167.98C64.8062 167.932 63.4033 167.917 62.8489 167.636C61.3454 166.872 61.143 164.974 62.4074 163.497C63.1677 162.61 82.266 143.398 112.27 113.338C127.579 98.0007 133.512 92.1568 134.188 91.7478C134.812 91.3704 135.569 91.0945 136.498 90.9043C138.207 90.5547 138.857 90.5482 140.089 90.8673C141.787 91.3072 142.519 91.8313 144.689 94.1611C145.804 95.3581 147.483 97.1392 148.421 98.1189C150.559 100.353 152.099 101.983 154.96 105.042C156.201 106.367 157.728 107.997 158.352 108.663C162.019 112.572 162.765 113.483 163.394 114.823C164.129 116.39 164.468 117.406 164.7 118.737C164.792 119.269 164.899 119.885 164.939 120.107Z"/></svg></a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="#how-it-works">How it works</a><a href="#formats">Formats</a><a href="#impact">Impact</a><span class="nav-ink" id="navInk" aria-hidden="true"></span></nav>
+    <div class="hs">
+      <button class="circ" id="theme" type="button" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path id="ticon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+      <a class="btn pri sm" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<div class="wash" aria-hidden="true"></div>
+
+<!-- 1. Hero: centred title, motto and action; the app's leaderboard below, straight on the page (Adrian, 2026-12-07) -->
+<section class="hero" id="hero" aria-labelledby="h1">
+  <div class="rmap" id="rmap" aria-hidden="true" hidden></div>
+  <div class="hero-in">
+    <div class="copy">
+      <h1 id="h1">Turn your community into revenue,<br class="h1br"> with gamification that gets people moving.</h1>
+      <p class="desc">Start your community. Invite your people. Play all year with challenges, competitions and rewards.</p>
+      <div class="act"><a class="btn pri" href="https://calendly.com/sportin" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a></div>
+    </div>
+
+    <div class="boards lobw" id="boards">
+    <!-- partners: the logos from the live homepage strip (index.html on main), one colour, still; layout after gojiberry.ai (Adrian, 2026-12-07) -->
+    <div class="pstrip" role="group" aria-labelledby="pT">
+      <p class="pl" id="pT">Trusted by brands, clubs &amp; communities</p>
+      <ul class="plist" role="list"><li><span class="plogo" role="img" aria-label="Garmin" style="--m:url(media/partners/garmin.png);--ar:357/96;--h:22px"></span></li><li><span class="plogo" role="img" aria-label="Google" style="--m:url(media/partners/google.png);--ar:291/96;--h:24px"></span></li><li><span class="plogo" role="img" aria-label="Pirelli" style="--m:url(media/partners/pirelli.png);--ar:451/96;--h:18px"></span></li><li><span class="plogo" role="img" aria-label="Bosch" style="--m:url(media/partners/bosch.png);--ar:431/96;--h:20px"></span></li><li><span class="plogo" role="img" aria-label="Decathlon" style="--m:url(media/partners/decathlon.png);--ar:637/96;--h:18px"></span></li><li><span class="plogo" role="img" aria-label="Carrefour" style="--m:url(media/partners/carrefour.png);--ar:120/96;--h:30px"></span></li><li><span class="plogo" role="img" aria-label="eMAG" style="--m:url(media/partners/emag.png);--ar:361/96;--h:22px"></span></li></ul>
+    </div>
+    </div>
+  </div>
+
+  <p class="osm" hidden>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors<span class="sr"> (opens in a new tab)</span></a></p>
+</section>
+
+<!-- 2. Season in Three Plays (Galadriel, 2026-12-07; copy: Meera, brand-checked). Every element marked data-ph is a
+     placeholder label for Meera (format stage numbers, team names, "MI", "Real-time momentum", the commentary). -->
+<section class="plays" id="plays" aria-labelledby="playsT">
+  <h2 class="plh" id="playsT">How your community becomes a season</h2>
+  <div class="plg">
+    <article class="step s1" aria-labelledby="stT1"><div class="stx"><span class="chip">1/3</span><h3 id="stT1">Formats borrowed from professional sport</h3><p>Run your community as a League, Cup, Grand Tour or Championship. Your members get a season to live inside, with every round counting.</p></div></article>
+    <div class="slot p1"><figure class="plate"><figcaption class="sr">Season formats: Grand Tour, League, Cup and Championship, each shown in turn as a small diagram.</figcaption><div class="pv" aria-hidden="true"><div class="fchips"><span class="fc on">Grand Tour</span><span class="fc">League</span><span class="fc">Cup</span><span class="fc">Championship</span></div><div class="fstage"><div class="fd on run"><span class="fdl">Grand Tour</span><div class="gt"><i class="gl"></i><b style="--i:0" data-ph>1</b><b style="--i:1" data-ph>2</b><b style="--i:2" data-ph>3</b><b style="--i:3" data-ph>4</b><b style="--i:4" data-ph>5</b></div></div><div class="fd"><span class="fdl">League</span><div class="lg"><i style="--i:0;--o:0.55"></i><i style="--i:1;--o:0.25"></i><i style="--i:2;--o:0.55"></i><i style="--i:3;--o:0.55"></i><i style="--i:4;--o:0.25"></i><i style="--i:5;--o:0.25"></i><i style="--i:6;--o:1"></i><i style="--i:7;--o:1"></i><i style="--i:8;--o:0.25"></i><i style="--i:9;--o:0.55"></i><i style="--i:10;--o:0.25"></i><i style="--i:11;--o:1"></i><i style="--i:12;--o:1"></i><i style="--i:13;--o:0.55"></i><i style="--i:14;--o:1"></i><i style="--i:15;--o:1"></i><i style="--i:16;--o:1"></i><i style="--i:17;--o:0.25"></i><i style="--i:18;--o:1"></i><i style="--i:19;--o:0.25"></i><i style="--i:20;--o:0.55"></i><i style="--i:21;--o:0.55"></i><i style="--i:22;--o:0.25"></i><i style="--i:23;--o:1"></i><i style="--i:24;--o:0.25"></i><i style="--i:25;--o:1"></i><i style="--i:26;--o:0.25"></i><i style="--i:27;--o:1"></i><i style="--i:28;--o:1"></i><i style="--i:29;--o:1"></i><i style="--i:30;--o:1"></i><i style="--i:31;--o:1"></i><i style="--i:32;--o:0.25"></i><i style="--i:33;--o:1"></i><i style="--i:34;--o:0.55"></i><i style="--i:35;--o:1"></i><i style="--i:36;--o:0.55"></i><i style="--i:37;--o:0.25"></i><i style="--i:38;--o:1"></i><i style="--i:39;--o:0.25"></i></div></div><div class="fd"><span class="fdl">Cup</span><svg class="cup" viewBox="0 0 520 240" preserveAspectRatio="xMidYMid meet"><path class="bl" pathLength="1" style="--i:0" d="M92 48H200V120H226"/><path class="bl" pathLength="1" style="--i:1" d="M92 192H200V120"/><path class="bl" pathLength="1" style="--i:2" d="M428 48H320V120H294"/><path class="bl" pathLength="1" style="--i:3" d="M428 192H320V120"/><circle class="fn" cx="260" cy="120" r="30"/><image href="media/gor/team-carpathian-ravens.webp" x="20" y="12" width="72" height="72"/><image href="media/gor/team-golden-stags.webp" x="20" y="156" width="72" height="72"/><image href="media/gor/team-iron-wolves.webp" x="428" y="12" width="72" height="72"/><image href="media/gor/team-nightstride.webp" x="428" y="156" width="72" height="72"/></svg></div><div class="fd"><span class="fdl">Championship</span><div class="chm"><img src="app-assets/tier_bronze.png" alt="" style="--i:0"><img src="app-assets/tier_silver.png" alt="" style="--i:1"><img src="app-assets/tier_gold.png" alt="" style="--i:2"><img src="app-assets/tier_platinum.png" alt="" style="--i:3"><img src="app-assets/tier_diamond.png" alt="" style="--i:4"><img src="app-assets/tier_master.png" alt="" style="--i:5"></div></div></div></div><button class="ppz" type="button" aria-label="Pause the motion" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z"/></svg></button></figure></div>
+    <article class="step s2" aria-labelledby="stT2"><div class="stx"><span class="chip">2/3</span><h3 id="stT2">One score for real effort</h3><p>The Movement Index reads device data and turns real effort into a team score.</p></div></article>
+    <div class="slot p2"><figure class="plate"><figcaption class="sr">Movement Index: two teams, their scores and the momentum bar between them, changing together as effort comes in.</figcaption><div class="pv mi" aria-hidden="true"><div class="mt"><div class="tm h"><span class="mk"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#F2F4F8"/><path d="M11 30 23 12l12 18h-7l-5-7.5-5 7.5z" fill="#0A2A6B"/><rect x="11" y="32" width="24" height="3" fill="#0A2A6B"/></svg></span><b data-ph>Brightline</b></div><span class="vs">VS</span><div class="tm a"><b data-ph>Kestrel</b><span class="mk"><svg viewBox="0 0 46 46"><rect width="46" height="46" fill="#1B1F27"/><circle cx="23" cy="23" r="11" fill="none" stroke="#F4F1EA" stroke-width="3"/><path d="M23 12v22M12 23h22" stroke="#F4F1EA" stroke-width="3"/></svg></span></div></div><div class="ms"><div class="sc h"><span class="rl"><span>5.4</span></span><small data-ph>MI</small></div><div class="sc a"><span class="rl"><span>4.9</span></span><small data-ph>MI</small></div></div><div class="mrow"><span data-ph>Real-time momentum</span><span class="rl gap"><span>0.5 MI gap</span></span></div><div class="bar" style="--m:52%"><i></i></div><div class="pct"><span class="rl h"><span>52%</span></span><span class="rl a"><span>48%</span></span></div><div class="fly"></div></div><button class="ppz" type="button" aria-label="Pause the motion" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z"/></svg></button></figure></div>
+    <article class="step s3" aria-labelledby="stT3"><div class="stx"><span class="chip">3/3</span><h3 id="stT3">Every effort deserves a story</h3><p>AI Storytelling turns movement into commentary: the momentum, the comebacks and the moments worth sharing.</p></div></article>
+    <div class="slot p3"><figure class="plate"><figcaption class="sr">AI Storytelling: two commentary entries about the two teams, the newest on top.</figcaption><div class="pv cm" aria-hidden="true"><p class="cmh" data-ph>Commentary</p><div class="evs"><div class="ev"><div class="evt"><span class="tg h" data-ph><i></i>BRIGHTLINE</span><span class="ago" data-ph>3 min ago</span></div><h4 data-ph>Brightline pull ahead after the lunch walk</h4><p data-ph>Forty members were out together at midday, and the gap is now 0.5.</p></div><div class="ev"><div class="evt"><span class="tg a" data-ph><i></i>KESTREL</span><span class="ago" data-ph>18 min ago</span></div><h4 data-ph>Kestrel answer with the river path crew</h4><p data-ph>Their evening group is moving, with nearly three hours left to close it.</p></div></div></div><button class="ppz" type="button" aria-label="Pause the motion" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z"/></svg></button></figure></div>
+  </div>
+</section>
+
+<!-- 3. Where: four photo cards; each books a demo for now (Adrian, 2026-12-07) -->
+<section class="sec where" id="where" aria-labelledby="whereT">
+  <div class="bgx" id="bgx" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="whead"><h2 id="whereT">Where does your community play?</h2></div>
+    <div class="wcards">
+      <a class="wcard w-com" href="https://calendly.com/sportin?utm_source=hero-site&amp;utm_content=communities" target="_blank" rel="noopener" aria-label="Communities: details, opens the booking page in a new tab"><video style="object-position:22% 50%" muted loop playsinline preload="metadata" poster="media/hv-member.jpg" aria-hidden="true"><source src="media/card-member.mp4" type="video/mp4"></video><span class="wt"><h3>Communities</h3><p>Members who show up all year.</p><span class="go">Details<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+      <a class="wcard w-cli" href="https://calendly.com/sportin?utm_source=hero-site&amp;utm_content=clients" target="_blank" rel="noopener" aria-label="Clients: details, opens the booking page in a new tab"><video muted loop playsinline preload="metadata" poster="media/card-client.jpg" aria-hidden="true"><source src="media/card-client.mp4" type="video/mp4"></video><span class="wt"><h3>Clients</h3><p>Customers who keep coming back.</p><span class="go">Details<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+      <a class="wcard w-fan" href="https://calendly.com/sportin?utm_source=hero-site&amp;utm_content=fans" target="_blank" rel="noopener" aria-label="Fans: details, opens the booking page in a new tab"><video muted loop playsinline preload="metadata" poster="media/hv-fan.jpg" aria-hidden="true"><source src="media/card-fan.mp4" type="video/mp4"></video><span class="wt"><h3>Fans</h3><p>Supporters who play all season.</p><span class="go">Details<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+      <a class="wcard w-emp" href="https://calendly.com/sportin?utm_source=hero-site&amp;utm_content=employees" target="_blank" rel="noopener" aria-label="Employees: details, opens the booking page in a new tab"><video muted loop playsinline preload="metadata" poster="media/hv-employee.jpg" aria-hidden="true"><source src="media/card-employee.mp4" type="video/mp4"></video><span class="wt"><h3>Employees</h3><p>Teams that compete in your colours.</p><span class="go">Details<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+    </div>
+  </div>
+<script>
+/* card videos: play while at least 15% on screen, never under reduced motion; Pause holds all four */
+{
+/* card videos play while on screen; no pause button (Adrian, 2026-12-07: "remove pause videos button").
+   Under prefers-reduced-motion they never play and show the poster. */
+const vs=[...document.querySelectorAll('.wcard video')],RM=matchMedia('(prefers-reduced-motion: reduce)');
+const seen=new Map();
+function sync(){vs.forEach(v=>{if(!RM.matches&&seen.get(v)){const p=v.play();if(p)p.catch(()=>{})}else if(!v.paused)v.pause()})}
+if(vs.length){
+ const io=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));sync()},{threshold:.15});vs.forEach(v=>io.observe(v));
+ RM.addEventListener('change',()=>{if(RM.matches)vs.forEach(v=>{v.pause();v.load()});sync()})}
+}
+</script>
+<script>
+{
+const box=document.getElementById('bgx'),root=document.documentElement;
+if(box){
+const NS='http://www.w3.org/2000/svg';
+const draw=()=>{
+  const mode=root.dataset.bg;if(!mode)return;
+  const W=box.clientWidth,H=box.clientHeight,dark=root.dataset.theme==='dark';
+  const L=dark?'110,155,255':'7,81,251',K=1.7,c=a=>`rgba(${L},${Math.min(1,a*K).toFixed(3)})`;
+  let s='',r=7;const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647};
+  const wrap=document.querySelector('.where .wrap'),wr=wrap.getBoundingClientRect(),br=box.getBoundingClientRect();
+  const fx0=wr.left-br.left+(W<700?16:28)-14,fx1=wr.right-br.left-(W<700?16:28)+14;
+  const plus=(x,y)=>`<path d="M${x-6} ${y}h12M${x} ${y-6}v12" stroke="${c(dark?.55:.45)}" stroke-width="1"/>`;
+  if(mode==='a'){ // running track: stadium lanes, start line, lane numbers, finish checker
+    const n=W<700?6:8,g=W<700?18:26,top=H*.16,x0=-W*.02,x1=W*1.02,R=Math.max(H*.9,320);
+    for(let i=0;i<=n;i++){const k=i*g,rr=R-k;
+      s+=`<rect x="${x0+k}" y="${top+k}" width="${x1-x0-2*k}" height="${H*2}" rx="${rr}" fill="none" stroke="${c(i===0||i===n?.22:.13)}" stroke-width="${i===0||i===n?1.5:1}"/>`;
+      if(i<n&&i%2===0){const m=k+g/2;s+=`<rect x="${x0+m}" y="${top+m}" width="${x1-x0-2*m}" height="${H*2}" rx="${R-m}" fill="none" stroke="${c(.035)}" stroke-width="${g}"/>`}
+    }
+    const hr=document.createRange();hr.selectNodeContents(document.getElementById('whereT'));const hw=hr.getBoundingClientRect();
+    const sx=W<700?W*.7:Math.min(hw.right-br.left+56,W*.6);
+    s+=`<path d="M${sx} ${top}v${n*g}" stroke="${c(.4)}" stroke-width="2"/>`;
+    for(let i=0;i<n;i++)s+=`<text x="${sx+10}" y="${top+i*g+g*.68}" font-family="Inter,sans-serif" font-size="${W<700?9:11}" font-weight="600" fill="${c(.45)}">${i+1}</text>`;
+    const fxp=W*(W<700?.9:.86),q=g/3;
+    for(let i=0;i<n*3;i++)for(let j=0;j<2;j++)if((i+j)%2===0)s+=`<rect x="${fxp+j*q}" y="${top+i*q}" width="${q}" height="${q}" fill="${c(.22)}"/>`;
+  }
+  if(mode==='b'){ // chevron columns, the hero's geometry in lines; filled cells are points, a streak runs up-right
+    const CW=W<700?72:104,RISE=CW*.67,BH=CW*.72,cols=Math.ceil(W/CW)+2,ox=(W/2)%CW-CW;
+    const fade=y=>Math.max(0,Math.min(1,1-Math.abs(y/H-.45)*1.6));
+    for(let ci=0;ci<cols;ci++){const x0=ox+ci*CW,sg=ci%2===0?1:-1,off=(ci%4>1)?BH/2:0;
+      for(let y=-RISE-off;y<H+BH;y+=BH){const ya=y+(sg>0?RISE:0),yb=y+(sg>0?0:RISE);
+        const a=fade(y);if(a<=0)continue;
+        s+=`<path d="M${x0} ${ya}L${x0+CW} ${yb}" stroke="${c(.16*a)}" stroke-width="1"/>`;
+        const v=rnd();
+        if(v<.16)s+=`<path d="M${x0} ${ya}L${x0+CW} ${yb}L${x0+CW} ${yb+BH}L${x0} ${ya+BH}Z" fill="${c((v<.04?.16:.06)*a)}"/>`;
+      }
+      s+=`<path d="M${x0} 0V${H}" stroke="${c(.06)}" stroke-width="1"/>`;
+    }
+    s+=plus(fx0,40)+plus(fx1,40)+plus(fx0,H-40)+plus(fx1,H-40);
+    s+=`<rect x="${fx0}" y="40" width="${fx1-fx0}" height="${H-80}" fill="none" stroke="${c(.14)}" stroke-width="1"/>`;
+  }
+  if(mode==='c'){ // frame with + corners and the 0K-5K ruler
+    const hr=document.createRange();hr.selectNodeContents(document.getElementById('whereT'));const hd=hr.getBoundingClientRect(),cg=document.querySelector('.wcards').getBoundingClientRect(),yt=cg.top-br.top-20,yb=cg.bottom-br.top+24,cards=[...document.querySelectorAll('.wcard')].map(e=>e.getBoundingClientRect());
+    s+=`<path d="M0 ${yt}H${W}M0 ${yb}H${W}M${fx0} 0V${H}M${fx1} 0V${H}" stroke="${c(.14)}" stroke-width="1"/>`;
+    const seen=new Set();cards.forEach(rc=>{[rc.left-br.left-6,rc.right-br.left+6].forEach(x=>{x=Math.round(x);if(W>=700&&!seen.has(x)){seen.add(x);s+=`<path d="M${x} ${yt}V${yb}" stroke="${c(.08)}" stroke-width="1" stroke-dasharray="2 4"/>`}})});
+    [[fx0,yt],[fx1,yt],[fx0,yb],[fx1,yb]].forEach(p=>s+=plus(...p));
+    const span=fx1-fx0;
+    for(let i=0;i<=50;i++){const x=fx0+span*i/50,big=i%10===0;s+=`<path d="M${x} ${yb}v${big?12:5}" stroke="${c(big?.4:.2)}" stroke-width="1"/>`;
+      if(big)s+=`<text x="${x+(i===50?-4:4)}" y="${yb+26}" text-anchor="${i===50?'end':'start'}" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="${c(.5)}">${i/10}K</text>`}
+    /* audit v1: the L1-L7 steps and the point pixels are gone; the frame and the 0K-5K ruler stay */
+  }
+  box.innerHTML=`<svg xmlns="${NS}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${s}</svg>`;
+};
+const m=location.search.match(/[?&]bg=([abc])/);if(m)root.dataset.bg=m[1];
+draw();addEventListener('resize',draw);new MutationObserver(draw).observe(root,{attributes:true,attributeFilter:['data-theme','data-bg']});
+if(document.fonts)document.fonts.ready.then(draw);
+}}
+</script>
+
+</section>
+
+<!-- SLOT: proof. Logo cells with corner crop marks, four per row (index.html on main, lines 3557-3563). Waiting on Adrian, question 1. -->
+
+<!-- SLOT: stats. Waiting on Adrian, question 2 (verified numbers or nothing). -->
+
+<!-- SLOT: voices. Two or three real, attributed quotes. Waiting on Adrian, question 3. -->
+
+</main>
+<!-- 9. Footer: the header approach; the cube image rises into it (Adrian, 2026-12-07) -->
+<footer class="sfoot" aria-labelledby="footT">
+  <div class="sband" aria-hidden="true"></div>
+  <div class="wrap sfoot-in">
+    <a class="logo" href="/" aria-label="SportIn home"><svg viewBox="46 44 122 126" aria-hidden="true"><path fill="currentColor" d="M155.297 47.8312C155.938 49.2677 155.626 49.7109 150.183 55.0829C147.579 57.6532 142.511 62.6569 138.92 66.2021C135.329 69.7474 129.746 75.2193 126.514 78.3627C123.281 81.5057 118.823 85.8567 116.607 88.0315C106.819 97.6379 104.218 100.179 99.3649 104.877C96.5287 107.622 93.4131 110.631 92.441 111.563C91.469 112.495 89.1124 114.793 87.2037 116.67C85.2951 118.547 83.3868 120.347 82.9633 120.669C80.9692 122.188 78.2204 122.838 75.8853 122.342C74.2387 121.992 72.9096 121.165 71.1589 119.4C69.5809 117.809 63.7293 111.716 61.1661 108.995C60.4606 108.247 59.0457 106.76 58.0214 105.692C52.7126 100.154 52.1769 99.5037 51.2742 97.4912C49.6343 93.8367 49.5699 88.5379 51.124 85.1966C51.911 83.5046 52.7081 82.3827 56.6665 77.3948C58.9242 74.5499 60.9882 71.9554 61.2537 71.6292C62.3985 70.2237 66.5265 64.9722 67.3568 63.8655C67.8553 63.2009 68.8435 61.9246 69.5525 61.0299C70.2616 60.1346 71.748 58.2176 72.8561 56.7692C76.7062 51.7368 77.4736 50.9108 79.7049 49.4005C81.93 47.8944 84.1706 46.9066 86.6342 46.3455C87.6414 46.116 91.2379 46.0818 120.234 46.0274C150.255 45.9703 152.759 45.9861 153.43 46.2349C154.287 46.5524 154.997 47.1599 155.297 47.8312Z"/><path fill="currentColor" d="M164.939 120.107C165.215 121.663 164.467 126.811 163.832 127.718C163.694 127.914 163.582 128.186 163.582 128.321C163.58 128.823 161.967 131.165 159.057 134.889C157.411 136.995 155.221 139.807 154.19 141.136C151.512 144.593 145.017 152.833 142.611 155.828C141.958 156.64 140.592 158.381 139.576 159.695C137.302 162.637 136 163.968 134.336 165.055C132.304 166.381 130.443 167.151 127.807 167.754C126.683 168.011 124.392 168.027 95.0134 167.98C64.8062 167.932 63.4033 167.917 62.8489 167.636C61.3454 166.872 61.143 164.974 62.4074 163.497C63.1677 162.61 82.266 143.398 112.27 113.338C127.579 98.0007 133.512 92.1568 134.188 91.7478C134.812 91.3704 135.569 91.0945 136.498 90.9043C138.207 90.5547 138.857 90.5482 140.089 90.8673C141.787 91.3072 142.519 91.8313 144.689 94.1611C145.804 95.3581 147.483 97.1392 148.421 98.1189C150.559 100.353 152.099 101.983 154.96 105.042C156.201 106.367 157.728 107.997 158.352 108.663C162.019 112.572 162.765 113.483 163.394 114.823C164.129 116.39 164.468 117.406 164.7 118.737C164.792 119.269 164.899 119.885 164.939 120.107Z"/></svg></a>
+    <div class="fcta"><h2 id="footT">See it with your own community.</h2>
+      <div class="act"><a class="btn pri" href="https://calendly.com/sportin?utm_source=hero-site&amp;utm_content=footer" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a></div></div>
+  </div>
+  <div class="sbar">
+    <div class="wrap"><span>&copy; 2026 SportIn</span><nav aria-label="Legal"><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a></nav></div>
+  </div>
+</footer>
+<script>
+{
+const root=document.documentElement,$=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* header: transparent at the top, glass from scrollY >= 8 (try.sportin.io/explore) */
+const hdr=$('hdr');
+const night=document.querySelector('.night');
+/* over the dark Stage the header takes the dark glass, so its text keeps contrast in the light theme */
+const stick=()=>{hdr.classList.toggle('stuck',scrollY>=8);if(night){const r=night.getBoundingClientRect(),h=hdr.offsetHeight;hdr.classList.toggle('on-night',r.top<h&&r.bottom>h/2)}};
+stick();addEventListener('scroll',stick,{passive:true});addEventListener('resize',stick);
+const nav=$('nav'),ink=$('navInk');
+nav.querySelectorAll('a').forEach(a=>{const go=()=>{ink.style.setProperty('--x',a.offsetLeft+'px');ink.style.setProperty('--w',a.offsetWidth/100);ink.style.opacity=1;requestAnimationFrame(()=>ink.classList.add('ready'))};a.addEventListener('mouseenter',go);a.addEventListener('focus',go)});
+nav.addEventListener('mouseleave',()=>{ink.style.opacity=0});nav.addEventListener('focusout',e=>{if(!nav.contains(e.relatedTarget))ink.style.opacity=0});
+
+/* theme */
+const moon='M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z',sun='M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z';
+const tb=$('theme'),ti=$('ticon');
+const setTheme=d=>{root.dataset.theme=d?'dark':'light';root.style.colorScheme=d?'dark':'light';ti.setAttribute('d',d?sun:moon);tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')};
+tb.addEventListener('click',()=>{const d=root.dataset.theme!=='dark';setTheme(d);try{localStorage.setItem('sportin-theme',d?'dark':'light')}catch(e){}});
+setTheme(root.dataset.theme==='dark'); /* the head script already chose the theme; this syncs the toggle */
+
+/* entrance */
+let shown=false;const show=()=>{if(shown)return;shown=true;root.classList.remove('pre');setTimeout(()=>root.classList.add('done'),1200)};
+requestAnimationFrame(()=>requestAnimationFrame(show));setTimeout(show,1000);
+
+/* One board, driven like the app. The switcher picks the activity; page scroll turns the ScrubWheel through its stops
+   while the board stays pinned. ScrubWheel values: label 17 medium, gap 48, layout width x0.82, fade 1-0.7d, scale
+   1-0.18d, blur min(1.2d,2), snap spring JellyAnimation.tabTap (response .35, damping .62). Page swap: rows enter from
+   -18pt with opacity, spring (.48, .82), 18ms stagger (TimelinePageRevealModifier); the old page fades.
+   The level cards slide on their own, with a visible pause control (WCAG 2.2.2). Under reduced motion: no springs,
+   no ticks. */
+{
+const ab=document.querySelector('.boards .ab');
+if(ab){
+const pin=document.querySelector('.bpin'),stick=document.querySelector('.bstick');
+const sw=ab.querySelector('.sw'),segs=[...ab.querySelectorAll('.sgb')],dials=[...ab.querySelectorAll('.dial')],pages=[...ab.querySelectorAll('.pg')];
+const E='cubic-bezier(.22,1,.28,1)';
+/* spring sampled into a CSS linear() easing (unit step, underdamped) */
+function springEase(resp,zeta){const w=2*Math.PI/resp,wd=w*Math.sqrt(1-zeta*zeta);let T=0;const x=t=>1-Math.exp(-zeta*w*t)*(Math.cos(wd*t)+zeta*w/wd*Math.sin(wd*t));
+ for(let t=0;t<4;t+=.01){if(Math.abs(1-x(t))>.001)T=t}T+=.02;const n=60,pts=[];for(let i=0;i<=n;i++)pts.push(x(T*i/n).toFixed(4));return {ease:'linear('+pts.join(',')+')',ms:Math.round(T*1000)}}
+const ROW=springEase(.48,.82);
+/* --- wheels --- */
+/* label widths are measured while the dial shows (a hidden dial measures 0), so each dial measures on show */
+function measure(w){if(!w.btn[0].offsetWidth)return;w.wid=w.btn.map(b=>b.offsetWidth);const lw=w.wid.map(x=>x*.82);w.c=[0];for(let i=1;i<lw.length;i++)w.c.push(w.c[i-1]+lw[i-1]/2+48+lw[i]/2)}
+const W=dials.map(d=>{const btn=[...d.querySelectorAll('.dlb')],rails=[...d.querySelectorAll('.rail')];
+ const w={d,btn,rails,wid:btn.map(()=>0),c:btn.map((_,i)=>i*120),x:0,v:0,target:0,raf:0,idx:0};measure(w);return w});
+function progress(w,off){const f=-off,c=w.c;if(f<=c[0])return 0;const L=c.length-1;if(f>=c[L])return L;for(let i=0;i<L;i++)if(f<=c[i+1])return i+(f-c[i])/(c[i+1]-c[i]);return L}
+function paint(w){const fp=progress(w,w.x);w.btn.forEach((b,i)=>{const n=Math.min(Math.abs(i-fp),2.5);
+ b.style.transform='translateX('+(w.x+w.c[i]-w.wid[i]/2)+'px) scale('+(1-n*.18)+')';b.style.opacity=n<=1?1-n*.28:Math.max(0,.72*(1-(n-1)/1.2));b.style.filter=n>1.01?'blur('+Math.min((n-1)*1.2,2)+'px)':'none';
+ b.tabIndex=n<.5?0:-1;if(n<.5)b.removeAttribute('aria-hidden');else b.setAttribute('aria-hidden','true')});
+ /* the focused label left the centre (scroll or autoplay): focus follows to the new centre label, never to the page */
+ const fa=document.activeElement;if(w.btn.includes(fa)&&fa.tabIndex<0){const c=w.btn.find(b=>b.tabIndex===0);if(c)c.focus({preventScroll:true})}w.rails.forEach(r=>r.style.backgroundPositionX=(w.x%6)+'px')}
+function springTo(w,target,instant){w.target=target;if(instant||reduce){cancelAnimationFrame(w.raf);w.x=target;w.v=0;paint(w);return}
+ const k=Math.pow(2*Math.PI/.35,2),c=4*Math.PI*.62/.35;let last=performance.now();cancelAnimationFrame(w.raf);
+ const step=t=>{let dt=Math.min(.032,(t-last)/1000);last=t;while(dt>0){const h=Math.min(dt,1/240);const a=-k*(w.x-w.target)-c*w.v;w.v+=a*h;w.x+=w.v*h;dt-=h}
+  paint(w);if(Math.abs(w.x-w.target)<.05&&Math.abs(w.v)<.05){w.x=w.target;paint(w);return}w.raf=requestAnimationFrame(step)};w.raf=requestAnimationFrame(step)}
+W.forEach(w=>paint(w));
+if(document.fonts)document.fonts.ready.then(()=>W.forEach(w=>{measure(w);w.x=-w.c[w.idx];paint(w)}));
+/* --- state --- */
+let mode=0,stop=0;
+const dialOf=m=>W.find(w=>+w.d.dataset.m===m),stopsOf=m=>{const w=dialOf(m);return w?w.c.length:1};
+const pageOf=(m,s)=>pages.find(p=>+p.dataset.m===m&&+p.dataset.s===s);
+function swapPage(next){const cur=ab.querySelector('.pg.on');if(cur===next)return;
+ if(cur){cur.classList.remove('on');if(!reduce){cur.classList.add('out');const a=cur.animate([{opacity:1},{opacity:0}],{duration:220,easing:'ease-out'});a.onfinish=()=>cur.classList.remove('out')}}
+ next.classList.add('on');if(reduce)return;
+ const cd=next.querySelector('.cds');if(cd)cd.animate([{opacity:0},{opacity:1}],{duration:280,easing:'ease-out'});
+ [...next.querySelectorAll('.rs>*')].forEach((r,i)=>r.animate([{transform:'translateY(-18px)',opacity:0},{transform:'none',opacity:1}],{duration:ROW.ms,easing:ROW.ease,delay:Math.min(i*18,220),fill:'backwards'}));
+ queue();}
+function setStop(m,s,instant){const w=dialOf(m);s=Math.max(0,Math.min(stopsOf(m)-1,s));
+ if(w){w.idx=s;springTo(w,-w.c[s],instant);w.btn.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===s)))}
+ if(m!==mode||s!==stop||instant){mode=m;stop=s;swapPage(pageOf(m,s))}}
+function setMode(m,s){const fa=document.activeElement,lost=fa&&fa.closest&&fa.closest('.dial')&&+fa.closest('.dial').dataset.m!==m;
+ segs.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===m)));if(sw){sw.dataset.t=m===0?'run':'walk';sw.setAttribute('aria-label','Switch to '+(m===0?'Running':'Walking'))}dials.forEach(d=>d.classList.toggle('on',+d.dataset.m===m));
+ const w=dialOf(m);ab.querySelector('.dials').classList.toggle('none',!w);if(w){measure(w);springTo(w,-w.c[w.idx],true)}setStop(m,s==null?Math.floor(prog()*stopsOf(m)):s,false);if(w)W.forEach(x=>{if(x!==w)paint(x)});
+ if(lost){const t=w?w.btn.find(b=>b.tabIndex===0):segs.find(b=>+b.dataset.m===m);if(t)t.focus({preventScroll:true})}}
+segs.forEach(b=>b.addEventListener('click',()=>{lastInput=performance.now();const m=+b.dataset.m;if(m!==mode)setMode(m,0)}));
+if(sw)sw.addEventListener('click',()=>{if(!reduce)sw.animate([{transform:'scale(1)'},{transform:'scale(.86)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});setMode(1-mode)});
+/* tier cards: a slider of whole cards that walks through every level, three at a time (pauses with the board) */
+let slideT=0,slideHold=0;
+function slideNext(){slideT=0;if(reduce||paused||!visible||performance.now()<slideHold){slideQ();return}const c=ab.querySelector('.pg.on .cds');
+ if(c){const step=c.firstElementChild.getBoundingClientRect().width+10,end=c.scrollWidth-c.clientWidth-2;c.scrollTo({left:c.scrollLeft>=end?0:c.scrollLeft+step,behavior:'smooth'})}slideQ()}
+function slideQ(){} /* the level cards no longer slide: all six show at once */
+ab.querySelectorAll('.cds').forEach(c=>['pointerdown','wheel','touchstart'].forEach(e=>c.addEventListener(e,()=>{slideHold=performance.now()+6000},{passive:true})));
+/* --- scroll drives the wheel --- */
+const TRAVEL=()=>{const t=parseFloat(getComputedStyle(pin).getPropertyValue('--travel'));return t>0?t:Math.round(innerHeight*1.2)};
+function layout(){const h=stick.offsetHeight,hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||80;
+ /* a board taller than the screen below the header is not pinned: it scrolls normally and the wheel plays by itself */
+ nopin=reduce||h+hh+24>innerHeight;document.documentElement.classList.toggle('zpin',!nopin);stick.classList.toggle('nopin',nopin);
+ const st=Math.max(hh+12,(innerHeight-h)/2);stick.style.setProperty('--st',st+'px');pin.style.height=nopin?'auto':(h+TRAVEL())+'px'}
+let nopin=false;
+function prog(){const r=pin.getBoundingClientRect(),st=parseFloat(stick.style.getPropertyValue('--st'))||96;return Math.max(0,Math.min(.9999,(st-r.top)/TRAVEL()))}
+let tk=0,lastInput=0;function onScroll(){lastInput=performance.now();if(tk)return;tk=requestAnimationFrame(()=>{tk=0;pin.style.setProperty('--p',nopin?0:prog().toFixed(4));if(nopin)return;const s=Math.floor(prog()*stopsOf(mode));if(s!==stop)setStop(mode,s)})}
+W.forEach(w=>w.btn.forEach((b,i)=>b.addEventListener('click',()=>{const m=+w.d.dataset.m,n=stopsOf(m);
+ const y=scrollY+pin.getBoundingClientRect().top-(parseFloat(stick.style.getPropertyValue('--st'))||96)+TRAVEL()*(i+.5)/n;
+ lastInput=performance.now();if(!nopin)scrollTo({top:y,behavior:reduce?'auto':'smooth'});setStop(m,i)})));
+/* Left and Right on a wheel label move to the next view, and focus follows */
+W.forEach(w=>w.btn.forEach(b=>b.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();
+ const i=Math.max(0,Math.min(w.btn.length-1,w.idx+(e.key==='ArrowRight'?1:-1)));if(i===w.idx)return;w.btn[i].click();w.btn[i].focus({preventScroll:true})})));
+layout();addEventListener('resize',()=>{layout();onScroll()});addEventListener('scroll',onScroll,{passive:true});
+/* --- row updates (off: real people's numbers are never made up) --- */
+const CU='<svg viewBox="0 0 8 6" aria-hidden="true"><path d="M1 5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CD='<svg viewBox="0 0 8 6" aria-hidden="true"><path d="M1 1l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const dots=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const band=v=>v<5000?'lo':v<10000?'mid':'hi';
+/* [row key, new value, extra] per page kind */
+/* Real people's numbers are shown as the app returned them: no made-up ticks. */
+const PLAN={};
+const CHEV={teams:1,target:1,medals:1};
+let tickT=0,paused=false,visible=true;const pb=document.getElementById('pause'),pi=document.getElementById('picon'),PZ='M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z',PL='M3 1.5l7 4.5-7 4.5z';
+const val=r=>+r.dataset.v;
+function count(el,from,to){const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/600),e=1-Math.pow(1-k,3);el.textContent=dots(from+(to-from)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function swap(el,text){el.getAnimations().forEach(a=>a.cancel());const a=el.animate([{transform:'none',opacity:1},{transform:'translateY(-.5em)',opacity:0}],{duration:180,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
+ a.onfinish=()=>{el.textContent=text;a.cancel();el.animate([{transform:'translateY(.5em)',opacity:0},{transform:'none',opacity:1}],{duration:280,easing:E})}}
+function order(pg){const rs=pg.querySelector('.rs'),rows=[...rs.children],first=new Map(rows.map(r=>[r,r.getBoundingClientRect().top])),was=new Map(rows.map((r,i)=>[r,i]));
+ const asc=pg.dataset.kind==='run',sorted=rows.slice().sort((x,y)=>asc?val(x)-val(y):val(y)-val(x)),lead=val(sorted[0]);
+ sorted.forEach((r,i)=>{rs.appendChild(r);r.dataset.i=i;r.querySelector('.rk b').textContent=i+1;
+  if(asc){const d=r.querySelector('.dl'),t=val(r)===lead?'':'+'+mmss(val(r)-lead);if(d.textContent!==t)swap(d,t)}
+  else if(CHEV[pg.dataset.kind]){const w=was.get(r),ch=r.querySelector('.ch');if(w>i){ch.className='ch u';ch.innerHTML=CU}else if(w<i){ch.className='ch d';ch.innerHTML=CD}}});
+ sorted.forEach(r=>{const dy=first.get(r)-r.getBoundingClientRect().top;if(dy)r.animate([{transform:'translateY('+dy+'px)'},{transform:'none'}],{duration:ROW.ms,easing:ROW.ease})})}
+function tick(){tickT=0;if(paused||!visible)return;const pg=ab.querySelector('.pg.on'),kind=pg.dataset.kind,q=PLAN[kind];if(!q||!q.length)return;
+ const [key,v,extra]=q.shift(),r=pg.querySelector('[data-k="'+key+'"]'),old=val(r),vb=r.querySelector('.v b');r.dataset.v=v;
+ if(kind==='teams'||kind==='countries'){count(vb,old,v);if(kind==='countries'){const p=r.querySelector('.rk .p');p.style.setProperty('--p',Math.min(100,Math.round(v/100)));p.setAttribute('class','p '+band(v))}}
+ else if(kind==='run'){swap(vb,mmss(v));swap(r.querySelector('.pc b'),mmss(Math.round(v/5)))}
+ else{swap(vb,String(v));vb.className=v<0?'neg':v===0?'zero':'';
+  if(extra){const mc=[...r.querySelectorAll('.mc')].find(m=>m.querySelector('img').src.includes('podium_'+extra));if(mc){const b=mc.querySelector('b');swap(b,'×'+(+b.textContent.slice(1)+1))}}}
+ setTimeout(()=>order(pg),kind==='teams'||kind==='countries'?640:300);queue(2200)}
+function queue(ms){clearTimeout(tickT);tickT=0;if(reduce||paused)return;const q=PLAN[ab.querySelector('.pg.on').dataset.kind];if(q&&q.length)tickT=setTimeout(tick,ms||1400)}
+function setPaused(p){paused=p;if(!pb)return;pb.setAttribute('aria-label',(p?'Play':'Pause')+' the leaderboard motion');pi.setAttribute('d',p?PL:PZ);if(p){clearTimeout(tickT);tickT=0}else queue(900)}
+if(pb)pb.addEventListener('click',()=>setPaused(!paused));
+/* autoplay: with the board in view and no scrolling for 3.5 s, the wheel turns by itself through every view,
+   Walking then Running, every 3.2 s; scrolling or a click takes over. Pausable with the same control. */
+let autoT=0,focusHold=false;function autoStep(){autoT=0;if(!reduce){if(!paused&&!focusHold&&!ab.contains(document.activeElement)&&visible&&performance.now()-lastInput>3500){
+ if(stop<stopsOf(mode)-1)setStop(mode,stop+1);else setMode(mode===0?1:0,0)}autoT=setTimeout(autoStep,3200)}}
+ab.addEventListener('pointerdown',()=>{lastInput=performance.now()});
+/* the wheel holds still while the mouse is over the board, so nothing changes under the pointer */
+ab.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')lastInput=performance.now()});
+/* keyboard focus inside the board holds it still until focus leaves (audit 2026-12-07) */
+ab.addEventListener('focusin',()=>{focusHold=true;lastInput=performance.now()});
+ab.addEventListener('focusout',e=>{if(!ab.contains(e.relatedTarget)){focusHold=false;lastInput=performance.now()}});
+if(!reduce){if(pb)pb.hidden=false;queue(2400);autoT=setTimeout(autoStep,3200);new IntersectionObserver(([e])=>{const was=visible;visible=e.isIntersecting;if(visible&&!was)queue(900)}).observe(ab)}
+}
+}
+
+/* scroll reveal, once: threshold .15. Anything already above the fold or passed shows at once. */
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.15});
+ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+ root.classList.add('armed');
+}
+}
+</script>
+<!-- the street-map data (about 92 KB) lives in proto/media/mapdata.json while the map is hidden; inline it here as
+     <script type="application/json" id="mapdata">…</script> to bring the map back (lead fixes, 2026-12-07) -->
+<script>
+/* runners on a real street map: central Bucharest from OpenStreetMap (ODbL, credit under the board), baked at build
+   time into the street graph above, so the page calls no map service. The map covers the hero; each runner takes the
+   shortest way along real streets from its top corner to the finish under the board, keeping to the sides, clear of
+   the copy and the board. Each head sits where the reader is: page scroll + 80% of the viewport, eased; the lead
+   swaps as you scroll, and both reach the finish as the hero ends. Nothing moves without a scroll.
+   Reduced motion: both routes drawn whole, still. */
+(function(){
+var box=document.getElementById('rmap'),hero=document.getElementById('hero'),src=document.getElementById('mapdata');if(!box||!hero||!src||box.hidden)return; /* no data inline while the map is hidden: nothing runs */
+var M=JSON.parse(src.textContent),NS='http://www.w3.org/2000/svg',RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var R=[],raf=0,cur=[0,0];
+function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+function plan(W,H,sc,tx){
+  /* project the graph, weight each street (side lanes cheap; across the copy and the board, the edges and the bottom dear;
+     going back up costs extra), then route both runners; returns the routes and their total cost */
+  var X=function(v){return v*sc+tx},Y=function(v){return v*sc};
+  var nd=M.n.map(function(q){return[X(q[0]),Y(q[1])]}),adj=nd.map(function(){return[]}),ep=[],minor='',major='';
+  var cx=W/2,clear=W<700?W*.5-30:Math.max(W*.5-390,60),fy=H-96;
+  function inz(x,y){return Math.abs(x-cx)<clear&&y<fy-60}
+  M.e.forEach(function(e,k){var pts=[nd[e[0]]];for(var i=0;i<e[3].length;i+=2)pts.push([X(e[3][i]),Y(e[3][i+1])]);pts.push(nd[e[1]]);
+    var L=0,inview=false;for(i=0;i<pts.length;i++){var p=pts[i];if(p[0]>-20&&p[0]<W+20&&p[1]>-20&&p[1]<H+20)inview=true;if(i)L+=Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1])}
+    if(!inview)return;ep[k]=pts;
+    var d='M'+pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join('L');if(e[2])major+=d;else minor+=d;
+    var pen=1;for(i=0;i<pts.length;i++){var q=pts[i];if(q[0]<10||q[0]>W-10||q[1]>H-50){pen=Math.max(pen,40)}
+      if(inz(q[0],q[1])||i&&inz((q[0]+pts[i-1][0])/2,(q[1]+pts[i-1][1])/2)){pen=1000;break}}
+    var dy=pts[pts.length-1][1]-pts[0][1];
+    adj[e[0]].push([e[1],L*pen+Math.max(0,-dy)*3,k,0]);adj[e[1]].push([e[0],L*pen+Math.max(0,dy)*3,k,1])});
+  function near(x,y){var b=-1,bd=1e18;nd.forEach(function(p,i){if(!adj[i].length)return;var d=(p[0]-x)*(p[0]-x)+(p[1]-y)*(p[1]-y);if(d<bd){bd=d;b=i}});return b}
+  function route(a,used){var D=new Float64Array(nd.length).fill(Infinity),V=new Int32Array(nd.length).fill(-1),E=[],h=[[0,a]];D[a]=0;
+    while(h.length){var t=h[0],last=h.pop();if(h.length){h[0]=last;var i=0;for(;;){var l=2*i+1,r=l+1,m=i;if(l<h.length&&h[l][0]<h[m][0])m=l;if(r<h.length&&h[r][0]<h[m][0])m=r;if(m==i)break;var z=h[i];h[i]=h[m];h[m]=z;i=m}}
+      var u=t[1];if(t[0]>D[u])continue;
+      adj[u].forEach(function(o){var w=t[0]+o[1]*(used[o[2]]?3:1);if(w<D[o[0]]){D[o[0]]=w;V[o[0]]=u;E[o[0]]=o;h.push([w,o[0]]);var i=h.length-1;while(i){var pi=i-1>>1;if(h[pi][0]<=h[i][0])break;var z=h[i];h[i]=h[pi];h[pi]=z;i=pi}}})}
+    /* finish: the cheapest node near the finish point under the board */
+    var bi=-1,bd=Infinity;nd.forEach(function(p,i){var r=Math.hypot(p[0]-cx,p[1]-fy);if(r<240&&D[i]+r*6<bd){bd=D[i]+r*6;bi=i}});
+    if(bi<0)return{pts:[nd[a]],cost:1e12};
+    var seq=[],v=bi;while(v!=a&&V[v]>=0){seq.unshift(E[v]);v=V[v]}
+    var pts=[nd[a]];seq.forEach(function(o){used[o[2]]=1;var q=ep[o[2]].slice();if(o[3])q.reverse();pts=pts.concat(q.slice(1))});return{pts:pts,cost:bd}}
+  var used={},A=route(near(W<700?24:W*.06,H*.06),used),B=route(near(W<700?W-24:W*.94,H*.06),used);
+  return{A:A.pts,B:B.pts,cost:A.cost+B.cost,minor:minor,major:major,tx:tx}}
+function build(){
+  var W=hero.offsetWidth,H=hero.offsetHeight,sc=Math.max(W/M.w,H/M.h),slack=M.w*sc-W,best=null;
+  /* try a few horizontal placements of the map and keep the one where both runners have the cleanest way down */
+  [0,-.25,.25,-.5,.5].forEach(function(f){var tx=-slack/2+f*slack/2,p=plan(W,H,sc,tx);if(!best||p.cost<best.cost)best=p});
+  var tx=best.tx,T='translate('+tx.toFixed(1)+' 0) scale('+sc.toFixed(5)+')';
+  var svg=el('svg',{viewBox:'0 0 '+W+' '+H,preserveAspectRatio:'none'});
+  if(M.park)svg.appendChild(el('path',{'class':'pk',d:M.park,transform:T}));
+  if(M.water)svg.appendChild(el('path',{'class':'wt',d:M.water,transform:T}));
+  if(M.river)svg.appendChild(el('path',{'class':'rv',d:M.river,transform:T,'stroke-width':28}));
+  svg.appendChild(el('path',{'class':'st',d:best.minor}));svg.appendChild(el('path',{'class':'st av',d:best.major}));
+  R=[];[[best.A,'ra','ha'],[best.B,'rb','hb']].forEach(function(o){
+    var pd='M'+o[0].map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join('L');
+    var pa=el('path',{'class':'rt '+o[1],d:pd}),h=el('circle',{'class':'hd '+o[2],r:5});svg.appendChild(pa);svg.appendChild(h);R.push({p:pa,h:h})});
+  box.textContent='';box.appendChild(svg);
+  R.forEach(function(o){var L=o.p.getTotalLength(),S=[],n=Math.ceil(L/6),my=-1e9;for(var k=0;k<=n;k++){var t=L*k/n,q=o.p.getPointAtLength(t);my=Math.max(my,q.y);S.push([t,q.x,q.y,my])}
+    o.L=L;o.S=S;o.p.style.strokeDasharray=L+' '+L});
+  cur=[0,0];
+}
+function at(o,y){/* first length where the route has reached page depth y (running maximum, so a street that turns back up does not stall it) */
+  var S=o.S,lo=0,hi=S.length-1;if(y>=S[hi][3])return o.L;while(lo<hi){var m=lo+hi>>1;if(S[m][3]<y)lo=m+1;else hi=m}return S[lo][0]}
+function frame(){raf=0;
+  var bx=hero.getBoundingClientRect(),top=bx.top,e=Math.max(0,Math.min(1,1-(bx.bottom-innerHeight)/(innerHeight*.6))),base=-top+innerHeight*(.8+.4*e),more=false;
+  R.forEach(function(o,k){var y=RM?1e9:base+(k?-1:1)*44*(1-e)*Math.sin(base/240),g=at(o,y);
+    var c=RM?g:cur[k]+(g-cur[k])*.12;if(Math.abs(g-c)>.5)more=true;else c=g;cur[k]=c;
+    o.p.style.strokeDashoffset=(o.L-c).toFixed(1);
+    var i=Math.min(o.S.length-1,Math.round(c/o.L*(o.S.length-1)));o.h.setAttribute('cx',o.S[i][1]);o.h.setAttribute('cy',o.S[i][2]);
+    o.h.style.opacity=c<o.L-1?1:0});
+  if(!RM&&more)raf=requestAnimationFrame(frame)}
+function go(){if(!raf)raf=requestAnimationFrame(frame)}
+var rt;function rebuild(){build();go()}
+rebuild();addEventListener('scroll',go,{passive:true});
+addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(rebuild,150)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(rebuild);
+if(window.ResizeObserver){var lh=hero.offsetHeight;new ResizeObserver(function(){if(Math.abs(hero.offsetHeight-lh)>40){lh=hero.offsetHeight;clearTimeout(rt);rt=setTimeout(rebuild,150)}}).observe(hero)}
+})();
+</script>
+<script>
+{
+/* A, Facet Field: faces on the band's grid from the band's fade line down to the end of the board, with an empty
+   rectangle 96 px around the board and flat cells under the partner logos. Seeded, so every visit looks the same. */
+const root=document.documentElement,main=document.getElementById('main'),wash=main&&main.querySelector('.wash');
+const pin=document.querySelector('.plays'),stick=pin,lis=[];
+if(main&&wash&&pin&&stick){
+const NS='http://www.w3.org/2000/svg',zf=document.createElement('div');zf.className='zf';zf.setAttribute('aria-hidden','true');wash.after(zf);
+const svg=document.createElementNS(NS,'svg');zf.appendChild(svg);
+let key='';
+function draw(){
+ const W=root.clientWidth,mob=W<768,s=mob?1240/1920:Math.max(1,W/1920),cw=104*s,rise=70*s,bh=75*s,cx=W/2;
+ const z=zf.getBoundingClientRect(),P=pin.getBoundingClientRect(),K=stick.getBoundingClientRect();
+ const H=Math.ceil(P.bottom-z.top+96);
+ const k2=[W,H,Math.round(P.top-z.top),Math.round(K.width),lis.map(l=>{const r=l.getBoundingClientRect();return Math.round(r.left)+','+Math.round(r.top-z.top)}).join(';')].join('|');if(k2===key)return;key=k2;
+ zf.style.height=H+'px';svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
+ const band=700*s*(mob?904/1400*1400/904:1);/* the band image height in CSS px: 700 at 1920, scaled */
+ const FK=.6,RAMP=0,m0=.36*band,m1=.62*band,m2=Math.max(m1+40,H-560),m3=H-24;
+ zf.style.setProperty('--m0',m0+'px');zf.style.setProperty('--m1',m1+'px');zf.style.setProperty('--m2',Math.min(m2,m3-1)+'px');zf.style.setProperty('--m3',m3+'px');
+ const cells=lis.map(l=>{const r=l.getBoundingClientRect(),mx=(r.left+r.right)/2,my=(r.top+r.bottom)/2-z.top;return {l:mx-cw,r:mx+cw,t:my-bh/2,b:my+bh/2}});
+ const hit=(x0,x1,y0,y1,q)=>x1>q.l&&x0<q.r&&y1>q.t&&y0<q.b;
+ let seed=7;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+ const n=Math.ceil(cx/cw)+1;let faces='',lights='',et='',es='';
+ for(let k=-n;k<n;k++){const x0=cx+k*cw,x1=x0+cw,c4=((k+2)%4+4)%4,sl=(k%2===0);
+  let yy=-rise-(c4>=2?bh/2:0);
+  while(yy<H){const flat=rnd()<.22,a=rnd(),empty=rnd()<.08,hb=bh*[1,1.5,2,2,2.5][Math.floor(rnd()*5)];const dl=flat?0:(sl?0:rise),dr=flat?0:(sl?rise:0);
+   const p=[[x0,yy+dl],[x1,yy+dr],[x1,yy+dr+hb],[x0,yy+dl+hb]];const y0=Math.min(p[0][1],p[1][1]),y1=Math.max(p[2][1],p[3][1]);
+   if(y1>m0&&!cells.some(q=>hit(x0,x1,y0,y1,q))){
+    const d='M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z';
+    lights+='<path d="'+d+'"/>';const yc=(y0+y1)/2,ko=RAMP>0?1-(1-FK)*Math.max(0,Math.min(1,(yc-m1)/RAMP)):FK;if(!empty)faces+='<path fill-opacity="'+ko.toFixed(3)+'" class="fc '+(a<.3?'n'+Math.min(2,Math.floor(a/.1)):'f'+Math.min(5,Math.floor((a-.3)/.7*6)))+'" d="'+d+'"/>';
+    et+='M'+p[0][0].toFixed(1)+' '+p[0][1].toFixed(1)+'L'+p[1][0].toFixed(1)+' '+p[1][1].toFixed(1);
+    es+='M'+p[0][0].toFixed(1)+' '+p[0][1].toFixed(1)+'L'+p[3][0].toFixed(1)+' '+p[3][1].toFixed(1)}
+   yy+=hb}}
+ cells.forEach(q=>{et+='M'+q.l+' '+q.t+'H'+q.r+'M'+q.l+' '+q.b+'H'+q.r;es+='M'+q.l+' '+q.t+'V'+q.b+'M'+q.r+' '+q.t+'V'+q.b});
+ svg.innerHTML=faces+'<g class="zl">'+lights+'</g>';zf.dispatchEvent(new Event('zfdrawn'))}
+let t=0;const req=()=>{if(!t)t=requestAnimationFrame(()=>{t=0;draw()})};
+new ResizeObserver(req).observe(main);addEventListener('resize',req);if(document.fonts)document.fonts.ready.then(req);req();
+}}
+</script>
+<script>
+{
+/* D, the field answers the pointer: faces near it brighten (radius 260 px, smooth falloff), easing in over ~120 ms and
+   leaving an afterglow that fades over ~900 ms; a click or tap on the field sends one ripple out 600 px in 900 ms;
+   with no pointer for 6 s, or on touch screens, a slow diagonal wave crosses the field every 8 s. Only face alpha changes.
+   One rAF loop, running only while something moves, and never while the field is off screen or the tab is hidden.
+   Reduced motion: none of it. */
+const zf=document.querySelector('.zf');
+if(zf&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const root=document.documentElement,hover=matchMedia('(hover:hover) and (pointer:fine)');
+const R=280,PEAK_L=.10,PEAK_D=.10,TIN=120,TOUT=300,RIP_R=600,RIP_T=900,IDLE=6000,WAVE_EVERY=8000,WAVE_T=2600;
+let F=[],ox=0,oy=0,px=-1e4,py=-1e4,lastMove=-1e9,rips=[],wave=null,raf=0,last=0,seen=true,nextWave=performance.now()+WAVE_EVERY;
+const ease=t=>{/* cubic-bezier(.22,1,.28,1) */let a=0,b=1;for(let i=0;i<18;i++){const m=(a+b)/2,x=3*(1-m)*(1-m)*m*.22+3*(1-m)*m*m*.28+m*m*m;if(x<t)a=m;else b=m}const m=(a+b)/2;return 3*(1-m)*(1-m)*m+3*(1-m)*m*m+m*m*m};
+const sm=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+function collect(){const z=zf.getBoundingClientRect();ox=z.left+scrollX;oy=z.top+scrollY;
+ const sr=(document.querySelector('.boards .pstrip')||zf).getBoundingClientRect(),sx0=sr.left+scrollX-48,sx1=sr.right+scrollX+48,sy0=sr.top+scrollY-48,sy1=sr.bottom+scrollY+48;
+ const tb=[...document.querySelectorAll('.plays .stx')].map(e=>{const r=e.getBoundingClientRect();return [r.left+scrollX-24,r.right+scrollX+24,r.top+scrollY-24,r.bottom+scrollY+24]});
+ F=[...zf.querySelectorAll('.zl path')].map(p=>{const b=p.getBBox();return {el:p,x:ox+b.x+b.width/2,y:oy+b.y+b.height/2,v:0,o:-1,b}}).filter(f=>{const x0=ox+f.b.x,x1=x0+f.b.width,y0=oy+f.b.y,y1=y0+f.b.height;return !(x1>sx0&&x0<sx1&&y1>sy0&&y0<sy1)&&!tb.some(q=>x1>q[0]&&x0<q[1]&&y1>q[2]&&y0<q[3])})}
+zf.addEventListener('zfdrawn',()=>{collect();kick()});if(document.fonts)document.fonts.ready.then(()=>{collect()});if(zf.querySelector('.zl'))collect();
+const peak=()=>root.dataset.theme==='dark'?PEAK_D:PEAK_L;
+function kick(){if(!raf&&seen&&!document.hidden){last=performance.now();raf=requestAnimationFrame(tick)}}
+function tick(now){raf=0;const dt=Math.min(64,now-last);last=now;const pk=peak(),aIn=1-Math.exp(-dt/TIN),aOut=Math.exp(-dt/TOUT);
+ const live=hover.matches&&now-lastMove<IDLE;
+ rips=rips.filter(r=>now-r.t<RIP_T);
+ if(!wave&&(!live)&&now>=nextWave){wave={t:now,s0:scrollX-400+scrollY,span:innerWidth+innerHeight+800};nextWave=now+WAVE_EVERY}
+ if(wave&&now-wave.t>WAVE_T)wave=null;
+ let busy=rips.length>0||!!wave||(live&&now-lastMove<200);
+ for(const f of F){let t=0,q=0;/* t: pointer light, eased in; q: ripple and wave, shown at once; both leave the same afterglow */
+  if(live){const d=Math.hypot(f.x-px,f.y-py);if(d<R)t=sm(1-d/R)}
+  for(const r of rips){const p=(now-r.t)/RIP_T,rr=RIP_R*ease(p),d=Math.hypot(f.x-r.x,f.y-r.y),g=(d-rr)/80;q=Math.max(q,Math.exp(-g*g)*(1-p*.6))}
+  if(wave){const p=(now-wave.t)/WAVE_T,s=wave.s0+wave.span*p,g=((f.x+f.y)-s)/170;q=Math.max(q,Math.exp(-g*g)*.5*Math.sin(Math.PI*p))}
+  f.v=t>f.v?f.v+(t-f.v)*aIn:Math.max(t,f.v*aOut);if(q>f.v)f.v=q;if(f.v<.002)f.v=0;if(f.v>0)busy=true;
+  const o=Math.round(f.v*pk*1000)/1000;if(o!==f.o){f.o=o;f.el.style.opacity=o}}
+ if(busy)kick();else setTimeout(kick,live?IDLE-(now-lastMove)+20:Math.max(50,nextWave-performance.now()))}
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;px=e.clientX+scrollX;py=e.clientY+scrollY;lastMove=performance.now();kick()},{passive:true});
+addEventListener('scroll',()=>{if(performance.now()-lastMove<IDLE)kick()},{passive:true});
+addEventListener('pointerdown',e=>{if(e.target.closest('a,button,input,.hdr,.copy,.pstrip,.bstick,.where,.foot'))return;
+ const z=zf.getBoundingClientRect();if(e.clientY<z.top||e.clientY>z.bottom)return;rips.push({x:e.clientX+scrollX,y:e.clientY+scrollY,t:performance.now()});kick()},{passive:true});
+new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(seen)kick()}).observe(zf);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+kick();
+}}
+</script>
+<script>
+(()=>{
+/* G, Season in Three Plays: three plate loops (formats every 3.2 s, Movement Index every 2.8 s, commentary every 6 s).
+   They run only while the section is on screen, the tab shows and nothing paused them; one Pause control per plate
+   stops all three. Plate switching is CSS (scroll-driven); without it an observer toggles .on. Reduced motion: final
+   states, no loops, no controls. */
+const P=document.getElementById('plays');
+if(P){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,E='cubic-bezier(.22,1,.28,1)';
+const steps=[...P.querySelectorAll('.step')],slots=[...P.querySelectorAll('.slot')];
+if(!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','view()'))){P.classList.add('io');slots[0].classList.add('on');steps[0].classList.add('on');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=steps.indexOf(e.target);slots.forEach((x,j)=>x.classList.toggle('on',j===i));steps.forEach((x,j)=>x.classList.toggle('on',j===i))}),{rootMargin:'-45% 0px -45% 0px'});steps.forEach(x=>io.observe(x))}
+const loop=(every,fn)=>{let t=0,on=false;const run=()=>{t=setTimeout(()=>{if(!on)return;fn();run()},every)};return {start(){if(on)return;on=true;run()},stop(){on=false;clearTimeout(t)}}};
+const loops=[];
+
+/* plate 1: formats */
+const p1=P.querySelector('.p1'),chips=[...p1.querySelectorAll('.fc')],fds=[...p1.querySelectorAll('.fd')];let fi=0;
+function showF(i){const o=fds[fi],n=fds[i];fi=i;chips.forEach((c,j)=>c.classList.toggle('on',j===i));
+ o.classList.remove('on','run');o.style.visibility='visible';o.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.98)'}],{duration:600,easing:E}).onfinish=()=>{o.style.visibility=''};
+ n.classList.add('on');n.classList.remove('run');void n.offsetWidth;n.classList.add('run');n.animate([{opacity:0,transform:'scale(.98)'},{opacity:1,transform:'none'}],{duration:600,easing:E})}
+loops.push(loop(3200,()=>showF((fi+1)%fds.length)));
+
+/* plate 2: Movement Index. Blue cubes fly from each team's mark into its score, then the numbers roll and the bar moves. */
+const mi=P.querySelector('.mi'),q=x=>mi.querySelector(x);
+const S=[[5.4,4.9,52,48],[5.6,5.5,50,50],[5.7,6.0,49,51]];let si=0;
+const R={h:q('.sc.h .rl'),a:q('.sc.a .rl'),gap:q('.gap'),ph:q('.pct .h'),pa:q('.pct .a')},bar=q('.bar'),fly=q('.fly');
+function roll(el,txt,now){const o=el.lastElementChild;if(o.textContent===txt)return;const n=document.createElement('span');n.textContent=txt;el.appendChild(n);
+ if(now){o.remove();return}
+ o.animate([{transform:'none',opacity:1},{transform:'translateY(-100%)',opacity:0}],{duration:480,easing:E,fill:'forwards'}).onfinish=()=>o.remove();
+ n.animate([{transform:'translateY(100%)',opacity:0},{transform:'none',opacity:1}],{duration:480,easing:E})}
+function setMI(k,now){const [h,a,ph,pa]=S[k];roll(R.h,h.toFixed(1),now);roll(R.a,a.toFixed(1),now);roll(R.gap,Math.abs(h-a).toFixed(1)+' MI gap',now);
+ roll(R.ph,ph+'%',now);roll(R.pa,pa+'%',now);bar.style.setProperty('--m',ph+'%')}
+function burst(from,to,dir){const b=mi.getBoundingClientRect(),f=from.getBoundingClientRect(),t=to.getBoundingClientRect();
+ const x0=f.left+f.width/2-b.left,y0=f.top+f.height/2-b.top,x1=t.left+t.width*.4-b.left,y1=t.top+t.height*.5-b.top;
+ for(let i=0;i<10;i++){const c=document.createElement('i');fly.appendChild(c);const jx=(i%4-1.5)*5,jy=(Math.floor(i/4)-1)*5;
+  const mx=(x0+x1)/2+dir*(52+(i%5)*9),my=(y0+y1)/2-6+(i%3)*6,r=dir*(90+i*18);
+  c.animate([{transform:`translate(${x0+jx}px,${y0+jy}px) rotate(0) scale(.4)`,opacity:0},{transform:`translate(${x0+jx*1.6}px,${y0+jy*1.6}px) rotate(${r*.2}deg) scale(1)`,opacity:1,offset:.14},
+   {transform:`translate(${mx}px,${my}px) rotate(${r*.6}deg) scale(1)`,opacity:1,offset:.55},{transform:`translate(${x1}px,${y1}px) rotate(${r}deg) scale(.3)`,opacity:0}],
+   {duration:820,delay:i*45,easing:'cubic-bezier(.45,0,.25,1)',fill:'backwards'}).onfinish=()=>c.remove()}
+ /* the score takes the effort in: a short lift as the last cubes land */
+ to.animate([{transform:'none'},{transform:'translateY(-3px) scale(1.04)',offset:.4},{transform:'none'}],{duration:420,delay:820+9*45-180,easing:E})}
+loops.push(loop(2800,()=>{si=(si+1)%S.length;burst(q('.tm.h .mk'),q('.sc.h'),1);burst(q('.tm.a .mk'),q('.sc.a'),-1);setTimeout(()=>setMI(si),760)}));
+
+/* plate 3: commentary. The older entry slides up and comes back on top; its lines follow 60 ms apart. */
+const evs=P.querySelector('.evs'),AGO=[...evs.querySelectorAll('.ago')].map(x=>x.textContent);
+loops.push(loop(6000,()=>{const it=[...evs.children],top=new Map(it.map(e=>[e,e.getBoundingClientRect().top])),m=it[it.length-1];evs.prepend(m);
+ m.querySelector('.ago').textContent=AGO[0];
+ [...evs.children].forEach((e,i)=>{const dy=top.get(e)-e.getBoundingClientRect().top,set=()=>{e.querySelector('.ago').textContent=AGO[i]};if(dy)e.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:520,easing:E}).onfinish=set;else set()});
+ [...m.querySelectorAll('.evt,h4,p')].forEach((l,i)=>l.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:520,delay:i*60,easing:E,fill:'backwards'}))}));
+
+if(reduce){fds.forEach(d=>d.classList.remove('run'));setMI(2,true);return}
+/* pause: one control per plate, all in step */
+let paused=false,seen=false;const btns=[...P.querySelectorAll('.ppz')],PZ='M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z',PL='M3 1.5l7 4.5-7 4.5z';
+function sync(){const on=!paused&&seen&&!document.hidden;P.classList.toggle('paused',!on);loops.forEach(l=>on?l.start():l.stop())}
+function setPaused(p){paused=p;btns.forEach(b=>{b.setAttribute('aria-label',(p?'Play':'Pause')+' the motion');b.querySelector('path').setAttribute('d',p?PL:PZ)});sync()}
+btns.forEach(b=>{b.hidden=false;b.addEventListener('click',()=>setPaused(!paused))});
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;sync()}).observe(P);
+document.addEventListener('visibilitychange',sync);
+}})();
+</script>
+</body>
+</html>

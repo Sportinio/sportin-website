@@ -1,0 +1,80 @@
+<script>
+/* Row sliders (version 4). Row 1: League of Brands, Game of Run, challenges and competitions. Row 2: first steps,
+   runner levels, Sentry. Each screen plays for 7 s, its
+   tab line filling, then the next one comes in. Picking a tab (click, arrow keys, Home, End) stops the auto-advance;
+   the row's play control starts it again. Motion follows the section's pause state (.plays.paused: the pause control,
+   the section off screen, a hidden tab) and waits while the row is still being drawn (.hhold). Reduced motion: no
+   auto-advance and no motion, the tabs still switch screens. */
+[].forEach.call(document.querySelectorAll('.plays .plate.sl'),function(f){
+  var sec=f.closest('.plays'),slot=f.parentNode,tabs=[].slice.call(f.querySelectorAll('.stab')),pans=[].slice.call(f.querySelectorAll('.spn'));
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,cur=0,auto=!reduce;
+  function idle(){return sec.classList.contains('paused')||slot.classList.contains('hhold')||document.hidden}
+  function go(i){tabs.forEach(function(t,j){t.classList.toggle('go',j===i&&auto)});if(auto){var t=tabs[i];t.classList.remove('go');void t.offsetWidth;t.classList.add('go')}}
+  function show(i,focus){
+    if(i!==cur){
+      var o=pans[cur];o.classList.remove('on');o.classList.add('out');o.inert=true;setTimeout(function(){o.classList.remove('out')},450);
+      pans[i].classList.add('on');pans[i].inert=false;cur=i;
+    }
+    tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===i?'true':'false');t.tabIndex=j===i?0:-1});
+    if(focus)tabs[i].focus();
+    f.classList.toggle('auto',auto);go(i);
+    if(ch&&i===2)fill();if(i===1)gorWait=900;
+    /* replay the screen's own entrance each time it comes in */
+    if(!reduce){var p=pans[i];pans.forEach(function(x){x.classList.remove('run')});void p.offsetWidth;p.classList.add('run')}
+  }
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){auto=false;show(i)})});
+  f.querySelector('.stabs').addEventListener('keydown',function(e){
+    var k=e.key,n=tabs.length,i=k==='ArrowRight'?(cur+1)%n:k==='ArrowLeft'?(cur+n-1)%n:k==='Home'?0:k==='End'?n-1:-1;
+    if(i<0)return;e.preventDefault();auto=false;show(i,true);
+  });
+  f.addEventListener('animationend',function(e){if(e.animationName==='sfill'&&auto)show((cur+1)%tabs.length)});
+  /* the row's play control also restarts the auto-advance (the section script toggles .paused first) */
+  var pz=f.querySelector('.ppz');
+  if(pz)pz.addEventListener('click',function(){if(!reduce&&!auto&&!sec.classList.contains('paused')){auto=true;show(cur)}});
+
+  /* custom: one challenge for any activity. When the screen comes in it shows running, then walking, then cycling,
+     2.3 s each; the title and count fade over and the bar and number run up to the new total. All placeholders. */
+  var ch=f.querySelector('.ch'),acts=ch?[].slice.call(ch.querySelectorAll('.cha span')):[],aj=0,chWait=0,
+      ACT=[['Run 100 km together this month',72,100],['Walk 1,000 km as a team this month',640,1000],['Ride 2,500 km before the season ends',1850,2500]];
+  function fmt(n){return Math.round(n).toLocaleString('en-US')}
+  function setAct(j,now){
+    if(!ch)return;aj=j;var a=ACT[j],cb=ch.querySelector('.chn b'),bar=ch.querySelector('.chb i');
+    acts.forEach(function(x,i){x.classList.toggle('on',i===j)});
+    var put=function(){ch.querySelector('.chh').textContent=a[0];ch.querySelector('.chn span').textContent='of '+fmt(a[2])+' km'};
+    if(now||reduce){put();cb.textContent=fmt(a[1]);bar.style.setProperty('--p',a[1]/a[2]*100+'%');return}
+    ch.classList.add('sw');bar.style.setProperty('--p','0%');
+    setTimeout(function(){put();ch.classList.remove('sw');bar.style.setProperty('--p',a[1]/a[2]*100+'%');
+      var t0=performance.now();(function step(t){var p=Math.max(0,Math.min(1,(t-t0)/1200)),e=1-Math.pow(1-p,4);cb.textContent=fmt(a[1]*e);if(p<1)requestAnimationFrame(step)})(t0)},220);
+  }
+  function fill(){if(!ch||reduce)return;setAct(0);chWait=2300}
+
+  /* Game of Run: a team claims a landmark every 2.6 s while its screen shows; the table re-ranks (same claims as gor.js) */
+  var gr=f.querySelector('.gr'),gorWait=900;
+  if(!gr){if(!reduce)show(0);return}
+  var CITY={brasov:'Brașov',sibiu:'Sibiu',cluj:'Cluj',bucharest:'Bucharest'};
+  var CLAIMS=[['iron-wolves','the Council Tower','sibiu'],['carpathian-ravens','Union Square','cluj'],['golden-stags','Mount Tâmpa','brasov'],
+    ['nightstride','the Athenaeum','bucharest'],['golden-stags','the Bridge of Lies','sibiu'],['iron-wolves','Central Park','cluj'],
+    ['golden-stags','the Rope Street','brasov'],['nightstride','the Arc de Triomphe','bucharest'],['carpathian-ravens','St Michael’s Church','cluj'],
+    ['golden-stags','the Black Church','brasov']];
+  var rows=[].slice.call(gr.querySelectorAll('.grt li')).map(function(li){var v=li.querySelector('.grv');return {id:li.dataset.t,li:li,v0:+v.textContent,v:+v.textContent,out:v,name:li.querySelector('b').textContent}});
+  var feed=gr.querySelector('.grf'),ev=gr.querySelector('.gre'),crest=gr.querySelector('.grc'),k=0;
+  function place(){rows.slice().sort(function(a,b){return b.v-a.v}).forEach(function(r,i){r.li.style.setProperty('--r',i);r.li.querySelector('.grn').textContent=i+1;r.out.textContent=r.v})}
+  function claim(){
+    var c=CLAIMS[k%CLAIMS.length],r=rows.filter(function(x){return x.id===c[0]})[0];k++;
+    r.v++;rows.forEach(function(x){x.li.classList.toggle('up',x===r)});
+    var set=function(){ev.innerHTML='<b>'+r.name+'</b> claimed '+c[1]+' &middot; '+CITY[c[2]];crest.src='media/gor/house-'+c[2]+'.webp'};
+    if(feed.animate){feed.animate([{opacity:1},{opacity:0}],{duration:200,easing:'linear'}).onfinish=function(){set();feed.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:360,easing:'cubic-bezier(.22,1,.28,1)'})}}else set();
+    place();
+    if(k%CLAIMS.length===0)rows.forEach(function(x){x.v=x.v0}); /* a quiet reset each round keeps the numbers believable */
+  }
+  if(reduce)return;
+  var last=performance.now();
+  setInterval(function(){
+    var now=performance.now(),dt=now-last;last=now;
+    if(idle())return;
+    if(cur===1){gorWait-=dt;if(gorWait<=0){gorWait=2600;claim()}}
+    if(cur===2&&ch&&aj<ACT.length-1){chWait-=dt;if(chWait<=0){chWait=2300;setAct(aj+1)}}
+  },100);
+  show(0);
+});
+</script>

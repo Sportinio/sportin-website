@@ -1,0 +1,84 @@
+/* Footer, full version (2026-12-08). Appended after the page CSS; every rule is scoped under .sfoot.
+   One large panel (Adrian, 2026-12-08, second reference picture: "double the size and like this"): inset from the page
+   edges, filled with the hero's cubes, strongest in the top-left and bottom-right corners and frosted to white in the
+   middle, where the footer content sits. Two faint upright guide lines and corner marks frame the content, the way the
+   reference frames its centre. Inside: the mark, the line and the link groups of the main page footer (index.html on
+   origin/main, <footer class="foot block">); the small print along the bottom. Rounded corners, 24 px, as in the
+   reference (Adrian, 2026-12-08); the tiles and rows keep straight ones. Desktop, light theme only: no dark or phone rules are added here. */
+.sfoot{height:auto;padding:56px 24px 24px}
+.sfoot .fpanel{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:680px;border-radius:24px;
+  background:#fff;box-shadow:0 0 0 1px rgba(7,81,251,.12),0 10px 14px -12px rgba(10,16,32,.26)}
+/* the cubes: the hero image twice, once the right way up from the top, once flipped from the bottom, each masked
+   to one diagonal corner, a little blurred (the frost) */
+.sfoot .fcube{position:absolute;inset:0;z-index:-2;overflow:hidden;border-radius:inherit;pointer-events:none}
+.sfoot .fcube::before{content:"";position:absolute;inset:-8px;filter:blur(2px);
+  background:url(hero-squares.jpg) center top/max(1920px,100%) auto no-repeat}
+.sfoot .fcube.ft{-webkit-mask:linear-gradient(160deg,#000 0%,rgba(0,0,0,.85) 32%,transparent 62%);mask:linear-gradient(160deg,#000 0%,rgba(0,0,0,.85) 32%,transparent 62%)}
+.sfoot .fcube.fb{transform:scaleY(-1);-webkit-mask:linear-gradient(20deg,transparent 38%,rgba(0,0,0,.85) 68%,#000 100%);mask:linear-gradient(20deg,transparent 38%,rgba(0,0,0,.85) 68%,#000 100%)}
+.sfoot .fcube.fb::before{background-position:center top}
+/* frost: a white wash over the middle so the content reads on a calm field */
+.sfoot .fpanel::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 56% 52% at 50% 50%,rgba(255,255,255,.94) 0%,rgba(255,255,255,.8) 55%,rgba(255,255,255,0) 100%)}
+@media(prefers-reduced-transparency:reduce){.sfoot .fcube{display:none}}
+/* two faint upright guides at the content frame's edges, the full height of the panel */
+.sfoot .fpanel::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:min(1244px,calc(100% - 96px));transform:translateX(-50%);
+  border:solid rgba(7,81,251,.12);border-width:0 1px;pointer-events:none;z-index:1}
+.sfoot .fpanel>.wrap{flex:1;display:flex;align-items:center;width:100%}
+.sfoot .fpanel .sbar .wrap{max-width:var(--max)}
+/* corner marks around the content, as in the reference */
+.sfoot .fdir::before{content:"";position:absolute;inset:-48px -60px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M.5 9V.5H9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") left top/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M0 .5h8.5V9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") right top/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M.5 0v8.5H9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") left bottom/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M0 8.5h8.5V0' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") right bottom/9px no-repeat}
+/* small print: the last row inside the panel, on a hairline */
+.sfoot .fpanel .sbar{position:relative;height:56px;background:none;border-top:1px solid rgba(7,81,251,.12)}
+
+/* directory: the brand column and the link groups */
+.sfoot .fdir{position:relative;display:flex;flex-wrap:wrap;gap:40px 48px;width:100%}
+
+/* brand column: the mark and the line under it */
+.sfoot .fbrand .logo svg{width:112px;height:112px} /* the mark at four times its old 28 px (Adrian, 2026-12-08) */
+.sfoot .fbrand{flex:1.7 1 280px;display:flex;flex-direction:column;align-items:flex-start}
+.sfoot .fbrand p{margin-top:20px;max-width:340px;font:400 15px/24px var(--desc);letter-spacing:-.2px;color:var(--ink3);text-wrap:pretty}
+.sfoot .fbrand p span{white-space:nowrap}
+
+/* link groups */
+.sfoot .fnav{flex:3 1 560px;display:flex;flex-wrap:wrap;gap:40px 48px}
+.sfoot .fcol{flex:1 1 150px}
+.sfoot .fcol h3{margin:4px 0 10px;font:600 15px/20px var(--body);letter-spacing:-.1px;color:var(--ink)}
+.sfoot .fcol ul{margin:0;padding:0;list-style:none}
+.sfoot .fdir li a{display:inline-flex;align-items:center;gap:6px;min-height:32px;font:400 15px/20px var(--desc);letter-spacing:-.1px;
+  color:var(--navc);text-decoration:none;transition:color .22s var(--S)}
+.sfoot .fdir li a:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.sfoot .fdir li a svg{flex:none;width:10px;height:10px}
+
+/* contact rows: the label, then the address the link writes to */
+.sfoot .fcol li a.fmail{display:inline-block;min-height:0;padding:6px 0}
+.sfoot .fmail span{display:block;font-size:13px;line-height:18px;letter-spacing:0;color:var(--ink3)}
+.sfoot .fmail:hover span{color:var(--navc)}
+
+/* panel build (Adrian, 2026-12-08: "same animation as the rows and the partner placeholders"): a line runs along the
+   panel's top edge, the box opens down, a build layer rides on top (guides, selection outline, handles, size label),
+   then the panel opens and its content comes in. Run by the script at the end of the footer, once, when the panel is
+   about a third on screen. Without the script or under reduced motion the panel is simply there. */
+.sfoot .fpanel.hhold>.wrap,.sfoot .fpanel.hhold>.sbar{opacity:0}
+/* clipped while drawn, which would cut its shadow: none until it opens, then it fades in (as the rows do) */
+.sfoot .fpanel.hhold{box-shadow:0 0 0 1px rgba(7,81,251,.12),0 10px 14px -12px transparent}
+@media(prefers-reduced-motion:no-preference){
+ .sfoot .fpanel{transition:box-shadow .6s var(--S)}
+ .sfoot .fpanel.hin .fbrand{animation:hrise .6s var(--E) .05s backwards}
+ .sfoot .fpanel.hin .fcol:nth-child(1){animation:hrise .6s var(--E) .13s backwards}
+ .sfoot .fpanel.hin .fcol:nth-child(2){animation:hrise .6s var(--E) .21s backwards}
+ .sfoot .fpanel.hin .fcol:nth-child(3){animation:hrise .6s var(--E) .29s backwards}
+ .sfoot .fpanel.hin .sbar{animation:hfade .5s linear .4s backwards}
+}
+@media print{.sfoot .fpanel{clip-path:none!important}.sfoot .fpanel.hhold>.wrap,.sfoot .fpanel.hhold>.sbar{opacity:1}.sfoot .sbl{display:none}}
+
+/* app store buttons (Adrian, 2026-12-08): black native-style badges under the brand line, the stores' own marks */
+.sfoot .fapp{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.sfoot .fstore{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 16px 0 12px;border-radius:10px;background:#0A1020;color:#fff;text-decoration:none;
+  border:1px solid rgba(255,255,255,.14);transition:background .2s var(--S)}
+.sfoot .fstore:hover{background:#000}
+.sfoot .fstore:focus-visible{border-radius:10px} /* the footer focus rule would set 4 px */
+.sfoot .fstore svg{flex:none;width:24px;height:24px}
+.sfoot .fstore>span:not(.sr){display:flex;flex-direction:column;font:600 17px/20px var(--body);letter-spacing:-.2px}
+.sfoot .fstore small{font:400 11px/13px var(--desc);letter-spacing:0;color:rgba(255,255,255,.85)}

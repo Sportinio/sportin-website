@@ -1,0 +1,111 @@
+
+/* ===== version 4 rows (Adrian, 2026-12-08): row 1 is a slider of three ways to play, row 2 a level ladder ===== */
+/* slider tabs: one line each, the active one fills as its screen plays; a picked tab stays full */
+.plays .sl .stabs{display:flex;gap:16px;margin:0 0 28px}
+.plays .sl .stab{position:relative;flex:1 1 0;min-width:0;padding:0 0 14px;border:0;background:none;text-align:left;cursor:pointer;
+  font:600 15px/20px var(--body);color:var(--ink3);transition:color .3s var(--E)}
+.plays .sl .stab:hover,.plays .sl .stab[aria-selected=true]{color:var(--ink)}
+.plays .sl .stab:focus-visible{outline:2px solid var(--rot);outline-offset:4px;border-radius:4px}
+.plays .sl .stab i{position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:1px;background:light-dark(rgba(10,16,32,.1),rgba(255,255,255,.14));overflow:hidden}
+.plays .sl .stab i::after{content:"";position:absolute;inset:0;background:var(--rot);transform:scaleX(0);transform-origin:left}
+.plays .sl .stab[aria-selected=true] i::after{transform:none}
+.plays .sl.auto .stab.go i::after{animation:sfill 7s linear both}
+@keyframes sfill{from{transform:scaleX(0)}to{transform:none}}
+.plays.paused .sl .stab i::after,.plays .p1.hhold .stab i::after{animation-play-state:paused}
+/* screens share one grid cell, so the stage takes the tallest one and nothing below moves */
+.plays .sl .sstage{display:grid}
+.plays .sl .spn{grid-area:1/1;min-width:0;opacity:0;visibility:hidden;transform:translateX(16px);
+  transition:opacity .4s var(--E),transform .4s var(--E),visibility 0s linear .4s}
+.plays .sl .spn.out{transform:translateX(-16px)}
+.plays .sl .spn.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--E) .08s,transform .4s var(--E) .08s,visibility 0s}
+@media(prefers-reduced-motion:reduce){.plays .sl .spn,.plays .sl .spn.on{transition:none;transform:none}}
+
+/* Game of Run: the latest claim, then the territory table; rows move to their new rank */
+.gr .grf{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:light-dark(rgba(10,16,32,.04),rgba(255,255,255,.06))}
+.gr .grc{flex:none;width:40px;height:40px}
+.gr .gre{margin:0;min-width:0;font:400 15px/20px var(--body);color:var(--ink3)}
+.gr .gre b{font-weight:600;color:var(--ink)}
+.gr .grh{display:flex;justify-content:space-between;margin:18px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line);font:600 13px/16px var(--body);color:var(--ink3)}
+.gr .grt{position:relative;height:192px;margin:0;padding:0;list-style:none}
+.gr .grt li{position:absolute;left:0;right:0;top:0;height:48px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);
+  transform:translateY(calc(var(--r) * 48px));transition:transform .6s var(--E)}
+.gr .grn{width:16px;font:700 14px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink3)}
+.gr .grt img{width:30px;height:32px;object-fit:contain}
+.gr .grt b{flex:1;min-width:0;font:600 16px/1.2 var(--body);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gr .grv{font:800 20px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);transition:color .4s var(--E)}
+.gr .grt li.up .grv{color:var(--rot)}
+
+/* custom: one challenge for any activity; the activity switches and the challenge, count and bar follow */
+.ch .cha{display:inline-flex;gap:4px;padding:4px;margin:0 0 18px;border-radius:999px;background:light-dark(rgba(10,16,32,.05),rgba(255,255,255,.07))}
+.ch .cha span{padding:8px 16px;border-radius:999px;font:600 14px/16px var(--body);color:var(--ink3);transition:color .35s var(--E),background-color .35s var(--E)}
+.ch .cha span.on{color:#fff;background:var(--blue)}
+.ch .chc{padding:22px 24px 24px;border-radius:14px;background:light-dark(rgba(10,16,32,.04),rgba(255,255,255,.06))}
+.ch .cht{display:flex;justify-content:space-between;gap:12px;font:600 13px/16px var(--body);color:var(--ink3)}
+.ch .chh{margin:10px 0 0;font:600 24px/30px var(--body);color:var(--ink);text-wrap:balance}
+.ch .chn{display:flex;align-items:baseline;gap:8px;margin-top:20px}
+.ch .chn b{font:800 56px/1 Inter,sans-serif;letter-spacing:-1.2px;font-variant-numeric:tabular-nums;color:var(--rot)}
+.ch .chn span{font:600 15px/20px var(--body);color:var(--ink3)}
+.ch .chb{height:10px;margin-top:16px;border-radius:999px;background:light-dark(rgba(10,16,32,.08),rgba(255,255,255,.12));overflow:hidden}
+.ch .chb i{display:block;width:var(--p,72%);height:100%;border-radius:inherit;background:var(--rot)}
+@media(prefers-reduced-motion:no-preference){.ch .chb i{transition:width 1.2s var(--E)}.ch .chc>*{transition:opacity .2s linear}.ch.sw .chc>:not(.chb){opacity:0}}
+
+/* row 2, levels: a slider like row 1. First steps (tiers as a stair), runner levels (the app's own medals), Sentry */
+.plays .sl .spn{display:flex;flex-direction:column;justify-content:center}
+.lad .ladh,.snt .ladh{display:flex;align-items:center;gap:8px;margin:0 0 22px;font:600 13px/16px var(--body);color:var(--ink3)}
+.snt .ladh svg{flex:none;width:16px;height:16px;color:var(--rot)}
+.lad .ladr,.lad .ladt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.lad li{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-width:0}
+.lad .ladr{align-items:end;margin-top:24px}
+/* runner levels grow with the distance: 3K is the smallest medal, 42K the biggest, all on one baseline */
+.lad .ladr img{width:calc(48px + var(--i) * 8px);height:auto;aspect-ratio:1}
+.lad .ladr b{margin-top:2px;font:700 15px/1 Inter,sans-serif;color:var(--ink)}
+.lad li span{font:500 13px/16px var(--body);color:var(--ink3)}
+.lad .ladt{align-items:end;height:236px}
+.lad .ladt li{margin-bottom:calc(var(--i) * 24px)}
+.lad .ladt img{width:64px;height:64px}
+.lad .ladt li::after{content:"";width:100%;height:3px;border-radius:2px;background:light-dark(rgba(10,16,32,.08),rgba(255,255,255,.12))}
+/* Sentry: three results, each scanned in turn, then its verdict */
+.snt .snl{margin:0;padding:0;list-style:none}
+.snt li{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border-radius:12px;overflow:hidden;
+  background:light-dark(rgba(10,16,32,.04),rgba(255,255,255,.06))}
+.snt li+li{margin-top:10px}
+.snt .snm{display:flex;flex-direction:column;gap:4px;min-width:0}
+.snt .snm b{font:600 16px/20px var(--body);color:var(--ink)}
+.snt .snm span{font:500 14px/18px var(--body);font-variant-numeric:tabular-nums;color:var(--ink3)}
+.snt .sns{flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 10px;border-radius:999px;font:600 13px/1 var(--body)}
+.snt .sns svg{width:16px;height:16px}
+.snt .sns.ok{color:#fff;background:var(--blue)}
+.snt .sns.no{color:var(--ink);background:light-dark(rgba(10,16,32,.08),rgba(255,255,255,.12))}
+.snt li:has(.no) .snm b{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:var(--ink3)}
+.snt li::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;opacity:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,light-dark(rgba(7,81,251,.16),rgba(110,155,255,.2)),transparent)}
+@media(prefers-reduced-motion:no-preference){
+ /* first steps: the tiers come in one step at a time, each a little higher */
+ .spn.run .lad .ladt li{animation:lstep .55s var(--E) backwards;animation-delay:calc(150ms + var(--i) * 160ms)}
+ @keyframes lstep{from{opacity:0;transform:translateY(24px)}}
+ /* runner levels: each medal lifts in turn, its distance going blue */
+ /* runner levels: the medals scale up one after another, small to big, from the baseline; then each distance lights in turn */
+ .spn.run .lad .ladr img{transform-origin:50% 100%;animation:lgrow .6s var(--E) backwards;animation-delay:calc(150ms + var(--i) * 180ms)}
+ .spn.run .lad .ladr li>span{animation:hfade .4s linear backwards;animation-delay:calc(350ms + var(--i) * 180ms)}
+ @keyframes lgrow{from{opacity:0;transform:scale(.3)}}
+ .spn.run .lad .ladr b{animation:lcol 4.8s var(--E) 1.6s infinite}
+ .spn.run .lad .ladr li:nth-child(2) b{animation-delay:2.4s}.spn.run .lad .ladr li:nth-child(3) b{animation-delay:3.2s}
+ .spn.run .lad .ladr li:nth-child(4) b{animation-delay:4s}.spn.run .lad .ladr li:nth-child(5) b{animation-delay:4.8s}.spn.run .lad .ladr li:nth-child(6) b{animation-delay:5.6s}
+ @keyframes lcol{0%,15%{color:var(--rot)}17%,100%{color:var(--ink)}}
+ /* Sentry: a scan runs across each result, then the verdict lands */
+ .spn.run .snt li::after{animation:sscan .9s cubic-bezier(.45,0,.25,1) calc(300ms + var(--i) * 1.3s)}
+ @keyframes sscan{0%{opacity:1;transform:translateX(-100%)}90%{opacity:1}100%{opacity:0;transform:translateX(340%)}}
+ .spn.run .snt .sns{animation:sver .45s var(--E) backwards;animation-delay:calc(1.15s + var(--i) * 1.3s)}
+ @keyframes sver{from{opacity:0;transform:scale(.8)}}
+ .spn.run .snt li:has(.no) .snm b{animation:sstrike .4s var(--E) backwards;animation-delay:2.45s}
+ @keyframes sstrike{from{text-decoration-color:transparent}}
+ .plays.paused .sl .spn *,.plays.paused .sl .spn li::after,.plays .slot.hhold .sl .spn *,.plays .slot.hhold .sl .spn li::after{animation-play-state:paused}}
+@media(max-width:767px){.lad .ladr img{width:calc(30px + var(--i) * 5px)}.lad .ladt img{width:44px;height:44px}.lad .ladt{height:180px}.lad .ladt li{margin-bottom:calc(var(--i) * 16px)}.plays .sl .stab{font-size:13px}}
+/* no pause control on the rows (Adrian, 2026-12-08) */
+.plays .ppz{display:none!important}
+@media(min-width:960px){.plays.vh .plate{padding-bottom:40px}}
+/* hero sub line bigger (Adrian, 2026-12-08): 20/30 on desktop, a clear step under the 48 px title, body ink3 kept
+   for 4.5:1; the measure stays near 60 characters; phones 17/26 */
+.hero .desc{max-width:620px;font-size:20px;line-height:30px;letter-spacing:-.2px}
+@media(max-width:767px){.hero .desc{font-size:17px;line-height:26px}}
+@media(max-width:767px){.hero .desc .dbr{display:none}}
