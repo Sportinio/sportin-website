@@ -18,7 +18,6 @@
   transition:opacity .4s var(--E),transform .4s var(--E),visibility 0s linear .4s}
 .plays .sl .spn.out{transform:translateX(-16px)}
 .plays .sl .spn.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--E) .08s,transform .4s var(--E) .08s,visibility 0s}
-.plays .sl .spn>.pv{align-self:center}
 @media(prefers-reduced-motion:reduce){.plays .sl .spn,.plays .sl .spn.on{transition:none;transform:none}}
 
 /* Game of Run: the latest claim, then the territory table; rows move to their new rank */
@@ -51,7 +50,7 @@
 @media(prefers-reduced-motion:no-preference){.ch .chb i{transition:width 1.2s var(--E)}.ch .chc>*{transition:opacity .2s linear}.ch.sw .chc>:not(.chb){opacity:0}}
 
 /* row 2, levels: a slider like row 1. First steps (tiers as a stair), runner levels (the app's own medals), Sentry */
-.plays .p2 .spn{display:flex;flex-direction:column;justify-content:center}
+.plays .sl .spn{display:flex;flex-direction:column;justify-content:center}
 .lad .ladh,.snt .ladh{display:flex;align-items:center;gap:8px;margin:0 0 22px;font:600 13px/16px var(--body);color:var(--ink3)}
 .snt .ladh svg{flex:none;width:16px;height:16px;color:var(--rot)}
 .lad .ladr,.lad .ladt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
@@ -104,3 +103,4 @@
 @media(max-width:767px){.lad .ladr img{width:calc(30px + var(--i) * 5px)}.lad .ladt img{width:44px;height:44px}.lad .ladt{height:180px}.lad .ladt li{margin-bottom:calc(var(--i) * 16px)}.plays .sl .stab{font-size:13px}}
 /* no pause control on the rows (Adrian, 2026-12-08) */
 .plays .ppz{display:none!important}
+@media(min-width:960px){.plays.vh .plate{padding-bottom:40px}}
