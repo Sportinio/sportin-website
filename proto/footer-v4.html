@@ -1,10 +1,6 @@
-<footer class="sfoot" aria-labelledby="footT">
+<footer class="sfoot">
   <div class="sband" aria-hidden="true"></div>
   <div class="fpanel">
-  <div class="wrap sfoot-in">
-    <div class="fcta"><h2 id="footT">See it with your own community.</h2>
-      <div class="act"><a class="btn pri" href="https://calendly.com/sportin?utm_source=hero-site&amp;utm_content=footer" target="_blank" rel="noopener">Book a demo<span class="sr"> (opens in a new tab)</span></a></div></div>
-  </div>
   <div class="wrap">
     <div class="fdir">
       <div class="fbrand">
@@ -46,4 +42,61 @@
     <div class="wrap"><span>&copy; 2026 SportIn.io SRL &middot; Romania</span><nav aria-label="Legal"><a href="https://sportin.io/privacy-policy">Privacy</a><a href="https://sportin.io/terms">Terms</a><a href="https://sportin.io/trophies-terms">Trophies and rewards terms</a><a href="mailto:hello@sportin.io">Contact</a></nav></div>
   </div>
   </div>
+<script>
+/* Footer panel build, the same steps as the rows and the logo tiles: a line runs along the top edge, the box opens down,
+   a build layer rides on top (two upright guides, two level guides, selection outline, handles, size label), then the
+   panel opens and its content comes in. Runs once by time when the panel is about a third on screen (the footer is the
+   page end, so scroll cannot always carry it to the end). A panel already on screen at load is left alone. Keyboard
+   focus inside the held panel opens it at once. This script stands right after the panel so the hold applies before
+   the first paint. Reduced motion: none of it. */
+(function(){
+  var foot=document.querySelector('.sfoot'),pan=foot&&foot.querySelector('.fpanel');
+  if(!pan||!window.requestAnimationFrame||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var r0=pan.getBoundingClientRect();if(r0.top<innerHeight*.9)return;
+  var LINE=.45,DUR=1100,t0=0,k=null,over=false;
+  pan.classList.add('hhold');pan.style.clipPath='inset(50%)';
+  function clamp(v){return v<0?0:v>1?1:v}
+  function px(v){return v.toFixed(1)+'px'}
+  function io(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function out(t){return 1-Math.pow(1-t,3)}
+  function layer(){
+    var el=document.createElement('div');el.className='hbx';el.setAttribute('aria-hidden','true');foot.appendChild(el);
+    function add(tag,cls){var n=document.createElement(tag);n.className=cls;el.appendChild(n);return n}
+    k={el:el,gt:add('i','hbg gh'),gb:add('i','hbg gh'),gl:add('i','hbg gv'),gr:add('i','hbg gv'),sel:add('i','hbs'),
+       h:[add('i','hbh'),add('i','hbh'),add('i','hbh'),add('i','hbh')],dim:add('b','hbd')};
+  }
+  function finish(){
+    if(over)return;over=true;
+    pan.style.clipPath='';pan.classList.remove('hhold');pan.classList.add('hin');
+    if(k){var e=k.el;e.classList.add('hbo');setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},260);k=null;}
+    pan.removeEventListener('focusin',finish);
+  }
+  function tick(now){
+    if(over)return;
+    if(!t0)t0=now;
+    var p=clamp((now-t0)/DUR),f=foot.getBoundingClientRect(),r=pan.getBoundingClientRect(),w=r.width,H=r.height;
+    var a=io(clamp(p/LINE)),b=out(clamp((p-LINE)/(1-LINE))),sx=a*w,sy=b*H;
+    pan.style.clipPath='polygon(-8px -8px,'+px(a>=1?w+8:sx)+' -8px,'+px(a>=1?w+8:sx)+' '+px(Math.min(sy+1,H+8))+',-8px '+px(Math.min(sy+1,H+8))+')';
+    var e=k.el.style;e.left=px(r.left-f.left);e.top=px(r.top-f.top);e.opacity=clamp(p/.05).toFixed(2);
+    [k.gt,k.gb].forEach(function(n){n.style.left=px(f.left-r.left);n.style.width=px(f.width)});
+    [k.gl,k.gr].forEach(function(n){n.style.height=px(H+80)});
+    k.gb.style.transform='translateY('+px(sy)+')';k.gb.style.opacity=b>0?1:0;
+    k.gr.style.transform='translateX('+px(sx)+')';
+    var s=k.sel.style;s.width=px(sx);s.height=px(sy);s.borderWidth=sy<2?'1px 0 0 0':'1px';
+    [[0,0],[sx,0],[0,sy],[sx,sy]].forEach(function(q,i){
+      k.h[i].style.transform='translate('+px(q[0])+','+px(q[1])+')';k.h[i].style.opacity=i>1&&sy<4?0:1;
+    });
+    /* the label rides under the bottom edge while the box opens, and stays inside the footer at the end */
+    k.dim.style.transform='translate('+px(sx/2)+','+px(Math.min(sy+10,H-30))+') translateX(-50%)';
+    var x=Math.round(sx)+' \u00d7 '+Math.round(sy);if(k.t!==x){k.t=x;k.dim.textContent=x;}
+    if(p>=1){setTimeout(finish,120);return;}
+    requestAnimationFrame(tick);
+  }
+  var ob=new IntersectionObserver(function(es){
+    if(!es[0].isIntersecting)return;ob.disconnect();layer();requestAnimationFrame(tick);
+  },{threshold:.33});
+  ob.observe(foot);
+  pan.addEventListener('focusin',finish);
+})();
+</script>
 </footer>

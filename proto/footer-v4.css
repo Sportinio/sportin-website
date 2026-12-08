@@ -1,6 +1,6 @@
 /* Footer, full version (2026-12-08). Appended after the page CSS; every rule is scoped under .sfoot.
    Floating glass panel (Adrian, 2026-12-08, reference picture): one rounded panel, inset from the page edges, hovers over the
-   footer's cube image; the cubes show through it, blurred. Inside: the closing line and Book a demo, centred; the mark, the line
+   footer's cube image; the cubes show through it, blurred. Inside: the mark, the line
    and the link groups of the main page footer (index.html on origin/main, <footer class="foot block">); the small print.
    Glass recipe from the hero panel (.copy::before/::after), a little more opaque so grey text keeps 4.5:1 over the blue cubes.
    Desktop, light theme only: no dark or phone rules are added here. */
@@ -8,21 +8,17 @@
 /* cube image the right way up, so the cubes sit behind the top of the panel; its top edge fades into the page */
 .sfoot .sband{transform:none;background-position:center top;
   -webkit-mask:linear-gradient(transparent,#000 140px);mask:linear-gradient(transparent,#000 140px)}
-.sfoot .fpanel{position:relative;isolation:isolate;border-radius:32px}
+.sfoot .fpanel{position:relative;isolation:isolate;border-radius:var(--gl-r)}
 .sfoot .fpanel::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E"),linear-gradient(rgba(255,255,255,.46),rgba(255,255,255,.62));
-  -webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E"),linear-gradient(rgba(255,255,255,.58),rgba(255,255,255,.72));
+  -webkit-backdrop-filter:blur(40px) saturate(115%);backdrop-filter:blur(40px) saturate(115%);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.9),0 10px 14px -12px rgba(10,16,32,.26)}
 @media(prefers-reduced-transparency:reduce){.sfoot .fpanel::before{background:var(--gl-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
-.sfoot .sfoot-in{grid-template-columns:minmax(0,1fr);padding-top:72px}
 /* small print: the last row inside the panel, on a hairline, no longer pinned to the page bottom */
 .sfoot .fpanel .sbar{position:relative;height:64px;margin-top:56px;background:none;border-top:1px solid rgba(7,81,251,.12)}
 
-/* directory: one hairline in the page's frame colour, plus marks on its two ends (the frame language of the rows above) */
-.sfoot .fdir{--plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13'%3E%3Cpath d='M6.5 0v13M0 6.5h13' stroke='%230751FB' stroke-opacity='.55'/%3E%3C/svg%3E");
-  position:relative;display:flex;flex-wrap:wrap;gap:40px 48px;margin-top:56px;padding-top:40px;border-top:1px solid rgba(7,81,251,.18)}
-.sfoot .fdir::before{content:"";position:absolute;left:-6.5px;right:-6.5px;top:-7px;height:13px;pointer-events:none;
-  background:var(--plus) left center/13px no-repeat,var(--plus) right center/13px no-repeat}
+/* directory: the brand column and the link groups */
+.sfoot .fdir{position:relative;display:flex;flex-wrap:wrap;gap:40px 48px;padding-top:64px}
 
 /* brand column: the mark and the line under it */
 .sfoot .fbrand{flex:1.7 1 280px;display:flex;flex-direction:column;align-items:flex-start}
@@ -43,3 +39,29 @@
 .sfoot .fcol li a.fmail{display:inline-block;min-height:0;padding:6px 0}
 .sfoot .fmail span{display:block;font-size:13px;line-height:18px;letter-spacing:0;color:var(--ink3)}
 .sfoot .fmail:hover span{color:var(--navc)}
+
+/* panel build (Adrian, 2026-12-08: "same animation as the rows and the partner placeholders"): a line runs along the
+   panel's top edge, the box opens down, a build layer rides on top (guides, selection outline, handles, size label),
+   then the panel opens and its content comes in. Run by the script at the end of the footer, once, when the panel is
+   about a third on screen. Without the script or under reduced motion the panel is simply there. */
+.sfoot .hbx{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:3;transition:opacity .2s linear}
+.sfoot .hbx.hbo{opacity:0!important}
+.sfoot .hbx>*{position:absolute;left:0;top:0;display:block;box-sizing:border-box}
+.sfoot .hbg{border:0 dashed rgba(7,81,251,.42)}
+.sfoot .hbg.gh{border-top-width:1px}
+.sfoot .hbg.gv{top:-40px;border-left-width:1px}
+.sfoot .hbs{border:1px solid var(--rot)}
+.sfoot .hbh{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:var(--bg);border:1px solid var(--rot)}
+.sfoot .hbd{padding:2px 6px;border-radius:4px;background:var(--rot);color:#fff;font:600 11px/16px "Instrument Sans",sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sfoot .fpanel.hhold>*{opacity:0}
+/* clipped while drawn, which would cut its shadow: none until it opens, then it fades in (as the rows do) */
+.sfoot .fpanel.hhold::before{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.9),0 10px 14px -12px transparent}
+@media(prefers-reduced-motion:no-preference){
+ .sfoot .fpanel::before{transition:box-shadow .6s var(--S)}
+ .sfoot .fpanel.hin .fbrand{animation:hrise .6s var(--E) .05s backwards}
+ .sfoot .fpanel.hin .fcol:nth-child(1){animation:hrise .6s var(--E) .13s backwards}
+ .sfoot .fpanel.hin .fcol:nth-child(2){animation:hrise .6s var(--E) .21s backwards}
+ .sfoot .fpanel.hin .fcol:nth-child(3){animation:hrise .6s var(--E) .29s backwards}
+ .sfoot .fpanel.hin .sbar{animation:hfade .5s linear .4s backwards}
+}
+@media print{.sfoot .fpanel{clip-path:none!important}.sfoot .fpanel.hhold>*{opacity:1}.sfoot .hbx{display:none}}

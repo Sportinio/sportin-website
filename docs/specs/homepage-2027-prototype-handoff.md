@@ -86,6 +86,11 @@ plus the glass tiles' small drop shadow. The small print is the panel's last row
 No extra line of text was added under the headline: the reference had one, but no approved line exists. Adrian to supply one if wanted.
 Measured at 1440x900, light: grey text on the panel 5.8:1, headline 14.6:1, no horizontal overflow, console clean.
 
+Later the same day (Adrian): the closing line and its Book a demo button were removed; the panel takes straight
+corners (`--gl-r`) like the tiles and rows; the glass is more frosted (fill .58 to .72, blur 40px, saturate 115%, grain .06);
+the panel is built like the rows and tiles (line, box, build layer with size label, then content), once, by time, when
+the footer is a third on screen (`DUR=1100` ms, `LINE=.45`, in the script at the end of `footer-v4.html`).
+
 ### 2. Footer content (done 2026-12-08, second chat)
 
 The footer text now matches the live footer (`index.html` on `origin/main`): the line "Your fans, in motion.", sentence-case
