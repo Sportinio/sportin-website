@@ -726,6 +726,11 @@ def build_partners():
                 t = must_replace(t, a, b)
             # proper footer (2026-12-08): content from the main page footer (index.html on main), the prototype's look kept.
             # Three fragment files beside this script in proto/: the CSS to append, the new footer element, the old one.
+            # audience cards (2026-12-08): glass captions and the shared build (build-v4.css, build-v4.html), which the
+            # footer script below uses too. The script stands right after the cards so the hold applies before first paint.
+            t = must_replace(t, "</style>\n</head>", (proto / "build-v4.css").read_text() + "</style>\n</head>")
+            t = must_replace(t, "\n  </div>\n<script>\n/* card videos: play while",
+                             "\n" + (proto / "build-v4.html").read_text() + "  </div>\n<script>\n/* card videos: play while")
             t = must_replace(t, "</style>\n</head>", (proto / "footer-v4.css").read_text() + "</style>\n</head>")
             t = must_replace(t, (proto / "footer-v4-old.txt").read_text(), (proto / "footer-v4.html").read_text())
         t = must_replace(t, "</body>\n</html>", pnav("-p" + n) + "</body>\n</html>")

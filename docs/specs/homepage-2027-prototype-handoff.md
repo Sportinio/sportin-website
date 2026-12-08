@@ -32,6 +32,7 @@ then open `http://localhost:8765/proto/hero-site-x-h-p4.html` (run the server fr
 | `proto/hero-site-x-h-p1.html`, `-p2`, `-p3` | Older partner-strip options (bare, framed, glass). Kept only because the version pill links to them. |
 | `proto/hero-site-x-i.html`, `-j.html` | Two middle-section options Adrian did not pick. |
 | `proto/footer-v4.css`, `footer-v4.html`, `footer-v4-old.txt` | Footer fragments the generator merges into version 4 (CSS to append, new footer element, the old element it replaces). |
+| `proto/build-v4.css`, `build-v4.html` | Version 4's shared build (`spBuild()`: straight box, then corners pulled round) and the audience cards' glass captions. The footer script uses `spBuild()` too. |
 | `proto/prep-partner-colour.py` | Makes the small colour logo copies in `proto/media/partners-colour/` from the repo's `partners/` folder. Needs Pillow. |
 | `proto/media/`, `proto/app-assets/`, `proto/hero-squares*.jpg` | Assets the pages use. |
 
@@ -104,6 +105,12 @@ the footer (`.sband`) is gone; the page colour shows around the panel. Corners r
 then, after `GAP=140` ms, pulls all four corners round from 0 to the panel radius over `RDUR=560` ms like a vector tool:
 round radius dots slide out of the square handles along each arc, the label reads "Radius n". Footer small print:
 "© 2026 SportIn SL · Valencia, Spain" only (Adrian, 2026-12-08; the live footer still names SportIn.io SRL). Small print over the bottom-right cubes measures about 4.95:1.
+
+Audience cards (Adrian, 2026-12-08): the words and Details sit on a frosted glass caption (12 px from the card edges,
+radius 10 px, ink text, blue button), apart from the video; the dark scrim is off. Each card is drawn like the footer
+(straight box, then its 16 px corners pulled round; 170 ms between cards), then its caption is drawn inside it the same
+way, then the words come in. Starts when the cards' top passes 70% of the screen, or once they are passed (a jump to
+the page end still opens them). Caption sub line measured 7.3:1 or better. The background ruler is unchanged.
 
 ### 2. Footer content (done 2026-12-08, second chat)
 

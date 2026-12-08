@@ -60,16 +60,6 @@
    panel's top edge, the box opens down, a build layer rides on top (guides, selection outline, handles, size label),
    then the panel opens and its content comes in. Run by the script at the end of the footer, once, when the panel is
    about a third on screen. Without the script or under reduced motion the panel is simply there. */
-.sfoot .hbx{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:3;transition:opacity .2s linear}
-.sfoot .hbx.hbo{opacity:0!important}
-.sfoot .hbx>*{position:absolute;left:0;top:0;display:block;box-sizing:border-box}
-.sfoot .hbg{border:0 dashed rgba(7,81,251,.42)}
-.sfoot .hbg.gh{border-top-width:1px}
-.sfoot .hbg.gv{top:-40px;border-left-width:1px}
-.sfoot .hbs{border:1px solid var(--rot)}
-.sfoot .hbr{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;border:1px solid var(--rot);opacity:0}
-.sfoot .hbh{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:var(--bg);border:1px solid var(--rot)}
-.sfoot .hbd{padding:2px 6px;border-radius:4px;background:var(--rot);color:#fff;font:600 11px/16px "Instrument Sans",sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sfoot .fpanel.hhold>.wrap,.sfoot .fpanel.hhold>.sbar{opacity:0}
 /* clipped while drawn, which would cut its shadow: none until it opens, then it fades in (as the rows do) */
 .sfoot .fpanel.hhold{box-shadow:0 0 0 1px rgba(7,81,251,.12),0 10px 14px -12px transparent}
@@ -81,4 +71,13 @@
  .sfoot .fpanel.hin .fcol:nth-child(3){animation:hrise .6s var(--E) .29s backwards}
  .sfoot .fpanel.hin .sbar{animation:hfade .5s linear .4s backwards}
 }
-@media print{.sfoot .fpanel{clip-path:none!important}.sfoot .fpanel.hhold>.wrap,.sfoot .fpanel.hhold>.sbar{opacity:1}.sfoot .hbx{display:none}}
+@media print{.sfoot .fpanel{clip-path:none!important}.sfoot .fpanel.hhold>.wrap,.sfoot .fpanel.hhold>.sbar{opacity:1}.sfoot .sbl{display:none}}
+
+/* app store buttons (Adrian, 2026-12-08): black native-style badges under the brand line, the stores' own marks */
+.sfoot .fapp{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.sfoot .fstore{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 16px 0 12px;border-radius:10px;background:#0A1020;color:#fff;text-decoration:none;
+  border:1px solid rgba(255,255,255,.14);transition:background .2s var(--S)}
+.sfoot .fstore:hover{background:#000}
+.sfoot .fstore svg{flex:none;width:24px;height:24px}
+.sfoot .fstore>span:not(.sr){display:flex;flex-direction:column;font:600 17px/20px var(--body);letter-spacing:-.2px}
+.sfoot .fstore small{font:400 11px/13px var(--desc);letter-spacing:0;color:rgba(255,255,255,.85)}
