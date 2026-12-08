@@ -78,3 +78,14 @@
   show(0);
 });
 </script>
+<script>
+/* hero button build: once the hero has come in, spBuild() (build-v4.html) draws the button like the rows, the tiles,
+   the cards and the footer. Pressing or focusing it while it is being drawn opens it at once. Reduced motion: none. */
+(function(){
+  var b=document.querySelector('.hero .btn.cc'),host=b&&b.parentNode;
+  if(!b||!window.spBuild||!window.requestAnimationFrame||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var bd=spBuild({el:b,host:host,guides:'hv',labelIn:true,dur:700,gap:90,rdur:360});
+  b.addEventListener('focus',bd.finish);b.addEventListener('pointerdown',bd.finish);
+  setTimeout(bd.start,650);
+})();
+</script>
