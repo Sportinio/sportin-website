@@ -121,9 +121,10 @@ LinkedIn and Instagram were removed: the live footer has neither.
 
 ### 2b. Rows 1 and 2 as sliders (done 2026-12-08)
 
-Row 1 ("Give your people a season to play") is a slider of three screens: League of Brands (the Brightline vs Kestrel
-Movement Index card, moved up from row 2), Game of Run (latest claim with the House crest, territory table that re-ranks;
-claims and teams from `gor.js`) and Challenges (a community challenge whose count and bar fill, then the four formats).
+Row 1 ("Give your people a season to play") is a slider of three screens, named by game type (Adrian): League (the
+Brightline vs Kestrel Movement Index card, moved up from row 2), Conquer (latest claim with the House crest, territory
+table that re-ranks; claims and teams from `gor.js`) and Custom (one custom challenge for any activity: Running, Walking,
+Cycling switch in turn and the title, count and bar follow; the old "Then compete as a" format chips are gone).
 Row 2 ("Fair to every level") is a slider too: First steps (tiers Bronze to Master as a stair), Runner levels (the app's
 round medals 3K to 42K, distance only, no level names, `app-assets/race_*`; Adrian pointed at these, not the square `levels/` art) and
 Sentry (three results scanned in turn: two verified, a ride logged as a run not counted). Every number, run and

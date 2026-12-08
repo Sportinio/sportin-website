@@ -36,25 +36,19 @@
 .gr .grv{font:800 20px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);transition:color .4s var(--E)}
 .gr .grt li.up .grv{color:var(--rot)}
 
-/* challenges and competitions: one community challenge filling up, then the formats to play it in */
-.ch .chc{padding:20px 22px 22px;border-radius:14px;background:light-dark(rgba(10,16,32,.04),rgba(255,255,255,.06))}
+/* custom: one challenge for any activity; the activity switches and the challenge, count and bar follow */
+.ch .cha{display:inline-flex;gap:4px;padding:4px;margin:0 0 18px;border-radius:999px;background:light-dark(rgba(10,16,32,.05),rgba(255,255,255,.07))}
+.ch .cha span{padding:8px 16px;border-radius:999px;font:600 14px/16px var(--body);color:var(--ink3);transition:color .35s var(--E),background-color .35s var(--E)}
+.ch .cha span.on{color:#fff;background:var(--blue)}
+.ch .chc{padding:22px 24px 24px;border-radius:14px;background:light-dark(rgba(10,16,32,.04),rgba(255,255,255,.06))}
 .ch .cht{display:flex;justify-content:space-between;gap:12px;font:600 13px/16px var(--body);color:var(--ink3)}
-.ch h4{margin:10px 0 0;font:600 22px/28px var(--body);color:var(--ink);text-wrap:balance}
-.ch .chn{display:flex;align-items:baseline;gap:8px;margin-top:16px}
-.ch .chn b{font:800 48px/1 Inter,sans-serif;letter-spacing:-1px;font-variant-numeric:tabular-nums;color:var(--rot)}
+.ch h4{margin:10px 0 0;font:600 24px/30px var(--body);color:var(--ink);text-wrap:balance}
+.ch .chn{display:flex;align-items:baseline;gap:8px;margin-top:20px}
+.ch .chn b{font:800 56px/1 Inter,sans-serif;letter-spacing:-1.2px;font-variant-numeric:tabular-nums;color:var(--rot)}
 .ch .chn span{font:600 15px/20px var(--body);color:var(--ink3)}
-.ch .chb{height:10px;margin-top:14px;border-radius:999px;background:light-dark(rgba(10,16,32,.08),rgba(255,255,255,.12))}
-.ch .chb i{display:block;width:72%;height:100%;border-radius:inherit;background:var(--rot)}
-.ch .chl{margin:22px 0 10px;font:600 13px/16px var(--body);color:var(--ink3)}
-.ch .chf{display:flex;flex-wrap:wrap;gap:8px}
-.ch .chf span{padding:8px 14px;border-radius:999px;font:600 13px/16px var(--body);color:var(--ink3);background:light-dark(rgba(10,16,32,.05),rgba(255,255,255,.07))}
-@media(prefers-reduced-motion:no-preference){
- .ch.run .chb i{animation:chg 1.6s var(--E) .2s backwards}
- @keyframes chg{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
- .ch.run .chf span{animation:chfl 4.8s var(--E) 1.8s infinite}
- .ch.run .chf span:nth-child(2){animation-delay:3s}.ch.run .chf span:nth-child(3){animation-delay:4.2s}.ch.run .chf span:nth-child(4){animation-delay:5.4s}
- @keyframes chfl{0%,20%{color:#fff;background:var(--blue)}25%,100%{color:var(--ink3);background:light-dark(rgba(10,16,32,.05),rgba(255,255,255,.07))}}
- .plays.paused .ch *{animation-play-state:paused}}
+.ch .chb{height:10px;margin-top:16px;border-radius:999px;background:light-dark(rgba(10,16,32,.08),rgba(255,255,255,.12));overflow:hidden}
+.ch .chb i{display:block;width:var(--p,72%);height:100%;border-radius:inherit;background:var(--rot)}
+@media(prefers-reduced-motion:no-preference){.ch .chb i{transition:width 1.2s var(--E)}.ch .chc>*{transition:opacity .2s linear}.ch.sw .chc>:not(.chb){opacity:0}}
 
 /* row 2, levels: a slider like row 1. First steps (tiers as a stair), runner levels (the app's own medals), Sentry */
 .plays .p2 .spn{display:flex;flex-direction:column;justify-content:center}

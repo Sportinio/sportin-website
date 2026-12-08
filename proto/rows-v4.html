@@ -32,13 +32,21 @@
   var pz=f.querySelector('.ppz');
   if(pz)pz.addEventListener('click',function(){if(!reduce&&!auto&&!sec.classList.contains('paused')){auto=true;show(cur)}});
 
-  /* challenges: the count runs up with its bar each time the screen comes in */
-  var ch=f.querySelector('.ch'),cb=ch&&ch.querySelector('.chn b'),END=cb?+cb.textContent:0;
-  function fill(){
-    if(!ch||reduce)return;ch.classList.remove('run');void ch.offsetWidth;ch.classList.add('run');
-    var t0=performance.now()+200;
-    (function step(t){var p=Math.max(0,Math.min(1,(t-t0)/1600)),e=1-Math.pow(1-p,4);cb.textContent=Math.round(END*e);if(p<1)requestAnimationFrame(step)})(t0);
+  /* custom: one challenge for any activity. When the screen comes in it shows running, then walking, then cycling,
+     2.3 s each; the title and count fade over and the bar and number run up to the new total. All placeholders. */
+  var ch=f.querySelector('.ch'),acts=ch?[].slice.call(ch.querySelectorAll('.cha span')):[],aj=0,chWait=0,
+      ACT=[['Run 100 km together this month',72,100],['Walk 1,000 km as a team this month',640,1000],['Ride 2,500 km before the season ends',1850,2500]];
+  function fmt(n){return Math.round(n).toLocaleString('en-US')}
+  function setAct(j,now){
+    if(!ch)return;aj=j;var a=ACT[j],cb=ch.querySelector('.chn b'),bar=ch.querySelector('.chb i');
+    acts.forEach(function(x,i){x.classList.toggle('on',i===j)});
+    var put=function(){ch.querySelector('h4').textContent=a[0];ch.querySelector('.chn span').textContent='of '+fmt(a[2])+' km'};
+    if(now||reduce){put();cb.textContent=fmt(a[1]);bar.style.setProperty('--p',a[1]/a[2]*100+'%');return}
+    ch.classList.add('sw');bar.style.setProperty('--p','0%');
+    setTimeout(function(){put();ch.classList.remove('sw');bar.style.setProperty('--p',a[1]/a[2]*100+'%');
+      var t0=performance.now();(function step(t){var p=Math.max(0,Math.min(1,(t-t0)/1200)),e=1-Math.pow(1-p,4);cb.textContent=fmt(a[1]*e);if(p<1)requestAnimationFrame(step)})(t0)},220);
   }
+  function fill(){if(!ch||reduce)return;setAct(0);chWait=2300}
 
   /* Game of Run: a team claims a landmark every 2.6 s while its screen shows; the table re-ranks (same claims as gor.js) */
   var gr=f.querySelector('.gr'),gorWait=900;
@@ -63,8 +71,9 @@
   var last=performance.now();
   setInterval(function(){
     var now=performance.now(),dt=now-last;last=now;
-    if(cur!==1||idle())return;
-    gorWait-=dt;if(gorWait<=0){gorWait=2600;claim()}
+    if(idle())return;
+    if(cur===1){gorWait-=dt;if(gorWait<=0){gorWait=2600;claim()}}
+    if(cur===2&&ch&&aj<ACT.length-1){chWait-=dt;if(chWait<=0){chWait=2300;setAct(aj+1)}}
   },100);
   show(0);
 });
