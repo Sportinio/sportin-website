@@ -4,7 +4,7 @@
    middle, where the footer content sits. Two faint upright guide lines and corner marks frame the content, the way the
    reference frames its centre. Inside: the mark, the line and the link groups of the main page footer (index.html on
    origin/main, <footer class="foot block">); the small print along the bottom. Rounded corners, 24 px, as in the
-   reference (Adrian, 2026-12-08); the tiles and rows keep straight ones. Desktop, light theme only: no dark or phone rules are added here. */
+   reference (Adrian, 2026-12-08); the tiles and rows keep straight ones. Light theme only: no dark rules are added here; phone rules at the end. */
 .sfoot{height:auto;padding:56px 24px 24px}
 .sfoot .fpanel{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:680px;border-radius:24px;
   background:#fff;box-shadow:0 0 0 1px rgba(7,81,251,.12),0 10px 14px -12px rgba(10,16,32,.26)}
@@ -82,3 +82,17 @@
 .sfoot .fstore svg{flex:none;width:24px;height:24px}
 .sfoot .fstore>span:not(.sr){display:flex;flex-direction:column;font:600 17px/20px var(--body);letter-spacing:-.2px}
 .sfoot .fstore small{font:400 11px/13px var(--desc);letter-spacing:0;color:rgba(255,255,255,.85)}
+/* phones (Adrian, 2026-12-08, "fix the phone footer"): the small print stacks (the line, then the links, which wrap)
+   instead of squeezing five items into one 56 px row; a smaller mark; the guides sit just inside the panel edge,
+   outside the content; the corner marks are dropped (no room for them). */
+@media(max-width:600px){
+  .sfoot{padding:40px 12px 12px}
+  .sfoot .fpanel{min-height:0}
+  .sfoot .fpanel::after{width:calc(100% - 16px)}
+  .sfoot .fdir::before{display:none}
+  .sfoot .fpanel>.wrap{padding-top:48px;padding-bottom:40px}
+  .sfoot .fbrand .logo svg{width:64px;height:64px}
+  .sfoot .fpanel .sbar{height:auto}
+  .sfoot .fpanel .sbar .wrap{height:auto;flex-direction:column;align-items:flex-start;gap:4px;padding-top:16px;padding-bottom:12px}
+  .sfoot .sbar nav{flex-wrap:wrap;gap:0 20px}
+}
