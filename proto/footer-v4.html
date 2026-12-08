@@ -44,7 +44,7 @@
     </div>
   </div>
   <div class="sbar">
-    <div class="wrap"><span>&copy; 2026 SportIn SL &middot; Valencia, Spain</span><nav aria-label="Legal"><a href="https://sportin.io/privacy-policy">Privacy</a><a href="https://sportin.io/terms">Terms</a><a href="https://sportin.io/trophies-terms">Trophies and rewards terms</a><a href="mailto:hello@sportin.io">Contact</a></nav></div>
+    <div class="wrap"><span>&copy; 2026 SportIn SL &middot; Valencia, Spain</span><nav aria-label="Legal"><a href="https://sportin.io/privacy-policy">Privacy</a><a href="https://sportin.io/terms">Terms</a><a href="https://sportin.io/trophies-terms"><span class="fsl">Trophies and rewards terms</span><span class="fss">Rewards terms</span></a><a href="mailto:hello@sportin.io">Contact</a></nav></div>
   </div>
   </div>
 <script>
@@ -63,6 +63,29 @@
   }
   addEventListener('scroll',check,{passive:true});addEventListener('resize',check);
   pan.addEventListener('focusin',b.finish);
+})();
+</script>
+<script>
+/* Phone footer (Adrian, 2026-12-08): each link group's heading becomes a button that opens its list; closed at first.
+   Wider screens keep the open lists and plain headings. */
+(function(){
+  var cols=[].slice.call(document.querySelectorAll('.sfoot .fcol')),mq=matchMedia('(max-width:600px)');
+  var chev='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  cols.forEach(function(c,i){var u=c.querySelector('ul');if(u&&!u.id)u.id='ftl'+i;});
+  function set(on){
+    cols.forEach(function(c){
+      var h=c.querySelector('h3'),u=c.querySelector('ul');if(!h||!u)return;
+      var b=h.querySelector('.ftg');
+      if(on&&!b){
+        b=document.createElement('button');b.type='button';b.className='ftg';
+        b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',u.id);
+        b.innerHTML='<span>'+h.textContent+'</span>'+chev;h.textContent='';h.appendChild(b);
+        b.addEventListener('click',function(){var o=c.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+        c.classList.add('fx');
+      }else if(!on&&b){h.textContent=b.textContent;c.classList.remove('fx','open');}
+    });
+  }
+  set(mq.matches);mq.addEventListener&&mq.addEventListener('change',function(e){set(e.matches);});
 })();
 </script>
 </footer>

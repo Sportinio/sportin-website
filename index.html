@@ -1191,17 +1191,37 @@ html:not([data-bg]) .bgx{display:none}
 .sfoot .fstore>span:not(.sr){display:flex;flex-direction:column;font:600 17px/20px var(--body);letter-spacing:-.2px}
 .sfoot .fstore small{font:400 11px/13px var(--desc);letter-spacing:0;color:rgba(255,255,255,.85)}
 
+
 @media(max-width:600px){
   .sfoot{padding:40px 12px 12px}
   .sfoot .fpanel{min-height:0}
   .sfoot .fpanel::after{width:calc(100% - 16px)}
   .sfoot .fdir::before{display:none}
   .sfoot .fpanel>.wrap{padding-top:48px;padding-bottom:40px}
+  .sfoot .fdir{flex-direction:column;align-items:center;gap:36px;text-align:center}
+  .sfoot .fbrand{flex:none;align-items:center}
   .sfoot .fbrand .logo svg{width:64px;height:64px}
+  .sfoot .fbrand p{margin-top:12px}
+  .sfoot .fapp{justify-content:center;margin-top:20px}
+  .sfoot .fnav{flex:none;flex-direction:column;align-items:center;gap:0;width:100%;border-top:1px solid rgba(10,16,32,.1)}
+  .sfoot .fcol{flex:none;width:100%;border-bottom:1px solid rgba(10,16,32,.1)}
+  .sfoot .fcol h3{margin:0}
+  .sfoot .fdir li a{justify-content:center}
+  .sfoot .ftg{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;padding:0;border:0;background:none;cursor:pointer;font:inherit;letter-spacing:inherit;color:inherit}
+  .sfoot .ftg svg{width:12px;height:12px;flex:none;transition:transform .3s var(--E)}
+  .sfoot .fcol.open .ftg svg{transform:rotate(180deg)}
+  .sfoot .ftg:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:8px}
+  .sfoot .fx ul{display:none;padding-bottom:16px}
+  .sfoot .fx.open ul{display:block;animation:ffold .35s var(--E)}
   .sfoot .fpanel .sbar{height:auto}
-  .sfoot .fpanel .sbar .wrap{height:auto;flex-direction:column;align-items:flex-start;gap:4px;padding-top:16px;padding-bottom:12px}
-  .sfoot .sbar nav{flex-wrap:wrap;gap:0 20px}
+  .sfoot .fpanel .sbar .wrap{height:auto;flex-direction:column;align-items:center;gap:2px;padding-top:16px;padding-bottom:12px;text-align:center}
+  .sfoot .sbar nav{flex-wrap:nowrap;justify-content:center;gap:0 18px}
+  .sfoot .fsl{display:none}
 }
+@keyframes ffold{from{opacity:0;transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.sfoot .fx.open ul{animation:none}.sfoot .ftg svg{transition:none}}
+.sfoot .fss{display:none}
+@media(max-width:600px){.sfoot .fss{display:inline}}
 
 .plays.vh .p4 .plate{padding:28px 24px}
 .plays.vh .pv.ugc{position:static;display:flex;gap:12px;justify-content:center;align-items:center;min-height:384px}
@@ -1563,7 +1583,7 @@ if(document.fonts)document.fonts.ready.then(draw);
     </div>
   </div>
   <div class="sbar">
-    <div class="wrap"><span>&copy; 2026 SportIn SL &middot; Valencia, Spain</span><nav aria-label="Legal"><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a><a href="/trophies-terms">Trophies and rewards terms</a><a href="mailto:hello@sportin.io">Contact</a></nav></div>
+    <div class="wrap"><span>&copy; 2026 SportIn SL &middot; Valencia, Spain</span><nav aria-label="Legal"><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a><a href="/trophies-terms"><span class="fsl">Trophies and rewards terms</span><span class="fss">Rewards terms</span></a><a href="mailto:hello@sportin.io">Contact</a></nav></div>
   </div>
   </div>
 <script>
@@ -1582,6 +1602,29 @@ if(document.fonts)document.fonts.ready.then(draw);
   }
   addEventListener('scroll',check,{passive:true});addEventListener('resize',check);
   pan.addEventListener('focusin',b.finish);
+})();
+</script>
+<script>
+/* Phone footer (Adrian, 2026-12-08): each link group's heading becomes a button that opens its list; closed at first.
+   Wider screens keep the open lists and plain headings. */
+(function(){
+  var cols=[].slice.call(document.querySelectorAll('.sfoot .fcol')),mq=matchMedia('(max-width:600px)');
+  var chev='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  cols.forEach(function(c,i){var u=c.querySelector('ul');if(u&&!u.id)u.id='ftl'+i;});
+  function set(on){
+    cols.forEach(function(c){
+      var h=c.querySelector('h3'),u=c.querySelector('ul');if(!h||!u)return;
+      var b=h.querySelector('.ftg');
+      if(on&&!b){
+        b=document.createElement('button');b.type='button';b.className='ftg';
+        b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',u.id);
+        b.innerHTML='<span>'+h.textContent+'</span>'+chev;h.textContent='';h.appendChild(b);
+        b.addEventListener('click',function(){var o=c.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+        c.classList.add('fx');
+      }else if(!on&&b){h.textContent=b.textContent;c.classList.remove('fx','open');}
+    });
+  }
+  set(mq.matches);mq.addEventListener&&mq.addEventListener('change',function(e){set(e.matches);});
 })();
 </script>
 </footer>
