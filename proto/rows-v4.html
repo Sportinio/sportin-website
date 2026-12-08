@@ -40,7 +40,7 @@
   function setAct(j,now){
     if(!ch)return;aj=j;var a=ACT[j],cb=ch.querySelector('.chn b'),bar=ch.querySelector('.chb i');
     acts.forEach(function(x,i){x.classList.toggle('on',i===j)});
-    var put=function(){ch.querySelector('h4').textContent=a[0];ch.querySelector('.chn span').textContent='of '+fmt(a[2])+' km'};
+    var put=function(){ch.querySelector('.chh').textContent=a[0];ch.querySelector('.chn span').textContent='of '+fmt(a[2])+' km'};
     if(now||reduce){put();cb.textContent=fmt(a[1]);bar.style.setProperty('--p',a[1]/a[2]*100+'%');return}
     ch.classList.add('sw');bar.style.setProperty('--p','0%');
     setTimeout(function(){put();ch.classList.remove('sw');bar.style.setProperty('--p',a[1]/a[2]*100+'%');

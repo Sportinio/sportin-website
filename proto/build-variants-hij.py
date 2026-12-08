@@ -811,7 +811,12 @@ def build_partners():
             mi = re.findall(r'<div class="pv mi" aria-hidden="true">.*?<div class="fly"></div></div>', slots["2"], re.S)
             if len(mi) != 1:
                 sys.exit("Movement Index card: expected one match, found %d" % len(mi))
-            t = must_replace(t, slots["1"], (proto / "rows-v4-p1.html").read_text().strip().replace("{{MI}}", mi[0]))
+            # the match figures are samples: keep them out of search snippets and AI answers (SEO and GEO audit, 2026-12-08)
+            mi_ns = mi[0].replace('<div class="pv mi" aria-hidden="true">', '<div class="pv mi" aria-hidden="true" data-nosnippet>', 1)
+            t = must_replace(t, slots["1"], (proto / "rows-v4-p1.html").read_text().strip().replace("{{MI}}", mi_ns))
+            # real favicon instead of the empty data: one (SEO audit, 2026-12-08)
+            t = must_replace(t, '<link rel="icon" href="data:,">',
+                             '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">')
             t = must_replace(t, slots["2"], (proto / "rows-v4-p2.html").read_text().strip())
             t = must_replace(t, "loops.push(loop(3200,()=>showF((fi+1)%fds.length)));", "")
             # hero sub line (Adrian, 2026-12-08): bigger (rows-v4.css); on desktop it breaks between its sentences

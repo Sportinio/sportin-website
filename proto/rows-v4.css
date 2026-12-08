@@ -41,7 +41,7 @@
 .ch .cha span.on{color:#fff;background:var(--blue)}
 .ch .chc{padding:22px 24px 24px;border-radius:14px;background:light-dark(rgba(10,16,32,.04),rgba(255,255,255,.06))}
 .ch .cht{display:flex;justify-content:space-between;gap:12px;font:600 13px/16px var(--body);color:var(--ink3)}
-.ch h4{margin:10px 0 0;font:600 24px/30px var(--body);color:var(--ink);text-wrap:balance}
+.ch .chh{margin:10px 0 0;font:600 24px/30px var(--body);color:var(--ink);text-wrap:balance}
 .ch .chn{display:flex;align-items:baseline;gap:8px;margin-top:20px}
 .ch .chn b{font:800 56px/1 Inter,sans-serif;letter-spacing:-1.2px;font-variant-numeric:tabular-nums;color:var(--rot)}
 .ch .chn span{font:600 15px/20px var(--body);color:var(--ink3)}
