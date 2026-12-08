@@ -119,6 +119,22 @@ headings and labels, the partner links in live order to `https://www.sportin.io/
 "Trophies and rewards terms", `www.` on Health Signals. The contact rows keep their address sub line (prototype only).
 LinkedIn and Instagram were removed: the live footer has neither.
 
+### 2b. Rows 1 and 2 as sliders (done 2026-12-08)
+
+Row 1 ("Give your people a season to play") is a slider of three screens: League of Brands (the Brightline vs Kestrel
+Movement Index card, moved up from row 2), Game of Run (latest claim with the House crest, territory table that re-ranks;
+claims and teams from `gor.js`) and Challenges (a community challenge whose count and bar fill, then the four formats).
+Row 2 ("Fair to every level") is a slider too: First steps (tiers Bronze to Master as a stair), Runner levels (the app's
+round medals 3K Spark to 42K Legender, `app-assets/race_*`; Adrian pointed at these, not the square `levels/` art) and
+Sentry (three results scanned in turn: two verified, a ride logged as a run not counted). Every number, run and
+challenge in these screens is a placeholder (`data-ph`).
+
+Behaviour: tabs (click, arrow keys, Home, End); each screen plays 7 s with its tab line filling, then the next; picking a
+tab stops the auto-advance, the row's play control starts it again. It waits while the row is being drawn (`.hhold`) and
+follows the section pause (`.plays.paused`). Reduced motion: no auto-advance, no motion, tabs still switch. The old
+formats diagrams and their loop are gone from version 4. Fragments: `rows-v4-p1.html`, `rows-v4-p2.html`, `rows-v4.css`,
+`rows-v4.html` (script); the generator copies the Movement Index markup from row 2 into `{{MI}}`.
+
 ### 3. Questions waiting on Adrian
 
 - Footer links that point at sections of the live homepage (`#signals`, `#pay`, `#ugc`, `#formats`): keep, repoint or drop on the new page?

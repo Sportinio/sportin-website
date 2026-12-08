@@ -798,6 +798,24 @@ def build_partners():
             # before it is redrawn (no "1240 x 0" label), and keyboard focus opens a held row at once (no invisible pause button)
             t = must_replace(t, "draw(row);build(row);\n      if(done(row))unbuild(row);", "draw(row);\n      if(done(row))unbuild(row);else build(row);")
             t = must_replace(t, "row.force=true;kick();", "row.force=true;row.p=1;kick();")
+            # rows 1 and 2 (Adrian, 2026-12-08): row 1 becomes a slider of three ways to play (League of Brands with the
+            # Movement Index card moved up from row 2, Game of Run, challenges and competitions); row 2 shows the levels,
+            # the app's runner medals and tiers (app-assets/race_*, tier_*). Fragments: rows-v4-p1.html, rows-v4-p2.html,
+            # rows-v4.css, rows-v4.html (the slider script). The formats loop goes: its diagrams are no longer on the page.
+            slots = {}
+            for k in ("1", "2"):
+                m = re.findall(r'<div class="slot p%s"><figure class="plate">.*?</figure></div>' % k, t, re.S)
+                if len(m) != 1:
+                    sys.exit("slot p%s: expected one match, found %d" % (k, len(m)))
+                slots[k] = m[0]
+            mi = re.findall(r'<div class="pv mi" aria-hidden="true">.*?<div class="fly"></div></div>', slots["2"], re.S)
+            if len(mi) != 1:
+                sys.exit("Movement Index card: expected one match, found %d" % len(mi))
+            t = must_replace(t, slots["1"], (proto / "rows-v4-p1.html").read_text().strip().replace("{{MI}}", mi[0]))
+            t = must_replace(t, slots["2"], (proto / "rows-v4-p2.html").read_text().strip())
+            t = must_replace(t, "loops.push(loop(3200,()=>showF((fi+1)%fds.length)));", "")
+            t = must_replace(t, "</style>\n</head>", (proto / "rows-v4.css").read_text() + "</style>\n</head>")
+            t = must_replace(t, "</body>\n</html>", (proto / "rows-v4.html").read_text() + "</body>\n</html>")
             t = must_replace(t, "</style>\n</head>", (proto / "footer-v4.css").read_text() + "</style>\n</head>")
             t = must_replace(t, (proto / "footer-v4-old.txt").read_text(), (proto / "footer-v4.html").read_text())
             # header links (Adrian, 2026-12-08): two links to sections on this page; the old hidden nav pointed at
