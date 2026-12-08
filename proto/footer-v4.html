@@ -53,7 +53,7 @@
   var foot=document.querySelector('.sfoot'),pan=foot&&foot.querySelector('.fpanel');
   if(!pan||!window.requestAnimationFrame||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var r0=pan.getBoundingClientRect();if(r0.top<innerHeight*.9)return;
-  var LINE=.45,DUR=1100,t0=0,k=null,over=false;
+  var LINE=.45,DUR=1100,t0=0,k=null,over=false,R=parseFloat(getComputedStyle(pan).borderTopLeftRadius)||0;
   pan.classList.add('hhold');pan.style.clipPath='inset(50%)';
   function clamp(v){return v<0?0:v>1?1:v}
   function px(v){return v.toFixed(1)+'px'}
@@ -76,14 +76,17 @@
     if(!t0)t0=now;
     var p=clamp((now-t0)/DUR),f=foot.getBoundingClientRect(),r=pan.getBoundingClientRect(),w=r.width,H=r.height;
     var a=io(clamp(p/LINE)),b=out(clamp((p-LINE)/(1-LINE))),sx=a*w,sy=b*H;
-    pan.style.clipPath='polygon(-8px -8px,'+px(a>=1?w+8:sx)+' -8px,'+px(a>=1?w+8:sx)+' '+px(Math.min(sy+1,H+8))+',-8px '+px(Math.min(sy+1,H+8))+')';
+    /* the opening box keeps the panel's round corners (Adrian, 2026-12-08); the browser shrinks the radius while the box is thin */
+    pan.style.clipPath='inset(0 '+px(Math.max(0,w-sx))+' '+px(Math.max(0,H-sy-1))+' 0 round '+px(R)+')';
     var e=k.el.style;e.left=px(r.left-f.left);e.top=px(r.top-f.top);e.opacity=clamp(p/.05).toFixed(2);
     [k.gt,k.gb].forEach(function(n){n.style.left=px(f.left-r.left);n.style.width=px(f.width)});
     [k.gl,k.gr].forEach(function(n){n.style.height=px(H+80)});
     k.gb.style.transform='translateY('+px(sy)+')';k.gb.style.opacity=b>0?1:0;
     k.gr.style.transform='translateX('+px(sx)+')';
-    var s=k.sel.style;s.width=px(sx);s.height=px(sy);s.borderWidth=sy<2?'1px 0 0 0':'1px';
-    [[0,0],[sx,0],[0,sy],[sx,sy]].forEach(function(q,i){
+    var s=k.sel.style;s.width=px(sx);s.height=px(sy);s.borderWidth=sy<2?'1px 0 0 0':'1px';s.borderRadius=px(R);
+    /* handles sit on the round corners (the 45-degree point of each arc), not on the square box around them */
+    var o=Math.min(R,sx/2,sy/2)*(1-Math.SQRT1_2);
+    [[o,o],[sx-o,o],[o,sy-o],[sx-o,sy-o]].forEach(function(q,i){
       k.h[i].style.transform='translate('+px(q[0])+','+px(q[1])+')';k.h[i].style.opacity=i>1&&sy<4?0:1;
     });
     /* the label rides under the bottom edge while the box opens, and stays inside the footer at the end */
