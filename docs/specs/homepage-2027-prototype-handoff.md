@@ -99,8 +99,8 @@ Then (Adrian, second reference picture: "double the size and like this"): the pa
 the edges), 680 px tall, white, with the hero cubes inside it: once from the top masked to the top-left, once flipped
 from the bottom masked to the bottom-right, blurred 2 px, under a white wash that keeps the middle calm. Two faint
 upright guide lines and four corner marks frame the content; the content sits centred in height. The cube band behind
-the footer (`.sband`) is gone; the page colour shows around the panel. Corners stay straight; the reference's rounded
-corners would be one value (`--gl-r` on `.fpanel`). Small print over the bottom-right cubes measures about 4.95:1.
+the footer (`.sband`) is gone; the page colour shows around the panel. Corners rounded, 24 px, as in the reference
+(Adrian asked; the tiles and rows keep straight corners). Small print over the bottom-right cubes measures about 4.95:1.
 
 ### 2. Footer content (done 2026-12-08, second chat)
 

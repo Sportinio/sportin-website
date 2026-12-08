@@ -3,10 +3,10 @@
    edges, filled with the hero's cubes, strongest in the top-left and bottom-right corners and frosted to white in the
    middle, where the footer content sits. Two faint upright guide lines and corner marks frame the content, the way the
    reference frames its centre. Inside: the mark, the line and the link groups of the main page footer (index.html on
-   origin/main, <footer class="foot block">); the small print along the bottom. Straight corners (--gl-r), like the
-   tiles and rows. Desktop, light theme only: no dark or phone rules are added here. */
+   origin/main, <footer class="foot block">); the small print along the bottom. Rounded corners, 24 px, as in the
+   reference (Adrian, 2026-12-08); the tiles and rows keep straight ones. Desktop, light theme only: no dark or phone rules are added here. */
 .sfoot{height:auto;padding:56px 24px 24px}
-.sfoot .fpanel{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:680px;border-radius:var(--gl-r);
+.sfoot .fpanel{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:680px;border-radius:24px;
   background:#fff;box-shadow:0 0 0 1px rgba(7,81,251,.12),0 10px 14px -12px rgba(10,16,32,.26)}
 /* the cubes: the hero image twice, once the right way up from the top, once flipped from the bottom, each masked
    to one diagonal corner, a little blurred (the frost) */
