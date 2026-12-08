@@ -731,12 +731,93 @@ def build_partners():
             t = must_replace(t, "</style>\n</head>", (proto / "build-v4.css").read_text() + "</style>\n</head>")
             t = must_replace(t, "\n  </div>\n<script>\n/* card videos: play while",
                              "\n" + (proto / "build-v4.html").read_text() + "  </div>\n<script>\n/* card videos: play while")
+            # first audience card names the people, like the other three (Adrian, 2026-12-08): Communities -> Followers
+            t = must_replace(t, 'aria-label="Communities: details, opens the booking page in a new tab"',
+                             'aria-label="Followers: details, opens the booking page in a new tab"')
+            t = must_replace(t, "<h3>Communities</h3><p>Members who show up all year.</p>",
+                             "<h3>Followers</h3><p>People who run with you, not just watch.</p>")
+            # the rows: engagement, trust, reach, return (Adrian, 2026-12-08). Full-year play is the offer; a fourth row,
+            # Reach, shows the app's share templates (real files in media/ugc), each post carrying the community's logo.
+            for a, b in (
+                ('<h2 class="plh" id="playsT">How your community becomes a season</h2>',
+                 '<h2 class="plh" id="playsT">Not a 30-day challenge. A whole year of play.</h2>'),
+                ('<span class="chip">1/3</span><h3 id="stT1">Formats borrowed from professional sport</h3><p>Run your community as a League, Cup, Grand Tour or Championship. Your members get a season to live inside, with every round counting.</p>',
+                 '<span class="chip">Engagement</span><h3 id="stT1">Give your people a season to play</h3><p>Leagues, cups, grand tours and championships borrowed from professional sport, plus challenges, leaderboards and levels. There is always a next round to play for.</p>'),
+                ('<span class="chip">2/3</span><h3 id="stT2">One score for real effort</h3><p>The Movement Index reads device data and turns real effort into a team score.</p>',
+                 '<span class="chip">Trust</span><h3 id="stT2">Fair to every level</h3><p>Every leaderboard has levels, so people compete with others like them. Sentry, our anti-cheat algorithm, catches cheaters, so every result counts.</p>'),
+                ('<span class="chip">3/3</span><h3 id="stT3">Every effort deserves a story</h3><p>AI Storytelling turns movement into commentary: the momentum, the comebacks and the moments worth sharing.</p>',
+                 '<span class="chip">Rewards</span><h3 id="stT3">Movement that pays back</h3><p>Members unlock rewards by moving. Bring in your sponsors, or let local shops near each player become partners of your brand.</p>'),
+                # the fourth row's visual: rewards, not commentary (Adrian, 2026-12-08). Same list and loop: a newly
+                # unlocked reward slides in on top. Every reward below is a placeholder (data-ph).
+                ('<figcaption class="sr">AI Storytelling: two commentary entries about the two teams, the newest on top.</figcaption><div class="pv cm" aria-hidden="true"><p class="cmh" data-ph>Commentary</p><div class="evs"><div class="ev"><div class="evt"><span class="tg h" data-ph><i></i>BRIGHTLINE</span><span class="ago" data-ph>3 min ago</span></div><h4 data-ph>Brightline pull ahead after the lunch walk</h4><p data-ph>Forty members were out together at midday, and the gap is now 0.5.</p></div><div class="ev"><div class="evt"><span class="tg a" data-ph><i></i>KESTREL</span><span class="ago" data-ph>18 min ago</span></div><h4 data-ph>Kestrel answer with the river path crew</h4><p data-ph>Their evening group is moving, with nearly three hours left to close it.</p></div></div></div>',
+                 '<figcaption class="sr">Rewards: rewards members unlock by moving, from the season&rsquo;s sponsor and from local partner shops near them, the newest on top.</figcaption><div class="pv cm" aria-hidden="true"><p class="cmh">Rewards</p><div class="evs">'
+                 '<div class="ev"><div class="evt"><span class="tg h" data-ph><i></i>LOCAL PARTNER</span><span class="ago">Unlocked</span></div><h4 data-ph>A coffee at the corner caf&eacute;</h4><p data-ph>A shop near you joined as a partner. Show the code at the counter.</p></div>'
+                 '<div class="ev"><div class="evt"><span class="tg a" data-ph><i></i>SPONSOR</span><span class="ago">Next</span></div><h4 data-ph>Entry to the spring 10K</h4><p data-ph>From this season&rsquo;s sponsor. Keep moving to unlock it.</p></div>'
+                 '<div class="ev"><div class="evt"><span class="tg a" data-ph><i></i>LOCAL PARTNER</span><span class="ago">Next</span></div><h4 data-ph>Money off at the running shop</h4><p data-ph>Two streets from your route, for members of your community.</p></div>'
+                 '</div></div>'),
+                ('/* plate 3: commentary. The older entry slides up', '/* plate 3: rewards. The older entry slides up'),
+                ('    <article class="step s3"',
+                 '    <article class="step s4" aria-labelledby="stT4"><div class="stx"><span class="chip">Reach</span><h3 id="stT4">Every share carries your logo</h3><p>Members turn their runs, wins and moments into posts with ready-made templates. Every piece they share goes out with your brand on it.</p></div></article>\n'
+                 '    <div class="slot p4"><figure class="plate"><figcaption class="sr">Share templates: three posts made in the app, each carrying the community&rsquo;s logo at the bottom.</figcaption>'
+                 '<div class="pv ugc" aria-hidden="true"><img class="u1" src="media/ugc/club-t11-bike.jpg" alt="" width="1080" height="1920" loading="lazy" decoding="async">'
+                 '<img class="u2" src="media/ugc/card-t10.jpg" alt="" width="1080" height="1920" loading="lazy" decoding="async">'
+                 '<img class="u3" src="media/ugc/club-t10-group.jpg" alt="" width="1080" height="1920" loading="lazy" decoding="async"></div></figure></div>\n'
+                 '    <article class="step s3"'),
+                ("[1,2,3].forEach(function(n){", "[1,2,4,3].forEach(function(n){"),
+                ("</style>\n</head>", """
+/* rows: Reach is the third row, Return moves to the fourth (DOM order already matches for the stacked layout) */
+@media(min-width:960px){.plays.vh .s4,.plays.vh .p4{grid-row:3}.plays.vh .s3,.plays.vh .p3{grid-row:4}}
+/* Reach visual: three real share posts from the app, fanned, the middle one in front */
+.plays.vh .pv.ugc{position:relative;display:flex;align-items:center;justify-content:center;min-height:320px}
+.plays.vh .pv.ugc img{position:absolute;top:50%;left:50%;height:300px;width:auto;aspect-ratio:9/16;object-fit:cover;border-radius:12px;
+  box-shadow:0 6px 12px -8px rgba(10,16,32,.35)}
+.plays.vh .pv.ugc .u1{transform:translate(calc(-50% - 150px),-50%) rotate(-6deg) scale(.88)}
+.plays.vh .pv.ugc .u3{transform:translate(calc(-50% + 150px),-50%) rotate(6deg) scale(.88)}
+.plays.vh .pv.ugc .u2{z-index:1;transform:translate(-50%,-50%)}
+</style>
+</head>"""),
+            ):
+                t = must_replace(t, a, b)
+            # who each card is for, a small glass pill at the card's top left (Adrian, 2026-12-08)
+            for name, who in (("Followers", "NGOs and runners"), ("Clients", "brands, gyms and shops"),
+                              ("Fans", "sports clubs"), ("Employees", "companies and HR")):
+                t = must_replace(t, '</video><span class="wt"><h3>%s</h3>' % name,
+                                 '</video><span class="wfor">For %s</span><span class="wt"><h3>%s</h3>' % (who, name))
+                t = must_replace(t, 'aria-label="%s: details,' % name, 'aria-label="%s, for %s: details,' % (name, who))
+            t = must_replace(t, "</style>\n</head>", """
+/* who each card is for: a small frosted pill, top left, the caption's inset; it comes in after the caption is drawn */
+.wcard .wfor{position:absolute;left:12px;top:12px;z-index:1;display:inline-flex;align-items:center;height:28px;padding:0 12px;
+  border-radius:999px;font:500 13px/1 var(--body);letter-spacing:0;color:var(--ink);white-space:nowrap;isolation:isolate}
+.wcard .wfor::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+@media(prefers-reduced-transparency:reduce){.wcard .wfor::before{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-motion:no-preference){.wcard .wfor{transition:opacity .4s var(--E) .1s}.wcard:has(.wt.hhold) .wfor{opacity:0;transition:none}}
+</style>
+</head>""")
             # row build fixes (audit 2026-12-08, known H item 6), version 4 only: a finished row drops its build layer
             # before it is redrawn (no "1240 x 0" label), and keyboard focus opens a held row at once (no invisible pause button)
             t = must_replace(t, "draw(row);build(row);\n      if(done(row))unbuild(row);", "draw(row);\n      if(done(row))unbuild(row);else build(row);")
             t = must_replace(t, "row.force=true;kick();", "row.force=true;row.p=1;kick();")
             t = must_replace(t, "</style>\n</head>", (proto / "footer-v4.css").read_text() + "</style>\n</head>")
             t = must_replace(t, (proto / "footer-v4-old.txt").read_text(), (proto / "footer-v4.html").read_text())
+            # header links (Adrian, 2026-12-08): two links to sections on this page; the old hidden nav pointed at
+            # sections that do not exist here. Desktop only (the nav already hides below 1100 px).
+            t = must_replace(t, '<a href="#how-it-works">How it works</a><a href="#formats">Formats</a><a href="#impact">Impact</a>',
+                             '<a href="#plays">How it works</a><a href="#where">Who it\'s for</a>')
+            t = must_replace(t, "</style>\n</head>", ".nav{display:flex!important}\n@media(max-width:1099px){.nav{display:none!important}}\n"
+                             "#plays,#where{scroll-margin-top:var(--hh)}\n"
+                             "/* header as a floating frosted placeholder once the page scrolls (Adrian, 2026-12-08): the bar itself stays clear;\n"
+                             "   its content sits on a rounded glass panel inset from the page, like the footer panel. Light theme only. */\n"
+                             ":root:not([data-theme=dark]) .hdr,:root:not([data-theme=dark]) .hdr.stuck{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;"
+                             "border-bottom-color:transparent;outline:0;padding-top:12px}\n"
+                             ":root:not([data-theme=dark]) .hdr-in{height:64px;max-width:calc(var(--max) + 24px);padding:0 12px 0 20px;border-radius:16px;"
+                             "background:rgba(255,255,255,0);box-shadow:inset 0 0 0 1px rgba(255,255,255,0),0 0 0 1px rgba(10,16,32,0),0 8px 16px -14px rgba(10,16,32,0);"
+                             "transition:background-color .35s var(--S),box-shadow .35s var(--S),-webkit-backdrop-filter .35s var(--S),backdrop-filter .35s var(--S)}\n"
+                             "/* at the page top the header is clear; once the page scrolls (.stuck, scrollY >= 8) the panel fades in */\n"
+                             ":root:not([data-theme=dark]) .hdr.stuck .hdr-in{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(24px) saturate(130%);backdrop-filter:blur(24px) saturate(130%);"
+                             "box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),0 0 0 1px rgba(10,16,32,.05),0 8px 16px -14px rgba(10,16,32,.28)}\n"
+                             "@media(prefers-reduced-motion:reduce){.hdr-in{transition:none}}\n"
+                             "</style>\n</head>")
         t = must_replace(t, "</body>\n</html>", pnav("-p" + n) + "</body>\n</html>")
         (proto / f"hero-site-x-h-p{n}.html").write_text(t)
         print("wrote", proto / f"hero-site-x-h-p{n}.html", len(t))
