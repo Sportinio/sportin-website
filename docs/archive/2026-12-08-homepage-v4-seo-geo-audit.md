@@ -63,9 +63,14 @@ Not touched: rows 3 and 4 (another chat's uncommitted work; the rewards still us
   JSON-LD, and the legal pages. `terms/` and `privacy-policy/` name SportIn.io SRL as the contracting party and data
   controller under Romanian law: those are legal texts, so they change with legal review, not as a copy edit.
 
+- **Anti-cheat name: Sentry** (2026-12-08). Version 4 already uses it (row 2 text and the Sentry screen). Pages that
+  still say SafeGuard AI, to rename in their own change: `leagueofbrands/index.html`, `leagueofbrands/social/`,
+  `brands/`, `classic.html`; and the legal texts `terms/`, `privacy-policy/`, `trophies-terms/`,
+  `leagueofbrands/legal/` (with legal review). Engines may also confuse "Sentry" with the software company of that name:
+  pair it with "anti-cheat" wherever it appears.
+
 ## Facts needed from Adrian
 
-- Anti-cheat name: Sentry (this page) or SafeGuard AI (terms, League of Brands page).
 - What each strip logo is (customer, partner or integration). "Trusted by" plus Google and Bosch will be quoted as
   customers.
 - Pricing for organisations, the App Store category, and whether the Movement Index definition from the League of
