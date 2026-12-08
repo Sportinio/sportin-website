@@ -1,0 +1,35 @@
+/* Footer, full version (2026-12-08). Appended after the page CSS; every rule is scoped under .sfoot.
+   The closing line and Book a demo stay centred. Under them, on page colour: the mark, the motto and the link groups
+   of the main page footer (index.html on main, lines 3834-3892). The cube image still rises under the directory
+   into the small-print bar. Desktop, light theme only: no dark or phone rules are added here. */
+/* 64px bar + the open image. The band's image grows with the viewport past 1920px (max(1920px,100%)), so the open
+   zone grows at the same rate and the last text rows stay on the same pale part of the image. Up to 1920px it is 184px. */
+.sfoot{height:auto;padding-bottom:calc(64px + max(184px,9.58vw))}
+.sfoot .sfoot-in{grid-template-columns:minmax(0,1fr)}
+
+/* directory: one hairline in the page's frame colour, plus marks on its two ends (the frame language of the rows above) */
+.sfoot .fdir{--plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13'%3E%3Cpath d='M6.5 0v13M0 6.5h13' stroke='%230751FB' stroke-opacity='.55'/%3E%3C/svg%3E");
+  position:relative;display:flex;flex-wrap:wrap;gap:40px 48px;margin-top:64px;padding-top:40px;border-top:1px solid rgba(7,81,251,.18)}
+.sfoot .fdir::before{content:"";position:absolute;left:-6.5px;right:-6.5px;top:-7px;height:13px;pointer-events:none;
+  background:var(--plus) left center/13px no-repeat,var(--plus) right center/13px no-repeat}
+
+/* brand column: the mark, the motto, the two profiles */
+.sfoot .fbrand{flex:1.7 1 280px;display:flex;flex-direction:column;align-items:flex-start}
+.sfoot .fbrand p{margin-top:20px;max-width:340px;font:400 15px/24px var(--desc);letter-spacing:-.2px;color:var(--ink3);text-wrap:pretty}
+.sfoot .fbrand p span{white-space:nowrap}
+.sfoot .fsoc{display:flex;flex-wrap:wrap;gap:4px 24px;margin:14px 0 0;padding:0;list-style:none}
+
+/* link groups */
+.sfoot .fnav{flex:3 1 560px;display:flex;flex-wrap:wrap;gap:40px 48px}
+.sfoot .fcol{flex:1 1 150px}
+.sfoot .fcol h3{margin:4px 0 10px;font:600 15px/20px var(--body);letter-spacing:-.1px;color:var(--ink)}
+.sfoot .fcol ul{margin:0;padding:0;list-style:none}
+.sfoot .fdir li a{display:inline-flex;align-items:center;gap:6px;min-height:32px;font:400 15px/20px var(--desc);letter-spacing:-.1px;
+  color:var(--navc);text-decoration:none;transition:color .22s var(--S)}
+.sfoot .fdir li a:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.sfoot .fdir li a svg{flex:none;width:10px;height:10px}
+
+/* contact rows: the label, then the address the link writes to */
+.sfoot .fcol li a.fmail{display:inline-block;min-height:0;padding:6px 0}
+.sfoot .fmail span{display:block;font-size:13px;line-height:18px;letter-spacing:0;color:var(--ink3)}
+.sfoot .fmail:hover span{color:var(--navc)}
