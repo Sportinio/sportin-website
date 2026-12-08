@@ -997,6 +997,7 @@ html:not([data-bg]) .bgx{display:none}
 .sfoot .hbg.gh{border-top-width:1px}
 .sfoot .hbg.gv{top:-40px;border-left-width:1px}
 .sfoot .hbs{border:1px solid var(--rot)}
+.sfoot .hbr{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;border:1px solid var(--rot);opacity:0}
 .sfoot .hbh{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:var(--bg);border:1px solid var(--rot)}
 .sfoot .hbd{padding:2px 6px;border-radius:4px;background:var(--rot);color:#fff;font:600 11px/16px "Instrument Sans",sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sfoot .fpanel.hhold>.wrap,.sfoot .fpanel.hhold>.sbar{opacity:0}
@@ -1281,22 +1282,24 @@ if(document.fonts)document.fonts.ready.then(draw);
     </div>
   </div>
   <div class="sbar">
-    <div class="wrap"><span>&copy; 2026 SportIn.io SRL &middot; Romania &nbsp;|&nbsp; SportIn SL &middot; Valencia, Spain</span><nav aria-label="Legal"><a href="https://sportin.io/privacy-policy">Privacy</a><a href="https://sportin.io/terms">Terms</a><a href="https://sportin.io/trophies-terms">Trophies and rewards terms</a><a href="mailto:hello@sportin.io">Contact</a></nav></div>
+    <div class="wrap"><span>&copy; 2026 SportIn SL &middot; Valencia, Spain</span><nav aria-label="Legal"><a href="https://sportin.io/privacy-policy">Privacy</a><a href="https://sportin.io/terms">Terms</a><a href="https://sportin.io/trophies-terms">Trophies and rewards terms</a><a href="mailto:hello@sportin.io">Contact</a></nav></div>
   </div>
   </div>
 <script>
-/* Footer panel build, the same steps as the rows and the logo tiles: a line runs along the top edge, the box opens down,
-   a build layer rides on top (two upright guides, two level guides, selection outline, handles, size label), then the
-   panel opens and its content comes in. Runs once by time when the panel is about a third on screen (the footer is the
-   page end, so scroll cannot always carry it to the end). A panel already on screen at load is left alone. Keyboard
-   focus inside the held panel opens it at once. This script stands right after the panel so the hold applies before
-   the first paint. Reduced motion: none of it. */
+/* Footer panel build, the same steps as the rows and the logo tiles: a line runs along the top edge, the box opens down
+   with straight corners, a build layer rides on top (two upright guides, two level guides, selection outline, handles,
+   size label). Then, as in a vector tool, the four corners are pulled round: a radius dot slides out of each corner
+   handle along the diagonal and all four corners bend from 0 to the panel's radius together (Adrian, 2026-12-08:
+   "first straight corners, at the end make it round"). Then the panel opens and its content comes in.
+   Runs once by time when the panel is about a third on screen (the footer is the page end, so scroll cannot always
+   carry it to the end). A panel already on screen at load is left alone. Keyboard focus inside the held panel opens it
+   at once. This script stands right after the panel so the hold applies before the first paint. Reduced motion: none of it. */
 (function(){
   var foot=document.querySelector('.sfoot'),pan=foot&&foot.querySelector('.fpanel');
   if(!pan||!window.requestAnimationFrame||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var r0=pan.getBoundingClientRect();if(r0.top<innerHeight*.9)return;
-  var LINE=.45,DUR=1100,t0=0,k=null,over=false,R=parseFloat(getComputedStyle(pan).borderTopLeftRadius)||0;
-  pan.classList.add('hhold');pan.style.clipPath='inset(50%)';
+  var LINE=.45,DUR=1100,GAP=140,RDUR=560,t0=0,k=null,over=false,R=parseFloat(getComputedStyle(pan).borderTopLeftRadius)||0;
+  pan.classList.add('hhold');pan.style.clipPath='inset(50%)';pan.style.borderRadius='0px';
   function clamp(v){return v<0?0:v>1?1:v}
   function px(v){return v.toFixed(1)+'px'}
   function io(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
@@ -1305,36 +1308,41 @@ if(document.fonts)document.fonts.ready.then(draw);
     var el=document.createElement('div');el.className='hbx';el.setAttribute('aria-hidden','true');foot.appendChild(el);
     function add(tag,cls){var n=document.createElement(tag);n.className=cls;el.appendChild(n);return n}
     k={el:el,gt:add('i','hbg gh'),gb:add('i','hbg gh'),gl:add('i','hbg gv'),gr:add('i','hbg gv'),sel:add('i','hbs'),
-       h:[add('i','hbh'),add('i','hbh'),add('i','hbh'),add('i','hbh')],dim:add('b','hbd')};
+       h:[add('i','hbh'),add('i','hbh'),add('i','hbh'),add('i','hbh')],rd:[add('i','hbr'),add('i','hbr'),add('i','hbr'),add('i','hbr')],dim:add('b','hbd')};
   }
   function finish(){
     if(over)return;over=true;
-    pan.style.clipPath='';pan.classList.remove('hhold');pan.classList.add('hin');
+    pan.style.clipPath='';pan.style.borderRadius='';pan.classList.remove('hhold');pan.classList.add('hin');
     if(k){var e=k.el;e.classList.add('hbo');setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},260);k=null;}
     pan.removeEventListener('focusin',finish);
   }
   function tick(now){
     if(over)return;
     if(!t0)t0=now;
-    var p=clamp((now-t0)/DUR),f=foot.getBoundingClientRect(),r=pan.getBoundingClientRect(),w=r.width,H=r.height;
-    var a=io(clamp(p/LINE)),b=out(clamp((p-LINE)/(1-LINE))),sx=a*w,sy=b*H;
-    /* the opening box keeps the panel's round corners (Adrian, 2026-12-08); the browser shrinks the radius while the box is thin */
-    pan.style.clipPath='inset(0 '+px(Math.max(0,w-sx))+' '+px(Math.max(0,H-sy-1))+' 0 round '+px(R)+')';
+    var p=clamp((now-t0)/DUR),q=clamp((now-t0-DUR-GAP)/RDUR),f=foot.getBoundingClientRect(),r=pan.getBoundingClientRect(),w=r.width,H=r.height;
+    var a=io(clamp(p/LINE)),b=out(clamp((p-LINE)/(1-LINE))),sx=a*w,sy=b*H,rr=io(q)*R;
+    /* straight corners while the box is drawn; the radius grows only in the last phase */
+    pan.style.clipPath='inset(0 '+px(Math.max(0,w-sx))+' '+px(Math.max(0,H-sy-1))+' 0 round '+px(rr)+')';
+    pan.style.borderRadius=px(rr);
     var e=k.el.style;e.left=px(r.left-f.left);e.top=px(r.top-f.top);e.opacity=clamp(p/.05).toFixed(2);
     [k.gt,k.gb].forEach(function(n){n.style.left=px(f.left-r.left);n.style.width=px(f.width)});
     [k.gl,k.gr].forEach(function(n){n.style.height=px(H+80)});
     k.gb.style.transform='translateY('+px(sy)+')';k.gb.style.opacity=b>0?1:0;
     k.gr.style.transform='translateX('+px(sx)+')';
-    var s=k.sel.style;s.width=px(sx);s.height=px(sy);s.borderWidth=sy<2?'1px 0 0 0':'1px';s.borderRadius=px(R);
-    /* handles sit on the round corners (the 45-degree point of each arc), not on the square box around them */
-    var o=Math.min(R,sx/2,sy/2)*(1-Math.SQRT1_2);
-    [[o,o],[sx-o,o],[o,sy-o],[sx-o,sy-o]].forEach(function(q,i){
-      k.h[i].style.transform='translate('+px(q[0])+','+px(q[1])+')';k.h[i].style.opacity=i>1&&sy<4?0:1;
+    var s=k.sel.style;s.width=px(sx);s.height=px(sy);s.borderWidth=sy<2?'1px 0 0 0':'1px';s.borderRadius=px(rr);
+    /* square handles stay on the box corners */
+    [[0,0],[sx,0],[0,sy],[sx,sy]].forEach(function(q2,i){
+      k.h[i].style.transform='translate('+px(q2[0])+','+px(q2[1])+')';k.h[i].style.opacity=i>1&&sy<4?0:1;
     });
-    /* the label rides under the bottom edge while the box opens, and stays inside the footer at the end */
+    /* radius dots: they leave the corner handles and ride the 45-degree point of each growing arc */
+    var o=rr*(1-Math.SQRT1_2),ro=q>0?clamp(q/.15)*(1-clamp((q-.85)/.15)):0;
+    [[o,o],[sx-o,o],[o,sy-o],[sx-o,sy-o]].forEach(function(q2,i){
+      k.rd[i].style.transform='translate('+px(q2[0])+','+px(q2[1])+')';k.rd[i].style.opacity=ro.toFixed(2);
+    });
+    /* the label rides under the bottom edge while the box opens; in the last phase it reads the radius */
     k.dim.style.transform='translate('+px(sx/2)+','+px(Math.min(sy+10,H-30))+') translateX(-50%)';
-    var x=Math.round(sx)+' \u00d7 '+Math.round(sy);if(k.t!==x){k.t=x;k.dim.textContent=x;}
-    if(p>=1){setTimeout(finish,120);return;}
+    var x=q>0?'Radius '+Math.round(rr):Math.round(sx)+' × '+Math.round(sy);if(k.t!==x){k.t=x;k.dim.textContent=x;}
+    if(q>=1){setTimeout(finish,120);return;}
     requestAnimationFrame(tick);
   }
   var ob=new IntersectionObserver(function(es){

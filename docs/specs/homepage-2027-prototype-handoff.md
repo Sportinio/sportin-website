@@ -100,9 +100,10 @@ the edges), 680 px tall, white, with the hero cubes inside it: once from the top
 from the bottom masked to the bottom-right, blurred 2 px, under a white wash that keeps the middle calm. Two faint
 upright guide lines and four corner marks frame the content; the content sits centred in height. The cube band behind
 the footer (`.sband`) is gone; the page colour shows around the panel. Corners rounded, 24 px, as in the reference
-(Adrian asked; the tiles and rows keep straight corners). The footer build follows them: the opening box is clipped with
-`inset(... round R)`, the selection outline takes the same radius, and the four handles sit on the 45-degree point of
-each arc (R read from the panel's computed radius). Small print over the bottom-right cubes measures about 4.95:1.
+(Adrian asked; the tiles and rows keep straight corners). The footer build draws the box with straight corners first (`DUR=1100`),
+then, after `GAP=140` ms, pulls all four corners round from 0 to the panel radius over `RDUR=560` ms like a vector tool:
+round radius dots slide out of the square handles along each arc, the label reads "Radius n". Footer small print:
+"© 2026 SportIn SL · Valencia, Spain" only (Adrian, 2026-12-08; the live footer still names SportIn.io SRL). Small print over the bottom-right cubes measures about 4.95:1.
 
 ### 2. Footer content (done 2026-12-08, second chat)
 
