@@ -125,7 +125,7 @@ Row 1 ("Give your people a season to play") is a slider of three screens: League
 Movement Index card, moved up from row 2), Game of Run (latest claim with the House crest, territory table that re-ranks;
 claims and teams from `gor.js`) and Challenges (a community challenge whose count and bar fill, then the four formats).
 Row 2 ("Fair to every level") is a slider too: First steps (tiers Bronze to Master as a stair), Runner levels (the app's
-round medals 3K Spark to 42K Legender, `app-assets/race_*`; Adrian pointed at these, not the square `levels/` art) and
+round medals 3K to 42K, distance only, no level names, `app-assets/race_*`; Adrian pointed at these, not the square `levels/` art) and
 Sentry (three results scanned in turn: two verified, a ride logged as a run not counted). Every number, run and
 challenge in these screens is a placeholder (`data-ph`).
 
