@@ -740,24 +740,30 @@ def build_partners():
             # Reach, shows the app's share templates (real files in media/ugc), each post carrying the community's logo.
             for a, b in (
                 ('<h2 class="plh" id="playsT">How your community becomes a season</h2>',
-                 '<h2 class="plh" id="playsT">Not a 30-day challenge. A whole year of play.</h2>'),
+                 '<h2 class="plh" id="playsT">Everything your community needs to keep playing.</h2>'),
                 ('<span class="chip">1/3</span><h3 id="stT1">Formats borrowed from professional sport</h3><p>Run your community as a League, Cup, Grand Tour or Championship. Your members get a season to live inside, with every round counting.</p>',
-                 '<span class="chip">Engagement</span><h3 id="stT1">Give your people a season to play</h3><p>Leagues, cups, grand tours and championships borrowed from professional sport, plus challenges, leaderboards and levels. There is always a next round to play for.</p>'),
+                 '<span class="chip">Engagement</span><h3 id="stT1">Give your people a season to play</h3><p>Run your community like a pro league. Leagues, cups, grand tours, championships. Something to play for, every week of the year.</p>'),
                 ('<span class="chip">2/3</span><h3 id="stT2">One score for real effort</h3><p>The Movement Index reads device data and turns real effort into a team score.</p>',
-                 '<span class="chip">Trust</span><h3 id="stT2">Fair to every level</h3><p>Every leaderboard has levels, so people compete with others like them. Sentry, our anti-cheat algorithm, catches cheaters, so every result counts.</p>'),
+                 '<span class="chip">Trust</span><h3 id="stT2">Fair to every level</h3><p>Levels put people up against others like them. Sentry, our anti-cheat check, reviews every result before it counts, so every win is earned.</p>'),
                 ('<span class="chip">3/3</span><h3 id="stT3">Every effort deserves a story</h3><p>AI Storytelling turns movement into commentary: the momentum, the comebacks and the moments worth sharing.</p>',
-                 '<span class="chip">Rewards</span><h3 id="stT3">Movement that pays back</h3><p>Members unlock rewards by moving. Bring in your sponsors, or let local shops near each player become partners of your brand.</p>'),
+                 '<span class="chip">Rewards</span><h3 id="stT3">Movement that pays back</h3><p>Members earn rewards by moving. Bring your own sponsors, or turn local shops near your members into partners of your brand.</p>'),
                 # the fourth row's visual: rewards, not commentary (Adrian, 2026-12-08). Same list and loop: a newly
-                # unlocked reward slides in on top. Every reward below is a placeholder (data-ph).
+                # unlocked reward slides in on top. Rewards, partners and step targets copied from the app's Rewards screen
+                # (Adrian's screenshot, 2026-12-08); still marked data-ph until Adrian clears partner names for the site.
                 ('<figcaption class="sr">AI Storytelling: two commentary entries about the two teams, the newest on top.</figcaption><div class="pv cm" aria-hidden="true"><p class="cmh" data-ph>Commentary</p><div class="evs"><div class="ev"><div class="evt"><span class="tg h" data-ph><i></i>BRIGHTLINE</span><span class="ago" data-ph>3 min ago</span></div><h4 data-ph>Brightline pull ahead after the lunch walk</h4><p data-ph>Forty members were out together at midday, and the gap is now 0.5.</p></div><div class="ev"><div class="evt"><span class="tg a" data-ph><i></i>KESTREL</span><span class="ago" data-ph>18 min ago</span></div><h4 data-ph>Kestrel answer with the river path crew</h4><p data-ph>Their evening group is moving, with nearly three hours left to close it.</p></div></div></div>',
-                 '<figcaption class="sr">Rewards: rewards members unlock by moving, from the season&rsquo;s sponsor and from local partner shops near them, the newest on top.</figcaption><div class="pv cm" aria-hidden="true"><p class="cmh">Rewards</p><div class="evs">'
-                 '<div class="ev"><div class="evt"><span class="tg h" data-ph><i></i>LOCAL PARTNER</span><span class="ago">Unlocked</span></div><h4 data-ph>A coffee at the corner caf&eacute;</h4><p data-ph>A shop near you joined as a partner. Show the code at the counter.</p></div>'
-                 '<div class="ev"><div class="evt"><span class="tg a" data-ph><i></i>SPONSOR</span><span class="ago">Next</span></div><h4 data-ph>Entry to the spring 10K</h4><p data-ph>From this season&rsquo;s sponsor. Keep moving to unlock it.</p></div>'
-                 '<div class="ev"><div class="evt"><span class="tg a" data-ph><i></i>LOCAL PARTNER</span><span class="ago">Next</span></div><h4 data-ph>Money off at the running shop</h4><p data-ph>Two streets from your route, for members of your community.</p></div>'
+                 '<figcaption class="sr">Rewards: rewards members unlock by moving, from the season&rsquo;s sponsor and from local partner shops near them, the newest on top.</figcaption><div class="pv rw" aria-hidden="true"><div class="rwg">'
+                 '<div class="rwc on" style="--p:100%"><span class="rws">Earned</span><img class="rwi" src="media/rewards/cheesecake.png" alt="" width="140" height="140" loading="lazy" decoding="async"><h4 data-ph>Cheesecake</h4><p class="stp" data-ph>5,000 steps</p><span class="rwb"><i></i></span></div>'
+                 '<div class="rwc" style="--p:62%"><span class="rws">Next</span><img class="rwi" src="media/rewards/focus.png" alt="" width="140" height="140" loading="lazy" decoding="async"><h4 data-ph>Focus Coffee</h4><p class="stp" data-ph>600 steps</p><span class="rwb"><i></i></span></div>'
+                 '<div class="rwc" style="--p:34%"><span class="rws">Next</span><img class="rwi" src="media/rewards/latte.png" alt="" width="140" height="140" loading="lazy" decoding="async"><h4 data-ph>Coffee Latte</h4><p class="stp" data-ph>10,000 steps</p><span class="rwb"><i></i></span></div>'
                  '</div></div>'),
-                ('/* plate 3: commentary. The older entry slides up', '/* plate 3: rewards. The older entry slides up'),
+                ("const evs=P.querySelector('.evs'),AGO=", "const evs=P.querySelector('.evs')||document.createElement('div'),AGO="),
+                ("loops.push(loop(6000,()=>{const it=", "if(evs.children.length)loops.push(loop(6000,()=>{const it="),
+                ("/* plate 3: commentary.", "/* plate 3: rewards, one unlocking at a time (version 4) */\n"
+                 "{const rc=[...P.querySelectorAll('.rwc')];let ri=0;loops.push(loop(3200,()=>{const o=rc[ri];o.classList.remove('on');"
+                 "o.querySelector('.rws').textContent='Next';o.style.setProperty('--p','0%');ri=(ri+1)%rc.length;const n=rc[ri];"
+                 "n.style.setProperty('--p','100%');n.classList.add('on');n.querySelector('.rws').textContent='Earned'}))}\n/* old commentary."),
                 ('    <article class="step s3"',
-                 '    <article class="step s4" aria-labelledby="stT4"><div class="stx"><span class="chip">Reach</span><h3 id="stT4">Every share carries your logo</h3><p>Members turn their runs, wins and moments into posts with ready-made templates. Every piece they share goes out with your brand on it.</p></div></article>\n'
+                 '    <article class="step s4" aria-labelledby="stT4"><div class="stx"><span class="chip">Reach</span><h3 id="stT4">Every share carries your logo</h3><p>Members turn their runs, wins and moments into posts with ready-made templates. Every post they share goes out with your brand on it.</p></div></article>\n'
                  '    <div class="slot p4"><figure class="plate"><figcaption class="sr">Share templates: three posts made in the app, each carrying the community&rsquo;s logo at the bottom.</figcaption>'
                  '<div class="pv ugc" aria-hidden="true"><img class="u1" src="media/ugc/club-t11-bike.jpg" alt="" width="1080" height="1920" loading="lazy" decoding="async">'
                  '<img class="u2" src="media/ugc/card-t10.jpg" alt="" width="1080" height="1920" loading="lazy" decoding="async">'
@@ -766,6 +772,32 @@ def build_partners():
                 ("[1,2,3].forEach(function(n){", "[1,2,4,3].forEach(function(n){"),
                 ("</style>\n</head>", """
 /* rows: Reach is the third row, Return moves to the fourth (DOM order already matches for the stacked layout) */
+/* rewards visual: three reward cards side by side, product first, as in the app; the unlocked one carries the app's blue ring */
+.plays.vh .pv.rw{display:flex;align-items:center}
+.plays.vh .rwg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%}
+.plays.vh .rwc{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:44px 16px 20px;border-radius:16px;background:#fff;
+  box-shadow:inset 0 0 0 1px rgba(10,16,32,.06);transition:box-shadow .4s var(--E),transform .4s var(--E)}
+.plays.vh .rwc.on{box-shadow:inset 0 0 0 2px var(--rot);transform:translateY(-4px)}
+.plays.vh .rws{position:absolute;top:14px;left:50%;transform:translateX(-50%);height:22px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;
+  font:600 12px/1 var(--body);color:var(--ink3);background:rgba(10,16,32,.05);white-space:nowrap}
+.plays.vh .rwc.on .rws{color:#1f7a3a;background:rgba(31,122,58,.1)}
+.plays.vh .rwc .rwi{width:112px;height:112px;object-fit:contain;mix-blend-mode:multiply}
+.plays.vh .rwc h4{margin:12px 0 0;font:600 17px/22px var(--body);color:var(--ink)}
+.plays.vh .rwc .stp{justify-content:center;margin:6px 0 0}
+.plays.vh .rwb{display:block;width:100%;height:4px;margin-top:14px;border-radius:2px;background:rgba(10,16,32,.08);overflow:hidden}
+.plays.vh .rwb i{display:block;height:100%;width:var(--p);border-radius:inherit;background:#1f7a3a;transition:width 1s var(--E)}
+/* rewards row: same height as the other rows; each reward shows its product picture from the app, on a white tile */
+.plays.vh .pv.cm .ev{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;padding:10px 0}
+.plays.vh .pv.cm .ev>*:not(.rwi){grid-column:2}
+.plays.vh .pv.cm .rwi{grid-column:1;grid-row:1/span 4;align-self:center;width:56px;height:56px;border-radius:12px;background:#fff;object-fit:contain;
+  box-shadow:inset 0 0 0 1px rgba(10,16,32,.06)}
+.plays.vh .pv.cm .ev h4{margin-top:4px;font-size:17px;line-height:22px}
+.plays.vh .pv.cm .ev p{margin-top:2px;font-size:14px;line-height:20px}
+/* no partner tag: the status sits alone at the right of the reward */
+.plays.vh .pv.cm .evt{justify-content:flex-end;margin-bottom:-18px}
+/* reward step target, as in the app: a ring and the steps, green */
+.plays.vh .ev p.stp{display:flex;align-items:center;gap:6px;margin-top:8px;font:600 14px/20px var(--body);color:#1f7a3a;margin-top:2px}
+.plays.vh .ev p.stp::before{content:"";width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor,inset 0 0 0 4px #fff,inset 0 0 0 6px currentColor}
 @media(min-width:960px){.plays.vh .s4,.plays.vh .p4{grid-row:3}.plays.vh .s3,.plays.vh .p3{grid-row:4}}
 /* Reach visual: three real share posts from the app, fanned, the middle one in front */
 .plays.vh .pv.ugc{position:relative;display:flex;align-items:center;justify-content:center;min-height:320px}
@@ -828,6 +860,16 @@ def build_partners():
             t = must_replace(t, "</body>\n</html>", (proto / "rows-v4.html").read_text() + "</body>\n</html>")
             t = must_replace(t, "</style>\n</head>", (proto / "footer-v4.css").read_text() + "</style>\n</head>")
             t = must_replace(t, (proto / "footer-v4-old.txt").read_text(), (proto / "footer-v4.html").read_text())
+            # share templates (Adrian, 2026-12-08, option A): three different templates, side by side, bigger; the middle one kept
+            t = must_replace(t, '<img class="u1" src="media/ugc/club-t11-bike.jpg"', '<img class="u1" src="media/ugc/card-t12.jpg"')
+            t = must_replace(t, '<img class="u3" src="media/ugc/club-t10-group.jpg" alt="" width="1080" height="1920"',
+                             '<img class="u3" src="media/ugc/runcam-glass.jpg" alt="" width="540" height="960"')
+            t = must_replace(t, "</style>\n</head>",
+                             "/* share templates side by side, no fan (Adrian, 2026-12-08): magazine, main character, live glass */\n"
+                             ".plays.vh .p4 .plate{padding:28px 24px}\n"
+                             ".plays.vh .pv.ugc{position:static;display:flex;gap:12px;justify-content:center;align-items:center;min-height:384px}\n"
+                             ".plays.vh .pv.ugc img,.plays.vh .pv.ugc .u1,.plays.vh .pv.ugc .u2,.plays.vh .pv.ugc .u3{position:static;transform:none;flex:0 1 198px;min-width:0;width:198px;height:auto}\n"
+                             "</style>\n</head>")
             # header links (Adrian, 2026-12-08): two links to sections on this page; the old hidden nav pointed at
             # sections that do not exist here. Desktop only (the nav already hides below 1100 px).
             t = must_replace(t, '<a href="#how-it-works">How it works</a><a href="#formats">Formats</a><a href="#impact">Impact</a>',

@@ -18,6 +18,10 @@
 /* audience cards (Adrian, 2026-12-08): the words and the button sit on a frosted glass caption, apart from the video.
    The dark scrim under the words is no longer needed: the glass carries the contrast. */
 .wcards{position:relative}
+/* the rows' small drop shadow on each card, for one shadow across the page (Adrian, 2026-12-08) */
+.wcard{box-shadow:0 10px 14px -12px rgba(10,16,32,.26)}
+.wcard.hhold{box-shadow:0 10px 14px -12px transparent}
+@media(prefers-reduced-motion:no-preference){.wcard{transition:box-shadow .6s var(--S)}}
 .wcard::after{display:none}
 .wcard .wt{left:12px;right:12px;bottom:12px;padding:20px 20px 20px;border-radius:10px;isolation:isolate}
 .wcard .wt::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
