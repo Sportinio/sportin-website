@@ -1142,6 +1142,35 @@ html:not([data-bg]) .bgx{display:none}
 .hero .cgl,.hero .ced{transition:opacity .8s var(--E) .1s}
 .hero .act:has(.cc.hhold) .cgl,.hero .act:has(.cc.hhold) .ced{opacity:0;animation-play-state:paused}
 
+@media(max-width:767px){
+  .plays.vh .pv.rw,.plays.vh .pv.ugc{display:block;min-height:0}
+  .plays.vh .rwg,.plays.vh .pv.ugc .ugt{display:flex;gap:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .plays.vh .rwg::-webkit-scrollbar,.plays.vh .pv.ugc .ugt::-webkit-scrollbar{display:none}
+  .plays.vh .rwc{flex:0 0 100%;scroll-snap-align:center;margin:0;padding:32px 24px 24px}
+  .plays.vh .rwc.on{transform:none;box-shadow:none}
+  .plays.vh .rwc .rwi{width:128px;height:128px}
+  .plays.vh .pv.ugc .ugt{padding:8px 0}
+  .plays.vh .pv.ugc .ugt img,.plays.vh .pv.ugc .ugt .u1,.plays.vh .pv.ugc .ugt .u2,.plays.vh .pv.ugc .ugt .u3{position:static;transform:none;flex:0 0 100%;width:100%;height:360px;object-fit:contain;scroll-snap-align:center;border-radius:0;box-shadow:none;background:none}
+  .plays.vh .sdots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+  .plays.vh .sdots i{width:6px;height:6px;border-radius:3px;background:rgba(10,16,32,.18);transition:width .3s var(--E),background-color .3s var(--E)}
+  .plays.vh .sdots i.on{width:18px;background:var(--blue)}
+}
+@media(min-width:768px){.plays.vh .sdots{display:none}.plays.vh .pv.ugc .ugt{display:contents}}
+
+@media(max-width:767px){
+  .hdr{transition:padding-top .25s var(--E)}
+  .hdr-in{transition:background-color .35s var(--S),box-shadow .35s var(--S),border-radius .25s var(--E),max-width .25s var(--E)}
+  html:root:not([data-theme=dark]) .hdr.stuck{padding-top:0}
+  html:root:not([data-theme=dark]) .hdr.stuck .hdr-in{max-width:none;border-radius:0;padding-left:20px;padding-right:12px;background:rgba(255,255,255,.92);box-shadow:0 1px 0 rgba(10,16,32,.08);padding-top:env(safe-area-inset-top);height:calc(64px + env(safe-area-inset-top))}
+}
+
+@media(max-width:767px){
+  html .plays.vh .pv.ugc,html .plays.vh .pv.rw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+  html .plays.vh .pv.ugc .ugt,html .plays.vh .rwg{width:100%;align-self:stretch}
+  html .plays.vh .pv.ugc .ugt img{object-position:center}
+  html .plays.vh .rwc{align-items:center;justify-content:center;text-align:center}
+}
+
 .sfoot{height:auto;padding:56px 24px 24px}
 .sfoot .fpanel{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:680px;border-radius:24px;
   background:#fff;box-shadow:0 0 0 1px rgba(7,81,251,.12),0 10px 14px -12px rgba(10,16,32,.26)}
@@ -2276,6 +2305,37 @@ document.addEventListener('visibilitychange',sync);
   var bd=spBuild({el:b,host:host,guides:'hv',labelIn:true,dur:700,gap:90,rdur:360});
   b.addEventListener('focus',bd.finish);b.addEventListener('pointerdown',bd.finish);
   setTimeout(bd.start,650);
+})();
+</script>
+<script>
+/* phone sliders (Adrian, 2026-12-09): rewards and share templates, one card at a time with dots. */
+(function(){
+  var mq=matchMedia('(max-width:767px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var ugc=document.querySelector('.plays.vh .pv.ugc');
+  if(ugc&&!ugc.querySelector('.ugt')){var t=document.createElement('div');t.className='ugt';[].slice.call(ugc.querySelectorAll('img')).forEach(function(i){t.appendChild(i)});ugc.insertBefore(t,ugc.firstChild);}
+  function setup(track,items,auto){
+    if(!track||items.length<2)return;
+    var dots=document.createElement('div');dots.className='sdots';dots.setAttribute('aria-hidden','true');
+    items.forEach(function(){dots.appendChild(document.createElement('i'))});track.parentNode.appendChild(dots);
+    var idx=0,touched=0,seen=false;
+    function mark(i){idx=i;[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i)})}
+    function go(i){if(!mq.matches)return;track.scrollTo({left:items[i].offsetLeft-track.offsetLeft,behavior:reduce?'auto':'smooth'})}
+    mark(0);
+    track.addEventListener('scroll',function(){var i=Math.round(track.scrollLeft/track.clientWidth);if(i!==idx&&items[i])mark(i)},{passive:true});
+    track.addEventListener('pointerdown',function(){touched=Date.now()},{passive:true});
+    track.addEventListener('touchstart',function(){touched=Date.now()},{passive:true});
+    new IntersectionObserver(function(e){seen=e[0].isIntersecting},{threshold:.5}).observe(track);
+    if(auto==='follow'){
+      /* rewards: the existing loop moves .on; the slider follows it unless the visitor touched it in the last 8 s */
+      new MutationObserver(function(){if(!seen||Date.now()-touched<8000)return;var i=items.findIndex(function(x){return x.classList.contains('on')});if(i>-1&&i!==idx)go(i)}).observe(track,{subtree:true,attributes:true,attributeFilter:['class']});
+    }else if(auto&&!reduce){
+      setInterval(function(){if(!mq.matches||!seen||document.hidden||touched)return;go((idx+1)%items.length)},3600);
+    }
+  }
+  var rw=document.querySelector('.plays.vh .rwg');
+  setup(rw,rw?[].slice.call(rw.querySelectorAll('.rwc')):[],'follow');
+  var ut=ugc&&ugc.querySelector('.ugt');
+  setup(ut,ut?[].slice.call(ut.querySelectorAll('img')):[],true);
 })();
 </script>
 </body>
