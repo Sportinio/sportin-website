@@ -578,8 +578,9 @@ html:not([data-bg]) .bgx{display:none}
 .boards .pstrip{margin-bottom:0}
 .plays{position:relative;width:min(var(--pw),calc(100vw - 48px));margin:96px auto 128px}
 /* explainer video, below the partner strip: inside the same frame as the How it works boxes (hairline, plus marks
-   in the corners, small drop shadow). No player. A still picture with a play disc; nothing plays by itself. The disc starts it
-   with sound, one pill mutes, a click on the picture pauses. Reduced motion: the browser's own controls after play. */
+   in the corners, small drop shadow). No player. It plays muted and loops while on screen; one pill turns the sound on (and starts the
+   story again); a click on the picture pauses. Reduced motion: a still poster with a play disc and the browser's
+   own controls after play. */
 .xv{position:relative;width:min(calc(var(--pw)*.7),calc(100vw - 48px));margin:96px auto 0}
 .xv{--fl:light-dark(rgba(7,81,251,.18),rgba(110,155,255,.22));
   --plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13'%3E%3Cpath d='M6.5 0v13M0 6.5h13' stroke='%230751FB' stroke-opacity='.55'/%3E%3C/svg%3E")}
@@ -594,8 +595,7 @@ html:not([data-bg]) .bgx{display:none}
 .xvc video{position:absolute;top:0;left:50%;translate:-50% 0;width:auto;height:100%;aspect-ratio:2880/972;object-fit:fill;cursor:auto}
 .xvf.wide:has(>video:focus-visible){outline:2px solid var(--rot);outline-offset:4px}
 .xvf.wide{cursor:pointer}
-.xvs,.xvp{z-index:3}
-.xvf:not(.wide) .xvc{visibility:hidden}
+.xvs{z-index:3}
 .xvf video:focus-visible{outline:2px solid var(--rot);outline-offset:-12px}
 .xvs{position:absolute;left:50%;top:20px;translate:-50% 0;height:36px;padding:0 16px;border:0;border-radius:999px;cursor:pointer;
   font:600 14px/1 var(--body);color:#fff;background:var(--ink);transition:background-color .2s var(--S),scale .12s var(--S)}
@@ -1426,63 +1426,54 @@ html:not([data-bg]) .bgx{display:none}
     <button class="xvp" id="xvP" type="button" aria-label="Play video, 53 seconds, with sound" hidden><i><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M12 8.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 12 8.5Z"/></svg></i></button>
   </figure>
 <script>
-/* explainer video. Nothing plays by itself: a still picture with a play disc. The disc starts the story with sound;
-   "Mute" turns the sound off. A click on the picture, or Space on it, pauses; the disc comes back whenever it is
-   paused. It pauses when less than half of it is on screen or the tab is hidden, and returns to the still picture at
-   the end. Reduced motion: the plain video with the browser's controls. The frame rises in once, at 30% on screen. */
+/* explainer video, part of the background. It plays muted and loops while at least half of it is on screen, and
+   stops when it leaves. "Unmute" turns the sound on and starts the story again; "Mute" turns it off. A click on
+   the picture, or Space on it, pauses and plays; a visitor's pause holds until they play again. Sound never starts
+   by itself. Reduced motion: nothing plays by itself; a play disc starts it with sound and the browser's controls.
+   The frame rises in once, when 30% of it is on screen. */
 (function(){
   var s=document.getElementById('explainer'),f=document.getElementById('xvF'),v=document.getElementById('xvV'),
       m=document.getElementById('xvS'),p=document.getElementById('xvP');
   if(!s||!f||!v||!m||!p||!v.play)return;
-  var still=matchMedia('(prefers-reduced-motion:reduce)').matches,plain=v,c=null;
-  v.loop=false;p.hidden=false;
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches,held=false,seen=false,box=v,key=v;
   function go(){var r=v.play();if(r&&r.catch)r.catch(function(){})}
-  function wire(x){
-    x.addEventListener('playing',function(){if(x!==v)return;p.hidden=true;m.hidden=still;if(x!==plain)f.classList.add('wide')});
-    x.addEventListener('pause',function(){if(x===v&&!x.ended)p.hidden=false});
-    x.addEventListener('ended',function(){
-      if(x!==v)return;
-      f.classList.remove('wide');m.hidden=true;p.hidden=false;
-      if(x===plain){x.controls=false;x.load()}else x.currentTime=0;
-    });
+  if(still||!window.IntersectionObserver){
+    p.hidden=false;
+    p.addEventListener('click',function(){p.hidden=true;v.muted=false;v.loop=false;v.controls=true;go();v.focus({preventScroll:true})});
+    v.addEventListener('ended',function(){v.controls=false;v.load();p.hidden=false});
+    return;
   }
-  wire(plain);
-  /* Wide see-through version, made on the first play: window 960 px or wider, VP9 with alpha, not Safari (its alpha
-     support for this file is unproven), not reduced motion. Any load error drops back to the plain video in the frame. */
-  function wide(){
-    var ua=navigator.userAgent,saf=/Safari\//.test(ua)&&!/Chrom(e|ium)\//.test(ua);
-    if(c||still||innerWidth<960||saf||!v.canPlayType('video/webm; codecs="vp9, opus"'))return;
-    var w=document.createElement('video'),tr=document.createElement('track');
-    c=document.createElement('div');c.className='xvc';w.playsInline=true;w.preload='auto';w.tabIndex=-1;w.setAttribute('aria-hidden','true');
+  /* Wide see-through version: window 960 px or wider, VP9 with alpha, not Safari (its alpha support for this file is
+     unproven). Any load error drops back to the plain video in the frame, keeping sound and play state. */
+  var ua=navigator.userAgent,saf=/Safari\//.test(ua)&&!/Chrom(e|ium)\//.test(ua);
+  if(innerWidth>=960&&!saf&&v.canPlayType('video/webm; codecs="vp9, opus"')){
+    var plain=v,c=document.createElement('div'),w=document.createElement('video'),tr=document.createElement('track');
+    c.className='xvc';w.muted=true;w.loop=true;w.playsInline=true;w.preload='none';w.tabIndex=-1;w.setAttribute('aria-hidden','true');
     tr.kind='captions';tr.srclang='en';tr.label='English';tr.src='/assets/site/media/explainer/sportin-explainer.en.vtt';w.appendChild(tr);
-    wire(w);
+    w.addEventListener('playing',function(){f.classList.add('wide')},{once:true});
     w.addEventListener('error',function(){
       if(v!==w)return;
-      var mu=w.muted;c.remove();f.classList.remove('wide');v=plain;v.muted=mu;go();
+      var mu=w.muted;c.remove();f.classList.remove('wide');v=plain;v.muted=mu;if(!mu)v.currentTime=0;if(seen&&!held)go();
     });
-    w.src='/assets/site/media/explainer/sportin-explainer-wide.webm';c.appendChild(w);f.insertBefore(c,m);v=w;
+    w.src='/assets/site/media/explainer/sportin-explainer-wide.webm';c.appendChild(w);f.insertBefore(c,m);v=w;box=f;
   }
-  p.addEventListener('click',function(e){
-    e.stopPropagation();
-    if(!c&&plain.paused&&plain.currentTime===0){wide();v.muted=false;m.textContent='Mute';m.setAttribute('aria-pressed','true')}
-    if(still)plain.controls=true;
-    go();plain.focus({preventScroll:true});
-  });
+  m.hidden=false;
   m.addEventListener('click',function(e){
     e.stopPropagation();
-    v.muted=!v.muted;m.textContent=v.muted?'Unmute':'Mute';m.setAttribute('aria-pressed',String(!v.muted));
+    v.muted=!v.muted;
+    if(!v.muted){v.currentTime=0;held=false;go()}
+    m.textContent=v.muted?'Unmute':'Mute';m.setAttribute('aria-pressed',String(!v.muted));
   });
-  function toggle(){if(v.paused)go();else v.pause()}
-  if(!still){
-    f.addEventListener('click',toggle);
-    plain.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle()}});
-  }
-  if(window.IntersectionObserver){
-    new IntersectionObserver(function(es){if(!es[0].isIntersecting)v.pause()},{threshold:.5}).observe(f);
-    s.classList.add('hold');
-    var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){s.classList.remove('hold');io.disconnect()}},{threshold:.3});io.observe(f);
-  }
-  document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause()});
+  function toggle(){if(v.paused){held=false;go()}else{held=true;v.pause()}}
+  box.addEventListener('click',toggle);
+  key.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle()}});
+  new IntersectionObserver(function(es){
+    seen=es[0].isIntersecting;
+    if(seen){if(!held)go()}else v.pause();
+  },{threshold:.5}).observe(f);
+  document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause();else if(seen&&!held)go()});
+  s.classList.add('hold');
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){s.classList.remove('hold');io.disconnect()}},{threshold:.3});io.observe(f);
 })();
 </script>
 </section>
