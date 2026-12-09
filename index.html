@@ -588,6 +588,14 @@ html:not([data-bg]) .bgx{display:none}
 .xvf::before{content:"";position:absolute;inset:-7.5px;pointer-events:none;z-index:1;
   background:var(--plus) left top/13px no-repeat,var(--plus) right top/13px no-repeat,var(--plus) left bottom/13px no-repeat,var(--plus) right bottom/13px no-repeat}
 .xvf video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+/* wide version (desktop, not Safari): one see-through video as wide as the window sits over the frame, so cards that
+   leave the frame keep going, dim, over the page and dissolve toward the window sides. The plain video stays underneath
+   (covered, paused) as the fallback and keeps the keyboard focus. */
+.xvc{position:absolute;top:0;left:50%;translate:-50% 0;width:100vw;height:100%;overflow:hidden;pointer-events:none;z-index:2}
+.xvc video{position:absolute;top:0;left:50%;translate:-50% 0;width:auto;height:100%;aspect-ratio:2880/972;object-fit:fill;cursor:auto}
+.xvf.wide:has(>video:focus-visible){outline:2px solid var(--rot);outline-offset:4px}
+.xvf.wide{cursor:pointer}
+.xvs{z-index:3}
 .xvf video:focus-visible{outline:2px solid var(--rot);outline-offset:-12px}
 .xvs{position:absolute;left:50%;top:20px;translate:-50% 0;height:36px;padding:0 16px;border:0;border-radius:999px;cursor:pointer;
   font:600 14px/1 var(--body);color:#fff;background:var(--ink);transition:background-color .2s var(--S),scale .12s var(--S)}
@@ -1427,7 +1435,7 @@ html:not([data-bg]) .bgx{display:none}
   var s=document.getElementById('explainer'),f=document.getElementById('xvF'),v=document.getElementById('xvV'),
       m=document.getElementById('xvS'),p=document.getElementById('xvP');
   if(!s||!f||!v||!m||!p||!v.play)return;
-  var still=matchMedia('(prefers-reduced-motion:reduce)').matches,held=false,seen=false;
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches,held=false,seen=false,box=v,key=v;
   function go(){var r=v.play();if(r&&r.catch)r.catch(function(){})}
   if(still||!window.IntersectionObserver){
     p.hidden=false;
@@ -1435,15 +1443,30 @@ html:not([data-bg]) .bgx{display:none}
     v.addEventListener('ended',function(){v.controls=false;v.load();p.hidden=false});
     return;
   }
+  /* Wide see-through version: window 960 px or wider, VP9 with alpha, not Safari (its alpha support for this file is
+     unproven). Any load error drops back to the plain video in the frame, keeping sound and play state. */
+  var ua=navigator.userAgent,saf=/Safari\//.test(ua)&&!/Chrom(e|ium)\//.test(ua);
+  if(innerWidth>=960&&!saf&&v.canPlayType('video/webm; codecs="vp9, opus"')){
+    var plain=v,c=document.createElement('div'),w=document.createElement('video'),tr=document.createElement('track');
+    c.className='xvc';w.muted=true;w.loop=true;w.playsInline=true;w.preload='none';w.tabIndex=-1;w.setAttribute('aria-hidden','true');
+    tr.kind='captions';tr.srclang='en';tr.label='English';tr.src='/assets/site/media/explainer/sportin-explainer.en.vtt';w.appendChild(tr);
+    w.addEventListener('playing',function(){f.classList.add('wide')},{once:true});
+    w.addEventListener('error',function(){
+      if(v!==w)return;
+      var mu=w.muted;c.remove();f.classList.remove('wide');v=plain;v.muted=mu;if(!mu)v.currentTime=0;if(seen&&!held)go();
+    });
+    w.src='/assets/site/media/explainer/sportin-explainer-wide.webm';c.appendChild(w);f.insertBefore(c,m);v=w;box=f;
+  }
   m.hidden=false;
-  m.addEventListener('click',function(){
+  m.addEventListener('click',function(e){
+    e.stopPropagation();
     v.muted=!v.muted;
     if(!v.muted){v.currentTime=0;held=false;go()}
     m.textContent=v.muted?'Unmute':'Mute';m.setAttribute('aria-pressed',String(!v.muted));
   });
   function toggle(){if(v.paused){held=false;go()}else{held=true;v.pause()}}
-  v.addEventListener('click',toggle);
-  v.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle()}});
+  box.addEventListener('click',toggle);
+  key.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle()}});
   new IntersectionObserver(function(es){
     seen=es[0].isIntersecting;
     if(seen){if(!held)go()}else v.pause();
