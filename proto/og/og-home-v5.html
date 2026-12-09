@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>OG card · home v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Fustat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+.card{position:relative;width:1200px;height:630px;overflow:hidden;color:#fff;font-family:'Instrument Sans',Arial,sans-serif;
+  background:radial-gradient(900px 520px at 88% 18%,#3C7BFF 0%,rgba(60,123,255,0) 60%),linear-gradient(135deg,#0751FB 0%,#0638C8 55%,#0A1F7A 100%)}
+.card::before{content:"";position:absolute;inset:0;background:url(/proto/og/cubes-hp.png) 50% 0/1920px 210px repeat-y;mix-blend-mode:overlay;opacity:.55;-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.35) 40%,#000 75%);mask:linear-gradient(90deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.35) 40%,#000 75%)}
+.l{position:absolute;left:80px;top:72px;width:760px}
+.wm{height:30px;display:block}
+h1{margin:120px 0 0;font:600 76px/82px 'Fustat',Arial,sans-serif;letter-spacing:-.025em}
+h1 em{font-style:normal;color:#BFD3FF}
+/* the climb: six real app tiers rising along one route */
+svg.route{position:absolute;left:640px;top:0;width:560px;height:630px}
+.m{position:absolute;transform:translate(-50%,-50%);filter:drop-shadow(0 14px 22px rgba(5,14,60,.45))}
+.m img{display:block;width:100%;height:auto}
+.m::after{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent);z-index:-1}
+</style></head><body>
+<div class="card">
+  <div class="l">
+    <img class="wm" src="/assets/site/logo/sportin-wordmark-white.svg" alt="SportIn">
+    <h1>Turn your community into <em>revenue.</em></h1>
+  </div>
+  <svg class="route" viewBox="0 0 560 630" aria-hidden="true">
+    <path d="M44 560 C 120 530, 160 470, 224 414 S 300 330, 308 322 S 400 200, 458 104" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12"/>
+  </svg>
+  <div class="m" style="left:684px;top:560px;width:72px"><img src="/proto/app-assets/tier_bronze.png" alt=""></div>
+  <div class="m" style="left:776px;top:492px;width:82px"><img src="/proto/app-assets/tier_silver.png" alt=""></div>
+  <div class="m" style="left:864px;top:414px;width:94px"><img src="/proto/app-assets/tier_gold.png" alt=""></div>
+  <div class="m" style="left:948px;top:322px;width:106px"><img src="/proto/app-assets/tier_platinum.png" alt=""></div>
+  <div class="m" style="left:1026px;top:218px;width:118px"><img src="/proto/app-assets/tier_diamond.png" alt=""></div>
+  <div class="m" style="left:1098px;top:104px;width:132px"><img src="/proto/app-assets/tier_master.png" alt=""></div>
+</div>
+</body></html>
