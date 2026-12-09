@@ -610,6 +610,12 @@ html:not([data-bg]) .bgx{display:none}
 .xvp[hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){.xv.hold .xvf{opacity:0;translate:0 20px;filter:blur(5px)}.xv .xvf{transition:opacity .5s var(--E),translate .5s var(--E),filter .5s var(--E)}}
 @media(prefers-reduced-motion:reduce){.xvs{transition:none}}
+/* phone: pause/play and full screen buttons, bottom right of the frame. Hidden from 768 up. */
+.xvk{display:none}
+@media(max-width:767px){.xvk:not([hidden]){display:flex;gap:8px;position:absolute;right:8px;bottom:8px;z-index:3}
+  .xvb{width:44px;height:44px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;background:rgba(10,16,32,.72);transition:scale .12s var(--S)}
+  .xvb:active{scale:.94}.xvb:focus-visible{outline:2px solid var(--rot);outline-offset:2px}
+  .xvb svg{width:16px;height:16px}.xvb .pl{display:none}.xvb.off .pz{display:none}.xvb.off .pl{display:block;translate:1px 0}}
 @media(max-width:767px){.xv{width:calc(100vw - 32px);margin-top:64px}.xvs{top:8px;height:32px;font-size:13px}.xvp i{width:56px;height:56px}}
 .plh{margin:0 auto;text-align:center;font:400 48px/56px var(--title);letter-spacing:-1.2px;color:var(--ink);text-wrap:balance}
 @media(min-width:1700px){.plh{font-size:56px;line-height:64px}}
@@ -1428,6 +1434,7 @@ html:not([data-bg]) .bgx{display:none}
     <figcaption class="sr">Video with sound, 53 seconds: why, how and what SportIn is. Sample screens, illustrative figures.</figcaption>
     <video id="xvV" playsinline muted loop preload="none" width="1920" height="1080" tabindex="0" aria-label="SportIn explainer video. Press Space to pause or play." poster="/assets/site/media/explainer/sportin-explainer-poster.jpg"><source src="/assets/site/media/explainer/sportin-explainer.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/assets/site/media/explainer/sportin-explainer.en.vtt"></video>
     <button class="xvs" id="xvS" type="button" aria-pressed="false" hidden>Unmute</button>
+    <div class="xvk" id="xvK" hidden><button class="xvb" id="xvB" type="button" aria-label="Pause video"><svg class="pz" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 2.8v10.4a.8.8 0 0 0 1.2.7l8.3-5.2a.8.8 0 0 0 0-1.4L6.2 2.1A.8.8 0 0 0 5 2.8Z"/></svg></button><button class="xvb" id="xvX" type="button" aria-label="Watch full screen, with sound"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <button class="xvp" id="xvP" type="button" aria-label="Play video, 53 seconds, with sound" hidden><i><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M12 8.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 12 8.5Z"/></svg></i></button>
   </figure>
 <script>
@@ -1440,7 +1447,7 @@ html:not([data-bg]) .bgx{display:none}
   var s=document.getElementById('explainer'),f=document.getElementById('xvF'),v=document.getElementById('xvV'),
       m=document.getElementById('xvS'),p=document.getElementById('xvP');
   if(!s||!f||!v||!m||!p||!v.play)return;
-  var still=matchMedia('(prefers-reduced-motion:reduce)').matches,held=false,seen=false,box=v,key=v;
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches,held=false,seen=false,box=v,key=v,plain=v;
   function go(){var r=v.play();if(r&&r.catch)r.catch(function(){})}
   if(still||!window.IntersectionObserver){
     p.hidden=false;
@@ -1453,7 +1460,7 @@ html:not([data-bg]) .bgx{display:none}
   var ua=navigator.userAgent,saf=/Safari\//.test(ua)&&!/Chrom(e|ium)\//.test(ua),
       wsrc=saf?(v.canPlayType('video/mp4; codecs="hvc1"')?'mov':''):(v.canPlayType('video/webm; codecs="vp9, opus"')?'webm':'');
   if(innerWidth>=960&&wsrc){
-    var plain=v,c=document.createElement('div'),w=document.createElement('video'),tr=document.createElement('track');
+    var c=document.createElement('div'),w=document.createElement('video'),tr=document.createElement('track');
     c.className='xvc';w.muted=true;w.loop=true;w.playsInline=true;w.preload='none';w.tabIndex=-1;w.setAttribute('aria-hidden','true');
     tr.kind='captions';tr.srclang='en';tr.label='English';tr.src='/assets/site/media/explainer/sportin-explainer.en.vtt';w.appendChild(tr);
     w.addEventListener('playing',function(){f.classList.add('wide')},{once:true});
@@ -1464,6 +1471,28 @@ html:not([data-bg]) .bgx{display:none}
     w.src='/assets/site/media/explainer/sportin-explainer-wide.'+wsrc;c.appendChild(w);f.insertBefore(c,m);v=w;box=f;
   }
   m.hidden=false;
+  /* Phone controls. Pause/play follows the video's own state. Full screen starts the story again with sound;
+     iOS uses its native player (webkitEnterFullscreen), the others the Fullscreen API with the browser's controls,
+     which come off again on exit. */
+  var k=document.getElementById('xvK'),b=document.getElementById('xvB'),x=document.getElementById('xvX');
+  if(k&&b&&x){
+    k.hidden=false;
+    var sync=function(){var off=v.paused;b.classList.toggle('off',off);b.setAttribute('aria-label',off?'Play video':'Pause video')};
+    ['play','playing','pause'].forEach(function(ev){plain.addEventListener(ev,sync)});
+    b.addEventListener('click',function(e){e.stopPropagation();toggle();sync()});
+    var unfs=function(){if(!document.fullscreenElement&&!document.webkitFullscreenElement){plain.controls=false}};
+    document.addEventListener('fullscreenchange',unfs);document.addEventListener('webkitfullscreenchange',unfs);
+    plain.addEventListener('webkitendfullscreen',function(){plain.controls=false;sync()});
+    x.addEventListener('click',function(e){
+      e.stopPropagation();
+      var fv=plain;fv.muted=false;fv.currentTime=0;held=false;
+      m.textContent='Mute';m.setAttribute('aria-pressed','true');
+      var r=fv.play();if(r&&r.catch)r.catch(function(){});
+      if(fv.requestFullscreen){fv.controls=true;fv.requestFullscreen().catch(function(){fv.controls=false})}
+      else if(fv.webkitEnterFullscreen)fv.webkitEnterFullscreen();
+      else if(fv.webkitRequestFullscreen){fv.controls=true;fv.webkitRequestFullscreen()}
+    });
+  }
   m.addEventListener('click',function(e){
     e.stopPropagation();
     v.muted=!v.muted;
