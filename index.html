@@ -1443,10 +1443,11 @@ html:not([data-bg]) .bgx{display:none}
     v.addEventListener('ended',function(){v.controls=false;v.load();p.hidden=false});
     return;
   }
-  /* Wide see-through version: window 960 px or wider, VP9 with alpha, not Safari (its alpha support for this file is
-     unproven). Any load error drops back to the plain video in the frame, keeping sound and play state. */
-  var ua=navigator.userAgent,saf=/Safari\//.test(ua)&&!/Chrom(e|ium)\//.test(ua);
-  if(innerWidth>=960&&!saf&&v.canPlayType('video/webm; codecs="vp9, opus"')){
+  /* Wide see-through version: window 960 px or wider. Safari gets HEVC with alpha (.mov), the others VP9 with alpha
+     (.webm). Any load error drops back to the plain video in the frame, keeping sound and play state. */
+  var ua=navigator.userAgent,saf=/Safari\//.test(ua)&&!/Chrom(e|ium)\//.test(ua),
+      wsrc=saf?(v.canPlayType('video/mp4; codecs="hvc1"')?'mov':''):(v.canPlayType('video/webm; codecs="vp9, opus"')?'webm':'');
+  if(innerWidth>=960&&wsrc){
     var plain=v,c=document.createElement('div'),w=document.createElement('video'),tr=document.createElement('track');
     c.className='xvc';w.muted=true;w.loop=true;w.playsInline=true;w.preload='none';w.tabIndex=-1;w.setAttribute('aria-hidden','true');
     tr.kind='captions';tr.srclang='en';tr.label='English';tr.src='/assets/site/media/explainer/sportin-explainer.en.vtt';w.appendChild(tr);
@@ -1455,7 +1456,7 @@ html:not([data-bg]) .bgx{display:none}
       if(v!==w)return;
       var mu=w.muted;c.remove();f.classList.remove('wide');v=plain;v.muted=mu;if(!mu)v.currentTime=0;if(seen&&!held)go();
     });
-    w.src='/assets/site/media/explainer/sportin-explainer-wide.webm';c.appendChild(w);f.insertBefore(c,m);v=w;box=f;
+    w.src='/assets/site/media/explainer/sportin-explainer-wide.'+wsrc;c.appendChild(w);f.insertBefore(c,m);v=w;box=f;
   }
   m.hidden=false;
   m.addEventListener('click',function(e){
