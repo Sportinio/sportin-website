@@ -1352,8 +1352,8 @@ html:not([data-bg]) .bgx{display:none}
 .pr-tog input:checked{background:var(--blue)}
 .pr-tog input:checked::after{transform:translateX(18px)}
 .pr-tog input:focus-visible,.pr-people input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.pr-big{font:400 48px/56px var(--title);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
-.pr-big{word-spacing:-.18em}
+.pr-big{font:400 48px/56px var(--title);letter-spacing:-.02em;color:var(--ink)}
+.pr-big{word-spacing:-.04em}
 .pr-big.sm{font-size:32px;line-height:40px;margin-bottom:12px}
 .pr-big.tbd{font:600 17px/40px var(--body);word-spacing:0;color:var(--ink3)}
 .pr-note{margin:-8px 0 12px;font:400 13px/18px var(--body);color:var(--ink3)}
@@ -1382,8 +1382,8 @@ html:not([data-bg]) .bgx{display:none}
      company (Adrian, 2026-12-09). Layout from the approved pricing template, after sportin.io/brands #pricing and
      #calculator: centred heading (the page's h1, its hero), two plan cards, a VAT note, then an estimator.
      Model (Adrian, 2026-12-09): community and leaderboard free up to 100 people a month; challenges, competitions and
-     custom features paid per person, from 2 euro. Figures tagged "draft" are not confirmed. The price per person above
-     100 people is not set: the page says so and invents nothing. Words are drafts for Adrian. -->
+     custom features paid per person, from 2 euro. Above 100 people the community is 2 euro per person per month
+     (Adrian, 2026-12-09). Figures tagged "draft" are not confirmed. Words are drafts for Adrian. -->
 <section data-field-end class="pr-top" id="pricing" aria-labelledby="prH1">
   <div class="wrap">
     <div class="pr-head">
@@ -1394,7 +1394,7 @@ html:not([data-bg]) .bgx{display:none}
       <article class="pr-plan">
         <h2>Community</h2>
         <div class="pr-price"><b>Free</b><span>up to 100 people</span></div>
-        <p class="pr-psub">Above 100 people: a price per person <span class="tbc">to confirm</span></p>
+        <p class="pr-psub">Above 100 people: 2 € per person / month <span class="tbc">draft</span></p>
         <ul>
           <li><i aria-hidden="true"></i><span>Your own community, public or private.</span></li>
           <li><i aria-hidden="true"></i><span>A private community can be your company.</span></li>
@@ -1427,7 +1427,7 @@ html:not([data-bg]) .bgx{display:none}
           <input type="range" id="prPeople" min="10" max="5000" step="10" value="250">
           <input type="number" id="prPeopleN" min="10" max="5000" step="10" value="250" aria-label="Number of people">
         </div>
-        <p class="pr-hint">Free up to 100 people.</p>
+        <p class="pr-hint">Free up to 100 people. Above that, 2 € per person.</p>
         <label class="pr-tog" for="prPaid">
           <span><b>Challenges, competitions and custom</b><small>from 2 € per person / month</small></span>
           <input type="checkbox" id="prPaid" role="switch" checked>
@@ -1436,7 +1436,7 @@ html:not([data-bg]) .bgx{display:none}
       <div class="pr-calc-out" aria-live="polite">
         <span class="pr-lab">Community and leaderboard</span>
         <div class="pr-big sm" id="prBase">Free</div>
-        <p class="pr-note" id="prBaseNote" hidden>Above 100 people: price per person to confirm.</p>
+        <p class="pr-note" id="prBaseNote" hidden></p>
         <span class="pr-lab">Challenges, competitions and custom</span>
         <div class="pr-big sm" id="prAdd">500 €</div>
         <div class="pr-total">
@@ -1895,10 +1895,11 @@ kick();
 <script src="/cookie-consent.js" defer></script>
 <script>
 /* Pricing estimator. Model (Adrian, 2026-12-09): community and leaderboard free up to FREE_UP_TO people a month;
-   challenges, competitions and custom from PAID_PER_PERSON euro per person per month (draft). The price per person
-   above FREE_UP_TO is not set yet (ABOVE_PER_PERSON null): the estimate then shows "from" and says so. */
+   above that, ABOVE_PER_PERSON euro per person per month for every person (Adrian, 2026-12-09: "same 2 euro per
+   person"). Challenges, competitions and custom: PAID_PER_PERSON euro per person per month (draft). Set
+   ABOVE_PER_PERSON to null to show "to confirm" again. */
 (()=>{
-  const FREE_UP_TO=100,PAID_PER_PERSON=2,ABOVE_PER_PERSON=null;
+  const FREE_UP_TO=100,PAID_PER_PERSON=2,ABOVE_PER_PERSON=2;
   const $=id=>document.getElementById(id);
   const r=$('prPeople'),n=$('prPeopleN'),paid=$('prPaid');
   if(!r||!n||!paid)return;

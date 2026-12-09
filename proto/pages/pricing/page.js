@@ -1,8 +1,9 @@
 /* Pricing estimator. Model (Adrian, 2026-12-09): community and leaderboard free up to FREE_UP_TO people a month;
-   challenges, competitions and custom from PAID_PER_PERSON euro per person per month (draft). The price per person
-   above FREE_UP_TO is not set yet (ABOVE_PER_PERSON null): the estimate then shows "from" and says so. */
+   above that, ABOVE_PER_PERSON euro per person per month for every person (Adrian, 2026-12-09: "same 2 euro per
+   person"). Challenges, competitions and custom: PAID_PER_PERSON euro per person per month (draft). Set
+   ABOVE_PER_PERSON to null to show "to confirm" again. */
 (()=>{
-  const FREE_UP_TO=100,PAID_PER_PERSON=2,ABOVE_PER_PERSON=null;
+  const FREE_UP_TO=100,PAID_PER_PERSON=2,ABOVE_PER_PERSON=2;
   const $=id=>document.getElementById(id);
   const r=$('prPeople'),n=$('prPeopleN'),paid=$('prPaid');
   if(!r||!n||!paid)return;
