@@ -1,7 +1,7 @@
 {
-  "_note": "Shared pricing page for every community, companies included (Adrian, 2026-12-08 and 2026-12-09). Model from Adrian, 2026-12-09: community and leaderboard free up to 100 people; challenges, competitions and custom features paid per person, from 2 euro (draft figure). First 100 people always free; 2 euro per month for each person above 100 (Adrian, 2026-12-09). Own hero.",
-  "title": "SportIn pricing · Free up to 100 people",
-  "description": "Create your SportIn community and leaderboard for free: your first 100 people are always free. Pay per person only for challenges, competitions and custom features.",
+  "_note": "Shared pricing page for every community, companies included (Adrian, 2026-12-08 and 2026-12-09). Model (Adrian, 2026-12-09, final): community free up to 100 people with leaderboard and levels; challenge 200 euro up to 30 days, 100 people included, 1.99 euro per extra person; competition 400 euro per month, minimum 3 months, 100 people included, 1.99 euro per extra person per month. Own hero.",
+  "title": "SportIn pricing · Free community, paid challenges and competitions",
+  "description": "Your SportIn community is free for up to 100 people. A challenge costs 200 euro for up to 30 days; a competition 400 euro a month, minimum 3 months.",
   "path": "/pricing",
   "hero": "own"
 }
