@@ -578,13 +578,13 @@ html:not([data-bg]) .bgx{display:none}
 .boards .pstrip{margin-bottom:0}
 .plays{position:relative;width:min(var(--pw),calc(100vw - 48px));margin:96px auto 128px}
 /* explainer video, below the partner strip: a 16:9 frame on the strip's width; nothing plays until asked; the whole
-   poster is the play button and its disc sits on the poster's centre disc; it hides while the video plays */
+   poster is the play button and its disc sits under the poster's line; it hides while the video plays */
 .xv{position:relative;width:min(var(--pw),calc(100vw - 48px));margin:96px auto 0}
 .xvf{position:relative;margin:0;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#F5F8FF;box-shadow:0 24px 48px -32px rgba(10,16,32,.18)}
 .xvf::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(10,16,32,.06)}
 .xvf video{display:block;width:100%;height:100%;object-fit:cover}
 .xvp{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:none;cursor:pointer;color:#fff}
-.xvp i{color:#fff;position:absolute;left:50%;top:25%;translate:-50% -50%;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--blue);transition:background-color .2s var(--S),scale .2s var(--E)}
+.xvp i{color:#fff;position:absolute;left:50%;top:59.4%;translate:-50% -50%;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--blue);transition:background-color .2s var(--S),scale .2s var(--E)}
 .xvp:hover i{background:var(--blueh);scale:1.06}
 .xvp:focus-visible{outline:none}.xvp:focus-visible i{outline:2px solid var(--rot);outline-offset:2px}
 .xvp svg{width:24px;height:24px}.xvp .xpl{translate:2px 0}
@@ -1375,7 +1375,7 @@ html:not([data-bg]) .bgx{display:none}
 <section class="xv" id="explainer" aria-labelledby="xvT">
   <h2 class="sr" id="xvT">SportIn in 53 seconds</h2>
   <figure class="xvf" id="xvF">
-    <figcaption class="sr">Video with sound, 53 seconds: why, how and what SportIn is. Sample screens, illustrative figures. On screen: SportIn turns fan communities into active ecosystems that generate new revenue and measurable impact by gamifying real-world movement.</figcaption>
+    <figcaption class="sr">Video with sound, 53 seconds: why, how and what SportIn is. Sample screens, illustrative figures.</figcaption>
     <video id="xvV" playsinline preload="none" width="1920" height="1080" poster="/assets/site/media/explainer/sportin-explainer-poster.jpg"><source src="/assets/site/media/explainer/sportin-explainer.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/assets/site/media/explainer/sportin-explainer.en.vtt"></video>
     <button class="xvp" id="xvP" type="button" aria-label="Play video, 53 seconds, with sound"><i><svg class="xpl" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M12 8.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 12 8.5Z"/></svg><svg class="xrp" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M24.5 16a8.5 8.5 0 1 1-2.6-6.1M22.5 5.5v5h-5"/></svg></i></button>
   </figure>
