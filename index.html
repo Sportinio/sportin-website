@@ -577,16 +577,17 @@ html:not([data-bg]) .bgx{display:none}
 .hero-in{padding-bottom:0}
 .boards .pstrip{margin-bottom:0}
 .plays{position:relative;width:min(var(--pw),calc(100vw - 48px));margin:96px auto 128px}
-/* explainer video, below the partner strip: part of the page background. No card, no shadow, no player: the frame's
-   edges fade into the page. It plays muted and loops while on screen; one pill turns the sound on (and starts the
+/* explainer video, below the partner strip: inside the same frame as the How it works boxes (hairline, plus marks
+   in the corners, small drop shadow). No player. It plays muted and loops while on screen; one pill turns the sound on (and starts the
    story again); a click on the picture pauses. Reduced motion: a still poster with a play disc and the browser's
    own controls after play. */
 .xv{position:relative;width:min(calc(var(--pw)*.7),calc(100vw - 48px));margin:96px auto 0}
-.xvf{position:relative;margin:0;aspect-ratio:16/9}
-.xvf video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(180deg,transparent,#000 4%,#000 96%,transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(180deg,transparent,#000 4%,#000 96%,transparent);
-  -webkit-mask-composite:source-in;mask-composite:intersect}
+.xv{--fl:light-dark(rgba(7,81,251,.18),rgba(110,155,255,.22));
+  --plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13'%3E%3Cpath d='M6.5 0v13M0 6.5h13' stroke='%230751FB' stroke-opacity='.55'/%3E%3C/svg%3E")}
+.xvf{position:relative;margin:0;aspect-ratio:16/9;border:1px solid var(--fl);background:#F5F8FF;box-shadow:0 10px 14px -12px rgba(10,16,32,.26)}
+.xvf::before{content:"";position:absolute;inset:-7.5px;pointer-events:none;z-index:1;
+  background:var(--plus) left top/13px no-repeat,var(--plus) right top/13px no-repeat,var(--plus) left bottom/13px no-repeat,var(--plus) right bottom/13px no-repeat}
+.xvf video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
 .xvf video:focus-visible{outline:2px solid var(--rot);outline-offset:-12px}
 .xvs{position:absolute;left:50%;top:20px;translate:-50% 0;height:36px;padding:0 16px;border:0;border-radius:999px;cursor:pointer;
   font:600 14px/1 var(--body);color:#fff;background:var(--ink);transition:background-color .2s var(--S),scale .12s var(--S)}
