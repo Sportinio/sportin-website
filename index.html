@@ -577,23 +577,39 @@ html:not([data-bg]) .bgx{display:none}
 .hero-in{padding-bottom:0}
 .boards .pstrip{margin-bottom:0}
 .plays{position:relative;width:min(var(--pw),calc(100vw - 48px));margin:96px auto 128px}
-/* explainer video, below the partner strip: a 16:9 frame on the strip's width; nothing plays until asked; the whole
-   poster is the play button and its disc sits under the poster's line; it hides while the video plays */
-.xv{position:relative;width:min(var(--pw),calc(100vw - 48px));margin:96px auto 0}
-.xvf{position:relative;margin:0;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#F5F8FF;box-shadow:0 24px 48px -32px rgba(10,16,32,.18)}
-.xvf::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(10,16,32,.06)}
-.xvf video{display:block;width:100%;height:100%;object-fit:cover}
-.xvp{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:none;cursor:pointer;color:#fff}
-.xvp i{color:#fff;position:absolute;left:50%;top:59.4%;translate:-50% -50%;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--blue);transition:background-color .2s var(--S),scale .2s var(--E)}
-.xvp:hover i{background:var(--blueh);scale:1.06}
+/* explainer video, below the partner strip: inside the same frame as the How it works boxes (hairline, plus marks
+   in the corners, small drop shadow). No player. It plays muted and loops while on screen; one pill turns the sound on (and starts the
+   story again); a click on the picture pauses. Reduced motion: a still poster with a play disc and the browser's
+   own controls after play. */
+.xv{position:relative;width:min(calc(var(--pw)*.7),calc(100vw - 48px));margin:96px auto 0}
+.xv{--fl:light-dark(rgba(7,81,251,.18),rgba(110,155,255,.22));
+  --plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13'%3E%3Cpath d='M6.5 0v13M0 6.5h13' stroke='%230751FB' stroke-opacity='.55'/%3E%3C/svg%3E")}
+.xvf{position:relative;margin:0;aspect-ratio:16/9;border:1px solid var(--fl);background:#F5F8FF;box-shadow:0 10px 14px -12px rgba(10,16,32,.26)}
+.xvf::before{content:"";position:absolute;inset:-7.5px;pointer-events:none;z-index:1;
+  background:var(--plus) left top/13px no-repeat,var(--plus) right top/13px no-repeat,var(--plus) left bottom/13px no-repeat,var(--plus) right bottom/13px no-repeat}
+.xvf video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+/* wide version (desktop, not Safari): one see-through video as wide as the window sits over the frame, so cards that
+   leave the frame keep going, dim, over the page and dissolve toward the window sides. The plain video stays underneath
+   (covered, paused) as the fallback and keeps the keyboard focus. */
+.xvc{position:absolute;top:0;left:50%;translate:-50% 0;width:100vw;height:100%;overflow:hidden;pointer-events:none;z-index:2}
+.xvc video{position:absolute;top:0;left:50%;translate:-50% 0;width:auto;height:100%;aspect-ratio:2880/972;object-fit:fill;cursor:auto}
+.xvf.wide:has(>video:focus-visible){outline:2px solid var(--rot);outline-offset:4px}
+.xvf.wide{cursor:pointer}
+.xvs{z-index:3}
+.xvf video:focus-visible{outline:2px solid var(--rot);outline-offset:-12px}
+.xvs{position:absolute;left:50%;top:20px;translate:-50% 0;height:36px;padding:0 16px;border:0;border-radius:999px;cursor:pointer;
+  font:600 14px/1 var(--body);color:#fff;background:var(--ink);transition:background-color .2s var(--S),scale .12s var(--S)}
+.xvs:hover{background:#1B2233}.xvs:active{scale:.97}
+.xvs:focus-visible{outline:2px solid var(--rot);outline-offset:2px}
+.xvs[hidden]{display:none}
+.xvp{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;color:#fff}
+.xvp i{color:#fff;position:absolute;left:50%;top:59.4%;translate:-50% -50%;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--blue)}
 .xvp:focus-visible{outline:none}.xvp:focus-visible i{outline:2px solid var(--rot);outline-offset:2px}
-.xvp svg{width:24px;height:24px}.xvp .xpl{translate:2px 0}
-.xvp .xrp{display:none}
-.xvf.done .xvp .xpl{display:none}.xvf.done .xvp .xrp{display:block}
-.xvf.on .xvp{display:none}
+.xvp svg{width:24px;height:24px;translate:2px 0}
+.xvp[hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){.xv.hold .xvf{opacity:0;translate:0 20px;filter:blur(5px)}.xv .xvf{transition:opacity .5s var(--E),translate .5s var(--E),filter .5s var(--E)}}
-@media(prefers-reduced-motion:reduce){.xvp i{transition:none}.xvp:hover i{scale:1}}
-@media(max-width:767px){.xv{width:calc(100vw - 32px);margin-top:64px}.xvf{border-radius:20px}.xvp i{width:56px;height:56px}}
+@media(prefers-reduced-motion:reduce){.xvs{transition:none}}
+@media(max-width:767px){.xv{width:calc(100vw - 32px);margin-top:64px}.xvs{top:8px;height:32px;font-size:13px}.xvp i{width:56px;height:56px}}
 .plh{margin:0 auto;text-align:center;font:400 48px/56px var(--title);letter-spacing:-1.2px;color:var(--ink);text-wrap:balance}
 @media(min-width:1700px){.plh{font-size:56px;line-height:64px}}
 .plg{display:grid;grid-template-columns:460px minmax(0,1fr);column-gap:56px;margin-top:72px;timeline-scope:--s1,--s2,--s3}
@@ -1405,29 +1421,59 @@ html:not([data-bg]) .bgx{display:none}
   <h2 class="sr" id="xvT">SportIn in 53 seconds</h2>
   <figure class="xvf" id="xvF">
     <figcaption class="sr">Video with sound, 53 seconds: why, how and what SportIn is. Sample screens, illustrative figures.</figcaption>
-    <video id="xvV" playsinline preload="none" width="1920" height="1080" poster="/assets/site/media/explainer/sportin-explainer-poster.jpg"><source src="/assets/site/media/explainer/sportin-explainer.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/assets/site/media/explainer/sportin-explainer.en.vtt"></video>
-    <button class="xvp" id="xvP" type="button" aria-label="Play video, 53 seconds, with sound"><i><svg class="xpl" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M12 8.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 12 8.5Z"/></svg><svg class="xrp" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M24.5 16a8.5 8.5 0 1 1-2.6-6.1M22.5 5.5v5h-5"/></svg></i></button>
+    <video id="xvV" playsinline muted loop preload="none" width="1920" height="1080" tabindex="0" aria-label="SportIn explainer video. Press Space to pause or play." poster="/assets/site/media/explainer/sportin-explainer-poster.jpg"><source src="/assets/site/media/explainer/sportin-explainer.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/assets/site/media/explainer/sportin-explainer.en.vtt"></video>
+    <button class="xvs" id="xvS" type="button" aria-pressed="false" hidden>Unmute</button>
+    <button class="xvp" id="xvP" type="button" aria-label="Play video, 53 seconds, with sound" hidden><i><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M12 8.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 12 8.5Z"/></svg></i></button>
   </figure>
 <script>
-/* explainer video: never plays by itself. Play shows the browser's own controls (pause, scrub, captions, full screen)
-   and hides the play button. At the end the poster comes back with a replay glyph. The frame rises in once, when 30%
-   of it is on screen; under reduced motion it is simply there. */
+/* explainer video, part of the background. It plays muted and loops while at least half of it is on screen, and
+   stops when it leaves. "Unmute" turns the sound on and starts the story again; "Mute" turns it off. A click on
+   the picture, or Space on it, pauses and plays; a visitor's pause holds until they play again. Sound never starts
+   by itself. Reduced motion: nothing plays by itself; a play disc starts it with sound and the browser's controls.
+   The frame rises in once, when 30% of it is on screen. */
 (function(){
-  var s=document.getElementById('explainer'),f=document.getElementById('xvF'),v=document.getElementById('xvV'),p=document.getElementById('xvP');
-  if(!s||!f||!v||!p||!v.play)return;
-  p.addEventListener('click',function(){
-    f.classList.add('on');f.classList.remove('done');v.controls=true;
-    var r=v.play();if(r&&r.catch)r.catch(function(){f.classList.remove('on');v.controls=false});
-    v.focus({preventScroll:true});
-  });
-  v.addEventListener('ended',function(){
-    v.controls=false;v.load();f.classList.remove('on');f.classList.add('done');
-    p.setAttribute('aria-label','Replay video, 53 seconds, with sound');
-  });
-  if(window.IntersectionObserver&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-    s.classList.add('hold');
-    var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){s.classList.remove('hold');io.disconnect()}},{threshold:.3});io.observe(f);
+  var s=document.getElementById('explainer'),f=document.getElementById('xvF'),v=document.getElementById('xvV'),
+      m=document.getElementById('xvS'),p=document.getElementById('xvP');
+  if(!s||!f||!v||!m||!p||!v.play)return;
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches,held=false,seen=false,box=v,key=v;
+  function go(){var r=v.play();if(r&&r.catch)r.catch(function(){})}
+  if(still||!window.IntersectionObserver){
+    p.hidden=false;
+    p.addEventListener('click',function(){p.hidden=true;v.muted=false;v.loop=false;v.controls=true;go();v.focus({preventScroll:true})});
+    v.addEventListener('ended',function(){v.controls=false;v.load();p.hidden=false});
+    return;
   }
+  /* Wide see-through version: window 960 px or wider, VP9 with alpha, not Safari (its alpha support for this file is
+     unproven). Any load error drops back to the plain video in the frame, keeping sound and play state. */
+  var ua=navigator.userAgent,saf=/Safari\//.test(ua)&&!/Chrom(e|ium)\//.test(ua);
+  if(innerWidth>=960&&!saf&&v.canPlayType('video/webm; codecs="vp9, opus"')){
+    var plain=v,c=document.createElement('div'),w=document.createElement('video'),tr=document.createElement('track');
+    c.className='xvc';w.muted=true;w.loop=true;w.playsInline=true;w.preload='none';w.tabIndex=-1;w.setAttribute('aria-hidden','true');
+    tr.kind='captions';tr.srclang='en';tr.label='English';tr.src='/assets/site/media/explainer/sportin-explainer.en.vtt';w.appendChild(tr);
+    w.addEventListener('playing',function(){f.classList.add('wide')},{once:true});
+    w.addEventListener('error',function(){
+      if(v!==w)return;
+      var mu=w.muted;c.remove();f.classList.remove('wide');v=plain;v.muted=mu;if(!mu)v.currentTime=0;if(seen&&!held)go();
+    });
+    w.src='/assets/site/media/explainer/sportin-explainer-wide.webm';c.appendChild(w);f.insertBefore(c,m);v=w;box=f;
+  }
+  m.hidden=false;
+  m.addEventListener('click',function(e){
+    e.stopPropagation();
+    v.muted=!v.muted;
+    if(!v.muted){v.currentTime=0;held=false;go()}
+    m.textContent=v.muted?'Unmute':'Mute';m.setAttribute('aria-pressed',String(!v.muted));
+  });
+  function toggle(){if(v.paused){held=false;go()}else{held=true;v.pause()}}
+  box.addEventListener('click',toggle);
+  key.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle()}});
+  new IntersectionObserver(function(es){
+    seen=es[0].isIntersecting;
+    if(seen){if(!held)go()}else v.pause();
+  },{threshold:.5}).observe(f);
+  document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause();else if(seen&&!held)go()});
+  s.classList.add('hold');
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){s.classList.remove('hold');io.disconnect()}},{threshold:.3});io.observe(f);
 })();
 </script>
 </section>
