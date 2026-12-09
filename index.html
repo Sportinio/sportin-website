@@ -581,7 +581,7 @@ html:not([data-bg]) .bgx{display:none}
    edges fade into the page. It plays muted and loops while on screen; one pill turns the sound on (and starts the
    story again); a click on the picture pauses. Reduced motion: a still poster with a play disc and the browser's
    own controls after play. */
-.xv{position:relative;width:min(var(--pw),calc(100vw - 48px));margin:96px auto 0}
+.xv{position:relative;width:min(calc(var(--pw)*.7),calc(100vw - 48px));margin:96px auto 0}
 .xvf{position:relative;margin:0;aspect-ratio:16/9}
 .xvf video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(180deg,transparent,#000 4%,#000 96%,transparent);
