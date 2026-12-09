@@ -139,3 +139,35 @@
 .btn.cc.hhold .cf{opacity:0}
 .hero .cgl,.hero .ced{transition:opacity .8s var(--E) .1s}
 .hero .act:has(.cc.hhold) .cgl,.hero .act:has(.cc.hhold) .ced{opacity:0;animation-play-state:paused}
+/* phones (Adrian, 2026-12-09): rewards and share templates show one card at a time, as a swipe slider with dots,
+   instead of three squeezed side by side. Rewards follow the existing highlight loop; templates advance by
+   themselves every 3.6 s while on screen (never under reduced motion), and stop once touched. */
+@media(max-width:767px){
+  .plays.vh .pv.rw,.plays.vh .pv.ugc{display:block;min-height:0}
+  .plays.vh .rwg,.plays.vh .pv.ugc .ugt{display:flex;gap:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .plays.vh .rwg::-webkit-scrollbar,.plays.vh .pv.ugc .ugt::-webkit-scrollbar{display:none}
+  .plays.vh .rwc{flex:0 0 100%;scroll-snap-align:center;margin:0;padding:32px 24px 24px}
+  .plays.vh .rwc.on{transform:none;box-shadow:none}
+  .plays.vh .rwc .rwi{width:128px;height:128px}
+  .plays.vh .pv.ugc .ugt{padding:8px 0}
+  .plays.vh .pv.ugc .ugt img,.plays.vh .pv.ugc .ugt .u1,.plays.vh .pv.ugc .ugt .u2,.plays.vh .pv.ugc .ugt .u3{position:static;transform:none;flex:0 0 100%;width:100%;height:360px;object-fit:contain;scroll-snap-align:center;border-radius:0;box-shadow:none;background:none}
+  .plays.vh .sdots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+  .plays.vh .sdots i{width:6px;height:6px;border-radius:3px;background:rgba(10,16,32,.18);transition:width .3s var(--E),background-color .3s var(--E)}
+  .plays.vh .sdots i.on{width:18px;background:var(--blue)}
+}
+@media(min-width:768px){.plays.vh .sdots{display:none}.plays.vh .pv.ugc .ugt{display:contents}}
+/* phones (Adrian, 2026-12-09): once the page scrolls, the header fills the whole top edge: full width, square
+   corners, solid light glass, a hairline under it. At the top of the page it stays the floating pill. */
+@media(max-width:767px){
+  .hdr{transition:padding-top .25s var(--E)}
+  .hdr-in{transition:background-color .35s var(--S),box-shadow .35s var(--S),border-radius .25s var(--E),max-width .25s var(--E)}
+  html:root:not([data-theme=dark]) .hdr.stuck{padding-top:0}
+  html:root:not([data-theme=dark]) .hdr.stuck .hdr-in{max-width:none;border-radius:0;padding-left:20px;padding-right:12px;background:rgba(255,255,255,.92);box-shadow:0 1px 0 rgba(10,16,32,.08);padding-top:env(safe-area-inset-top);height:calc(64px + env(safe-area-inset-top))}
+}
+/* phones: slider, image and dots sit in the middle, centred (Adrian, 2026-12-09) */
+@media(max-width:767px){
+  html .plays.vh .pv.ugc,html .plays.vh .pv.rw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+  html .plays.vh .pv.ugc .ugt,html .plays.vh .rwg{width:100%;align-self:stretch}
+  html .plays.vh .pv.ugc .ugt img{object-position:center}
+  html .plays.vh .rwc{align-items:center;justify-content:center;text-align:center}
+}
