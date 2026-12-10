@@ -1460,9 +1460,9 @@ html:not([data-bg]) .bgx{display:none}
   if(!s||!f||!v||!m||!p||!v.play)return;
   var still=matchMedia('(prefers-reduced-motion:reduce)').matches,held=false,seen=false,box=v,key=v,plain=v;
   function go(){var r=v.play();if(r&&r.catch)r.catch(function(e){if(e&&e.name==='NotAllowedError')blocked()})}
-  /* Autoplay refused (iPhone Low Power Mode, Android data saver, a browser set to never autoplay): show the play disc,
-     and the phone pause/play button in its play state, so a tap starts it. */
-  function blocked(){if(still)return;held=true;p.setAttribute('aria-label','Play video');p.hidden=false;if(sync)sync()}
+  /* Autoplay refused (iPhone Low Power Mode, Android data saver, a browser set to never autoplay): no big start
+     button; the phone pause/play button shows its play state, as after a pause, so a tap starts it. */
+  function blocked(){if(still)return;held=true;if(sync)sync()}
   if(still||!window.IntersectionObserver){
     p.setAttribute("data-rm","");p.hidden=false;
     p.addEventListener('click',function(){p.hidden=true;v.muted=false;v.loop=false;v.controls=true;go();v.focus({preventScroll:true})});
