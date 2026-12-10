@@ -1187,7 +1187,7 @@ html:not([data-bg]) .bgx{display:none}
    footer sits still and is uncovered as the page scrolls away (desktop, sticky stage inside a clipped footer, no
    script). Brand cell, four link groups with small capital labels, then the SportIn wordmark across the full width,
    standing on a lit floor line. Phone: the centred column with dropdown groups (2026-12-08), wordmark at the end. */
-.sfoot{--fg:#EAF0FE;--fh:min(900px,100svh);--rim:56px;--rr:48px;--mw:min(100vw - 96px,1640px);--floor:96px;
+.sfoot{--fg:#fff;--fh:min(900px,100svh);--rim:56px;--rr:48px;--mw:min(100vw - 96px,1640px);--floor:96px;
   position:relative;isolation:isolate;display:flow-root;overflow:clip;height:auto;margin-top:72px;background:var(--fg);color:var(--ink3)}
 .sfoot .frim{position:absolute;inset:0;z-index:2;pointer-events:none}
 .sfoot .frim i{position:absolute;left:0;right:0;display:block}
@@ -1202,6 +1202,16 @@ html:not([data-bg]) .bgx{display:none}
 .sfoot .fline{transform:translateY(2px);-webkit-mask:linear-gradient(transparent calc(100% - 2px),#000 0);mask:linear-gradient(transparent calc(100% - 2px),#000 0)}
 .sfoot .fend{z-index:1}
 .sfoot .fstg{position:relative;isolation:isolate;overflow:clip}
+/* the blue cube background from the earlier footer panel (Adrian, 2026-12-10): cubes top-left and, mirrored, bottom-right,
+   fading to white in the middle */
+.sfoot .fcube{position:absolute;inset:0;z-index:-4;overflow:hidden;pointer-events:none}
+.sfoot .fcube::before{content:"";position:absolute;inset:-8px;filter:blur(2px);
+  background:url(/proto/hero-squares.jpg) center top/max(1920px,100%) auto no-repeat}
+.sfoot .fcube.ft{-webkit-mask:linear-gradient(160deg,#000 0%,rgba(0,0,0,.85) 32%,transparent 62%);mask:linear-gradient(160deg,#000 0%,rgba(0,0,0,.85) 32%,transparent 62%)}
+.sfoot .fcube.fb{transform:scaleY(-1);-webkit-mask:linear-gradient(20deg,transparent 38%,rgba(0,0,0,.85) 68%,#000 100%);mask:linear-gradient(20deg,transparent 38%,rgba(0,0,0,.85) 68%,#000 100%)}
+.sfoot .fvig{position:absolute;inset:0;z-index:-3;pointer-events:none;
+  background:radial-gradient(ellipse 56% 52% at 50% 50%,rgba(255,255,255,.94) 0%,rgba(255,255,255,.8) 55%,rgba(255,255,255,0) 100%)}
+@media(prefers-reduced-transparency:reduce){.sfoot .fcube{display:none}}
 /* giant word: the official SPORTIN logo file (assets/site/logo), never retyped or cut. Full width, standing on the
    floor line (Adrian, 2026-12-10). */
 .sfoot .fmark{position:absolute;left:50%;bottom:var(--floor);z-index:-1;width:var(--mw);aspect-ratio:208/25;pointer-events:none;translate:-50% 0;
@@ -1240,7 +1250,7 @@ html:not([data-bg]) .bgx{display:none}
 .sfoot .fmail span{display:block;font-size:13px;line-height:18px;letter-spacing:0;color:var(--ink3)}
 .sfoot .fmail:hover span{color:var(--blue)}
 .sfoot .fnotes{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px 24px;align-self:end;
-  font:400 13.5px/18px var(--desc);letter-spacing:0;color:var(--ink3);text-shadow:0 0 3px var(--fg),0 0 12px var(--fg)}
+  font:400 13.5px/18px var(--desc);letter-spacing:0;color:var(--ink3)}
 .sfoot .fss{display:none}
 @media(min-width:901px){
   .sfoot .fstg,.sfoot .finner{height:var(--fh)}
@@ -1663,7 +1673,7 @@ if(document.fonts)document.fonts.ready.then(draw);
   <div class="frim" aria-hidden="true"><i class="fwash"></i><i class="fglow"></i><i class="fend"></i><i class="fline"></i></div>
   <svg class="fhzs" aria-hidden="true" focusable="false"><filter id="fhaze" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.022" numOctaves="2" seed="7"><animate attributeName="baseFrequency" dur="9s" values="0.004 0.022;0.005 0.028;0.004 0.022" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
   <div class="ftrack"><div class="fstg">
-    <div class="fback" aria-hidden="true"></div><div class="ffloor" aria-hidden="true"></div><div class="fmark" aria-hidden="true"></div>
+    <div class="fcube ft" aria-hidden="true"></div><div class="fcube fb" aria-hidden="true"></div><div class="fvig" aria-hidden="true"></div><div class="fback" aria-hidden="true"></div><div class="ffloor" aria-hidden="true"></div><div class="fmark" aria-hidden="true"></div>
     <div class="wrap finner">
       <h2 class="sr">SportIn</h2>
       <div class="fbrand">
