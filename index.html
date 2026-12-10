@@ -1187,20 +1187,20 @@ html:not([data-bg]) .bgx{display:none}
    footer sits still and is uncovered as the page scrolls away (desktop, sticky stage inside a clipped footer, no
    script). Brand cell, four link groups with small capital labels, then the SportIn wordmark across the full width,
    standing on a lit floor line. Phone: the centred column with dropdown groups (2026-12-08), wordmark at the end. */
-.sfoot{--fg:#fff;--fh:min(900px,100svh);--rim:56px;--rr:48px;--mw:min(100vw - 96px,1640px);--floor:96px;
+.sfoot{--fg:#fff;--fh:min(900px,100svh);--rim:56px;--rr:48px;--gl:136px;--mw:min(100vw - 96px,1640px);--floor:96px;
   position:relative;isolation:isolate;display:flow-root;overflow:clip;height:auto;margin-top:72px;background:var(--fg);color:var(--ink3)}
 .sfoot .frim{position:absolute;inset:0;z-index:2;pointer-events:none}
 .sfoot .frim i{position:absolute;left:0;right:0;display:block}
-.sfoot .fwash{top:0;height:calc(var(--rim) + 420px);z-index:-1;
-  background:radial-gradient(50% 100% at 50% var(--rim),rgba(7,81,251,.22),rgba(62,59,216,.08) 40%,rgba(7,81,251,.03) 70%,rgba(7,81,251,0))}
-.sfoot .fend{top:calc(var(--rim) - var(--rr) * 2);height:calc(var(--rr) * 2);border-radius:0 0 var(--rr) var(--rr);background:var(--bg)}
-.sfoot .fglow,.sfoot .fline{top:calc(var(--rim) - var(--rr) * 2);height:calc(var(--rr) * 2);border-radius:0 0 var(--rr) var(--rr);
-  background:radial-gradient(78% 1200% at 50% 100%,#FFFFFF,#CFE0FF 6%,#8FB4FF 18%,#4A82FF 34%,#0751FB 52%,#3E3BD8 70%,rgba(110,155,255,.5) 86%,rgba(7,81,251,0))}
-.sfoot .fglow{transform:translateY(4px);filter:blur(18px);opacity:.85}
-.sfoot .fhzs{position:absolute;width:0;height:0}
-@media(prefers-reduced-motion:no-preference){.sfoot .fglow{filter:url(#fhaze) blur(18px)}.sfoot .fwash{filter:url(#fhaze)}}
-.sfoot .fline{transform:translateY(2px);-webkit-mask:linear-gradient(transparent calc(100% - 2px),#000 0);mask:linear-gradient(transparent calc(100% - 2px),#000 0)}
-.sfoot .fend{z-index:1}
+/* glass page edge (Adrian, 2026-12-10): the bottom of the page is a pane of glass. It slides up over the footer
+   with the page, so the logo, links and cubes pass under it, blurred and brighter. No blue outline. */
+.sfoot .fend{top:0;height:var(--gl);z-index:1;border-radius:0 0 var(--rr) var(--rr);
+  background:linear-gradient(180deg,var(--bg) 0,rgba(247,249,252,.72) 34%,rgba(255,255,255,.26) 100%);
+  -webkit-backdrop-filter:blur(16px) saturate(1.9) brightness(1.06);backdrop-filter:blur(16px) saturate(1.9) brightness(1.06);
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.95),inset 0 -14px 22px -14px rgba(255,255,255,.9),0 18px 36px -22px rgba(10,16,32,.18)}
+.sfoot .fend::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 18%,rgba(255,255,255,.55) 30%,rgba(255,255,255,0) 42%,rgba(255,255,255,0) 62%,rgba(255,255,255,.35) 70%,rgba(255,255,255,0) 78%);
+  -webkit-mask:linear-gradient(180deg,transparent 30%,#000 100%);mask:linear-gradient(180deg,transparent 30%,#000 100%)}
+@media(prefers-reduced-transparency:reduce){.sfoot .fend{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
 .sfoot .fstg{position:relative;isolation:isolate;overflow:clip}
 /* the blue cube background from the earlier footer panel (Adrian, 2026-12-10): cubes top-left and, mirrored, bottom-right,
    fading to white in the middle */
@@ -1263,12 +1263,12 @@ html:not([data-bg]) .bgx{display:none}
 }
 @media print{.sfoot{height:auto;clip-path:none}.sfoot .ftrack{height:auto;margin:0}.sfoot .fstg{position:relative;top:auto}}
 @media(max-width:900px){
-  .sfoot{--rim:40px;--rr:32px;--mw:calc(100vw - 40px);--floor:calc(7vw + 20px);margin-top:48px}
+  .sfoot{--rim:40px;--rr:32px;--gl:104px;--mw:calc(100vw - 40px);--floor:calc(7vw + 20px);margin-top:48px}
   .sfoot .finner{grid-template-columns:1fr;padding-bottom:calc(var(--floor) + (100vw - 40px) * 25 / 208 + 32px)}
   .sfoot .fnav{grid-template-columns:1fr 1fr}
 }
 @media(max-width:600px){
-  .sfoot .finner{gap:36px;padding-top:calc(var(--rim) + 40px);text-align:center}
+  .sfoot .finner{gap:36px;padding-top:calc(var(--gl) + 32px);text-align:center}
   .sfoot .fbrand{align-items:center}
   .sfoot .fbrand .logo svg{width:56px;height:56px}
   .sfoot .fbrand p{margin-top:12px}
@@ -1670,8 +1670,7 @@ if(document.fonts)document.fonts.ready.then(draw);
 
 </main>
 <footer class="sfoot">
-  <div class="frim" aria-hidden="true"><i class="fwash"></i><i class="fglow"></i><i class="fend"></i><i class="fline"></i></div>
-  <svg class="fhzs" aria-hidden="true" focusable="false"><filter id="fhaze" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.022" numOctaves="2" seed="7"><animate attributeName="baseFrequency" dur="9s" values="0.004 0.022;0.005 0.028;0.004 0.022" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+  <div class="frim" aria-hidden="true"><i class="fend"></i></div>
   <div class="ftrack"><div class="fstg">
     <div class="fcube ft" aria-hidden="true"></div><div class="fcube fb" aria-hidden="true"></div><div class="fvig" aria-hidden="true"></div><div class="fback" aria-hidden="true"></div><div class="ffloor" aria-hidden="true"></div><div class="fmark" aria-hidden="true"></div>
     <div class="wrap finner">
