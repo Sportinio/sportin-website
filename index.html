@@ -427,7 +427,7 @@ html:not([data-bg]) .bgx{display:none}
 .sbar{position:absolute;left:0;right:0;bottom:0;height:64px;background:var(--bg);border-top:1px solid var(--line)}
 .sbar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;font:400 13px/18px var(--desc);letter-spacing:0;color:var(--navc)}
 :root[data-theme=dark] .sbar .wrap{color:#C9D0DC}
-.sbar nav{display:flex;gap:20px}
+.sbar nav{display:flex;gap:24px}
 .sbar a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.sbar a:hover{text-decoration:underline}
 .sfoot .sbar a:focus-visible{outline-color:#0A1020}:root[data-theme=dark] .sfoot .sbar a:focus-visible{outline-color:#6E9BFF}
 @media(max-width:767px){
@@ -1204,27 +1204,30 @@ html:not([data-bg]) .bgx{display:none}
 .sfoot .fpanel>.wrap{flex:1;display:flex;align-items:center;width:100%}
 .sfoot .fpanel .sbar .wrap{max-width:var(--max)}
 /* bottom line after tempo.new: copyright, legal links beside it, "made in" pushed right (Adrian, 2026-12-10) */
-.sfoot .fpanel .sbar{height:64px}
 .sfoot .fpanel .sbar .wrap{justify-content:flex-start;gap:40px}
 .sfoot .fmade{margin-left:auto}
-.sfoot .fheart{color:var(--blue)}
+.sfoot .sbar nav button{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:601px) and (max-width:1099px){
+  .sfoot .fpanel .sbar{height:auto}
+  .sfoot .fpanel .sbar .wrap{flex-wrap:wrap;gap:0 24px;padding-top:16px;padding-bottom:16px}
+}
+.sfoot .fheart{color:currentColor}
 
 .sfoot .fdir::before{content:"";position:absolute;inset:-48px -60px;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M.5 9V.5H9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") left top/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M0 .5h8.5V9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") right top/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M.5 0v8.5H9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") left bottom/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M0 8.5h8.5V0' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") right bottom/9px no-repeat}
 
-.sfoot .fpanel .sbar{position:relative;height:56px;background:none;border-top:1px solid rgba(7,81,251,.12)}
+.sfoot .fpanel .sbar{position:relative;height:96px;background:none;border-top:1px solid rgba(7,81,251,.12)}
 /* SportIn wordmark (Adrian, 2026-12-10, after tempo.new): edge to edge across the panel, standing in a lit blue floor
    line (the bottom bar's top edge), letters whole (never cut); when the panel draws in, the word rises out of the
    floor. Reduced motion: it simply stands there. */
-.sfoot .fpanel>.fword{position:relative;flex:none;z-index:1;margin:0 24px 6px;aspect-ratio:208/25;overflow:hidden;pointer-events:none}
+.sfoot .fpanel>.fword{position:relative;flex:none;z-index:1;margin:0 24px;aspect-ratio:208/25;overflow:hidden;pointer-events:none}
 .sfoot .fword i{position:absolute;left:0;right:0;top:0;display:block;aspect-ratio:208/25;
-  background:linear-gradient(180deg,#3B78FF 0%,#0751FB 55%,#0436B8 100%);
+  background:var(--blue);
   -webkit-mask:url(/assets/site/logo/sportin-wordmark-black.svg) center/100% 100% no-repeat;mask:url(/assets/site/logo/sportin-wordmark-black.svg) center/100% 100% no-repeat}
-.sfoot .fpanel .sbar::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;pointer-events:none;z-index:2;
-  background:linear-gradient(90deg,rgba(7,81,251,0),rgba(7,81,251,.5) 15%,#8FB4FF 50%,rgba(7,81,251,.5) 85%,rgba(7,81,251,0));
-  box-shadow:0 0 12px 1px rgba(46,108,255,.55)}
-.sfoot .fpanel .sbar::after{content:"";position:absolute;left:6%;right:6%;top:0;height:64px;pointer-events:none;
-  background:radial-gradient(50% 100% at 50% 0,rgba(7,81,251,.32),rgba(7,81,251,.1) 50%,rgba(7,81,251,0) 100%)}
+.sfoot .fpanel .sbar::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;pointer-events:none;z-index:2;
+  background:linear-gradient(90deg,rgba(7,81,251,0),rgba(7,81,251,.28) 15%,rgba(7,81,251,.45) 50%,rgba(7,81,251,.28) 85%,rgba(7,81,251,0))}
+.sfoot .fpanel .sbar::after{content:"";position:absolute;left:10%;right:10%;top:0;height:56px;pointer-events:none;
+  background:radial-gradient(50% 100% at 50% 0,rgba(7,81,251,.18),rgba(7,81,251,.06) 55%,rgba(7,81,251,0))}
 
 
 .sfoot .fdir{position:relative;display:flex;flex-wrap:wrap;gap:40px 48px;width:100%}
@@ -1238,7 +1241,7 @@ html:not([data-bg]) .bgx{display:none}
 
 .sfoot .fnav{flex:3 1 560px;display:flex;flex-wrap:wrap;gap:40px 48px}
 .sfoot .fcol{flex:1 1 150px}
-.sfoot .fcol h3{margin:4px 0 10px;font:600 15px/20px var(--body);letter-spacing:-.1px;color:var(--ink)}
+.sfoot .fcol h3{margin:4px 0 8px;font:600 15px/20px var(--body);letter-spacing:-.1px;color:var(--ink)}
 .sfoot .fcol ul{margin:0;padding:0;list-style:none}
 .sfoot .fdir li a{display:inline-flex;align-items:center;gap:6px;min-height:32px;font:400 15px/20px var(--desc);letter-spacing:-.1px;
   color:var(--navc);text-decoration:none;transition:color .22s var(--S)}
@@ -1260,13 +1263,13 @@ html:not([data-bg]) .bgx{display:none}
  .sfoot .fpanel.hin .fcol:nth-child(1){animation:hrise .6s var(--E) .13s backwards}
  .sfoot .fpanel.hin .fcol:nth-child(2){animation:hrise .6s var(--E) .21s backwards}
  .sfoot .fpanel.hin .fcol:nth-child(3){animation:hrise .6s var(--E) .29s backwards}
- .sfoot .fpanel.hin .fword i{animation:fwrise 1.2s var(--E) .3s backwards}
- .sfoot .fpanel.hin .sbar{animation:hfade .5s linear .45s backwards}
+ .sfoot .fpanel.hin .sbar{animation:hfade .4s linear .1s backwards}
+ .sfoot .fpanel.hin .fword i{animation:fwrise 1.1s var(--E) .4s backwards}
 }
-@media print{.sfoot .fpanel{clip-path:none!important}.sfoot .fpanel.hhold>.wrap,.sfoot .fpanel.hhold>.sbar{opacity:1}.sfoot .sbl{display:none}}
+@media print{.sfoot .fpanel{clip-path:none!important}.sfoot .fpanel.hhold>.wrap,.sfoot .fpanel.hhold>.sbar,.sfoot .fpanel.hhold>.fword{opacity:1}.sfoot .sbl{display:none}}
 
 
-.sfoot .fapp{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.sfoot .fapp{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .sfoot .fstore{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 16px 0 12px;border-radius:10px;background:#0A1020;color:#fff;text-decoration:none;
   border:1px solid rgba(255,255,255,.14);transition:background .2s var(--S)}
 .sfoot .fstore:hover{background:#000}
@@ -1282,7 +1285,7 @@ html:not([data-bg]) .bgx{display:none}
   .sfoot .fpanel::after{width:calc(100% - 16px)}
   .sfoot .fdir::before{display:none}
   .sfoot .fpanel>.wrap{padding-top:48px;padding-bottom:40px}
-  .sfoot .fpanel>.fword{margin:8px 12px 6px}
+  .sfoot .fpanel>.fword{margin:8px 12px 0}
   .sfoot .fdir{flex-direction:column;align-items:center;gap:36px;text-align:center}
   .sfoot .fbrand{flex:none;align-items:center}
   .sfoot .fbrand .logo svg{width:64px;height:64px}
@@ -1299,13 +1302,15 @@ html:not([data-bg]) .bgx{display:none}
   .sfoot .fx ul{display:none;padding-bottom:16px}
   .sfoot .fx.open ul{display:block;animation:ffold .35s var(--E)}
   .sfoot .fpanel .sbar{height:auto}
-  .sfoot .fpanel .sbar .wrap{height:auto;flex-direction:column;align-items:center;gap:2px;padding-top:16px;padding-bottom:12px;text-align:center}
-  .sfoot .sbar nav{flex-wrap:nowrap;justify-content:center;gap:0 18px}
+  .sfoot .fpanel .sbar .wrap{height:auto;flex-direction:column;align-items:center;gap:2px;padding-top:24px;padding-bottom:12px;text-align:center}
+  .sfoot .sbar nav{flex-wrap:wrap;justify-content:center;gap:0 16px;max-width:100%}
+  .sfoot .sbar nav a,.sfoot .sbar nav button{white-space:nowrap}
+  .sfoot .fdir li a{min-height:44px}
   .sfoot .fsl{display:none}
   .sfoot .fpanel .sbar .wrap{gap:2px}
   .sfoot .fmade{margin-left:0}
 }
-@keyframes fwrise{from{transform:translateY(80%)}}
+@keyframes fwrise{from{transform:translateY(100%)}}
 @keyframes ffold{from{opacity:0;transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.sfoot .fx.open ul{animation:none}.sfoot .ftg svg{transition:none}}
 .sfoot .fss{display:none}
@@ -1735,7 +1740,7 @@ if(document.fonts)document.fonts.ready.then(draw);
   </div>
   <div class="fword" aria-hidden="true"><i></i></div>
   <div class="sbar">
-    <div class="wrap"><span>&copy; 2026 SportIn SL</span><nav aria-label="Legal"><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a><a href="/trophies-terms"><span class="fsl">Trophies and rewards terms</span><span class="fss">Rewards terms</span></a><a href="mailto:hello@sportin.io">Contact</a></nav><span class="fmade">Made with <span class="fheart" aria-hidden="true">&hearts;</span><span class="sr">love</span> in Valencia, Spain</span></div>
+    <div class="wrap"><span>&copy; 2026 SportIn SL</span><nav aria-label="Legal"><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a><a href="/trophies-terms"><span class="fsl">Trophies and rewards terms</span><span class="fss">Rewards terms</span></a><a href="mailto:hello@sportin.io">Contact</a></nav><span class="fmade">Made with <span class="fheart" aria-hidden="true">&#x2665;&#xFE0E;</span><span class="sr">love</span> in Valencia, Spain</span></div>
   </div>
   </div>
 <script>
