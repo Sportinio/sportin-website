@@ -1767,6 +1767,21 @@ if(document.fonts)document.fonts.ready.then(draw);
 </script>
 </footer>
 <script>
+/* footer logo build (Adrian, 2026-12-10): the first time the footer logo comes into view, spBuild() draws it the way
+   the cards and the hero button are drawn: a line along the top, the box opening down with guides, handles and the
+   size label, the logo inside it. Once. Skipped under reduced motion and when the logo is already on screen at load. */
+(function(){
+  var m=document.querySelector('.sfoot .fmk .fmark'),host=document.querySelector('.sfoot .fstg');
+  if(!m||!host||!window.spBuild||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var r=m.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)return;
+  var b=spBuild({el:m,host:host,guides:'hv',dur:1300,gap:0,rdur:0});
+  /* start once the whole logo is on screen, also after a jump (End, a link) */
+  function check(){var q=m.getBoundingClientRect();if(q.bottom>innerHeight-2||q.bottom<0)return;
+    removeEventListener('scroll',check);removeEventListener('resize',check);setTimeout(b.start,150)}
+  addEventListener('scroll',check,{passive:true});addEventListener('resize',check);
+})();
+</script>
+<script>
 /* phone footer slide-up: keep --fh equal to the footer content's height */
 (function(){var f=document.querySelector('.sfoot'),s=f&&f.querySelector('.fstg');if(!f||!s||!window.ResizeObserver)return;
   var mq=matchMedia('(max-width: 900px) and (prefers-reduced-motion: no-preference)');
