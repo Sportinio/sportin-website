@@ -1183,111 +1183,95 @@ html:not([data-bg]) .bgx{display:none}
   html .plays.vh .rwc{align-items:center;justify-content:center;text-align:center}
 }
 
-.sfoot{height:auto;padding:56px 24px 24px}
-.sfoot .fpanel{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:680px;border-radius:24px;
-  background:#fff;box-shadow:0 0 0 1px rgba(7,81,251,.12),0 10px 14px -12px rgba(10,16,32,.26)}
-
-.sfoot .fcube{position:absolute;inset:0;z-index:-2;overflow:hidden;border-radius:inherit;pointer-events:none}
-.sfoot .fcube::before{content:"";position:absolute;inset:-8px;filter:blur(2px);
-  background:url(/proto/hero-squares.jpg) center top/max(1920px,100%) auto no-repeat}
-.sfoot .fcube.ft{-webkit-mask:linear-gradient(160deg,#000 0%,rgba(0,0,0,.85) 32%,transparent 62%);mask:linear-gradient(160deg,#000 0%,rgba(0,0,0,.85) 32%,transparent 62%)}
-.sfoot .fcube.fb{transform:scaleY(-1);-webkit-mask:linear-gradient(20deg,transparent 38%,rgba(0,0,0,.85) 68%,#000 100%);mask:linear-gradient(20deg,transparent 38%,rgba(0,0,0,.85) 68%,#000 100%)}
-.sfoot .fcube.fb::before{background-position:center top}
-
-.sfoot .fpanel::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse 56% 52% at 50% 50%,rgba(255,255,255,.94) 0%,rgba(255,255,255,.8) 55%,rgba(255,255,255,0) 100%)}
-@media(prefers-reduced-transparency:reduce){.sfoot .fcube{display:none}}
-
-.sfoot .fpanel::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:min(1244px,calc(100% - 96px));transform:translateX(-50%);
-  border:solid rgba(7,81,251,.12);border-width:0 1px;pointer-events:none;z-index:1}
-.sfoot .fpanel>.wrap{flex:1;display:flex;align-items:center;width:100%}
-.sfoot .fpanel .sbar .wrap{max-width:var(--max)}
-
-.sfoot .fdir::before{content:"";position:absolute;inset:-48px -60px;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M.5 9V.5H9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") left top/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M0 .5h8.5V9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") right top/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M.5 0v8.5H9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") left bottom/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M0 8.5h8.5V0' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") right bottom/9px no-repeat}
-
-.sfoot .fpanel .sbar{position:relative;height:56px;background:none;border-top:1px solid rgba(7,81,251,.12)}
-
-
-.sfoot .fdir{position:relative;display:flex;flex-wrap:wrap;gap:40px 48px;width:100%}
-
-
-.sfoot .fbrand .logo svg{width:112px;height:112px} 
-.sfoot .fbrand{flex:1.7 1 280px;display:flex;flex-direction:column;align-items:flex-start}
-.sfoot .fbrand p{margin-top:20px;max-width:340px;font:400 15px/24px var(--desc);letter-spacing:-.2px;color:var(--ink3);text-wrap:pretty}
-.sfoot .fbrand p span{white-space:nowrap}
-
-
-.sfoot .fnav{flex:3 1 560px;display:flex;flex-wrap:wrap;gap:40px 48px}
-.sfoot .fcol{flex:1 1 150px}
-.sfoot .fcol h3{margin:4px 0 10px;font:600 15px/20px var(--body);letter-spacing:-.1px;color:var(--ink)}
-.sfoot .fcol ul{margin:0;padding:0;list-style:none}
-.sfoot .fdir li a{display:inline-flex;align-items:center;gap:6px;min-height:32px;font:400 15px/20px var(--desc);letter-spacing:-.1px;
-  color:var(--navc);text-decoration:none;transition:color .22s var(--S)}
-.sfoot .fdir li a:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.sfoot .fdir li a svg{flex:none;width:10px;height:10px}
-
-
-.sfoot .fcol li a.fmail{display:inline-block;min-height:0;padding:6px 0}
-.sfoot .fmail span{display:block;font-size:13px;line-height:18px;letter-spacing:0;color:var(--ink3)}
-.sfoot .fmail:hover span{color:var(--navc)}
-
-
-.sfoot .fpanel.hhold>.wrap,.sfoot .fpanel.hhold>.sbar{opacity:0}
-
-.sfoot .fpanel.hhold{box-shadow:0 0 0 1px rgba(7,81,251,.12),0 10px 14px -12px transparent}
-@media(prefers-reduced-motion:no-preference){
- .sfoot .fpanel{transition:box-shadow .6s var(--S)}
- .sfoot .fpanel.hin .fbrand{animation:hrise .6s var(--E) .05s backwards}
- .sfoot .fpanel.hin .fcol:nth-child(1){animation:hrise .6s var(--E) .13s backwards}
- .sfoot .fpanel.hin .fcol:nth-child(2){animation:hrise .6s var(--E) .21s backwards}
- .sfoot .fpanel.hin .fcol:nth-child(3){animation:hrise .6s var(--E) .29s backwards}
- .sfoot .fpanel.hin .sbar{animation:hfade .5s linear .4s backwards}
-}
-@media print{.sfoot .fpanel{clip-path:none!important}.sfoot .fpanel.hhold>.wrap,.sfoot .fpanel.hhold>.sbar{opacity:1}.sfoot .sbl{display:none}}
-
-
+/* Footer (Adrian, 2026-12-10, after tempo.new): the page ends in a rounded rim lit blue from behind; under it the
+   footer sits still and is uncovered as the page scrolls away (desktop, sticky stage inside a clipped footer, no
+   script). Brand cell, four link groups with small capital labels, then the SportIn wordmark across the full width,
+   standing on a lit floor line. Phone: the centred column with dropdown groups (2026-12-08), wordmark at the end. */
+.sfoot{--fg:#EAF0FE;--fh:min(820px,100svh);--rim:56px;--rr:48px;--mw:min(100vw - 96px,1640px);--floor:80px;
+  position:relative;isolation:isolate;display:flow-root;overflow:clip;height:auto;margin-top:72px;background:var(--fg);color:var(--ink3)}
+.sfoot .frim{position:absolute;inset:0;z-index:2;pointer-events:none}
+.sfoot .frim i{position:absolute;left:0;right:0;display:block}
+.sfoot .fwash{top:0;height:calc(var(--rim) + 420px);z-index:-1;
+  background:radial-gradient(50% 100% at 50% var(--rim),rgba(7,81,251,.16),rgba(7,81,251,.06) 42%,rgba(7,81,251,0) 74%)}
+.sfoot .fend{top:calc(var(--rim) - var(--rr) * 2);height:calc(var(--rr) * 2);border-radius:0 0 var(--rr) var(--rr);background:var(--bg)}
+.sfoot .fglow,.sfoot .fline{top:calc(var(--rim) - var(--rr) * 2);height:calc(var(--rr) * 2);border-radius:0 0 var(--rr) var(--rr);
+  background:radial-gradient(90% 1200% at 50% 100%,#9DBBFF,#4A82FF 24%,#0751FB 52%,rgba(7,81,251,.2) 86%,rgba(7,81,251,0))}
+.sfoot .fglow{transform:translateY(3px);filter:blur(14px);opacity:.7}
+.sfoot .fline{transform:translateY(2px);-webkit-mask:linear-gradient(transparent calc(100% - 2px),#000 0);mask:linear-gradient(transparent calc(100% - 2px),#000 0)}
+.sfoot .fend{z-index:1}
+.sfoot .fstg{position:relative;isolation:isolate;overflow:clip}
+.sfoot .fmark{position:absolute;left:50%;bottom:var(--floor);z-index:-1;width:var(--mw);aspect-ratio:208/25;pointer-events:none;translate:-50% 0;
+  background:linear-gradient(180deg,#2E6CFF,#0751FB 60%,#0546DC);
+  -webkit-mask:url(/assets/site/logo/sportin-wordmark-black.svg) center/100% 100% no-repeat;mask:url(/assets/site/logo/sportin-wordmark-black.svg) center/100% 100% no-repeat}
+.sfoot .ffloor{position:absolute;left:0;right:0;bottom:var(--floor);z-index:-1;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(7,81,251,0),rgba(7,81,251,.18) 25%,rgba(7,81,251,.45) 50%,rgba(7,81,251,.18) 75%,rgba(7,81,251,0))}
+.sfoot .ffloor::before{content:"";position:absolute;inset:-28px 10%;background:radial-gradient(50% 50%,rgba(7,81,251,.12),rgba(7,81,251,0))}
+.sfoot .finner{position:relative;display:grid;grid-template-columns:1.5fr 4fr;grid-template-rows:1fr auto;gap:48px 24px;
+  padding-top:calc(var(--rim) + clamp(48px,11svh,96px));padding-bottom:31px}
+.sfoot .fbrand{display:flex;flex-direction:column;align-items:flex-start}
+.sfoot .fbrand .logo svg{width:48px;height:48px}
+.sfoot .fbrand p{margin-top:20px;max-width:15em;font:400 15px/22px var(--desc);letter-spacing:-.1px;color:var(--ink3);text-wrap:pretty}
 .sfoot .fapp{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.sfoot .fstore{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 16px 0 12px;border-radius:10px;background:#0A1020;color:#fff;text-decoration:none;
+.sfoot .fstore{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 14px 0 12px;border-radius:10px;background:#0A1020;color:#fff;text-decoration:none;
   border:1px solid rgba(255,255,255,.14);transition:background .2s var(--S)}
 .sfoot .fstore:hover{background:#000}
-.sfoot .fstore:focus-visible{border-radius:10px} 
-.sfoot .fstore svg{flex:none;width:24px;height:24px}
-.sfoot .fstore>span:not(.sr){display:flex;flex-direction:column;font:600 17px/20px var(--body);letter-spacing:-.2px}
-.sfoot .fstore small{font:400 11px/13px var(--desc);letter-spacing:0;color:rgba(255,255,255,.85)}
-
-
+.sfoot .fstore:focus-visible{border-radius:10px}
+.sfoot .fstore svg{flex:none;width:22px;height:22px}
+.sfoot .fstore>span:not(.sr){display:flex;flex-direction:column;font:600 16px/18px var(--body);letter-spacing:-.2px}
+.sfoot .fstore small{font:400 10.5px/12px var(--desc);letter-spacing:0;color:rgba(255,255,255,.85)}
+.sfoot .fnav{display:grid;grid-template-columns:1.25fr 1fr 1.15fr .8fr;gap:40px 24px;align-content:start}
+.sfoot .fcol h3{margin:0 0 14px;font:500 12px/16px var(--body);text-transform:uppercase;letter-spacing:.08em;color:#6B7387}
+.sfoot .fcol ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.sfoot .fcol li a{display:inline-flex;align-items:center;min-height:28px;font:400 15px/20px var(--desc);letter-spacing:-.1px;
+  color:var(--navc);text-decoration:none;transition:color .15s ease-out}
+/* the cookie script adds a "Cookie settings" button in its own li after Privacy; it inherits font and colour from the li */
+.sfoot .fcol li{display:flex;flex-direction:column;align-items:inherit;font:400 15px/20px var(--desc);letter-spacing:-.1px;color:var(--navc);transition:color .15s ease-out}
+.sfoot .fcol li>button{min-height:28px}
+.sfoot .fcol li a:hover,.sfoot .fcol li:has(>button:hover){color:var(--blue)}
+.sfoot .fcol li>button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.sfoot .fcol li a.fmail{display:inline-block;min-height:0;padding:4px 0}
+.sfoot .fmail span{display:block;font-size:13px;line-height:18px;letter-spacing:0;color:var(--ink3)}
+.sfoot .fmail:hover span{color:var(--blue)}
+.sfoot .fnotes{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px 24px;align-self:end;
+  font:400 13px/18px var(--desc);letter-spacing:0;color:var(--ink3)}
+.sfoot .fss{display:none}
+@media(min-width:901px){
+  .sfoot .fstg,.sfoot .finner{height:var(--fh)}
+}
+/* curtain reveal: the stage sticks to the bottom of the screen while the footer box (clipped) slides up over it */
+@media(min-width:901px) and (prefers-reduced-motion:no-preference){
+  .sfoot{height:var(--fh);clip-path:inset(0)}
+  .sfoot .ftrack{height:calc(100vh + var(--fh));margin-top:-100vh;pointer-events:none}
+  .sfoot .fstg{position:sticky;top:calc(100vh - var(--fh));pointer-events:auto}
+}
+@media print{.sfoot{height:auto;clip-path:none}.sfoot .ftrack{height:auto;margin:0}.sfoot .fstg{position:relative;top:auto}}
+@media(max-width:900px){
+  .sfoot{--rim:40px;--rr:32px;--mw:calc(100vw - 40px);--floor:calc(8vw + 16px);margin-top:48px}
+  .sfoot .finner{grid-template-columns:1fr;padding-bottom:calc(var(--floor) + (100vw - 40px) * 25 / 208 + 24px)}
+  .sfoot .fnav{grid-template-columns:1fr 1fr}
+}
 @media(max-width:600px){
-  .sfoot{padding:40px 12px 12px}
-  .sfoot .fpanel{min-height:0}
-  .sfoot .fpanel::after{width:calc(100% - 16px)}
-  .sfoot .fdir::before{display:none}
-  .sfoot .fpanel>.wrap{padding-top:48px;padding-bottom:40px}
-  .sfoot .fdir{flex-direction:column;align-items:center;gap:36px;text-align:center}
-  .sfoot .fbrand{flex:none;align-items:center}
-  .sfoot .fbrand .logo svg{width:64px;height:64px}
+  .sfoot .finner{gap:36px;padding-top:calc(var(--rim) + 40px);text-align:center}
+  .sfoot .fbrand{align-items:center}
+  .sfoot .fbrand .logo svg{width:56px;height:56px}
   .sfoot .fbrand p{margin-top:12px}
   .sfoot .fapp{justify-content:center;margin-top:20px}
-  .sfoot .fnav{flex:none;flex-direction:column;align-items:center;gap:0;width:100%;border-top:1px solid rgba(10,16,32,.1)}
-  .sfoot .fcol{flex:none;width:100%;border-bottom:1px solid rgba(10,16,32,.1)}
-  .sfoot .fcol h3{margin:0}
-  .sfoot .fdir li a{justify-content:center}
+  .sfoot .fnav{display:flex;flex-direction:column;gap:0;border-top:1px solid rgba(10,16,32,.1)}
+  .sfoot .fcol{width:100%;border-bottom:1px solid rgba(10,16,32,.1)}
+  .sfoot .fcol h3{margin:0;font:600 15px/20px var(--body);text-transform:none;letter-spacing:-.1px;color:var(--ink)}
+  .sfoot .fcol ul{align-items:center}
   .sfoot .ftg{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;padding:0;border:0;background:none;cursor:pointer;font:inherit;letter-spacing:inherit;color:inherit}
   .sfoot .ftg svg{width:12px;height:12px;flex:none;transition:transform .3s var(--E)}
   .sfoot .fcol.open .ftg svg{transform:rotate(180deg)}
   .sfoot .ftg:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:8px}
   .sfoot .fx ul{display:none;padding-bottom:16px}
-  .sfoot .fx.open ul{display:block;animation:ffold .35s var(--E)}
-  .sfoot .fpanel .sbar{height:auto}
-  .sfoot .fpanel .sbar .wrap{height:auto;flex-direction:column;align-items:center;gap:2px;padding-top:16px;padding-bottom:12px;text-align:center}
-  .sfoot .sbar nav{flex-wrap:nowrap;justify-content:center;gap:0 18px}
+  .sfoot .fx.open ul{display:flex;animation:ffold .35s var(--E)}
+  .sfoot .fnotes{flex-direction:column;gap:2px}
   .sfoot .fsl{display:none}
+  .sfoot .fss{display:inline}
 }
 @keyframes ffold{from{opacity:0;transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.sfoot .fx.open ul{animation:none}.sfoot .ftg svg{transition:none}}
-.sfoot .fss{display:none}
-@media(max-width:600px){.sfoot .fss{display:inline}}
 
 .plays.vh .p4 .plate{padding:28px 24px}
 .plays.vh .pv.ugc{position:static;display:flex;gap:12px;justify-content:center;align-items:center;min-height:384px}
@@ -1667,11 +1651,11 @@ if(document.fonts)document.fonts.ready.then(draw);
 
 </main>
 <footer class="sfoot">
-  <div class="fpanel">
-  <div class="fcube ft" aria-hidden="true"></div><div class="fcube fb" aria-hidden="true"></div>
-  <div class="wrap">
-    <h2 class="sr">SportIn</h2>
-    <div class="fdir">
+  <div class="frim" aria-hidden="true"><i class="fwash"></i><i class="fglow"></i><i class="fend"></i><i class="fline"></i></div>
+  <div class="ftrack"><div class="fstg">
+    <div class="ffloor" aria-hidden="true"></div><div class="fmark" aria-hidden="true"></div>
+    <div class="wrap finner">
+      <h2 class="sr">SportIn</h2>
       <div class="fbrand">
         <a class="logo" href="/" aria-label="SportIn home"><svg viewBox="46 44 122 126" aria-hidden="true"><path fill="currentColor" d="M155.297 47.8312C155.938 49.2677 155.626 49.7109 150.183 55.0829C147.579 57.6532 142.511 62.6569 138.92 66.2021C135.329 69.7474 129.746 75.2193 126.514 78.3627C123.281 81.5057 118.823 85.8567 116.607 88.0315C106.819 97.6379 104.218 100.179 99.3649 104.877C96.5287 107.622 93.4131 110.631 92.441 111.563C91.469 112.495 89.1124 114.793 87.2037 116.67C85.2951 118.547 83.3868 120.347 82.9633 120.669C80.9692 122.188 78.2204 122.838 75.8853 122.342C74.2387 121.992 72.9096 121.165 71.1589 119.4C69.5809 117.809 63.7293 111.716 61.1661 108.995C60.4606 108.247 59.0457 106.76 58.0214 105.692C52.7126 100.154 52.1769 99.5037 51.2742 97.4912C49.6343 93.8367 49.5699 88.5379 51.124 85.1966C51.911 83.5046 52.7081 82.3827 56.6665 77.3948C58.9242 74.5499 60.9882 71.9554 61.2537 71.6292C62.3985 70.2237 66.5265 64.9722 67.3568 63.8655C67.8553 63.2009 68.8435 61.9246 69.5525 61.0299C70.2616 60.1346 71.748 58.2176 72.8561 56.7692C76.7062 51.7368 77.4736 50.9108 79.7049 49.4005C81.93 47.8944 84.1706 46.9066 86.6342 46.3455C87.6414 46.116 91.2379 46.0818 120.234 46.0274C150.255 45.9703 152.759 45.9861 153.43 46.2349C154.287 46.5524 154.997 47.1599 155.297 47.8312Z"/><path fill="currentColor" d="M164.939 120.107C165.215 121.663 164.467 126.811 163.832 127.718C163.694 127.914 163.582 128.186 163.582 128.321C163.58 128.823 161.967 131.165 159.057 134.889C157.411 136.995 155.221 139.807 154.19 141.136C151.512 144.593 145.017 152.833 142.611 155.828C141.958 156.64 140.592 158.381 139.576 159.695C137.302 162.637 136 163.968 134.336 165.055C132.304 166.381 130.443 167.151 127.807 167.754C126.683 168.011 124.392 168.027 95.0134 167.98C64.8062 167.932 63.4033 167.917 62.8489 167.636C61.3454 166.872 61.143 164.974 62.4074 163.497C63.1677 162.61 82.266 143.398 112.27 113.338C127.579 98.0007 133.512 92.1568 134.188 91.7478C134.812 91.3704 135.569 91.0945 136.498 90.9043C138.207 90.5547 138.857 90.5482 140.089 90.8673C141.787 91.3072 142.519 91.8313 144.689 94.1611C145.804 95.3581 147.483 97.1392 148.421 98.1189C150.559 100.353 152.099 101.983 154.96 105.042C156.201 106.367 157.728 107.997 158.352 108.663C162.019 112.572 162.765 113.483 163.394 114.823C164.129 116.39 164.468 117.406 164.7 118.737C164.792 119.269 164.899 119.885 164.939 120.107Z"/></svg></a>
         <p>Your fans, in motion.</p>
@@ -1708,31 +1692,19 @@ if(document.fonts)document.fonts.ready.then(draw);
             <li><a class="fmail" href="mailto:press@sportin.io">Press <span>press@sportin.io</span></a></li>
           </ul>
         </div>
+        <div class="fcol">
+          <h3 id="ftLegal">Legal</h3>
+          <ul aria-labelledby="ftLegal">
+            <li><a href="/privacy-policy">Privacy</a></li>
+            <li><a href="/terms">Terms</a></li>
+            <li><a href="/trophies-terms"><span class="fsl">Trophies and rewards terms</span><span class="fss">Rewards terms</span></a></li>
+            <li><a href="mailto:hello@sportin.io">Contact</a></li>
+          </ul>
+        </div>
       </nav>
+      <div class="fnotes"><span>&copy; 2026 SportIn SL</span><span>Valencia, Spain</span></div>
     </div>
-  </div>
-  <div class="sbar">
-    <div class="wrap"><span>&copy; 2026 SportIn SL &middot; Valencia, Spain</span><nav aria-label="Legal"><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a><a href="/trophies-terms"><span class="fsl">Trophies and rewards terms</span><span class="fss">Rewards terms</span></a><a href="mailto:hello@sportin.io">Contact</a></nav></div>
-  </div>
-  </div>
-<script>
-/* Footer panel build: spBuild() (build-v4.html, in the audience section above) draws it like the rows, the logo tiles
-   and the audience cards: straight box first, then the four corners pulled round. Once, by time, when the footer is
-   about a third on screen (the footer is the page end, so scroll cannot always carry it to the end). A panel already
-   on screen at load is left alone. Keyboard focus inside the held panel opens it at once. Reduced motion: none of it. */
-(function(){
-  var foot=document.querySelector('.sfoot'),pan=foot&&foot.querySelector('.fpanel');
-  if(!pan||!window.spBuild||!window.requestAnimationFrame||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  if(pan.getBoundingClientRect().top<innerHeight*.9)return;
-  var b=spBuild({el:pan,host:foot,guides:'hv',labelIn:true,dur:1100,gap:140,rdur:560});
-  function check(){
-    var r=pan.getBoundingClientRect();if(r.top>innerHeight-r.height/3)return;
-    removeEventListener('scroll',check);removeEventListener('resize',check);b.start();
-  }
-  addEventListener('scroll',check,{passive:true});addEventListener('resize',check);
-  pan.addEventListener('focusin',b.finish);
-})();
-</script>
+  </div></div>
 <script>
 /* Phone footer (Adrian, 2026-12-08): each link group's heading becomes a button that opens its list; closed at first.
    Wider screens keep the open lists and plain headings. */
