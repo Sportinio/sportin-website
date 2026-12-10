@@ -1217,8 +1217,36 @@ html:not([data-bg]) .bgx{display:none}
 .sfoot .fmark{position:absolute;left:50%;bottom:var(--floor);z-index:-1;width:var(--mw);aspect-ratio:208/25;pointer-events:none;translate:-50% 0;
   background:var(--blue);
   -webkit-mask:url(/assets/site/logo/sportin-wordmark-black.svg) center/100% 100% no-repeat;mask:url(/assets/site/logo/sportin-wordmark-black.svg) center/100% 100% no-repeat}
+/* depth on the official logo (Adrian, 2026-12-10: "CSS depth"). The face stays the flat official file. Behind it, 12
+   chained 1-unit drop shadows build an extrusion going up and back in a darker blue, with a light top edge. --d grows
+   from 0 to 1 as the footer comes into view, so the letters rise out of the face. A contact shadow and a faint
+   reflection sit on the floor. */
+@property --d{syntax:"<number>";inherits:true;initial-value:1}
+.sfoot{--u:calc(var(--mw) / 1640);--side:#0640C4}
+/* the page dissolves into the glass: the footer's top fades in over the page instead of starting with a hard edge */
+.sfoot{--fade:150px;-webkit-mask:linear-gradient(transparent 0,rgba(0,0,0,.35) calc(var(--fade) * .4),#000 var(--fade));mask:linear-gradient(transparent 0,rgba(0,0,0,.35) calc(var(--fade) * .4),#000 var(--fade))}
+@media(max-width:900px){.sfoot{--fade:100px}}
+@media print{.sfoot{-webkit-mask:none;mask:none}}
+.sfoot .fmk{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  --ox:calc(var(--u) * .35 * var(--d));--oy:calc(var(--u) * -1 * var(--d));
+  filter:drop-shadow(var(--ox) var(--oy) 0 var(--side)) drop-shadow(var(--ox) var(--oy) 0 var(--side)) drop-shadow(var(--ox) var(--oy) 0 var(--side))
+    drop-shadow(var(--ox) var(--oy) 0 var(--side)) drop-shadow(var(--ox) var(--oy) 0 var(--side)) drop-shadow(var(--ox) var(--oy) 0 var(--side))
+    drop-shadow(var(--ox) var(--oy) 0 var(--side)) drop-shadow(var(--ox) var(--oy) 0 var(--side)) drop-shadow(var(--ox) var(--oy) 0 var(--side))
+    drop-shadow(var(--ox) var(--oy) 0 var(--side)) drop-shadow(var(--ox) var(--oy) 0 var(--side)) drop-shadow(var(--ox) var(--oy) 0 var(--side))
+    drop-shadow(0 calc(var(--u) * -1 * var(--d)) 0 rgba(91,140,255,.6))}
+.sfoot.fdeep-wait .fmk{--d:0}
+.sfoot .fmk{transition:--d .9s var(--E)}
+.sfoot .fcontact{position:absolute;left:50%;bottom:calc(var(--floor) - 9px);z-index:-2;width:calc(var(--mw) * .92);height:18px;translate:-50% 0;pointer-events:none;
+  background:radial-gradient(50% 50%,rgba(10,16,32,.16),rgba(10,16,32,0));filter:blur(10px)}
+.sfoot .frefl{position:absolute;left:50%;bottom:calc(var(--floor) - var(--mw) * 25 / 208);z-index:-2;width:var(--mw);aspect-ratio:208/25;pointer-events:none;
+  translate:-50% 0;transform:scaleY(-1);opacity:.10;background:var(--blue);
+  -webkit-mask:url(/assets/site/logo/sportin-wordmark-black.svg) center/100% 100% no-repeat,linear-gradient(to top,#000,transparent 30%);-webkit-mask-composite:source-in;
+  mask:url(/assets/site/logo/sportin-wordmark-black.svg) center/100% 100% no-repeat,linear-gradient(to top,#000,transparent 30%);mask-composite:intersect}
+@media(max-width:900px){.sfoot{--u:calc(var(--mw) / 3280)}.sfoot .frefl{display:none}}
+@media(prefers-reduced-transparency:reduce){.sfoot .frefl{display:none}}
+@media(prefers-reduced-motion:reduce){.sfoot .fmk{transition:none}.sfoot.fdeep-wait .fmk{--d:1}}
 .sfoot .fback{position:absolute;left:50%;bottom:var(--floor);z-index:-2;width:var(--mw);height:calc(var(--mw) * .3);translate:-50% 20%;pointer-events:none;
-  background:radial-gradient(40% 50% at 50% 60%,rgba(143,180,255,.55),rgba(7,81,251,.18) 55%,rgba(7,81,251,0) 80%);filter:blur(40px)}
+  background:radial-gradient(40% 50% at 50% 60%,rgba(143,180,255,.30),rgba(7,81,251,.18) 55%,rgba(7,81,251,0) 80%);filter:blur(40px)}
 .sfoot .ffloor{position:absolute;left:0;right:0;bottom:var(--floor);z-index:-1;height:1px;pointer-events:none;
   background:linear-gradient(90deg,rgba(7,81,251,0),rgba(7,81,251,.15) 25%,rgba(7,81,251,.4) 50%,rgba(7,81,251,.15) 75%,rgba(7,81,251,0))}
 /* one width for the whole footer: the links and the bottom line share the logo's edges (Adrian, 2026-12-10) */
@@ -1677,7 +1705,7 @@ if(document.fonts)document.fonts.ready.then(draw);
 <footer class="sfoot">
   <div class="frim" aria-hidden="true"><i class="fend"></i></div>
   <div class="ftrack"><div class="fstg">
-    <div class="fcube ft" aria-hidden="true"></div><div class="fcube fb" aria-hidden="true"></div><div class="fvig" aria-hidden="true"></div><div class="fback" aria-hidden="true"></div><div class="ffloor" aria-hidden="true"></div><div class="fmark" aria-hidden="true"></div>
+    <div class="fcube ft" aria-hidden="true"></div><div class="fcube fb" aria-hidden="true"></div><div class="fvig" aria-hidden="true"></div><div class="fback" aria-hidden="true"></div><div class="ffloor" aria-hidden="true"></div><div class="fcontact" aria-hidden="true"></div><div class="frefl" aria-hidden="true"></div><div class="fmk" aria-hidden="true"><div class="fmark"></div></div>
     <div class="wrap finner">
       <h2 class="sr">SportIn</h2>
       <div class="fbrand">
@@ -1753,6 +1781,12 @@ if(document.fonts)document.fonts.ready.then(draw);
 })();
 </script>
 </footer>
+<script>
+/* logo depth rises as the footer comes into view */
+(function(){var f=document.querySelector('.sfoot');if(!f||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  f.classList.add('fdeep-wait');var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){f.classList.remove('fdeep-wait');io.disconnect()}},{threshold:0,rootMargin:'0px 0px -8% 0px'});
+  io.observe(f.querySelector('.fmk .fmark'))})();
+</script>
 <script>
 {
 const root=document.documentElement,$=id=>document.getElementById(id);
