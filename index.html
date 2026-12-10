@@ -1221,6 +1221,20 @@ html:not([data-bg]) .bgx{display:none}
 .sfoot{--fade:150px;-webkit-mask:linear-gradient(transparent 0,rgba(0,0,0,.35) calc(var(--fade) * .4),#000 var(--fade));mask:linear-gradient(transparent 0,rgba(0,0,0,.35) calc(var(--fade) * .4),#000 var(--fade))}
 @media(max-width:900px){.sfoot{--fade:100px}}
 @media print{.sfoot{-webkit-mask:none;mask:none}}
+/* the logo as seven letters, each masked from the official file at its own box, so each can be drawn on its own
+   (Adrian, 2026-12-10). Together they show the logo exactly. */
+.sfoot .fmark.flet{background:none;-webkit-mask:none;mask:none}
+.sfoot .flt{position:absolute;top:0;bottom:0;display:block;background:var(--blue);
+  -webkit-mask-image:url(/assets/site/logo/sportin-wordmark-black.svg);mask-image:url(/assets/site/logo/sportin-wordmark-black.svg);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+/* spacing marker between two letters while the logo is built */
+.sfoot .fgap{position:absolute;z-index:3;height:9px;margin-top:-4px;pointer-events:none;border:solid #F2457A;border-width:0 1px;opacity:0;transition:opacity .25s linear}
+.sfoot .fgap::before{content:"";position:absolute;left:0;right:0;top:4px;height:1px;background:#F2457A}
+.sfoot .fgap b{position:absolute;left:50%;top:12px;translate:-50% 0;padding:1px 5px;border-radius:4px;background:#F2457A;color:#fff;font:600 10px/14px "Instrument Sans",sans-serif;font-variant-numeric:tabular-nums}
+.sfoot .fgap.on{opacity:1}
+.sfoot .fbase{position:absolute;z-index:3;height:0;pointer-events:none;border-top:1px dashed rgba(7,81,251,.5);transform-origin:left;transform:scaleX(0);transition:transform .7s var(--E),opacity .3s linear}
+.sfoot .fbase.on{transform:scaleX(1)}
+@media(max-width:600px){.sfoot .sbl .hbd{display:none}}
+.sfoot .fbase b{position:absolute;right:0;top:-18px;font:600 10px/14px "Instrument Sans",sans-serif;color:rgba(7,81,251,.8)}
 /* logo: the flat official file with a very small drop shadow (Adrian, 2026-12-10) */
 .sfoot .fmk{position:absolute;inset:0;z-index:-1;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(10,16,32,.14))}
 .sfoot .fback{position:absolute;left:50%;bottom:var(--floor);z-index:-2;width:var(--mw);height:calc(var(--mw) * .3);translate:-50% 20%;pointer-events:none;
@@ -1536,7 +1550,7 @@ html:not([data-bg]) .bgx{display:none}
    dots leave the corner handles and ride the arcs, the label reads the radius. Then the element opens (class hin) and
    onOpen runs. The element is held (class hhold, clipped) from the call until it opens. Callers skip it under reduced
    motion. Options: el, host (positioned box the layer lives in), guides ('hv', 'v' or ''), labelIn (keep the label
-   inside the box at the end), dur, gap, rdur (ms), onOpen. */
+   inside the box at the end), name (shown before the size in the label), dur, gap, rdur (ms), onOpen. */
 window.spBuild=function(o){
   var el=o.el,host=o.host,R=parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,LINE=.45,k=null,t0=0,over=false,started=false;
   var DUR=o.dur||900,GAP=R?(o.gap||100):0,RDUR=R?(o.rdur||420):0,G=o.guides||'';
@@ -1581,7 +1595,7 @@ window.spBuild=function(o){
         k.rd[i].style.transform='translate('+px(v[0])+','+px(v[1])+')';k.rd[i].style.opacity=ro.toFixed(2);
       });}
     k.dim.style.transform='translate('+px(sx/2)+','+px(o.labelIn?Math.min(sy+10,H-30):sy+10)+') translateX(-50%)';
-    var x=q>0?'Radius '+Math.round(rr):Math.round(sx)+' × '+Math.round(sy);if(k.t!==x){k.t=x;k.dim.textContent=x;}
+    var x=R&&q>0?'Radius '+Math.round(rr):(o.name?o.name+' · ':'')+Math.round(sx)+' × '+Math.round(sy);if(k.t!==x){k.t=x;k.dim.textContent=x;}
     if(q>=1){setTimeout(finish,120);return;}
     requestAnimationFrame(tick);
   }
@@ -1690,7 +1704,7 @@ if(document.fonts)document.fonts.ready.then(draw);
 <footer class="sfoot">
   <div class="frim" aria-hidden="true"><i class="fend"></i></div>
   <div class="ftrack"><div class="fstg">
-    <div class="fcube ft" aria-hidden="true"></div><div class="fcube fb" aria-hidden="true"></div><div class="fvig" aria-hidden="true"></div><div class="fback" aria-hidden="true"></div><div class="ffloor" aria-hidden="true"></div><div class="fmk" aria-hidden="true"><div class="fmark"></div></div>
+    <div class="fcube ft" aria-hidden="true"></div><div class="fcube fb" aria-hidden="true"></div><div class="fvig" aria-hidden="true"></div><div class="fback" aria-hidden="true"></div><div class="ffloor" aria-hidden="true"></div><div class="fmk" aria-hidden="true"><div class="fmark flet"><i class="flt" style="left:0.000%;width:13.803%;-webkit-mask-size:724.486% 100%;mask-size:724.486% 100%;-webkit-mask-position:0.000% 0;mask-position:0.000% 0" data-l="S"></i><i class="flt" style="left:15.582%;width:14.029%;-webkit-mask-size:712.817% 100%;mask-size:712.817% 100%;-webkit-mask-position:18.124% 0;mask-position:18.124% 0" data-l="P"></i><i class="flt" style="left:31.428%;width:14.971%;-webkit-mask-size:667.951% 100%;mask-size:667.951% 100%;-webkit-mask-position:36.961% 0;mask-position:36.961% 0" data-l="O"></i><i class="flt" style="left:48.284%;width:14.620%;-webkit-mask-size:683.986% 100%;mask-size:683.986% 100%;-webkit-mask-position:56.552% 0;mask-position:56.552% 0" data-l="R"></i><i class="flt" style="left:64.361%;width:14.072%;-webkit-mask-size:710.625% 100%;mask-size:710.625% 100%;-webkit-mask-position:74.901% 0;mask-position:74.901% 0" data-l="T"></i><i class="flt" style="left:79.933%;width:3.875%;-webkit-mask-size:2580.645% 100%;mask-size:2580.645% 100%;-webkit-mask-position:83.155% 0;mask-position:83.155% 0" data-l="I"></i><i class="flt" style="left:85.654%;width:14.312%;-webkit-mask-size:698.690% 100%;mask-size:698.690% 100%;-webkit-mask-position:99.961% 0;mask-position:99.961% 0" data-l="N"></i></div></div>
     <div class="wrap finner">
       <h2 class="sr">SportIn</h2>
       <div class="fbrand">
@@ -1767,17 +1781,30 @@ if(document.fonts)document.fonts.ready.then(draw);
 </script>
 </footer>
 <script>
-/* footer logo build (Adrian, 2026-12-10): the first time the footer logo comes into view, spBuild() draws it the way
-   the cards and the hero button are drawn: a line along the top, the box opening down with guides, handles and the
-   size label, the logo inside it. Once. Skipped under reduced motion and when the logo is already on screen at load. */
+/* footer logo build (Adrian, 2026-12-10: "each letter built separately, as much detail as you can"). As soon as the logo
+   comes into view, the cap line and baseline guides run across it, then spBuild() draws each letter on its own, left to
+   right, the way the cards are drawn: a line along its top, the box opening down with guides, handles and its size
+   label, the letter inside. As each letter lands, a spacing marker shows the gap to the letter before it. Then the
+   guides fade. Once. Skipped under reduced motion and when the logo is already on screen at load. */
 (function(){
-  var m=document.querySelector('.sfoot .fmk .fmark'),host=document.querySelector('.sfoot .fstg');
+  var m=document.querySelector('.sfoot .fmark'),host=document.querySelector('.sfoot .fstg');
   if(!m||!host||!window.spBuild||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var r=m.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)return;
-  var b=spBuild({el:m,host:host,guides:'hv',dur:1300,gap:0,rdur:0});
-  /* start once the whole logo is on screen, also after a jump (End, a link) */
-  function check(){var q=m.getBoundingClientRect();if(q.bottom>innerHeight-2||q.bottom<0)return;
-    removeEventListener('scroll',check);removeEventListener('resize',check);setTimeout(b.start,150)}
+  var ls=[].slice.call(m.querySelectorAll('.flt')),small=innerWidth<601,marks=[];
+  var bs=ls.map(function(l,i){return spBuild({el:l,host:host,name:l.getAttribute('data-l'),guides:i===0?'hv':'v',labelIn:small,dur:small?520:640,gap:0,rdur:0,
+    onOpen:function(){if(i>0&&!small)gap(ls[i-1],l);if(i===ls.length-1)setTimeout(done,900)}})});
+  function rel(e){var a=e.getBoundingClientRect(),h=host.getBoundingClientRect();return {l:a.left-h.left,t:a.top-h.top,r:a.right-h.left,b:a.bottom-h.top,w:a.width,h:a.height}}
+  function add(cls,html){var n=document.createElement('div');n.className=cls;n.setAttribute('aria-hidden','true');n.innerHTML=html||'';host.appendChild(n);marks.push(n);return n}
+  function gap(a,b){var A=rel(a),B=rel(b),n=add('fgap','<b>'+Math.round(B.l-A.r)+'</b>');
+    n.style.left=A.r+'px';n.style.width=Math.max(1,B.l-A.r)+'px';n.style.top=(A.t+A.h*.5)+'px';requestAnimationFrame(function(){n.classList.add('on')})}
+  function guides(){var M=rel(m);[[M.t,'Cap '+Math.round(M.h)],[M.b,'Baseline']].forEach(function(g,i){
+    var n=add('fbase','<b>'+g[1]+'</b>');n.style.left=M.l+'px';n.style.width=M.w+'px';n.style.top=g[0]+'px';
+    setTimeout(function(){n.classList.add('on')},i*120)})}
+  function done(){marks.forEach(function(n){n.style.opacity='0';setTimeout(function(){if(n.parentNode)n.parentNode.removeChild(n)},400)})}
+  function go(){guides();bs.forEach(function(b,i){setTimeout(b.start,350+i*260)})}
+  /* start as soon as the logo's top is on screen, also after a jump (End, a link) */
+  function check(){var q=m.getBoundingClientRect();if(q.top>innerHeight-8||q.bottom<0)return;
+    removeEventListener('scroll',check);removeEventListener('resize',check);go()}
   addEventListener('scroll',check,{passive:true});addEventListener('resize',check);
 })();
 </script>
