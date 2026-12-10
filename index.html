@@ -1271,6 +1271,13 @@ html:not([data-bg]) .bgx{display:none}
   .sfoot .ftrack{height:calc(100vh + var(--fh));margin-top:-100vh;pointer-events:none}
   .sfoot .fstg{position:sticky;top:calc(100vh - var(--fh));pointer-events:auto}
 }
+/* phones: the same slide-up. The footer's height comes from its content (it changes when a dropdown opens), so a
+   script measures it into --fh and adds .fcur (Adrian, 2026-12-10). */
+@media(max-width:900px) and (prefers-reduced-motion:no-preference){
+  .sfoot.fcur{height:var(--fh);clip-path:inset(0)}
+  .sfoot.fcur .ftrack{height:calc(100vh + var(--fh));margin-top:-100vh;pointer-events:none}
+  .sfoot.fcur .fstg{position:sticky;top:calc(100vh - var(--fh));pointer-events:auto}
+}
 @media print{.sfoot{height:auto;clip-path:none}.sfoot .ftrack{height:auto;margin:0}.sfoot .fstg{position:relative;top:auto}}
 @media(max-width:900px){
   .sfoot{--rim:40px;--rr:32px;--gl:165px;--mw:calc(100vw - 40px);--floor:calc(7vw + 20px);margin-top:-75px}
@@ -1759,6 +1766,13 @@ if(document.fonts)document.fonts.ready.then(draw);
 })();
 </script>
 </footer>
+<script>
+/* phone footer slide-up: keep --fh equal to the footer content's height */
+(function(){var f=document.querySelector('.sfoot'),s=f&&f.querySelector('.fstg');if(!f||!s||!window.ResizeObserver)return;
+  var mq=matchMedia('(max-width: 900px) and (prefers-reduced-motion: no-preference)');
+  function sync(){if(mq.matches){f.style.setProperty('--fh',s.offsetHeight+'px');f.classList.add('fcur')}else{f.classList.remove('fcur');f.style.removeProperty('--fh')}}
+  new ResizeObserver(sync).observe(s);mq.addEventListener('change',sync);sync()})();
+</script>
 <script>
 {
 const root=document.documentElement,$=id=>document.getElementById(id);
