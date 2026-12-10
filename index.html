@@ -1203,15 +1203,20 @@ html:not([data-bg]) .bgx{display:none}
   border:solid rgba(7,81,251,.12);border-width:0 1px;pointer-events:none;z-index:1}
 .sfoot .fpanel>.wrap{flex:1;display:flex;align-items:center;width:100%}
 .sfoot .fpanel .sbar .wrap{max-width:var(--max)}
+/* bottom line after tempo.new: copyright, legal links beside it, "made in" pushed right (Adrian, 2026-12-10) */
+.sfoot .fpanel .sbar{height:64px}
+.sfoot .fpanel .sbar .wrap{justify-content:flex-start;gap:40px}
+.sfoot .fmade{margin-left:auto}
+.sfoot .fheart{color:var(--blue)}
 
 .sfoot .fdir::before{content:"";position:absolute;inset:-48px -60px;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M.5 9V.5H9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") left top/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M0 .5h8.5V9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") right top/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M.5 0v8.5H9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") left bottom/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M0 8.5h8.5V0' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") right bottom/9px no-repeat}
 
 .sfoot .fpanel .sbar{position:relative;height:56px;background:none;border-top:1px solid rgba(7,81,251,.12)}
 /* SportIn wordmark (Adrian, 2026-12-10, after tempo.new): edge to edge across the panel, standing in a lit blue floor
-   line (the bottom bar's top edge). The lower fifth of the letters sinks below the floor and is cut there; when the
-   panel draws in, the word rises out of the floor. Reduced motion: it simply stands there. */
-.sfoot .fpanel>.fword{position:relative;flex:none;z-index:1;margin:0 24px;aspect-ratio:208/20;overflow:hidden;pointer-events:none}
+   line (the bottom bar's top edge), letters whole (never cut); when the panel draws in, the word rises out of the
+   floor. Reduced motion: it simply stands there. */
+.sfoot .fpanel>.fword{position:relative;flex:none;z-index:1;margin:0 24px 6px;aspect-ratio:208/25;overflow:hidden;pointer-events:none}
 .sfoot .fword i{position:absolute;left:0;right:0;top:0;display:block;aspect-ratio:208/25;
   background:linear-gradient(180deg,#3B78FF 0%,#0751FB 55%,#0436B8 100%);
   -webkit-mask:url(/assets/site/logo/sportin-wordmark-black.svg) center/100% 100% no-repeat;mask:url(/assets/site/logo/sportin-wordmark-black.svg) center/100% 100% no-repeat}
@@ -1277,7 +1282,7 @@ html:not([data-bg]) .bgx{display:none}
   .sfoot .fpanel::after{width:calc(100% - 16px)}
   .sfoot .fdir::before{display:none}
   .sfoot .fpanel>.wrap{padding-top:48px;padding-bottom:40px}
-  .sfoot .fpanel>.fword{margin:8px 12px 0}
+  .sfoot .fpanel>.fword{margin:8px 12px 6px}
   .sfoot .fdir{flex-direction:column;align-items:center;gap:36px;text-align:center}
   .sfoot .fbrand{flex:none;align-items:center}
   .sfoot .fbrand .logo svg{width:64px;height:64px}
@@ -1297,6 +1302,8 @@ html:not([data-bg]) .bgx{display:none}
   .sfoot .fpanel .sbar .wrap{height:auto;flex-direction:column;align-items:center;gap:2px;padding-top:16px;padding-bottom:12px;text-align:center}
   .sfoot .sbar nav{flex-wrap:nowrap;justify-content:center;gap:0 18px}
   .sfoot .fsl{display:none}
+  .sfoot .fpanel .sbar .wrap{gap:2px}
+  .sfoot .fmade{margin-left:0}
 }
 @keyframes fwrise{from{transform:translateY(80%)}}
 @keyframes ffold{from{opacity:0;transform:translateY(-6px)}}
@@ -1728,7 +1735,7 @@ if(document.fonts)document.fonts.ready.then(draw);
   </div>
   <div class="fword" aria-hidden="true"><i></i></div>
   <div class="sbar">
-    <div class="wrap"><span>&copy; 2026 SportIn SL &middot; Valencia, Spain</span><nav aria-label="Legal"><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a><a href="/trophies-terms"><span class="fsl">Trophies and rewards terms</span><span class="fss">Rewards terms</span></a><a href="mailto:hello@sportin.io">Contact</a></nav></div>
+    <div class="wrap"><span>&copy; 2026 SportIn SL</span><nav aria-label="Legal"><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a><a href="/trophies-terms"><span class="fsl">Trophies and rewards terms</span><span class="fss">Rewards terms</span></a><a href="mailto:hello@sportin.io">Contact</a></nav><span class="fmade">Made with <span class="fheart" aria-hidden="true">&hearts;</span><span class="sr">love</span> in Valencia, Spain</span></div>
   </div>
   </div>
 <script>
