@@ -1187,14 +1187,14 @@ html:not([data-bg]) .bgx{display:none}
    footer sits still and is uncovered as the page scrolls away (desktop, sticky stage inside a clipped footer, no
    script). Brand cell, four link groups with small capital labels, then the SportIn wordmark across the full width,
    standing on a lit floor line. Phone: the centred column with dropdown groups (2026-12-08), wordmark at the end. */
-.sfoot{--fg:#fff;--fh:calc(592px + var(--mw) * 25 / 208);--rim:56px;--rr:48px;--gl:136px;--mw:min(100vw - 96px,1640px);--floor:96px;
-  position:relative;isolation:isolate;display:flow-root;overflow:clip;height:auto;margin-top:72px;background:var(--fg);color:var(--ink3)}
+.sfoot{--fg:#fff;--fh:calc(var(--gl) + 456px + var(--mw) * 25 / 208);--rim:56px;--rr:48px;--gl:323px;--mw:min(100vw - 96px,1640px);--floor:96px;
+  position:relative;isolation:isolate;display:flow-root;overflow:clip;height:auto;margin-top:-115px;background:var(--fg);color:var(--ink3)}
 .sfoot .frim{position:absolute;inset:0;z-index:2;pointer-events:none}
 .sfoot .frim i{position:absolute;left:0;right:0;display:block}
 /* glass page edge (Adrian, 2026-12-10): the bottom of the page is a pane of glass. It slides up over the footer
    with the page, so the logo, links and cubes pass under it, blurred and brighter. No blue outline. */
 .sfoot .fend{top:0;height:var(--gl);z-index:1;border-radius:0 0 var(--rr) var(--rr);
-  background:linear-gradient(180deg,var(--bg) 0,rgba(247,249,252,.72) 34%,rgba(255,255,255,.26) 100%);
+  background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.22));
   -webkit-backdrop-filter:blur(16px) saturate(1.9) brightness(1.06);backdrop-filter:blur(16px) saturate(1.9) brightness(1.06);
   box-shadow:inset 0 -1px 0 rgba(255,255,255,.95),inset 0 -14px 22px -14px rgba(255,255,255,.9),0 18px 36px -22px rgba(10,16,32,.18)}
 .sfoot .fend::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
@@ -1221,7 +1221,6 @@ html:not([data-bg]) .bgx{display:none}
   background:radial-gradient(40% 50% at 50% 60%,rgba(143,180,255,.55),rgba(7,81,251,.18) 55%,rgba(7,81,251,0) 80%);filter:blur(40px)}
 .sfoot .ffloor{position:absolute;left:0;right:0;bottom:var(--floor);z-index:-1;height:1px;pointer-events:none;
   background:linear-gradient(90deg,rgba(7,81,251,0),rgba(7,81,251,.15) 25%,rgba(7,81,251,.4) 50%,rgba(7,81,251,.15) 75%,rgba(7,81,251,0))}
-.sfoot .ffloor::before{content:"";position:absolute;inset:-30px 10%;background:radial-gradient(50% 50%,rgba(255,255,255,.9),rgba(143,180,255,.3) 45%,rgba(7,81,251,0))}
 /* one width for the whole footer: the links and the bottom line share the logo's edges (Adrian, 2026-12-10) */
 .sfoot .finner.wrap{max-width:none;width:var(--mw);padding-left:0;padding-right:0}
 .sfoot .finner{position:relative;display:grid;grid-template-columns:minmax(316px,1.3fr) 4fr;grid-template-rows:1fr auto;gap:48px 24px;
@@ -1241,7 +1240,7 @@ html:not([data-bg]) .bgx{display:none}
 .sfoot .fnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 0;align-content:start}
 /* hairline dividers between the columns */
 .sfoot .fcol{padding-left:24px;border-left:1px solid rgba(10,16,32,.08);min-height:100%}
-@media(min-width:901px) and (max-width:1299px){.sfoot{--fh:calc(684px + var(--mw) * 25 / 208)}.sfoot .finner{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;row-gap:40px}.sfoot .fbrand{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:24px}.sfoot .fbrand p{margin-top:0}.sfoot .fapp{margin:0 0 0 auto}.sfoot .fnav{grid-template-columns:repeat(4,minmax(0,1fr))}.sfoot .fcol:first-child{padding-left:0;border-left:0}.sfoot .fcol li a,.sfoot .fcol li{font-size:14px}}
+@media(min-width:901px) and (max-width:1299px){.sfoot{--fh:calc(var(--gl) + 548px + var(--mw) * 25 / 208)}.sfoot .finner{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;row-gap:40px}.sfoot .fbrand{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:24px}.sfoot .fbrand p{margin-top:0}.sfoot .fapp{margin:0 0 0 auto}.sfoot .fnav{grid-template-columns:repeat(4,minmax(0,1fr))}.sfoot .fcol:first-child{padding-left:0;border-left:0}.sfoot .fcol li a,.sfoot .fcol li{font-size:14px}}
 .sfoot .fcol h3{margin:0 0 14px;font:500 12px/16px var(--body);text-transform:uppercase;letter-spacing:.08em;color:#6B7387}
 .sfoot .fcol ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 .sfoot .fcol li a{display:inline-flex;align-items:center;min-height:28px;font:400 15px/20px var(--desc);letter-spacing:-.1px;
@@ -1268,7 +1267,7 @@ html:not([data-bg]) .bgx{display:none}
 }
 @media print{.sfoot{height:auto;clip-path:none}.sfoot .ftrack{height:auto;margin:0}.sfoot .fstg{position:relative;top:auto}}
 @media(max-width:900px){
-  .sfoot{--rim:40px;--rr:32px;--gl:104px;--mw:calc(100vw - 40px);--floor:calc(7vw + 20px);margin-top:48px}
+  .sfoot{--rim:40px;--rr:32px;--gl:227px;--mw:calc(100vw - 40px);--floor:calc(7vw + 20px);margin-top:-75px}
   .sfoot .fcol{padding-left:0;border-left:0}
   .sfoot .finner{grid-template-columns:1fr;padding-bottom:calc(var(--floor) + (100vw - 40px) * 25 / 208 + 32px)}
   .sfoot .fnav{grid-template-columns:1fr 1fr}
