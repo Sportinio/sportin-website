@@ -1,0 +1,54 @@
+/* Followers page, template stage: immersive hero. The map fills the full width, 720px tall, behind the shell's
+   header; the copy block sits bottom-left on the map's clear area; one box rides on the route at the current km.
+   Homepage grid: --max container, 8px steps. */
+.fl-hero{position:relative;height:720px;margin-top:-77px;overflow:hidden} /* -77px: the shell header is sticky and 77px tall; the map runs under it */
+.fl-map{position:absolute;inset:0;margin:0;background:#E6E9EF}
+.fl-route{position:absolute;inset:0;width:100%;height:100%}
+.fl-tag{position:absolute;right:40px;bottom:32px;font:500 13px/16px var(--body);color:var(--ink3)}
+.fl-km{position:absolute;transform:translate(-50%,-50%);padding:6px 10px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #D5DAE3;font:600 12px/1 var(--body);color:var(--ink3)}
+.fl-km--next{opacity:.6}
+.fl-plate{position:absolute;transform:translate(-50%,-100%);width:240px;height:112px;margin-top:-24px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px #D5DAE3;display:grid;place-items:center;text-align:center;padding:0 24px;font:500 13px/18px var(--body);color:var(--ink3)}
+.fl-copy{position:absolute;left:0;right:0;bottom:80px}
+.fl-hero h1{margin:0 0 20px;max-width:560px;font:500 56px/60px var(--body);letter-spacing:-1.6px;color:var(--ink);text-wrap:balance}
+.fl-copy p{margin:0 0 32px;max-width:420px;font:400 18px/28px var(--body);color:var(--ink3)}
+.fl-btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:10px;background:#C9CED8;color:var(--ink);font:600 16px/1 var(--body);text-decoration:none}
+/* Section 2: earnings slider. Centred heading and line, one framed calculator (input left, output right, output
+   is the focal point), assumptions under it. */
+.fl-earn{position:relative;padding:160px 0 160px;text-align:center}
+.fl-earn h2{margin:0 auto 16px;max-width:720px;font:500 44px/52px var(--body);letter-spacing:-1px;color:var(--ink);text-wrap:balance}
+.fl-earn-line{margin:0 auto 56px;max-width:520px;font:400 18px/28px var(--body);color:var(--ink3)}
+.fl-calc{display:grid;grid-template-columns:1fr 1fr;max-width:880px;margin:0 auto;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px #D5DAE3;text-align:left}
+.fl-in,.fl-out{display:flex;flex-direction:column;gap:12px;padding:40px}
+.fl-out{border-left:1px solid #D5DAE3;background:#F1F3F7;border-radius:0 16px 16px 0;justify-content:center}
+.fl-lbl{font:500 14px/20px var(--body);color:var(--ink3)}
+.fl-in-num{font:500 40px/48px var(--body);letter-spacing:-.8px;color:var(--ink)}
+.fl-slider{position:relative;height:8px;margin:16px 0 4px;border-radius:4px;background:#E3E7EF}
+.fl-slider i{position:absolute;left:0;top:0;bottom:0;width:40%;border-radius:4px;background:#B9C0CC}
+.fl-slider b{position:absolute;left:40%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #8C94A3}
+.fl-scale{display:flex;justify-content:space-between;font:400 13px/16px var(--body);color:var(--ink3)}
+.fl-out-num{font:500 56px/60px var(--body);letter-spacing:-1.4px;color:var(--ink)}
+.fl-out-sub{font:400 15px/20px var(--body);color:var(--ink3)}
+.fl-assume{margin:24px auto 0;max-width:640px;font:400 14px/20px var(--body);color:var(--ink3)}
+main [data-ph]{outline:1px dashed #8C94A3;outline-offset:3px;border-radius:3px}
+.fl-in-num,.fl-out-num{align-self:flex-start}
+.fl-assume [data-ph]{margin-left:6px}
+
+/* Section 3: NGO goal bar. Left-aligned, no box: heading, one big number, one full-width bar to a finish flag,
+   one quiet deadline line. */
+.fl-goal{position:relative;padding:40px 0 200px}
+.fl-goal-head{max-width:560px;margin-bottom:48px}
+.fl-goal h2{margin:0 0 16px;font:500 44px/52px var(--body);letter-spacing:-1px;color:var(--ink);text-wrap:balance}
+.fl-goal-head p{margin:0;font:400 18px/28px var(--body);color:var(--ink3)}
+.fl-raised{display:flex;align-items:baseline;gap:16px;margin-bottom:24px}
+.fl-raised-num{font:500 96px/96px var(--body);letter-spacing:-3px;color:var(--ink)}
+.fl-raised-lbl{font:500 16px/24px var(--body);color:var(--ink3)}
+.fl-track{position:relative;padding-top:64px}
+.fl-bar{height:16px;border-radius:8px;background:#E3E7EF;overflow:hidden}
+.fl-bar i{display:block;width:62%;height:100%;border-radius:8px;background:#B9C0CC}
+.fl-flag{position:absolute;right:0;top:0;display:flex;flex-direction:row-reverse;align-items:flex-end;gap:12px}
+.fl-flag-box{display:grid;place-items:center;width:40px;height:48px;border-radius:6px;background:#E9ECF2;box-shadow:inset 0 0 0 1px #D5DAE3;font:600 11px/1 var(--body);color:var(--ink3)}
+.fl-goal-num{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font:600 15px/20px var(--body);color:var(--ink)}
+.fl-goal-num small{font:400 13px/16px var(--body);color:var(--ink3)}
+.fl-ticks{display:flex;justify-content:space-between;width:62%;margin-top:12px;font:400 13px/16px var(--body);color:var(--ink3)}
+.fl-deadline{margin:40px 0 0;font:400 15px/20px var(--body);color:var(--ink3)}
+.fl-deadline [data-ph]{margin-left:4px}

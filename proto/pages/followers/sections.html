@@ -1,0 +1,65 @@
+<!-- Followers page, template stage (2026-12-08). Hero idea (patterns.md 5, "Kilometres become money"): an immersive
+     map fills the whole hero behind the content; a real running route crosses it, and the "raised so far" box rides
+     on the route at the current kilometre. Text sits bottom-left on a clear part of the map, no card.
+     Grey boxes and dummy words only; no motion yet. -->
+<section class="fl-hero" id="hero" aria-labelledby="flH1">
+  <figure class="fl-map" role="img" aria-label="Placeholder: full-width map where a running route draws and kilometres turn into support">
+    <span class="fl-tag">Map · real route, full width (placeholder)</span>
+    <svg class="fl-route" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M600 660 C 700 600, 660 470, 780 430 S 940 460, 1010 380" fill="none" stroke="#8C94A3" stroke-width="4" stroke-linecap="round"/>
+      <path d="M1010 380 C 1080 300, 1060 220, 1180 200 S 1320 220, 1380 120" fill="none" stroke="#B9C0CC" stroke-width="3" stroke-dasharray="8 8"/>
+      <circle cx="1010" cy="380" r="9" fill="#5A6377" stroke="#fff" stroke-width="3"/>
+    </svg>
+    <span class="fl-km" style="left:46.5%;top:76%">km 5</span>
+    <span class="fl-km" style="left:57%;top:58%">km 10</span>
+    <span class="fl-km fl-km--next" style="left:81%;top:27%">km 21</span>
+    <div class="fl-plate" style="left:70.1%;top:52.8%">Raised-so-far box (placeholder) · at km 14</div>
+  </figure>
+  <div class="wrap fl-copy">
+    <h1 id="flH1">Draft headline about kilometres,<br> second line.</h1>
+    <p>Draft sub line for NGOs and runners. Second short sentence here.</p>
+    <a class="fl-btn" href="#">Draft button</a>
+  </div>
+</section>
+<!-- Section 2, template stage (patterns.md 7, "Earnings slider"): for runner creators. One input (runners who join
+     your challenge), one output (a monthly range); the output is the focal point. Assumptions stated under it.
+     Numbers are placeholders (data-ph) until sourced. Grey boxes and dummy words; no motion yet. -->
+<section class="fl-earn" aria-labelledby="flEarnT">
+  <div class="wrap">
+    <h2 id="flEarnT">Draft heading about what your runners earn you.</h2>
+    <p class="fl-earn-line">Draft line for runner creators, one short sentence.</p>
+    <div class="fl-calc">
+      <div class="fl-in">
+        <span class="fl-lbl">Draft input label</span>
+        <span class="fl-in-num" data-ph>000</span>
+        <div class="fl-slider" aria-hidden="true"><i></i><b></b></div>
+        <span class="fl-scale"><span data-ph>0</span><span data-ph>0000</span></span>
+      </div>
+      <div class="fl-out">
+        <span class="fl-lbl">Draft output label, per month</span>
+        <span class="fl-out-num" data-ph>€000 – €000</span>
+        <span class="fl-out-sub">Draft one-word unit</span>
+      </div>
+    </div>
+    <p class="fl-assume">Draft assumptions line: entry fee, share, how many runners pay. <span data-ph>Source placeholder</span></p>
+  </div>
+</section>
+<!-- Section 3, template stage (patterns.md 6, "Goal bar to the finish line"): the NGO side. One big raised-so-far
+     number, one bar that runs the full width of the grid to a finish flag, one quiet deadline line. Left-aligned,
+     no box, unlike the hero's map and section 2's centred calculator. Numbers are placeholders (data-ph).
+     Grey and dummy words; no motion yet. -->
+<section class="fl-goal" id="ngo" aria-labelledby="flGoalT">
+  <div class="wrap">
+    <div class="fl-goal-head">
+      <h2 id="flGoalT">Draft heading for NGOs, about one goal.</h2>
+    </div>
+    <div class="fl-raised">
+      <span class="fl-raised-num" data-ph>€00,000</span>
+      <span class="fl-raised-lbl">Draft: raised</span>
+    </div>
+    <div class="fl-track" role="img" aria-label="Placeholder: bar filling towards the goal, with a finish flag at the end">
+      <div class="fl-bar"><i></i></div>
+      <div class="fl-flag"><span class="fl-flag-box">Flag</span><span class="fl-goal-num"><b data-ph>Goal €00,000</b><small data-ph>00 days left</small></span></div>
+    </div>
+  </div>
+</section>

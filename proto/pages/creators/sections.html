@@ -1,0 +1,68 @@
+<!-- Creators hero, v4 (2026-12-09, Adrian: "delete the phone, show floating elements from the app on the right").
+     Copy on the left; on the right three app pieces float with no phone around them, each redrawn from
+     rork-sportin-io testing-ios (iOS light): the League of Brands match hero (LeagueBrandMatchDetailView hero,
+     MatchHeroTeamBlock, MatchCenterColumn, MatchMomentumBar), a club chat (Channels) and the Wearables list
+     (ConnectionsSheet). Names, scores and counts are invented samples (data-ph). Text is still the draft. -->
+<section class="cr-hero" aria-labelledby="crH1">
+  <svg class="cr-lines" viewBox="0 0 1440 760" preserveAspectRatio="none" aria-hidden="true">
+    <g class="l"><path d="M64 0 C64 260 64 300 92 380 S 120 560 120 760"/><path d="M48 0 C48 270 48 320 72 400 S 100 580 100 760"/><path d="M32 0 C32 280 32 340 52 420 S 80 600 80 760"/></g>
+    <g class="r"><path d="M1376 0 C1376 260 1376 300 1348 380 S 1320 560 1320 760"/><path d="M1392 0 C1392 270 1392 320 1368 400 S 1340 580 1340 760"/><path d="M1408 0 C1408 280 1408 340 1388 420 S 1360 600 1360 760"/></g>
+  </svg>
+  <div class="wrap cr-grid">
+    <div class="cr-copy">
+      <h1 id="crH1">Turn your <span class="cr-w" id="crW1">followers</span> into a <span class="cr-w cr-w2" id="crW2">community</span>.<span class="cr-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h1>
+      <p class="cr-desc">Challenges, leaderboards and levels built on real activity from the trackers your people already wear. Grow it now, monetize it when you are ready.</p>
+      <a class="cr-btn" href="#">Start your community</a>
+    </div>
+
+    <div class="cr-float" role="img" aria-label="Pieces of the SportIn app: a live match between two teams, a club chat and connected wearables">
+
+      <!-- League of Brands match hero -->
+      <div class="fl fl-match">
+        <div class="mh-top"><span class="mh-lg">League of Brands</span><span class="mh-live"><i></i>LIVE</span></div>
+        <div class="mh">
+          <div class="mh-row">
+            <div class="mh-team">
+              <div class="mh-id"><span class="mh-logo h" data-ph>NR</span><div class="mh-ns"><b data-ph>Northside Runners</b><span class="mh-meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg><em data-ph>48</em></span><span><svg viewBox="0 0 24 24" class="hrt"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><em data-ph id="mhL0">126</em></span></span></div></div>
+              <div class="mh-sc"><strong class="h" data-ph id="mhS0">7.4</strong><small>mi</small></div>
+              <div class="mh-st"><em data-ph id="mhT0">9.120</em><small>st</small></div>
+            </div>
+            <div class="mh-mid"><i></i><span class="mh-vs">VS</span><i></i><span class="mh-time" data-ph id="mhTime">04:12:37</span><i></i></div>
+            <div class="mh-team a">
+              <div class="mh-id"><div class="mh-ns"><b data-ph>Peak Crew</b><span class="mh-meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg><em data-ph>41</em></span><span><svg viewBox="0 0 24 24" class="hrt"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><em data-ph id="mhL1">98</em></span></span></div><span class="mh-logo a" data-ph>PC</span></div>
+              <div class="mh-sc"><strong class="a" data-ph id="mhS1">6.6</strong><small>mi</small></div>
+              <div class="mh-st"><em data-ph id="mhT1">8.240</em><small>st</small></div>
+            </div>
+          </div>
+          <div class="mh-mom">
+            <div class="mh-mh"><b>Real-time momentum</b><span data-ph id="mhGap">0.8 MI gap</span></div>
+            <div class="mh-bar"><i id="mhMk"></i></div>
+            <div class="mh-pc"><b class="h" data-ph id="mhP0">53%</b><b class="a" data-ph id="mhP1">47%</b></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Club chat -->
+      <div class="fl fl-chat">
+        <div class="ch-m cs" data-s="1"><span class="ch-av"><img class="a" src="creators/img/av_female_1.png" alt=""><img class="t" src="creators/img/tier_gold.png" alt=""></span><div class="ch-col"><div class="ch-hd"><b data-ph>Ana Popescu</b><span>07:02</span></div>
+          <div class="ch-bub o cs" data-s="1">Sunday long run: 18 km, easy pace. Meet 8:00 at the park gate.</div>
+          <div class="ch-bub o r cs" data-s="2">Who's in? <span class="ch-rx cs" data-s="3"><span class="ch-re"><i>👍</i><b data-ph class="rx1">12</b></span><span class="ch-re me"><i>🔥</i><b data-ph class="rx2">7</b></span></span></div></div></div>
+        <div class="ch-m me cs" data-s="4"><div class="ch-col"><div class="ch-hd"><b>You</b></div><div class="ch-stack"><div class="ch-typ"><i></i><i></i><i></i></div><div class="ch-bub s">Count me in 🙌</div></div><span class="ch-sl">07:11 · <b data-ph>Seen by <span class="seen">1</span></b></span></div><span class="ch-av"><img class="a" src="creators/img/av_male_2.png" alt=""><img class="t" src="creators/img/tier_silver.png" alt=""></span></div>
+      </div>
+
+      <!-- Wearables -->
+      <div class="fl fl-wear">
+        <div class="wr-t">Wearables</div>
+        <div class="wr-row"><img src="creators/img/logo_apple_health.png" alt=""><div class="wr-ct"><b>Apple Health</b><small>Inactive</small></div><span class="wr-tg"><i></i></span></div>
+        <div class="wr-row is-on"><img src="creators/img/logo_garmin.png" alt=""><div class="wr-ct"><span><b>Garmin</b><em class="wr-on">ACTIVE</em></span><small class="wr-st">Active</small></div><span class="wr-tg on"><i></i></span></div>
+        <div class="wr-row"><img src="creators/img/logo_coros.jpg" alt=""><div class="wr-ct"><b>COROS</b><small>Inactive</small></div><span class="wr-tg"><i></i></span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: grey placeholder only. Not designed until Adrian approves the hero. -->
+<section class="cr-s2" aria-label="Section 2 placeholder">
+  <div class="wrap"><div class="cr-ph">Section 2 (placeholder)</div></div>
+</section>

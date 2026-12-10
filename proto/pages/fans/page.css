@@ -1,0 +1,154 @@
+/* Fans page. Hero filled (words, visuals, motion in page.js); later sections are approved templates with dummy words. */
+.fn-hero{position:relative;padding:136px 0 120px}
+.fn-copy{display:flex;flex-direction:column;align-items:center;text-align:center}
+/* the headline is the hero's visual: two lines, as large as the type ceiling allows */
+.fn-hero h1{font:400 88px/96px var(--title);letter-spacing:-.03em;color:var(--ink);margin:0;text-wrap:balance}
+/* the changing word: every word stacked in one grid cell, so the cell is as wide as the longest word and the
+   line never changes width (no measuring before the font loads) */
+.fn-word{display:inline-grid;justify-items:start;vertical-align:baseline}
+.fn-word>span{grid-area:1/1;white-space:nowrap}
+.fn-word>span:not(.on){opacity:0;visibility:hidden}
+.fn-desc{font:400 20px/30px var(--desc);color:var(--ink3);margin:32px 0 0;max-width:44ch}
+.fn-act{margin-top:40px}
+
+/* scoreboard strip: a full-width ink band like a venue board; contents on the header's edges (logo to button). One focal point per beat:
+   the scoring cell lights (blue wash, blue top bar), shows its +points and ticks; blue means "just changed" only. */
+.fn-board{position:relative}
+.fn-strip{margin:96px auto 0;width:calc(100% - 48px);max-width:1640px;background:var(--ink);border-radius:8px;overflow:hidden;color:#fff}
+.fn-row{max-width:calc(var(--max) + 24px);padding:0 0 0 20px;height:96px;display:grid;grid-template-columns:176px 1fr;align-items:stretch}
+.fn-lab{display:flex;flex-direction:column;justify-content:center;padding-right:24px;border-right:1px solid rgba(255,255,255,.12);min-width:0}
+.fn-lab b{display:block;font:600 15px/22px var(--body);white-space:nowrap}
+.fn-lab i{display:block;font:400 13px/18px var(--desc);font-style:normal;color:rgba(255,255,255,.6);white-space:nowrap}
+.fn-teams{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr)}
+.fn-teams li{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:0 12px 0 16px;
+  position:relative;contain:layout;font:400 15px/22px var(--body)}
+.fn-teams li::before{content:"";position:absolute;inset:0;background:rgba(7,81,251,.16);box-shadow:inset 0 2px 0 var(--blue);
+  opacity:0;pointer-events:none;transition:opacity .4s var(--S)}
+.fn-teams li.hl::before{opacity:1;transition:opacity .2s var(--E)}
+/* the last overtake (Juniors to 1st) fades out slower: the run's ending */
+.fn-teams li[style*="--hlout"]::before,.fn-teams li[style*="--hlout"] .fn-dl,.fn-teams li[style*="--hlout"] .fn-tn{transition-duration:.6s}
+.fn-teams li>b{display:block;margin-top:24px;font:600 13px/18px var(--body);color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
+.fn-teams li>b.lead{color:#fff}
+/* name and points right-aligned (scoreboard numbers line up on the right; the last cell's points end on the header button's edge) */
+.fn-tp{display:flex;flex-direction:column;align-items:flex-end;min-width:0;position:relative}
+.fn-tn{font:400 13px/18px var(--desc);color:#fff;opacity:.7;white-space:nowrap;margin-bottom:2px;transition:opacity .4s var(--S)}
+.fn-teams li.hl .fn-tn{opacity:1;transition:opacity .2s var(--E)}
+.fn-dl{font:600 13px/18px var(--body);font-style:normal;color:#7FA3FF;margin-left:6px;opacity:0;transition:opacity .4s var(--S)}
+.fn-teams li.hl .fn-dl{opacity:1;transition:opacity .28s var(--E)}
+.fn-pt{font:600 28px/32px var(--body);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.fn-pz{position:absolute;right:max(24px,calc((100% - var(--max) - 24px)/2 + 12px));top:calc(100% + 16px)}
+.fn-hero .sr{clip-path:inset(50%)}
+/* entrance: copy as the homepage hero; the band fades, then its cells switch on (opacity only, gaps shrinking) */
+.pre .fn-copy>*{opacity:0;transform:translateY(14px)}
+.fn-copy>*{transition:opacity .7s var(--E),transform .7s var(--E)}
+.fn-copy>:nth-child(2){transition-delay:70ms}.fn-copy>:nth-child(3){transition-delay:140ms}
+.pre .fn-strip{opacity:0}
+.fn-strip{transition:opacity .3s var(--S) .16s}
+.pre .fn-lab,.pre .fn-teams li{opacity:0}
+.fn-lab,.fn-teams li{transition:opacity .28s var(--E)}
+.fn-lab{transition-delay:240ms}
+.fn-teams li:nth-child(1){transition-delay:300ms}.fn-teams li:nth-child(2){transition-delay:350ms}.fn-teams li:nth-child(3){transition-delay:390ms}
+.fn-teams li:nth-child(4){transition-delay:420ms}.fn-teams li:nth-child(5){transition-delay:440ms}.fn-teams li:nth-child(6){transition-delay:455ms}
+@media (prefers-reduced-motion:reduce){.pre .fn-copy>*{transform:none}}
+
+/* calendar (story step 2). Heading row on top, full-width season below; template stage, no motion. */
+.fn-cal{padding:128px 0 128px}
+.fn-chead{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end}
+.fn-chead h2{grid-column:1 / span 6;font:400 48px/56px var(--title);letter-spacing:-.02em;color:var(--ink);margin:0;text-wrap:balance}
+.fn-chead p{grid-column:8 / span 5;font:400 18px/28px var(--desc);color:var(--ink3);margin:0}
+.fn-season{margin:72px 0 0}
+.fn-grid7{position:relative;display:grid;grid-template-columns:40px 1fr;column-gap:12px}
+.fn-days{display:grid;grid-template-rows:repeat(7,24px);row-gap:4px}
+.fn-days i{font:600 12px/24px var(--body);font-style:normal;color:var(--ink3)}
+.fn-cells{display:grid;grid-template-columns:repeat(var(--w),1fr);grid-template-rows:repeat(7,24px);grid-auto-flow:row;gap:4px}
+.fn-d{display:block;border-radius:4px;box-sizing:border-box}
+.fn-d.g{background:var(--blue)}
+.fn-d.q{background:#fff;border:1px solid var(--line)}
+.fn-d.s{background:#C9D0DC}
+/* marker where the fill has reached: left edge of week --now */
+.fn-mark7{position:absolute;top:-12px;bottom:-12px;width:2px;background:var(--ink);
+  left:calc(52px + (100% - 52px + 4px) * var(--now) / var(--w) - 3px)}
+.fn-axis{display:flex;justify-content:space-between;margin:20px 0 0 52px;font:400 13px/18px var(--desc);color:var(--ink3)}
+.fn-axis span:nth-child(2){position:relative;left:-2%}
+.fn-key{display:flex;gap:32px;margin-top:32px;font:400 14px/20px var(--desc);color:var(--ink3)}
+.fn-key>span{display:flex;align-items:center;gap:8px}
+.fn-key .fn-d{width:16px;height:16px}
+
+/* section 2: tier climb (pattern 8). Left-aligned text beside rising steps; template stage, no motion. */
+.fn-climb{padding:128px 0 160px}
+.fn-cgrid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end}
+.fn-ctext{grid-column:1 / span 4;align-self:start;padding-top:24px}
+.fn-ctext .chip{margin-bottom:24px}
+.fn-ctext h2{font:400 48px/56px var(--title);letter-spacing:-.02em;color:var(--ink);margin:0;text-wrap:balance}
+.fn-ctext p{font:400 18px/28px var(--desc);color:var(--ink3);margin:24px 0 0;max-width:36ch}
+.fn-stairs{grid-column:6 / span 7;margin:0}
+.fn-stairs ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end}
+.fn-step{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px}
+.fn-step img{width:72px;height:72px;display:block}
+/* each tread is one step higher than the last: the climb */
+.fn-tread{width:100%;height:calc(56px + var(--i) * 48px);background:#E3E7EF;border-top:2px solid #C9D0DC;
+  display:flex;flex-direction:column;align-items:center;padding-top:16px;box-sizing:border-box}
+.fn-tread b{font:600 15px/22px var(--body);color:var(--ink)}
+.fn-tread i{font:400 13px/18px var(--desc);font-style:normal;color:var(--ink3)}
+.fn-here .fn-tread{background:#D6DEEC;border-top-color:var(--blue)}
+.fn-mark{position:absolute;bottom:100%;margin-bottom:12px;display:flex;flex-direction:column;align-items:center;gap:8px;white-space:nowrap}
+.fn-mk{font:600 12px/16px var(--body);color:var(--blue);background:var(--chipbg);padding:4px 10px;border-radius:999px}
+.fn-ph-pin{width:32px;height:32px;border-radius:50%;background:#C9D0DC}
+/* proof (story step 4): two bars across the page, two small figures under them; template stage, no motion. */
+.fn-proof{padding:128px 0 128px}
+.fn-proof h2{font:400 48px/56px var(--title);letter-spacing:-.02em;color:var(--ink);margin:0;max-width:24ch;text-wrap:balance}
+.fn-bars{margin:64px 0 0;display:flex;flex-direction:column;gap:24px}
+.fn-brow{display:grid;grid-template-columns:240px 1fr 160px;align-items:center;column-gap:24px}
+.fn-blab{font:400 16px/24px var(--body);color:var(--ink3)}
+.fn-brow.hi .fn-blab{color:var(--ink);font-weight:600}
+.fn-btrack{height:56px;display:block}
+.fn-bfill{display:block;height:100%;width:var(--v);background:#C9D0DC;border-radius:6px}
+.fn-brow.hi .fn-bfill{background:var(--blue)}
+.fn-bnum{font:400 40px/48px var(--title);color:var(--ink3);text-align:right}
+.fn-brow.hi .fn-bnum{font-size:56px;line-height:64px;color:var(--ink)}
+.fn-src{margin-left:264px;font:400 13px/18px var(--desc);color:var(--ink3)}
+.fn-more{list-style:none;margin:72px 0 0;padding:32px 0 0;border-top:1px solid var(--line);display:grid;
+  grid-template-columns:repeat(2,1fr);column-gap:24px}
+.fn-more li{display:grid;grid-template-columns:auto 1fr;column-gap:20px;row-gap:4px;align-items:baseline}
+.fn-more b{grid-row:span 2;font:400 40px/48px var(--title);color:var(--ink)}
+.fn-more span{font:400 16px/24px var(--body);color:var(--ink)}
+.fn-more i{font:400 13px/18px var(--desc);font-style:normal;color:var(--ink3)}
+
+/* section 3: supporter pass (pattern 16). Centred heading over one centred white plate; template stage, no motion. */
+.fn-pass{padding:128px 0 160px}
+.fn-pwrap{display:flex;flex-direction:column;align-items:center;text-align:center}
+.fn-pass h2{font:400 48px/56px var(--title);letter-spacing:-.02em;color:var(--ink);margin:0;max-width:18ch;text-wrap:balance}
+.fn-psub{font:400 18px/28px var(--desc);color:var(--ink3);margin:24px 0 0;max-width:44ch}
+.fn-plate{margin:64px 0 0;width:880px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px 40px 40px;text-align:left}
+.fn-pills{display:inline-flex;gap:4px;padding:4px;background:#EEF1F6;border-radius:999px}
+.fn-pill{font:600 14px/20px var(--body);color:var(--ink3);padding:8px 16px;border-radius:999px}
+.fn-pill.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(10,16,32,.08)}
+.fn-pbody{display:grid;grid-template-columns:1.2fr 1fr auto;align-items:center;column-gap:40px;margin-top:32px;
+  padding-top:32px;border-top:1px solid var(--line)}
+.fn-pid{display:flex;align-items:center;gap:20px}
+.fn-pid img{width:96px;height:96px}
+.fn-pid div{display:flex;flex-direction:column;gap:4px}
+.fn-pid b{font:600 20px/28px var(--body);color:var(--ink)}
+.fn-pid i{font:400 14px/20px var(--desc);font-style:normal;color:var(--ink3)}
+.fn-pid .fn-ph-crest{background:#E3E7EF;width:32px;height:32px;margin-bottom:4px}
+.fn-perks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.fn-perks li{display:flex;align-items:center;gap:10px;font:400 15px/22px var(--body);color:var(--ink)}
+.fn-ph-tick{width:16px;height:16px;border-radius:50%;background:#C9D0DC}
+.fn-price{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.fn-amt{font:400 48px/56px var(--title);color:var(--ink);background:#E3E7EF;padding:0 8px;border-radius:6px}
+.fn-per{font:400 14px/20px var(--desc);color:var(--ink3);margin-bottom:16px}
+/* final call to action (story step 6): one dark panel, the full week on top, heading and action below. */
+.fn-end{padding:0 0 160px}
+.fn-epanel{background:var(--ink);border-radius:16px;padding:56px 64px 64px;color:#fff}
+.fn-week{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.fn-week li{height:64px;border-radius:6px;background:rgba(127,163,255,.42);display:flex;align-items:flex-end;padding:0 12px 10px}
+.fn-week li.g{background:var(--blue)}
+.fn-week i{font:600 13px/18px var(--body);font-style:normal;color:rgba(255,255,255,.85)}
+.fn-erow{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end;margin-top:56px}
+.fn-erow h2{grid-column:1 / span 7;font:400 48px/56px var(--title);letter-spacing:-.02em;margin:0;color:#fff;text-wrap:balance}
+.fn-eact{grid-column:9 / span 4;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.fn-eact span{font:400 14px/20px var(--desc);color:rgba(255,255,255,.7)}
+/* unused placeholder style */
+.fn-ph-sec{padding:0 0 160px}
+.fn-box{height:480px;background:#E3E7EF;display:flex;align-items:center;justify-content:center;
+  font:600 14px/20px var(--body);color:var(--ink3)}
