@@ -608,9 +608,17 @@ html:not([data-bg]) .bgx{display:none}
 .xvp:focus-visible{outline:none}.xvp:focus-visible i{outline:2px solid var(--rot);outline-offset:2px}
 .xvp svg{width:24px;height:24px;translate:2px 0}
 .xvp[hidden]{display:none}
+/* play/pause and full screen: two round dark buttons, bottom right of the frame, same colour as the Mute pill */
+.xvb{position:absolute;right:16px;bottom:16px;z-index:3;display:flex;gap:8px}
+.xvb[hidden]{display:none}
+.xvb button{width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;cursor:pointer;color:#fff;background:var(--ink);
+  transition:background-color .2s var(--S),scale .12s var(--S)}
+.xvb button:hover{background:#1B2233}.xvb button:active{scale:.94}
+.xvb button:focus-visible{outline:2px solid var(--rot);outline-offset:2px}
+.xvb svg{width:16px;height:16px}
 @media(prefers-reduced-motion:no-preference){.xv.hold .xvf{opacity:0;translate:0 20px;filter:blur(5px)}.xv .xvf{transition:opacity .5s var(--E),translate .5s var(--E),filter .5s var(--E)}}
 @media(prefers-reduced-motion:reduce){.xvs{transition:none}}
-@media(max-width:767px){.xv{width:calc(100vw - 32px);margin-top:64px}.xvs{top:8px;height:32px;font-size:13px}.xvp i{width:56px;height:56px}}
+@media(max-width:767px){.xv{width:calc(100vw - 32px);margin-top:64px}.xvs{top:8px;height:32px;font-size:13px}.xvp i{width:56px;height:56px}.xvb{right:8px;bottom:8px;gap:6px}}
 .plh{margin:0 auto;text-align:center;font:400 48px/56px var(--title);letter-spacing:-1.2px;color:var(--ink);text-wrap:balance}
 @media(min-width:1700px){.plh{font-size:56px;line-height:64px}}
 .plg{display:grid;grid-template-columns:460px minmax(0,1fr);column-gap:56px;margin-top:72px;timeline-scope:--s1,--s2,--s3}
@@ -1428,6 +1436,7 @@ html:not([data-bg]) .bgx{display:none}
     <figcaption class="sr">Video with sound, 53 seconds: why, how and what SportIn is. Sample screens, illustrative figures.</figcaption>
     <video id="xvV" playsinline muted loop preload="none" width="1920" height="1080" tabindex="0" aria-label="SportIn explainer video. Press Space to pause or play." poster="/assets/site/media/explainer/sportin-explainer-poster.jpg"><source src="/assets/site/media/explainer/sportin-explainer.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/assets/site/media/explainer/sportin-explainer.en.vtt"></video>
     <button class="xvs" id="xvS" type="button" aria-pressed="false" hidden>Unmute</button>
+    <div class="xvb" id="xvB" hidden><button type="button" id="xvPP" aria-label="Pause video"></button><button type="button" id="xvFS" aria-label="Watch full screen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <button class="xvp" id="xvP" type="button" aria-label="Play video, 53 seconds, with sound" hidden><i><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M12 8.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 12 8.5Z"/></svg></i></button>
   </figure>
 <script>
@@ -1435,13 +1444,16 @@ html:not([data-bg]) .bgx{display:none}
    stops when it leaves. "Unmute" turns the sound on and starts the story again; "Mute" turns it off. A click on
    the picture, or Space on it, pauses and plays; a visitor's pause holds until they play again. Sound never starts
    by itself. Reduced motion: nothing plays by itself; a play disc starts it with sound and the browser's controls.
+   Bottom right: a play/pause button and a full screen button (full screen always uses the plain video, with the
+   browser's controls). If the browser refuses to start it by itself (iPhone Low Power Mode, data saver), the play
+   disc shows instead of a frozen first picture.
    The frame rises in once, when 30% of it is on screen. */
 (function(){
   var s=document.getElementById('explainer'),f=document.getElementById('xvF'),v=document.getElementById('xvV'),
       m=document.getElementById('xvS'),p=document.getElementById('xvP');
   if(!s||!f||!v||!m||!p||!v.play)return;
   var still=matchMedia('(prefers-reduced-motion:reduce)').matches,held=false,seen=false,box=v,key=v;
-  function go(){var r=v.play();if(r&&r.catch)r.catch(function(){})}
+  function go(){var r=v.play();if(r&&r.catch)r.catch(function(e){if(e&&e.name==='NotAllowedError'&&v.paused){held=true;if(!still)p.hidden=false}})}
   if(still||!window.IntersectionObserver){
     p.hidden=false;
     p.addEventListener('click',function(){p.hidden=true;v.muted=false;v.loop=false;v.controls=true;go();v.focus({preventScroll:true})});
@@ -1450,10 +1462,11 @@ html:not([data-bg]) .bgx{display:none}
   }
   /* Wide see-through version: window 960 px or wider. Safari gets HEVC with alpha (.mov), the others VP9 with alpha
      (.webm). Any load error drops back to the plain video in the frame, keeping sound and play state. */
+  var plain=v,vids=[v];
   var ua=navigator.userAgent,saf=/Safari\//.test(ua)&&!/Chrom(e|ium)\//.test(ua),
       wsrc=saf?(v.canPlayType('video/mp4; codecs="hvc1"')?'mov':''):(v.canPlayType('video/webm; codecs="vp9, opus"')?'webm':'');
   if(innerWidth>=960&&wsrc){
-    var plain=v,c=document.createElement('div'),w=document.createElement('video'),tr=document.createElement('track');
+    var c=document.createElement('div'),w=document.createElement('video'),tr=document.createElement('track');
     c.className='xvc';w.muted=true;w.loop=true;w.playsInline=true;w.preload='none';w.tabIndex=-1;w.setAttribute('aria-hidden','true');
     tr.kind='captions';tr.srclang='en';tr.label='English';tr.src='/assets/site/media/explainer/sportin-explainer.en.vtt';w.appendChild(tr);
     w.addEventListener('playing',function(){f.classList.add('wide')},{once:true});
@@ -1461,7 +1474,7 @@ html:not([data-bg]) .bgx{display:none}
       if(v!==w)return;
       var mu=w.muted;c.remove();f.classList.remove('wide');v=plain;v.muted=mu;if(!mu)v.currentTime=0;if(seen&&!held)go();
     });
-    w.src='/assets/site/media/explainer/sportin-explainer-wide.'+wsrc;c.appendChild(w);f.insertBefore(c,m);v=w;box=f;
+    w.src='/assets/site/media/explainer/sportin-explainer-wide.'+wsrc;c.appendChild(w);f.insertBefore(c,m);v=w;box=f;vids.push(w);
   }
   m.hidden=false;
   m.addEventListener('click',function(e){
@@ -1470,11 +1483,43 @@ html:not([data-bg]) .bgx{display:none}
     if(!v.muted){v.currentTime=0;held=false;go()}
     m.textContent=v.muted?'Unmute':'Mute';m.setAttribute('aria-pressed',String(!v.muted));
   });
-  function toggle(){if(v.paused){held=false;go()}else{held=true;v.pause()}}
+  function toggle(){if(v.paused){held=false;p.hidden=true;go()}else{held=true;v.pause()}}
   box.addEventListener('click',toggle);
+  /* play/pause + full screen */
+  var bb=document.getElementById('xvB'),pp=document.getElementById('xvPP'),fs=document.getElementById('xvFS'),
+      PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 3.2v9.6a.6.6 0 0 0 .92.5l7.6-4.8a.6.6 0 0 0 0-1L5.92 2.7A.6.6 0 0 0 5 3.2Z"/></svg>',
+      PAUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5h2.8v11H4zM9.2 2.5H12v11H9.2z"/></svg>';
+  function paint(){var on=!v.paused;pp.innerHTML=on?PAUSE:PLAY;pp.setAttribute('aria-label',on?'Pause video':'Play video');
+    m.textContent=v.muted?'Unmute':'Mute';m.setAttribute('aria-pressed',String(!v.muted))}
+  vids.forEach(function(x){['play','pause','volumechange'].forEach(function(t){x.addEventListener(t,function(){if(x===v)paint()})})});
+  if(bb&&pp&&fs){
+    bb.hidden=false;paint();
+    pp.addEventListener('click',function(e){e.stopPropagation();toggle()});
+    p.addEventListener('click',function(e){e.stopPropagation();p.hidden=true;held=false;go()});
+    var fv=null;
+    function back(){if(!fv)return;var t=fv;fv=null;t.controls=false;
+      if(t!==v){v.muted=t.muted;try{v.currentTime=t.currentTime}catch(e){}t.pause()}
+      held=t.paused;if(!held&&seen)go();else v.pause();paint()}
+    fs.addEventListener('click',function(e){
+      e.stopPropagation();p.hidden=true;
+      /* full screen shows the plain 16:9 video; in the wide version it takes over from the same moment */
+      var t=plain;if(t!==v){t.muted=v.muted;try{t.currentTime=v.currentTime}catch(x){}v.pause()}
+      fv=t;held=false;t.controls=true;
+      var r=t.play();if(r&&r.catch)r.catch(function(){});
+      /* iPhone: only the video itself can go full screen; if it is not loaded yet, wait for it. Nothing works: undo. */
+      var ios=function(){if(!t.webkitEnterFullscreen)return back();try{t.webkitEnterFullscreen()}catch(x){t.addEventListener('loadedmetadata',function(){try{t.webkitEnterFullscreen()}catch(y){back()}},{once:true})}};
+      if(t.requestFullscreen){t.requestFullscreen().catch(ios)}else if(t.webkitRequestFullscreen){t.webkitRequestFullscreen()}else ios();
+      /* a browser can refuse silently: if nothing is full screen after 1.5 s, undo */
+      setTimeout(function(){if(fv===t&&!document.fullscreenElement&&!document.webkitFullscreenElement&&!t.webkitDisplayingFullscreen)back()},1500);
+    });
+    document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)back()});
+    document.addEventListener('webkitfullscreenchange',function(){if(!document.webkitFullscreenElement)back()});
+    plain.addEventListener('webkitendfullscreen',back);
+  }
   key.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle()}});
   new IntersectionObserver(function(es){
     seen=es[0].isIntersecting;
+    if(fv)return;
     if(seen){if(!held)go()}else v.pause();
   },{threshold:.5}).observe(f);
   document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause();else if(seen&&!held)go()});
