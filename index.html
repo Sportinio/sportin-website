@@ -1208,10 +1208,18 @@ html:not([data-bg]) .bgx{display:none}
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M.5 9V.5H9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") left top/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M0 .5h8.5V9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") right top/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M.5 0v8.5H9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") left bottom/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M0 8.5h8.5V0' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") right bottom/9px no-repeat}
 
 .sfoot .fpanel .sbar{position:relative;height:56px;background:none;border-top:1px solid rgba(7,81,251,.12)}
-/* SportIn wordmark across the panel, standing on the bottom bar (Adrian, 2026-12-10, after tempo.new) */
-.sfoot .fpanel>.fword{flex:none;display:block;padding-bottom:28px}
-.sfoot .fword i{display:block;width:100%;aspect-ratio:208/25;background:linear-gradient(180deg,#2E6CFF,#0751FB 60%,#0546DC);
+/* SportIn wordmark (Adrian, 2026-12-10, after tempo.new): edge to edge across the panel, standing in a lit blue floor
+   line (the bottom bar's top edge). The lower fifth of the letters sinks below the floor and is cut there; when the
+   panel draws in, the word rises out of the floor. Reduced motion: it simply stands there. */
+.sfoot .fpanel>.fword{position:relative;flex:none;z-index:1;margin:0 24px;aspect-ratio:208/20;overflow:hidden;pointer-events:none}
+.sfoot .fword i{position:absolute;left:0;right:0;top:0;display:block;aspect-ratio:208/25;
+  background:linear-gradient(180deg,#3B78FF 0%,#0751FB 55%,#0436B8 100%);
   -webkit-mask:url(/assets/site/logo/sportin-wordmark-black.svg) center/100% 100% no-repeat;mask:url(/assets/site/logo/sportin-wordmark-black.svg) center/100% 100% no-repeat}
+.sfoot .fpanel .sbar::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;pointer-events:none;z-index:2;
+  background:linear-gradient(90deg,rgba(7,81,251,0),rgba(7,81,251,.5) 15%,#8FB4FF 50%,rgba(7,81,251,.5) 85%,rgba(7,81,251,0));
+  box-shadow:0 0 12px 1px rgba(46,108,255,.55)}
+.sfoot .fpanel .sbar::after{content:"";position:absolute;left:6%;right:6%;top:0;height:64px;pointer-events:none;
+  background:radial-gradient(50% 100% at 50% 0,rgba(7,81,251,.32),rgba(7,81,251,.1) 50%,rgba(7,81,251,0) 100%)}
 
 
 .sfoot .fdir{position:relative;display:flex;flex-wrap:wrap;gap:40px 48px;width:100%}
@@ -1238,7 +1246,7 @@ html:not([data-bg]) .bgx{display:none}
 .sfoot .fmail:hover span{color:var(--navc)}
 
 
-.sfoot .fpanel.hhold>.wrap,.sfoot .fpanel.hhold>.sbar{opacity:0}
+.sfoot .fpanel.hhold>.wrap,.sfoot .fpanel.hhold>.sbar,.sfoot .fpanel.hhold>.fword{opacity:0}
 
 .sfoot .fpanel.hhold{box-shadow:0 0 0 1px rgba(7,81,251,.12),0 10px 14px -12px transparent}
 @media(prefers-reduced-motion:no-preference){
@@ -1247,7 +1255,7 @@ html:not([data-bg]) .bgx{display:none}
  .sfoot .fpanel.hin .fcol:nth-child(1){animation:hrise .6s var(--E) .13s backwards}
  .sfoot .fpanel.hin .fcol:nth-child(2){animation:hrise .6s var(--E) .21s backwards}
  .sfoot .fpanel.hin .fcol:nth-child(3){animation:hrise .6s var(--E) .29s backwards}
- .sfoot .fpanel.hin .fword i{animation:hrise .6s var(--E) .37s backwards}
+ .sfoot .fpanel.hin .fword i{animation:fwrise 1.2s var(--E) .3s backwards}
  .sfoot .fpanel.hin .sbar{animation:hfade .5s linear .45s backwards}
 }
 @media print{.sfoot .fpanel{clip-path:none!important}.sfoot .fpanel.hhold>.wrap,.sfoot .fpanel.hhold>.sbar{opacity:1}.sfoot .sbl{display:none}}
@@ -1269,7 +1277,7 @@ html:not([data-bg]) .bgx{display:none}
   .sfoot .fpanel::after{width:calc(100% - 16px)}
   .sfoot .fdir::before{display:none}
   .sfoot .fpanel>.wrap{padding-top:48px;padding-bottom:40px}
-  .sfoot .fpanel>.fword{padding-top:0;padding-bottom:20px}
+  .sfoot .fpanel>.fword{margin:8px 12px 0}
   .sfoot .fdir{flex-direction:column;align-items:center;gap:36px;text-align:center}
   .sfoot .fbrand{flex:none;align-items:center}
   .sfoot .fbrand .logo svg{width:64px;height:64px}
@@ -1290,6 +1298,7 @@ html:not([data-bg]) .bgx{display:none}
   .sfoot .sbar nav{flex-wrap:nowrap;justify-content:center;gap:0 18px}
   .sfoot .fsl{display:none}
 }
+@keyframes fwrise{from{transform:translateY(80%)}}
 @keyframes ffold{from{opacity:0;transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.sfoot .fx.open ul{animation:none}.sfoot .ftg svg{transition:none}}
 .sfoot .fss{display:none}
@@ -1717,7 +1726,7 @@ if(document.fonts)document.fonts.ready.then(draw);
       </nav>
     </div>
   </div>
-  <div class="wrap fword" aria-hidden="true"><i></i></div>
+  <div class="fword" aria-hidden="true"><i></i></div>
   <div class="sbar">
     <div class="wrap"><span>&copy; 2026 SportIn SL &middot; Valencia, Spain</span><nav aria-label="Legal"><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a><a href="/trophies-terms"><span class="fsl">Trophies and rewards terms</span><span class="fss">Rewards terms</span></a><a href="mailto:hello@sportin.io">Contact</a></nav></div>
   </div>
