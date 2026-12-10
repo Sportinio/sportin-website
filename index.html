@@ -607,7 +607,7 @@ html:not([data-bg]) .bgx{display:none}
 .xvp i{color:#fff;position:absolute;left:50%;top:59.4%;translate:-50% -50%;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--blue)}
 .xvp:focus-visible{outline:none}.xvp:focus-visible i{outline:2px solid var(--rot);outline-offset:2px}
 .xvp svg{width:24px;height:24px;translate:2px 0}
-.xvp[hidden]{display:none}
+.xvp{z-index:3}.xvp[hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){.xv.hold .xvf{opacity:0;translate:0 20px;filter:blur(5px)}.xv .xvf{transition:opacity .5s var(--E),translate .5s var(--E),filter .5s var(--E)}}
 @media(prefers-reduced-motion:reduce){.xvs{transition:none}}
 /* phone: pause/play and full screen buttons, bottom right of the frame. Hidden from 768 up. */
@@ -1448,7 +1448,10 @@ html:not([data-bg]) .bgx{display:none}
       m=document.getElementById('xvS'),p=document.getElementById('xvP');
   if(!s||!f||!v||!m||!p||!v.play)return;
   var still=matchMedia('(prefers-reduced-motion:reduce)').matches,held=false,seen=false,box=v,key=v,plain=v;
-  function go(){var r=v.play();if(r&&r.catch)r.catch(function(){})}
+  function go(){var r=v.play();if(r&&r.catch)r.catch(function(e){if(e&&e.name==='NotAllowedError')blocked()})}
+  /* Autoplay refused (iPhone Low Power Mode, Android data saver, a browser set to never autoplay): show the play disc,
+     and the phone pause/play button in its play state, so a tap starts it. */
+  function blocked(){if(still)return;held=true;p.setAttribute('aria-label','Play video');p.hidden=false;if(sync)sync()}
   if(still||!window.IntersectionObserver){
     p.hidden=false;
     p.addEventListener('click',function(){p.hidden=true;v.muted=false;v.loop=false;v.controls=true;go();v.focus({preventScroll:true})});
@@ -1471,6 +1474,8 @@ html:not([data-bg]) .bgx{display:none}
     w.src='/assets/site/media/explainer/sportin-explainer-wide.'+wsrc;c.appendChild(w);f.insertBefore(c,m);v=w;box=f;
   }
   m.hidden=false;
+  p.addEventListener('click',function(e){e.stopPropagation();p.hidden=true;held=false;go()});
+  v.addEventListener('playing',function(){p.hidden=true});
   /* Phone controls. Pause/play follows the video's own state. Full screen starts the story again with sound;
      iOS uses its native player (webkitEnterFullscreen), the others the Fullscreen API with the browser's controls,
      which come off again on exit. */
@@ -1478,7 +1483,7 @@ html:not([data-bg]) .bgx{display:none}
   if(k&&b&&x){
     k.hidden=false;
     var sync=function(){var off=v.paused;b.classList.toggle('off',off);b.setAttribute('aria-label',off?'Play video':'Pause video')};
-    ['play','playing','pause'].forEach(function(ev){plain.addEventListener(ev,sync)});
+    ['play','playing','pause'].forEach(function(ev){plain.addEventListener(ev,sync)});sync();
     b.addEventListener('click',function(e){e.stopPropagation();toggle();sync()});
     var unfs=function(){if(!document.fullscreenElement&&!document.webkitFullscreenElement){plain.controls=false}};
     document.addEventListener('fullscreenchange',unfs);document.addEventListener('webkitfullscreenchange',unfs);
