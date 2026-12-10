@@ -1203,15 +1203,8 @@ html:not([data-bg]) .bgx{display:none}
   border:solid rgba(7,81,251,.12);border-width:0 1px;pointer-events:none;z-index:1}
 .sfoot .fpanel>.wrap{flex:1;display:flex;align-items:center;width:100%}
 .sfoot .fpanel .sbar .wrap{max-width:var(--max)}
-/* bottom line after tempo.new: copyright, legal links beside it, "made in" pushed right (Adrian, 2026-12-10) */
-.sfoot .fpanel .sbar .wrap{justify-content:flex-start;gap:40px}
-.sfoot .fmade{margin-left:auto}
-.sfoot .sbar nav button{display:inline-flex;align-items:center;min-height:44px}
-@media(min-width:601px) and (max-width:1099px){
-  .sfoot .fpanel .sbar{height:auto}
-  .sfoot .fpanel .sbar .wrap{flex-wrap:wrap;gap:0 24px;padding-top:16px;padding-bottom:16px}
-}
-.sfoot .fheart{color:currentColor}
+/* bottom line after tempo.new: company left, "Made in Romania" right, nothing else (Adrian, 2026-12-10) */
+.sfoot .fpanel .sbar .wrap{justify-content:space-between}
 
 .sfoot .fdir::before{content:"";position:absolute;inset:-48px -60px;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M.5 9V.5H9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") left top/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M0 .5h8.5V9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") right top/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M.5 0v8.5H9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") left bottom/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M0 8.5h8.5V0' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") right bottom/9px no-repeat}
@@ -1224,22 +1217,35 @@ html:not([data-bg]) .bgx{display:none}
 .sfoot .fword i{position:absolute;left:0;right:0;top:0;display:block;aspect-ratio:208/25;
   background:var(--blue);
   -webkit-mask:url(/assets/site/logo/sportin-wordmark-black.svg) center/100% 100% no-repeat;mask:url(/assets/site/logo/sportin-wordmark-black.svg) center/100% 100% no-repeat}
+/* The floor is a track. A light runs along it like a runner doing laps (--gx, 0-100% across the panel, set by the
+   script in the footer); the haze around it shimmers (SVG turbulence); as it passes under the wordmark it lights the
+   letters from below. Pointer over the footer: the light follows it. Reduced motion: the light rests at the centre. */
+.sfoot .fpanel{--gx:50%}
 .sfoot .fpanel .sbar::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;pointer-events:none;z-index:2;
-  background:linear-gradient(90deg,rgba(7,81,251,0),rgba(7,81,251,.28) 15%,rgba(7,81,251,.45) 50%,rgba(7,81,251,.28) 85%,rgba(7,81,251,0))}
-.sfoot .fpanel .sbar::after{content:"";position:absolute;left:10%;right:10%;top:0;height:56px;pointer-events:none;
-  background:radial-gradient(50% 100% at 50% 0,rgba(7,81,251,.18),rgba(7,81,251,.06) 55%,rgba(7,81,251,0))}
+  background:linear-gradient(90deg,rgba(7,81,251,0),rgba(7,81,251,.3) 12%,rgba(7,81,251,.42) 50%,rgba(7,81,251,.3) 88%,rgba(7,81,251,0))}
+.sfoot .flight{position:absolute;left:0;right:0;top:-60px;height:120px;pointer-events:none;z-index:0;overflow:hidden}
+.sfoot .fpool{position:absolute;top:0;left:var(--gx);width:640px;height:120px;margin-left:-320px;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%,#fff 0,rgba(255,255,255,.95) 8%,rgba(110,155,255,.85) 24%,rgba(7,81,251,.45) 46%,rgba(7,81,251,0) 72%);
+  filter:blur(10px)}
+.sfoot .fstreak{position:absolute;top:59px;left:var(--gx);width:420px;height:2px;margin-left:-210px;
+  background:linear-gradient(90deg,rgba(255,255,255,0),#fff 50%,rgba(255,255,255,0));box-shadow:0 0 14px 3px rgba(7,81,251,.55)}
+.sfoot .fhzs{position:absolute;width:0;height:0}
+@media(prefers-reduced-motion:no-preference){.sfoot .fpool{filter:url(#fhaze) blur(10px)}}
+.sfoot .fword i::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(320px 150px at var(--gx) 106%,rgba(255,255,255,.92),rgba(170,198,255,.5) 40%,rgba(255,255,255,0) 75%)}
 
 
 .sfoot .fdir{position:relative;display:flex;flex-wrap:wrap;gap:40px 48px;width:100%}
 
 
 .sfoot .fbrand .logo svg{width:112px;height:112px} 
-.sfoot .fbrand{flex:1.7 1 280px;display:flex;flex-direction:column;align-items:flex-start}
+.sfoot .fbrand{flex:0 0 320px;display:flex;flex-direction:column;align-items:flex-start}
 .sfoot .fbrand p{margin-top:20px;max-width:340px;font:400 15px/24px var(--desc);letter-spacing:-.2px;color:var(--ink3);text-wrap:pretty}
 .sfoot .fbrand p span{white-space:nowrap}
 
 
-.sfoot .fnav{flex:3 1 560px;display:flex;flex-wrap:wrap;gap:40px 48px}
+.sfoot .fnav{flex:1 1 640px;display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-between;gap:40px 32px}
+@media(max-width:1099px){.sfoot .fnav{grid-template-columns:repeat(2,max-content);justify-content:start;column-gap:64px}.sfoot .fpanel{min-height:0}.sfoot .fpanel>.wrap{padding-top:96px;padding-bottom:64px}}
 .sfoot .fcol{flex:1 1 150px}
 .sfoot .fcol h3{margin:4px 0 8px;font:600 15px/20px var(--body);letter-spacing:-.1px;color:var(--ink)}
 .sfoot .fcol ul{margin:0;padding:0;list-style:none}
@@ -1249,6 +1255,9 @@ html:not([data-bg]) .bgx{display:none}
 .sfoot .fdir li a svg{flex:none;width:10px;height:10px}
 
 
+.sfoot .fcol li{font:400 15px/20px var(--desc);letter-spacing:-.1px;color:var(--navc)}
+.sfoot .fcol li>button{display:inline-flex;align-items:center;min-height:32px}
+.sfoot .fcol li:has(>button:hover){color:var(--ink)}
 .sfoot .fcol li a.fmail{display:inline-block;min-height:0;padding:6px 0}
 .sfoot .fmail span{display:block;font-size:13px;line-height:18px;letter-spacing:0;color:var(--ink3)}
 .sfoot .fmail:hover span{color:var(--navc)}
@@ -1291,7 +1300,7 @@ html:not([data-bg]) .bgx{display:none}
   .sfoot .fbrand .logo svg{width:64px;height:64px}
   .sfoot .fbrand p{margin-top:12px}
   .sfoot .fapp{justify-content:center;margin-top:20px}
-  .sfoot .fnav{flex:none;flex-direction:column;align-items:center;gap:0;width:100%;border-top:1px solid rgba(10,16,32,.1)}
+  .sfoot .fnav{display:flex;flex:none;flex-direction:column;align-items:center;gap:0;width:100%;border-top:1px solid rgba(10,16,32,.1)}
   .sfoot .fcol{flex:none;width:100%;border-bottom:1px solid rgba(10,16,32,.1)}
   .sfoot .fcol h3{margin:0}
   .sfoot .fdir li a{justify-content:center}
@@ -1303,12 +1312,13 @@ html:not([data-bg]) .bgx{display:none}
   .sfoot .fx.open ul{display:block;animation:ffold .35s var(--E)}
   .sfoot .fpanel .sbar{height:auto}
   .sfoot .fpanel .sbar .wrap{height:auto;flex-direction:column;align-items:center;gap:2px;padding-top:24px;padding-bottom:12px;text-align:center}
-  .sfoot .sbar nav{flex-wrap:wrap;justify-content:center;gap:0 16px;max-width:100%}
-  .sfoot .sbar nav a,.sfoot .sbar nav button{white-space:nowrap}
   .sfoot .fdir li a{min-height:44px}
   .sfoot .fsl{display:none}
   .sfoot .fpanel .sbar .wrap{gap:2px}
-  .sfoot .fmade{margin-left:0}
+  .sfoot .fcol li>button{min-height:44px}
+  .sfoot .fpool{width:300px;margin-left:-150px}
+  .sfoot .fstreak{width:200px;margin-left:-100px}
+  .sfoot .fword i::after{background:radial-gradient(110px 60px at var(--gx) 108%,rgba(255,255,255,.75),rgba(190,212,255,.35) 45%,rgba(255,255,255,0) 75%)}
 }
 @keyframes fwrise{from{transform:translateY(100%)}}
 @keyframes ffold{from{opacity:0;transform:translateY(-6px)}}
@@ -1735,12 +1745,23 @@ if(document.fonts)document.fonts.ready.then(draw);
             <li><a class="fmail" href="mailto:press@sportin.io">Press <span>press@sportin.io</span></a></li>
           </ul>
         </div>
+        <div class="fcol">
+          <h3 id="ftLegal">Legal</h3>
+          <ul aria-labelledby="ftLegal">
+            <li><a href="/privacy-policy">Privacy</a></li>
+            <li><a href="/terms">Terms</a></li>
+            <li><a href="/trophies-terms">Trophies and rewards terms</a></li>
+            <li><a href="mailto:hello@sportin.io">Contact</a></li>
+          </ul>
+        </div>
       </nav>
     </div>
   </div>
   <div class="fword" aria-hidden="true"><i></i></div>
   <div class="sbar">
-    <div class="wrap"><span>&copy; 2026 SportIn SL</span><nav aria-label="Legal"><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a><a href="/trophies-terms"><span class="fsl">Trophies and rewards terms</span><span class="fss">Rewards terms</span></a><a href="mailto:hello@sportin.io">Contact</a></nav><span class="fmade">Made with <span class="fheart" aria-hidden="true">&#x2665;&#xFE0E;</span><span class="sr">love</span> in Valencia, Spain</span></div>
+    <div class="flight" aria-hidden="true"><i class="fpool"></i><i class="fstreak"></i></div>
+    <svg class="fhzs" aria-hidden="true" focusable="false"><filter id="fhaze" x="-10%" y="-60%" width="120%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.03" numOctaves="2" seed="4"><animate attributeName="baseFrequency" dur="8s" values="0.006 0.03;0.008 0.04;0.006 0.03" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+    <div class="wrap"><span>&copy; 2026 SportIn SL</span><span>Made in Romania</span></div>
   </div>
   </div>
 <script>
@@ -1759,6 +1780,24 @@ if(document.fonts)document.fonts.ready.then(draw);
   }
   addEventListener('scroll',check,{passive:true});addEventListener('resize',check);
   pan.addEventListener('focusin',b.finish);
+})();
+</script>
+<script>
+/* Footer floor light (Adrian, 2026-12-10): runs laps along the floor while the footer is on screen; follows the pointer
+   over the footer. Reduced motion: stays at the centre. */
+(function(){
+  var pan=document.querySelector('.sfoot .fpanel');
+  if(!pan||!window.requestAnimationFrame||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var x=50,target=null,on=false,raf=0,t0=performance.now();
+  function frame(now){
+    var lap=50+46*Math.sin((now-t0)/2600);          /* a lap every ~16 s, slowing at each end like a turn */
+    x+=((target==null?lap:target)-x)*(target==null?.08:.14);
+    pan.style.setProperty('--gx',x.toFixed(2)+'%');
+    raf=on?requestAnimationFrame(frame):0;
+  }
+  new IntersectionObserver(function(e){on=e[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(frame);}).observe(pan);
+  pan.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=pan.getBoundingClientRect();target=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));});
+  pan.addEventListener('pointerleave',function(){target=null;});
 })();
 </script>
 <script>
