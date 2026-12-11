@@ -13,7 +13,7 @@
     competition:{p:'400 €',u:'per month, like League of Brands',f:['100 people included','1.99 € each above 100, a month','3 to 12 months']}};
   const $=id=>document.getElementById(id);
   const form=$('estimate');if(!form)return;
-  const r=$('prPeople'),n=$('prPeopleN'),field=$('prField'),outIn=$('prOutIn');
+  const r=$('prPeople'),n=$('prPeopleN'),field=$('prField');
   const kinds=[...form.querySelectorAll('[data-kind]')],months=[...form.querySelectorAll('[data-months]')],adds=[...form.querySelectorAll('[data-add]')];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const E='cubic-bezier(.22,1,.28,1)';
@@ -31,7 +31,7 @@
     setTimeout(()=>o.remove(),520); // also when frames are paused (background tab)
     s.animate([{transform:'translateY(100%)',opacity:0},{transform:'none',opacity:1}],{duration:480,easing:E})}
 
-  let planShown='',rowsKey='',lastLit=0,lastTotal=null;
+  let planShown='',rowsKey='',lastLit=0;
   function show(now){
     const p=clamp(n.value),comm=st.kind==='community',comp=st.kind==='competition',m=comp?st.m:1;
     const extraP=Math.max(0,p-INCLUDED);
@@ -59,8 +59,6 @@
 
     $('prTotL').textContent=comm?'Your community':comp?'Total for '+m+' months':'Total for the challenge';
     roll($('prTot'),comm?'Free':eur(total),now);
-    if(!now&&!reduced&&lastTotal!==null&&total!==lastTotal){outIn.classList.remove('scan');void outIn.offsetWidth;outIn.classList.add('scan')}
-    lastTotal=total;
     $('prTotNote').textContent=comm?(p<=INCLUDED?ppl(p)+' people · always free':'Free up to 100 people. For '+ppl(p)+', run a challenge or a competition.')
       :comp?ppl(p)+' people · '+eur(total/m)+' a month · excl. VAT':ppl(p)+' people · excl. VAT';
     const share=comm||!total?100:Math.round(base/total*100);
