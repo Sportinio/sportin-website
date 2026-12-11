@@ -45,7 +45,7 @@
     months.forEach(b=>b.setAttribute('aria-selected',+b.dataset.months===st.m));
     $('prMonthsBox').hidden=!comp;
     adds.forEach(b=>{const a=ADDS[b.dataset.add];b.disabled=comm;b.setAttribute('aria-checked',!comm&&st.a.has(b.dataset.add));
-      b.querySelector('em').innerHTML='+'+eur(a.price)+' <span class="pr-chip">Draft</span><small>'+(a.per==='once'?'one-off':comp?'per month':'per challenge')+'</small>'});
+      b.querySelector('em').innerHTML='+'+eur(a.price)+'<small>'+(a.per==='once'?'one-off':comp?'per month':'per challenge')+'</small>'});
     $('prAddsOff').hidden=!comm;
     $('prHint').textContent=comm?'Free for up to 100 people.':'100 people included. 1.99 € for each person above.';
 
@@ -53,7 +53,9 @@
     roll($('prTot'),comm?'Free':eur(total),now);
     $('prTotNote').textContent=comm?(p<=INCLUDED?ppl(p)+' people · always free':'Free up to 100 people. For '+ppl(p)+', run a challenge or a competition.')
       :comp?ppl(p)+' people · '+eur(total/m)+' a month · excl. VAT':ppl(p)+' people · excl. VAT';
-    $('prBar').style.setProperty('--m',(comm||!total?100:Math.max(8,Math.round(base/total*100)))+'%');
+    const share=comm||!total?100:Math.round(base/total*100);
+    $('prBar').style.setProperty('--m',Math.max(4,Math.min(96,share))+'%');
+    roll($('prPctP'),share+'%',now);roll($('prPctX'),(100-share)+'%',now);
 
     const rows=comm?[['Community, up to 100 people','Free']]
       :[[comp?'Competition, '+m+' × 400 €':'Challenge, up to 30 days',eur(base)],[ppl(extraP)+' people above 100'+(comp?', '+m+' months':''),eur(extra)],...addRows.map(x=>[x[0],eur(x[1])])];

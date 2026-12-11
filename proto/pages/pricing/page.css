@@ -110,3 +110,28 @@
 .pr-plan-sum .pr-base-r li{animation:prIn .45s var(--E) backwards;animation-delay:calc(var(--i,0) * 60ms)}
 @keyframes prIn{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.pr-plan-sum .pr-base-r li{animation:none}}
+/* design review (2026-12-11) */
+/* one focal number: the total leads; the plan price steps down to the result lines' size */
+.pr-plan-sum .pr-price .rl,.pr-plan-sum .pr-price .rl span{height:40px;font-size:32px;line-height:40px}
+/* the result stays in view while the inputs scroll; the button follows the lines, no empty column */
+.pr-out-in{position:sticky;top:calc(var(--hh) + 24px);display:flex;flex-direction:column;gap:8px}
+.pr-calc-out .pr-out-in .btn{margin-top:8px}
+.pr-calc-out .pct{margin-bottom:8px}
+/* add-ons: a findable ring when unticked, ink on hover */
+.pr-adds .pr-base-r li i{box-shadow:inset 0 0 0 1.5px rgba(90,99,119,.45)}
+.pr-adds button:not([disabled]):hover{color:var(--ink)}
+.pr-adds button:not([disabled]):hover i{box-shadow:inset 0 0 0 1.5px var(--blue)}
+.pr-adds .pr-lab .pr-chip{margin-left:6px;vertical-align:1px}
+/* phones and narrow tablets: one column, result under the inputs */
+@media (max-width:860px){
+  .pr-top{padding-top:calc(var(--hh) + 48px)}
+  .pr-head h1{font-size:40px;line-height:46px}
+  .pr-head p{font-size:17px;line-height:26px}
+  .pr-calc{grid-template-columns:1fr;margin-top:40px}
+  .pr-calc-in,.pr-calc-out{padding:28px 20px}
+  .pr-calc-out{border-left:0;border-top:1px solid var(--line)}
+  .pr-out-in{position:static}
+  .pr-calc .stabs{gap:12px}
+}
+/* overflow:clip keeps the rounded corners without making a scroll box, so the sticky result works */
+.pr-calc{overflow:clip}

@@ -1478,6 +1478,31 @@ html:not([data-bg]) .bgx{display:none}
 .pr-plan-sum .pr-base-r li{animation:prIn .45s var(--E) backwards;animation-delay:calc(var(--i,0) * 60ms)}
 @keyframes prIn{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.pr-plan-sum .pr-base-r li{animation:none}}
+/* design review (2026-12-11) */
+/* one focal number: the total leads; the plan price steps down to the result lines' size */
+.pr-plan-sum .pr-price .rl,.pr-plan-sum .pr-price .rl span{height:40px;font-size:32px;line-height:40px}
+/* the result stays in view while the inputs scroll; the button follows the lines, no empty column */
+.pr-out-in{position:sticky;top:calc(var(--hh) + 24px);display:flex;flex-direction:column;gap:8px}
+.pr-calc-out .pr-out-in .btn{margin-top:8px}
+.pr-calc-out .pct{margin-bottom:8px}
+/* add-ons: a findable ring when unticked, ink on hover */
+.pr-adds .pr-base-r li i{box-shadow:inset 0 0 0 1.5px rgba(90,99,119,.45)}
+.pr-adds button:not([disabled]):hover{color:var(--ink)}
+.pr-adds button:not([disabled]):hover i{box-shadow:inset 0 0 0 1.5px var(--blue)}
+.pr-adds .pr-lab .pr-chip{margin-left:6px;vertical-align:1px}
+/* phones and narrow tablets: one column, result under the inputs */
+@media (max-width:860px){
+  .pr-top{padding-top:calc(var(--hh) + 48px)}
+  .pr-head h1{font-size:40px;line-height:46px}
+  .pr-head p{font-size:17px;line-height:26px}
+  .pr-calc{grid-template-columns:1fr;margin-top:40px}
+  .pr-calc-in,.pr-calc-out{padding:28px 20px}
+  .pr-calc-out{border-left:0;border-top:1px solid var(--line)}
+  .pr-out-in{position:static}
+  .pr-calc .stabs{gap:12px}
+}
+/* overflow:clip keeps the rounded corners without making a scroll box, so the sticky result works */
+.pr-calc{overflow:clip}
 </style>
 <link rel="stylesheet" href="/assets/motion/motion.css">
 </head>
@@ -1548,7 +1573,7 @@ html:not([data-bg]) .bgx{display:none}
         </div>
 
         <div class="pr-adds" id="prAdds">
-          <span class="pr-lab">Add-ons</span>
+          <span class="pr-lab">Add-ons <span class="pr-chip">Draft prices</span></span>
           <ul class="pr-base-r">
             <li><button type="button" role="checkbox" aria-checked="false" data-add="live"><i aria-hidden="true"></i><span><b>Live commentary</b> A voice calls the race as your people move.</span><em data-addp="live"></em></button></li>
             <li><button type="button" role="checkbox" aria-checked="false" data-add="tpl"><i aria-hidden="true"></i><span><b>Personalised templates</b> Your logo, colours and words on every screen.</span><em data-addp="tpl"></em></button></li>
@@ -1557,15 +1582,16 @@ html:not([data-bg]) .bgx{display:none}
         </div>
       </div>
 
-      <div class="pr-calc-out" id="prOut" aria-live="polite">
+      <div class="pr-calc-out" id="prOut" aria-live="polite"><div class="pr-out-in">
         <span class="pr-lab" id="prTotL">Total for the challenge</span>
         <div class="pr-big"><span class="rl" id="prTot"><span>498.50 €</span></span></div>
         <p class="pr-note" id="prTotNote">250 people · excl. VAT</p>
         <div class="mrow"><span>Plan</span><span>People and add-ons</span></div>
         <div class="bar" id="prBar" style="--m:40%"><i></i></div>
+        <div class="pct"><span class="rl h" id="prPctP"><span>40%</span></span><span class="rl a" id="prPctX"><span>60%</span></span></div>
         <div class="pr-lines" id="prLines"></div>
         <a class="btn pri" href="https://calendly.com/sportin?utm_source=pricing-estimate" target="_blank" rel="noopener">Talk it through</a>
-      </div>
+      </div></div>
     </form>
     <p class="pr-vat">Prices exclude VAT.</p>
   </div>
@@ -2088,7 +2114,7 @@ kick();
     months.forEach(b=>b.setAttribute('aria-selected',+b.dataset.months===st.m));
     $('prMonthsBox').hidden=!comp;
     adds.forEach(b=>{const a=ADDS[b.dataset.add];b.disabled=comm;b.setAttribute('aria-checked',!comm&&st.a.has(b.dataset.add));
-      b.querySelector('em').innerHTML='+'+eur(a.price)+' <span class="pr-chip">Draft</span><small>'+(a.per==='once'?'one-off':comp?'per month':'per challenge')+'</small>'});
+      b.querySelector('em').innerHTML='+'+eur(a.price)+'<small>'+(a.per==='once'?'one-off':comp?'per month':'per challenge')+'</small>'});
     $('prAddsOff').hidden=!comm;
     $('prHint').textContent=comm?'Free for up to 100 people.':'100 people included. 1.99 € for each person above.';
 
@@ -2096,7 +2122,9 @@ kick();
     roll($('prTot'),comm?'Free':eur(total),now);
     $('prTotNote').textContent=comm?(p<=INCLUDED?ppl(p)+' people · always free':'Free up to 100 people. For '+ppl(p)+', run a challenge or a competition.')
       :comp?ppl(p)+' people · '+eur(total/m)+' a month · excl. VAT':ppl(p)+' people · excl. VAT';
-    $('prBar').style.setProperty('--m',(comm||!total?100:Math.max(8,Math.round(base/total*100)))+'%');
+    const share=comm||!total?100:Math.round(base/total*100);
+    $('prBar').style.setProperty('--m',Math.max(4,Math.min(96,share))+'%');
+    roll($('prPctP'),share+'%',now);roll($('prPctX'),(100-share)+'%',now);
 
     const rows=comm?[['Community, up to 100 people','Free']]
       :[[comp?'Competition, '+m+' × 400 €':'Challenge, up to 30 days',eur(base)],[ppl(extraP)+' people above 100'+(comp?', '+m+' months':''),eur(extra)],...addRows.map(x=>[x[0],eur(x[1])])];
