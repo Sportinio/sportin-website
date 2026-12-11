@@ -5,7 +5,8 @@
      - Challenge: 200 euro per challenge, up to 30 days, 100 people included; 1.99 euro for each person above 100.
      - Competition (like League of Brands): 400 euro per month, minimum 3 months, 100 people included; 1.99 euro for
        each person above 100, per month.
-     The estimator prices only what is paid: a challenge or a competition. Words are drafts for Adrian. -->
+     The estimator shows the community as the free base and everything paid as an add-on (2026-12-11). Words are
+     drafts for Adrian. -->
 <section class="pr-top" id="pricing" aria-labelledby="prH1">
   <div class="wrap">
     <div class="pr-head">
@@ -14,24 +15,20 @@
     </div>
 
 
-    <!-- Estimator, high-tech version (2026-12-11): a dark console in the homepage League card's language (Inter 800
-         rolling numbers, momentum bar, live dot, scan line), one block for community, challenge and competition.
-         Add-on prices are drafts until Adrian sets them. -->
+    <!-- Estimator (2026-12-11): white console in the homepage League card's language (Inter 800 rolling numbers,
+         momentum bar, live dot). The community is the free base; challenge, competition and the extras are add-ons
+         switched on in one list (Adrian, 2026-12-11). Extra prices are drafts until Adrian sets them. -->
     <form class="px" id="estimate" aria-labelledby="prCalcT" onsubmit="return false">
       <div class="px-top">
         <h2 class="px-live" id="prCalcT"><i aria-hidden="true"></i>Live estimate</h2>
-        <div class="stabs px-tabs" role="tablist" aria-label="What do you want to run?">
-          <button class="stab" type="button" role="tab" data-kind="community" aria-selected="false" aria-controls="prOut"><span>Community</span><i></i></button>
-          <button class="stab" type="button" role="tab" data-kind="challenge" aria-selected="true" aria-controls="prOut"><span>Challenge</span><i></i></button>
-          <button class="stab" type="button" role="tab" data-kind="competition" aria-selected="false" aria-controls="prOut"><span>Competition</span><i></i></button>
-        </div>
       </div>
 
       <div class="px-grid">
         <div class="px-in">
-          <section class="px-sec px-plan" aria-label="Plan">
-            <div class="px-price"><span class="rl" id="prPlanP"><span>200 €</span></span><span class="px-unit" id="prPlanU">per challenge</span></div>
-            <ul class="px-feats" id="prFeats"></ul>
+          <section class="px-sec px-plan" aria-labelledby="prBaseL">
+            <div class="px-head"><span class="px-k" id="prBaseL">Your community</span></div>
+            <div class="px-price"><span class="rl"><span>Free</span></span><span class="px-unit">up to 100 people, always</span></div>
+            <ul class="px-feats"><li style="--i:0">Leaderboard with levels</li><li style="--i:1">Public or private</li><li style="--i:2">Sentry anti-cheat</li></ul>
           </section>
 
           <section class="px-sec" aria-labelledby="prPeopleL">
@@ -42,41 +39,58 @@
             <div class="px-legend"><span><i class="inc"></i>Included, 100</span><span><i class="ext"></i><span id="prExtraP">150 more</span></span><span><i></i>Each dot, 25 people</span></div>
           </section>
 
-          <section class="px-sec" id="prMonthsBox" hidden aria-labelledby="prMonthsL">
-            <div class="px-head"><span class="px-k" id="prMonthsL">Season length, months</span></div>
-            <div class="stabs px-tabs" role="tablist" aria-labelledby="prMonthsL">
-              <button class="stab" type="button" role="tab" data-months="3" aria-selected="true"><span>3</span><i></i></button>
-              <button class="stab" type="button" role="tab" data-months="6" aria-selected="false"><span>6</span><i></i></button>
-              <button class="stab" type="button" role="tab" data-months="9" aria-selected="false"><span>9</span><i></i></button>
-              <button class="stab" type="button" role="tab" data-months="12" aria-selected="false"><span>12</span><i></i></button>
+          <section class="px-sec" aria-labelledby="prPlayL">
+            <div class="px-head"><span class="px-k" id="prPlayL">What you play</span></div>
+            <div class="px-mods">
+              <button type="button" class="px-mod" role="switch" aria-checked="false" data-play="challenge">
+                <span class="px-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span>
+                <span class="px-mt"><b>Challenge</b><span>Up to 30 days, 100 people included.</span></span>
+                <span class="px-st"><em></em><span class="px-sw"><i></i><span class="px-on">On</span><span class="px-off">Off</span></span></span>
+              </button>
+              <div class="px-play" id="prCompBox">
+              <button type="button" class="px-mod" role="switch" aria-checked="false" data-play="competition">
+                <span class="px-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg></span>
+                <span class="px-mt"><b>Competition</b><span>A 3 to 12 month season, like League of Brands.</span></span>
+                <span class="px-st"><em></em><span class="px-sw"><i></i><span class="px-on">On</span><span class="px-off">Off</span></span></span>
+              </button>
+              <div class="px-sub" id="prMonthsBox" hidden>
+                <span class="px-k" id="prMonthsL">Season, months</span>
+                <div class="stabs px-tabs" role="tablist" aria-labelledby="prMonthsL">
+                  <button class="stab" type="button" role="tab" data-months="3" aria-selected="true"><span>3</span><i></i></button>
+                  <button class="stab" type="button" role="tab" data-months="6" aria-selected="false"><span>6</span><i></i></button>
+                  <button class="stab" type="button" role="tab" data-months="9" aria-selected="false"><span>9</span><i></i></button>
+                  <button class="stab" type="button" role="tab" data-months="12" aria-selected="false"><span>12</span><i></i></button>
+                </div>
+              </div>
+              </div>
             </div>
           </section>
 
           <section class="px-sec" aria-labelledby="prAddsL">
-            <div class="px-head"><span class="px-k" id="prAddsL">Add-ons</span><span class="px-draft">Draft prices</span></div>
+            <div class="px-head"><span class="px-k" id="prAddsL">Extras</span><span class="px-draft">Draft prices</span></div>
             <div class="px-mods">
               <button type="button" class="px-mod" role="switch" aria-checked="false" data-add="live">
                 <span class="px-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg><b class="px-wave"><i></i><i></i><i></i><i></i><i></i></b></span>
                 <span class="px-mt"><b>Live commentary</b><span>A voice calls the race as your people move.</span></span>
-                <span class="px-st"><em data-addp="live"></em><span class="px-sw"><i></i><span class="px-on">On</span><span class="px-off">Off</span></span></span>
+                <span class="px-st"><em></em><span class="px-sw"><i></i><span class="px-on">On</span><span class="px-off">Off</span></span></span>
               </button>
               <button type="button" class="px-mod" role="switch" aria-checked="false" data-add="tpl">
                 <span class="px-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></span>
                 <span class="px-mt"><b>Personalised templates</b><span>Your logo, colours and words on every screen.</span></span>
-                <span class="px-st"><em data-addp="tpl"></em><span class="px-sw"><i></i><span class="px-on">On</span><span class="px-off">Off</span></span></span>
+                <span class="px-st"><em></em><span class="px-sw"><i></i><span class="px-on">On</span><span class="px-off">Off</span></span></span>
               </button>
             </div>
-            <p class="px-hint" id="prAddsOff" hidden>Add-ons come with a challenge or a competition.</p>
+            <p class="px-hint" id="prAddsOff">Turn on a challenge or a competition first.</p>
           </section>
         </div>
 
         <aside class="px-out" id="prOut" aria-live="polite"><div class="px-out-in" id="prOutIn">
-          <span class="px-k" id="prTotL">Total for the challenge</span>
-          <div class="px-total"><span class="rl" id="prTot"><span>498.50 €</span></span></div>
-          <p class="px-note" id="prTotNote">250 people · excl. VAT</p>
-          <div class="mrow"><span>Plan</span><span>People and add-ons</span></div>
-          <div class="bar" id="prBar" style="--m:40%"><i></i></div>
-          <div class="pct"><span class="rl h" id="prPctP"><span>40%</span></span><span class="rl a" id="prPctX"><span>60%</span></span></div>
+          <span class="px-k" id="prTotL">Your community</span>
+          <div class="px-total"><span class="rl" id="prTot"><span>Free</span></span></div>
+          <p class="px-note" id="prTotNote">250 people</p>
+          <div class="mrow"><span>What you play</span><span>People and extras</span></div>
+          <div class="bar" id="prBar" style="--m:96%"><i></i></div>
+          <div class="pct"><span class="rl h" id="prPctP"><span>100%</span></span><span class="rl a" id="prPctX"><span>0%</span></span></div>
           <div class="px-lines" id="prLines"></div>
           <a class="btn pri" href="https://calendly.com/sportin?utm_source=pricing-estimate" target="_blank" rel="noopener">Talk it through</a>
           <p class="px-vat">Prices exclude VAT. No card needed to start.</p>

@@ -171,6 +171,15 @@
 .px-mod[aria-checked=true] .px-sw{color:var(--px-live);background:rgba(31,168,74,.08);box-shadow:inset 0 0 0 1px rgba(31,168,74,.35)}
 .px-mod[aria-checked=true] .px-sw i{background:var(--px-live);animation:pxPulse 2s var(--E) infinite}
 .px-mod[aria-checked=true] .px-on{display:inline}.px-mod[aria-checked=true] .px-off{display:none}
+/* competition: the season picker opens inside the module, attached under it */
+.px-play{display:grid}
+.px-play.on .px-mod{border-radius:16px 16px 0 0}
+.px-sub{display:flex;align-items:center;gap:24px;padding:4px 18px 0 82px;border-radius:0 0 16px 16px;background:rgba(7,81,251,.05);
+  box-shadow:inset 1.5px 0 0 var(--px-blue),inset -1.5px 0 0 var(--px-blue),inset 0 -1.5px 0 var(--px-blue);animation:pxIn .35s var(--E)}
+.px-sub[hidden]{display:none}
+.px-sub .px-k{white-space:nowrap;padding-bottom:16px}
+.px-sub .stabs{flex:1;max-width:280px}
+.px-sub .stab{padding:12px 0 14px;font-variant-numeric:tabular-nums}
 .px-hint{margin:12px 0 0;font:400 13px/18px var(--body);color:var(--px-t3)}
 
 /* result: the total leads */
@@ -203,6 +212,7 @@
   .px-out-in{min-height:0;padding:24px 20px 28px}
   .px-field{grid-template-columns:repeat(20,1fr)}
   .px-mod{grid-template-columns:40px 1fr;gap:12px}.px-ic{width:40px;height:40px}
+  .px-sub{padding:4px 16px 0 68px;gap:16px}.px-sub .px-k{display:none}
   .px-st{grid-column:2;flex-direction:row;justify-content:space-between;align-items:center}
   .px-total .rl,.px-total .rl span{font-size:44px;height:50px;line-height:50px}
 }
