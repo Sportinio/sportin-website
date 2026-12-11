@@ -12,14 +12,14 @@
 <meta property="og:title" content="SportIn pricing · Free community, paid challenges and competitions">
 <meta property="og:description" content="Your SportIn community is free for up to 100 people. A challenge costs 200 euro for up to 30 days; a competition 400 euro a month, minimum 3 months.">
 <meta property="og:url" content="https://www.sportin.io/pricing">
-<meta property="og:image" content="https://www.sportin.io/og-home.png">
+<meta property="og:image" content="https://www.sportin.io/og-home-blue.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SportIn: Turn your community into revenue. Six level medals climbing a route.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SportIn pricing · Free community, paid challenges and competitions">
 <meta name="twitter:description" content="Your SportIn community is free for up to 100 people. A challenge costs 200 euro for up to 30 days; a competition 400 euro a month, minimum 3 months.">
-<meta name="twitter:image" content="https://www.sportin.io/og-home.png">
+<meta name="twitter:image" content="https://www.sportin.io/og-home-blue.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -428,7 +428,7 @@ html:not([data-bg]) .bgx{display:none}
 .sbar{position:absolute;left:0;right:0;bottom:0;height:64px;background:var(--bg);border-top:1px solid var(--line)}
 .sbar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;font:400 13px/18px var(--desc);letter-spacing:0;color:var(--navc)}
 :root[data-theme=dark] .sbar .wrap{color:#C9D0DC}
-.sbar nav{display:flex;gap:20px}
+.sbar nav{display:flex;gap:24px}
 .sbar a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.sbar a:hover{text-decoration:underline}
 .sfoot .sbar a:focus-visible{outline-color:#0A1020}:root[data-theme=dark] .sfoot .sbar a:focus-visible{outline-color:#6E9BFF}
 @media(max-width:767px){
@@ -608,9 +608,26 @@ html:not([data-bg]) .bgx{display:none}
 .xvp i{color:#fff;position:absolute;left:50%;top:59.4%;translate:-50% -50%;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--blue)}
 .xvp:focus-visible{outline:none}.xvp:focus-visible i{outline:2px solid var(--rot);outline-offset:2px}
 .xvp svg{width:24px;height:24px;translate:2px 0}
-.xvp[hidden]{display:none}
+.xvp{z-index:3}.xvp:not([data-rm]) i{color:var(--ink);background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.74));-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.9),0 2px 10px rgba(10,16,32,.14)}.xvp:not([data-rm]):hover i,.xvp:not([data-rm]):active i{background:rgba(255,255,255,.86)}.xvp[hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){.xv.hold .xvf{opacity:0;translate:0 20px;filter:blur(5px)}.xv .xvf{transition:opacity .5s var(--E),translate .5s var(--E),filter .5s var(--E)}}
 @media(prefers-reduced-motion:reduce){.xvs{transition:none}}
+/* phone: pause/play and full screen buttons, bottom right of the frame. Hidden from 768 up. */
+.xvk{display:none}
+@media(max-width:767px){
+  .xvk:not([hidden]){display:flex;gap:12px;position:absolute;right:10px;bottom:10px;z-index:3}
+  .xvf:has(>.xvp:not([hidden])) .xvk{display:none}
+  .xvb{position:relative;width:40px;height:40px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+    color:var(--ink);background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.74));-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.9),0 2px 10px rgba(10,16,32,.14);-webkit-tap-highlight-color:transparent;transition:background-color .2s var(--S),scale .12s var(--S)}
+  .xvb::after{content:"";position:absolute;inset:-2px;border-radius:50%}
+  .xvb:active{background:rgba(255,255,255,.9);scale:.97}
+  .xvb:focus-visible{outline:2px solid var(--rot);outline-offset:2px}
+  .xvb svg{width:16px;height:16px}
+  .xvb .xpl{display:none}.xvb.off .xpz{display:none}.xvb.off .xpl{display:block;translate:1px 0}
+  .xvp i{transition:background-color .2s var(--S),scale .12s var(--S)}
+  .xvp svg{width:20px;height:20px;translate:2px 0}
+  .xvp:active i{scale:.97}}
+@media(hover:hover) and (max-width:767px){.xvb:hover{background:rgba(255,255,255,.86)}.xvp[data-rm]:hover i{background:var(--blueh)}}
+@media(prefers-reduced-motion:reduce){.xvb,.xvp i{transition:none}}
 @media(max-width:767px){.xv{width:calc(100vw - 32px);margin-top:64px}.xvs{top:8px;height:32px;font-size:13px}.xvp i{width:56px;height:56px}}
 .plh{margin:0 auto;text-align:center;font:400 48px/56px var(--title);letter-spacing:-1.2px;color:var(--ink);text-wrap:balance}
 @media(min-width:1700px){.plh{font-size:56px;line-height:64px}}
@@ -1184,106 +1201,141 @@ html:not([data-bg]) .bgx{display:none}
   html .plays.vh .rwc{align-items:center;justify-content:center;text-align:center}
 }
 
-.sfoot{height:auto;padding:56px 24px 24px}
-.sfoot .fpanel{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:680px;border-radius:24px;
-  background:#fff;box-shadow:0 0 0 1px rgba(7,81,251,.12),0 10px 14px -12px rgba(10,16,32,.26)}
-
-.sfoot .fcube{position:absolute;inset:0;z-index:-2;overflow:hidden;border-radius:inherit;pointer-events:none}
+/* Footer (Adrian, 2026-12-10, after tempo.new): the page ends in a rounded rim lit blue from behind; under it the
+   footer sits still and is uncovered as the page scrolls away (desktop, sticky stage inside a clipped footer, no
+   script). Brand cell, four link groups with small capital labels, then the SportIn wordmark across the full width,
+   standing on a lit floor line. Phone: the centred column with dropdown groups (2026-12-08), wordmark at the end. */
+.sfoot{--fg:#fff;--fh:calc(var(--gl) + 456px + var(--mw) * 25 / 208);--rim:56px;--rr:48px;--gl:323px;--mw:min(100vw - 96px,1640px);--floor:96px;
+  position:relative;isolation:isolate;display:flow-root;overflow:clip;height:auto;margin-top:-115px;background:var(--fg);color:var(--ink3)}
+.sfoot .frim{position:absolute;inset:0;z-index:2;pointer-events:none}
+.sfoot .frim i{position:absolute;left:0;right:0;display:block}
+/* glass page edge (Adrian, 2026-12-10): the bottom of the page is a pane of glass. It slides up over the footer
+   with the page, so the logo, links and cubes pass under it, blurred and brighter. No blue outline. */
+.sfoot .fend{top:0;height:var(--gl);z-index:1;border-radius:0 0 var(--rr) var(--rr);
+  background:linear-gradient(180deg,rgba(255,255,255,.60),rgba(255,255,255,.53));
+  -webkit-backdrop-filter:blur(16px) saturate(1.9) brightness(1.06);backdrop-filter:blur(16px) saturate(1.9) brightness(1.06);
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.95),inset 0 -14px 22px -14px rgba(255,255,255,.9),0 18px 36px -22px rgba(10,16,32,.18)}
+.sfoot .fend::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 18%,rgba(255,255,255,.55) 30%,rgba(255,255,255,0) 42%,rgba(255,255,255,0) 62%,rgba(255,255,255,.35) 70%,rgba(255,255,255,0) 78%);
+  -webkit-mask:linear-gradient(180deg,transparent 30%,#000 100%);mask:linear-gradient(180deg,transparent 30%,#000 100%)}
+@media(prefers-reduced-transparency:reduce){.sfoot .fend{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
+.sfoot .fstg{position:relative;isolation:isolate;overflow:clip}
+/* the blue cube background from the earlier footer panel (Adrian, 2026-12-10): cubes top-left and, mirrored, bottom-right,
+   fading to white in the middle */
+.sfoot .fcube{position:absolute;inset:0;z-index:-4;overflow:hidden;pointer-events:none}
 .sfoot .fcube::before{content:"";position:absolute;inset:-8px;filter:blur(2px);
   background:url(/proto/hero-squares.jpg) center top/max(1920px,100%) auto no-repeat}
 .sfoot .fcube.ft{-webkit-mask:linear-gradient(160deg,#000 0%,rgba(0,0,0,.85) 32%,transparent 62%);mask:linear-gradient(160deg,#000 0%,rgba(0,0,0,.85) 32%,transparent 62%)}
 .sfoot .fcube.fb{transform:scaleY(-1);-webkit-mask:linear-gradient(20deg,transparent 38%,rgba(0,0,0,.85) 68%,#000 100%);mask:linear-gradient(20deg,transparent 38%,rgba(0,0,0,.85) 68%,#000 100%)}
-.sfoot .fcube.fb::before{background-position:center top}
-
-.sfoot .fpanel::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse 56% 52% at 50% 50%,rgba(255,255,255,.94) 0%,rgba(255,255,255,.8) 55%,rgba(255,255,255,0) 100%)}
+.sfoot .fvig{position:absolute;inset:0;z-index:-3;pointer-events:none;
+  background:radial-gradient(ellipse 56% 52% at 50% 50%,rgba(255,255,255,.94) 0%,rgba(255,255,255,.8) 55%,rgba(255,255,255,0) 100%)}
 @media(prefers-reduced-transparency:reduce){.sfoot .fcube{display:none}}
-
-.sfoot .fpanel::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:min(1244px,calc(100% - 96px));transform:translateX(-50%);
-  border:solid rgba(7,81,251,.12);border-width:0 1px;pointer-events:none;z-index:1}
-.sfoot .fpanel>.wrap{flex:1;display:flex;align-items:center;width:100%}
-.sfoot .fpanel .sbar .wrap{max-width:var(--max)}
-
-.sfoot .fdir::before{content:"";position:absolute;inset:-48px -60px;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M.5 9V.5H9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") left top/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M0 .5h8.5V9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") right top/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M.5 0v8.5H9' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") left bottom/9px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M0 8.5h8.5V0' fill='none' stroke='%230A1020' stroke-opacity='.45'/%3E%3C/svg%3E") right bottom/9px no-repeat}
-
-.sfoot .fpanel .sbar{position:relative;height:56px;background:none;border-top:1px solid rgba(7,81,251,.12)}
-
-
-.sfoot .fdir{position:relative;display:flex;flex-wrap:wrap;gap:40px 48px;width:100%}
-
-
-.sfoot .fbrand .logo svg{width:112px;height:112px} 
-.sfoot .fbrand{flex:1.7 1 280px;display:flex;flex-direction:column;align-items:flex-start}
-.sfoot .fbrand p{margin-top:20px;max-width:340px;font:400 15px/24px var(--desc);letter-spacing:-.2px;color:var(--ink3);text-wrap:pretty}
-.sfoot .fbrand p span{white-space:nowrap}
-
-
-.sfoot .fnav{flex:3 1 560px;display:flex;flex-wrap:wrap;gap:40px 48px}
-.sfoot .fcol{flex:1 1 150px}
-.sfoot .fcol h3{margin:4px 0 10px;font:600 15px/20px var(--body);letter-spacing:-.1px;color:var(--ink)}
-.sfoot .fcol ul{margin:0;padding:0;list-style:none}
-.sfoot .fdir li a{display:inline-flex;align-items:center;gap:6px;min-height:32px;font:400 15px/20px var(--desc);letter-spacing:-.1px;
-  color:var(--navc);text-decoration:none;transition:color .22s var(--S)}
-.sfoot .fdir li a:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.sfoot .fdir li a svg{flex:none;width:10px;height:10px}
-
-
-.sfoot .fcol li a.fmail{display:inline-block;min-height:0;padding:6px 0}
-.sfoot .fmail span{display:block;font-size:13px;line-height:18px;letter-spacing:0;color:var(--ink3)}
-.sfoot .fmail:hover span{color:var(--navc)}
-
-
-.sfoot .fpanel.hhold>.wrap,.sfoot .fpanel.hhold>.sbar{opacity:0}
-
-.sfoot .fpanel.hhold{box-shadow:0 0 0 1px rgba(7,81,251,.12),0 10px 14px -12px transparent}
-@media(prefers-reduced-motion:no-preference){
- .sfoot .fpanel{transition:box-shadow .6s var(--S)}
- .sfoot .fpanel.hin .fbrand{animation:hrise .6s var(--E) .05s backwards}
- .sfoot .fpanel.hin .fcol:nth-child(1){animation:hrise .6s var(--E) .13s backwards}
- .sfoot .fpanel.hin .fcol:nth-child(2){animation:hrise .6s var(--E) .21s backwards}
- .sfoot .fpanel.hin .fcol:nth-child(3){animation:hrise .6s var(--E) .29s backwards}
- .sfoot .fpanel.hin .sbar{animation:hfade .5s linear .4s backwards}
-}
-@media print{.sfoot .fpanel{clip-path:none!important}.sfoot .fpanel.hhold>.wrap,.sfoot .fpanel.hhold>.sbar{opacity:1}.sfoot .sbl{display:none}}
-
-
+/* giant word: the official SPORTIN logo file (assets/site/logo), never retyped or cut. Full width, standing on the
+   floor line (Adrian, 2026-12-10). */
+.sfoot .fmark{position:absolute;left:50%;bottom:var(--floor);z-index:-1;width:var(--mw);aspect-ratio:208/25;pointer-events:none;translate:-50% 0;
+  background:var(--blue);
+  -webkit-mask:url(/assets/site/logo/sportin-wordmark-black.svg) center/100% 100% no-repeat;mask:url(/assets/site/logo/sportin-wordmark-black.svg) center/100% 100% no-repeat}
+/* the page dissolves into the glass: the footer's top fades in over the page instead of starting with a hard edge */
+.sfoot{--fade:150px;-webkit-mask:linear-gradient(transparent 0,rgba(0,0,0,.35) calc(var(--fade) * .4),#000 var(--fade));mask:linear-gradient(transparent 0,rgba(0,0,0,.35) calc(var(--fade) * .4),#000 var(--fade))}
+@media(max-width:900px){.sfoot{--fade:100px}}
+@media print{.sfoot{-webkit-mask:none;mask:none}}
+/* the logo as seven letters, each masked from the official file at its own box, so each can be drawn on its own
+   (Adrian, 2026-12-10). Together they show the logo exactly. */
+.sfoot .fmark.flet{background:none;-webkit-mask:none;mask:none}
+.sfoot .flt{position:absolute;top:0;bottom:0;display:block;background:var(--blue);
+  -webkit-mask-image:url(/assets/site/logo/sportin-wordmark-black.svg);mask-image:url(/assets/site/logo/sportin-wordmark-black.svg);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+/* spacing marker between two letters while the logo is built */
+.sfoot .fgap{position:absolute;z-index:3;height:9px;margin-top:-4px;pointer-events:none;border:solid #F2457A;border-width:0 1px;opacity:0;transition:opacity .25s linear}
+.sfoot .fgap::before{content:"";position:absolute;left:0;right:0;top:4px;height:1px;background:#F2457A}
+.sfoot .fgap b{position:absolute;left:50%;top:12px;translate:-50% 0;padding:1px 5px;border-radius:4px;background:#F2457A;color:#fff;font:600 10px/14px "Instrument Sans",sans-serif;font-variant-numeric:tabular-nums}
+.sfoot .fgap.on{opacity:1}
+.sfoot .fbase{position:absolute;z-index:3;height:0;pointer-events:none;border-top:1px dashed rgba(7,81,251,.5);transform-origin:left;transform:scaleX(0);transition:transform .7s var(--E),opacity .3s linear}
+.sfoot .fbase.on{transform:scaleX(1)}
+@media(max-width:600px){.sfoot .sbl .hbd{display:none}}
+.sfoot .fbase b{position:absolute;right:0;top:-18px;font:600 10px/14px "Instrument Sans",sans-serif;color:rgba(7,81,251,.8)}
+/* logo: the flat official file with a very small drop shadow (Adrian, 2026-12-10) */
+.sfoot .fmk{position:absolute;inset:0;z-index:-1;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(10,16,32,.14))}
+.sfoot .fback{position:absolute;left:50%;bottom:var(--floor);z-index:-2;width:var(--mw);height:calc(var(--mw) * .3);translate:-50% 20%;pointer-events:none;
+  background:radial-gradient(40% 50% at 50% 60%,rgba(143,180,255,.30),rgba(7,81,251,.18) 55%,rgba(7,81,251,0) 80%);filter:blur(40px)}
+.sfoot .ffloor{position:absolute;left:0;right:0;bottom:var(--floor);z-index:-1;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(7,81,251,0),rgba(7,81,251,.15) 25%,rgba(7,81,251,.4) 50%,rgba(7,81,251,.15) 75%,rgba(7,81,251,0))}
+/* one width for the whole footer: the links and the bottom line share the logo's edges (Adrian, 2026-12-10) */
+.sfoot .finner.wrap{max-width:none;width:var(--mw);padding-left:0;padding-right:0}
+.sfoot .finner{position:relative;display:grid;grid-template-columns:minmax(316px,1.3fr) 4fr;grid-template-rows:1fr auto;gap:48px 24px;
+  padding-top:calc(var(--gl) + 72px);padding-bottom:clamp(36px,6svh,48px)}
+.sfoot .fbrand{display:flex;flex-direction:column;align-items:flex-start}
+.sfoot .fbrand .logo svg{width:48px;height:48px}
+.sfoot .fbrand p{margin-top:20px;max-width:15em;font:400 15px/22px var(--desc);letter-spacing:-.1px;color:var(--ink3);text-wrap:pretty}
 .sfoot .fapp{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.sfoot .fstore{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 16px 0 12px;border-radius:10px;background:#0A1020;color:#fff;text-decoration:none;
+.sfoot .fstore{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 14px 0 12px;border-radius:10px;background:#0A1020;color:#fff;text-decoration:none;
   border:1px solid rgba(255,255,255,.14);transition:background .2s var(--S)}
 .sfoot .fstore:hover{background:#000}
-.sfoot .fstore:focus-visible{border-radius:10px} 
-.sfoot .fstore svg{flex:none;width:24px;height:24px}
-.sfoot .fstore>span:not(.sr){display:flex;flex-direction:column;font:600 17px/20px var(--body);letter-spacing:-.2px}
-.sfoot .fstore small{font:400 11px/13px var(--desc);letter-spacing:0;color:rgba(255,255,255,.85)}
-
-
+.sfoot .fstore:focus-visible{border-radius:10px}
+.sfoot .fstore svg{flex:none;width:22px;height:22px}
+.sfoot .fstore>span:not(.sr){display:flex;flex-direction:column;font:600 16px/18px var(--body);letter-spacing:-.2px}
+.sfoot .fstore small{font:400 10.5px/12px var(--desc);letter-spacing:0;color:rgba(255,255,255,.85)}
+/* four equal link columns on one rhythm (Adrian, 2026-12-10: the uneven gaps looked unbalanced) */
+.sfoot .fnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 0;align-content:start}
+/* hairline dividers between the columns */
+.sfoot .fcol{padding-left:24px;border-left:1px solid rgba(10,16,32,.08);min-height:100%}
+@media(min-width:901px) and (max-width:1299px){.sfoot{--fh:calc(var(--gl) + 548px + var(--mw) * 25 / 208)}.sfoot .finner{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;row-gap:40px}.sfoot .fbrand{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:24px}.sfoot .fbrand p{margin-top:0}.sfoot .fapp{margin:0 0 0 auto}.sfoot .fnav{grid-template-columns:repeat(4,minmax(0,1fr))}.sfoot .fcol:first-child{padding-left:0;border-left:0}.sfoot .fcol li a,.sfoot .fcol li{font-size:14px}}
+.sfoot .fcol h3{margin:0 0 14px;font:500 12px/16px var(--body);text-transform:uppercase;letter-spacing:.08em;color:#6B7387}
+.sfoot .fcol ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.sfoot .fcol li a{display:inline-flex;align-items:center;min-height:28px;font:400 15px/20px var(--desc);letter-spacing:-.1px;
+  color:var(--navc);text-decoration:none;transition:color .15s ease-out}
+/* the cookie script adds a "Cookie settings" button in its own li after Privacy; it inherits font and colour from the li */
+.sfoot .fcol li{display:flex;flex-direction:column;align-items:inherit;font:400 15px/20px var(--desc);letter-spacing:-.1px;color:var(--navc);transition:color .15s ease-out}
+.sfoot .fcol li>button{min-height:28px}
+.sfoot .fcol li a:hover,.sfoot .fcol li:has(>button:hover){color:var(--blue)}
+.sfoot .fcol li>button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.sfoot .fcol li a.fmail{display:inline-block;min-height:0;padding:4px 0}
+.sfoot .fmail span{display:block;font-size:13px;line-height:18px;letter-spacing:0;color:var(--ink3)}
+.sfoot .fmail:hover span{color:var(--blue)}
+.sfoot .fnotes{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px 24px;align-self:end;
+  font:400 13.5px/18px var(--desc);letter-spacing:0;color:var(--ink3)}
+.sfoot .fss{display:none}
+@media(min-width:901px){
+  .sfoot .fstg,.sfoot .finner{height:var(--fh)}
+}
+/* curtain reveal: the stage sticks to the bottom of the screen while the footer box (clipped) slides up over it */
+@media(min-width:901px) and (prefers-reduced-motion:no-preference){
+  .sfoot{height:var(--fh);clip-path:inset(0)}
+  .sfoot .ftrack{height:calc(100vh + var(--fh));margin-top:-100vh;pointer-events:none}
+  .sfoot .fstg{position:sticky;top:calc(100vh - var(--fh));pointer-events:auto}
+}
+/* phones: the same slide-up. The footer's height comes from its content (it changes when a dropdown opens), so a
+   script measures it into --fh and adds .fcur (Adrian, 2026-12-10). */
+@media(max-width:900px) and (prefers-reduced-motion:no-preference){
+  .sfoot.fcur{height:var(--fh);clip-path:inset(0)}
+  .sfoot.fcur .ftrack{height:calc(100vh + var(--fh));margin-top:-100vh;pointer-events:none}
+  .sfoot.fcur .fstg{position:sticky;top:calc(100vh - var(--fh));pointer-events:auto}
+}
+@media print{.sfoot{height:auto;clip-path:none}.sfoot .ftrack{height:auto;margin:0}.sfoot .fstg{position:relative;top:auto}}
+@media(max-width:900px){
+  .sfoot{--rim:40px;--rr:32px;--gl:165px;--mw:calc(100vw - 40px);--floor:calc(7vw + 20px);margin-top:-75px}
+  .sfoot .fcol{padding-left:0;border-left:0;min-height:0}
+  .sfoot .finner{grid-template-columns:1fr;padding-bottom:calc(var(--floor) + (100vw - 40px) * 25 / 208 + 32px)}
+  .sfoot .fnav{grid-template-columns:1fr 1fr}
+}
 @media(max-width:600px){
-  .sfoot{padding:40px 12px 12px}
-  .sfoot .fpanel{min-height:0}
-  .sfoot .fpanel::after{width:calc(100% - 16px)}
-  .sfoot .fdir::before{display:none}
-  .sfoot .fpanel>.wrap{padding-top:48px;padding-bottom:40px}
-  .sfoot .fdir{flex-direction:column;align-items:center;gap:36px;text-align:center}
-  .sfoot .fbrand{flex:none;align-items:center}
-  .sfoot .fbrand .logo svg{width:64px;height:64px}
+  .sfoot .finner{gap:36px;padding-top:calc(var(--gl) + 32px);text-align:center}
+  .sfoot .fbrand{align-items:center}
+  .sfoot .fbrand .logo svg{width:56px;height:56px}
   .sfoot .fbrand p{margin-top:12px}
   .sfoot .fapp{justify-content:center;margin-top:20px}
-  .sfoot .fnav{flex:none;flex-direction:column;align-items:center;gap:0;width:100%;border-top:1px solid rgba(10,16,32,.1)}
-  .sfoot .fcol{flex:none;width:100%;border-bottom:1px solid rgba(10,16,32,.1)}
-  .sfoot .fcol h3{margin:0}
-  .sfoot .fdir li a{justify-content:center}
+  .sfoot .fnav{display:flex;flex-direction:column;gap:0;border-top:1px solid rgba(10,16,32,.1)}
+  .sfoot .fcol{width:100%;border-bottom:1px solid rgba(10,16,32,.1)}
+  .sfoot .fcol h3{margin:0;font:600 15px/20px var(--body);text-transform:none;letter-spacing:-.1px;color:var(--ink)}
+  .sfoot .fcol ul{align-items:center}
   .sfoot .ftg{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;padding:0;border:0;background:none;cursor:pointer;font:inherit;letter-spacing:inherit;color:inherit}
   .sfoot .ftg svg{width:12px;height:12px;flex:none;transition:transform .3s var(--E)}
   .sfoot .fcol.open .ftg svg{transform:rotate(180deg)}
   .sfoot .ftg:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:8px}
   .sfoot .fx ul{display:none;padding-bottom:16px}
-  .sfoot .fx.open ul{display:block;animation:ffold .35s var(--E)}
-  .sfoot .fpanel .sbar{height:auto}
-  .sfoot .fpanel .sbar .wrap{height:auto;flex-direction:column;align-items:center;gap:2px;padding-top:16px;padding-bottom:12px;text-align:center}
-  .sfoot .sbar nav{flex-wrap:nowrap;justify-content:center;gap:0 18px}
+  .sfoot .fx.open ul{display:flex;animation:ffold .35s var(--E)}
+  .sfoot .fnotes{flex-direction:column;gap:2px}
   .sfoot .fsl{display:none}
+  .sfoot .fss{display:inline}
 }
 @keyframes ffold{from{opacity:0;transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.sfoot .fx.open ul{animation:none}.sfoot .ftg svg{transition:none}}
@@ -1293,6 +1345,17 @@ html:not([data-bg]) .bgx{display:none}
 .plays.vh .p4 .plate{padding:28px 24px}
 .plays.vh .pv.ugc{position:static;display:flex;gap:12px;justify-content:center;align-items:center;min-height:384px}
 .plays.vh .pv.ugc img,.plays.vh .pv.ugc .u1,.plays.vh .pv.ugc .u2,.plays.vh .pv.ugc .u3{position:static;transform:none;flex:0 1 198px;min-width:0;width:198px;height:auto}
+/* Run Cam video template (Adrian, 2026-12-10): the production video template, front and centre */
+.plays.vh .pv.ugc .uv{display:block;flex:0 1 198px;min-width:0;width:198px}
+.plays.vh .pv.ugc .uvb{position:relative;display:block;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#0A1020;box-shadow:0 6px 12px -8px rgba(10,16,32,.35)}
+.plays.vh .pv.ugc .uvb video{display:block;width:100%;height:100%;object-fit:cover}
+.plays.vh .pv.ugc .utag{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:5px;padding:4px 8px 4px 7px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font:600 11px/1 var(--body);letter-spacing:.01em}
+.plays.vh .pv.ugc .utag::before{content:"";width:0;height:0;border-style:solid;border-width:4px 0 4px 6px;border-color:transparent transparent transparent var(--blue)}
+@media(min-width:768px){.plays.vh .pv.ugc .u1{order:1}.plays.vh .pv.ugc .uv{order:2}.plays.vh .pv.ugc .u3{order:3}}
+@media(max-width:767px){
+  html .plays.vh .pv.ugc .ugt .uv{flex:0 0 100%;width:100%;height:360px;display:flex;justify-content:center;scroll-snap-align:center}
+  html .plays.vh .pv.ugc .ugt .uvb{height:100%;width:auto}
+}
 .nav{display:flex!important}
 @media(max-width:1099px){.nav{display:none!important}}
 #plays,#where{scroll-margin-top:var(--hh)}
@@ -1372,7 +1435,43 @@ html:not([data-bg]) .bgx{display:none}
 .pr-months output{width:96px;height:44px;display:grid;place-items:center end;padding:0 12px;border:1px solid var(--line);border-radius:8px;font:600 16px/1 var(--body);color:var(--ink)}
 .pr-months input[type=range]{flex:1;accent-color:var(--blue);height:24px}
 @media (prefers-reduced-motion:reduce){.pr-seg span{transition:none}}
+/* estimator v2 (2026-12-11): homepage parts. .rl, .bar and .mrow come from the homepage CSS the shell carries.
+   The homepage scopes its "Ways to play" tabs to .plays .sl, so the same tab rules are repeated here, values unchanged. */
+.pr-calc .stabs{display:flex;gap:16px;margin:0 0 24px}
+.pr-calc .stab{position:relative;flex:1 1 0;min-width:0;padding:0 0 14px;border:0;background:none;text-align:left;cursor:pointer;
+  font:600 15px/20px var(--body);color:var(--ink3);transition:color .3s var(--E)}
+.pr-calc .stab:hover,.pr-calc .stab[aria-selected=true]{color:var(--ink)}
+.pr-calc .stab:focus-visible{outline:2px solid var(--rot);outline-offset:4px;border-radius:4px}
+.pr-calc .stab i{position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:1px;background:light-dark(rgba(10,16,32,.1),rgba(255,255,255,.14));overflow:hidden}
+.pr-calc .stab i::after{content:"";position:absolute;inset:0;background:var(--rot);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--E)}
+.pr-calc .stab[aria-selected=true] i::after{transform:none}
+.pr-months .stabs{margin:0}
+.pr-months .stab{text-align:center}
+.pr-calc-out .pr-big{display:flex}
+.pr-calc-out .pr-big .rl{font:inherit;letter-spacing:inherit;height:56px;color:var(--ink)}
+.pr-note{margin:0 0 8px;font:400 14px/20px var(--body);color:var(--ink3)}
+.pr-calc-out .mrow{margin-top:16px}
+.pr-calc-out .bar i{transition:left .8s var(--E)}
+.pr-lines{display:grid;margin:4px 0 24px}
+.pr-lines div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font:400 14px/20px var(--body);color:var(--ink3)}
+.pr-lines div:last-child{border-bottom:0}
+.pr-lines .rl{font:600 14px/20px var(--body);height:20px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr-adds{margin-top:20px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.pr-adds button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:18px 1fr auto;gap:12px;align-items:flex-start;width:100%;cursor:pointer;
+  font:400 15px/22px var(--body);color:var(--ink3)}
+.pr-adds button b{display:block;font-weight:600;color:var(--ink)}
+.pr-adds button em{font:600 14px/22px var(--body);font-style:normal;color:var(--ink);white-space:nowrap;text-align:right}
+.pr-adds button em small{display:block;font-weight:400;font-size:13px;color:var(--ink3)}
+.pr-adds button:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:4px}
+/* unticked: an empty ring; ticked: the page's own tick */
+.pr-adds .pr-base-r li i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);transition:background-color .25s var(--S),box-shadow .25s var(--S)}
+.pr-adds .pr-base-r li i::after{opacity:0;transition:opacity .2s var(--S)}
+.pr-adds .pr-base-r li [aria-checked=true] i{background:var(--chipbg);box-shadow:none}
+.pr-adds .pr-base-r li [aria-checked=true] i::after{opacity:1}
+.pr-adds button[disabled]{opacity:.45;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){.pr-calc .stab i::after,.pr-calc-out .bar i,.pr-adds .pr-base-r li i,.pr-adds .pr-base-r li i::after{transition:none}}
 </style>
+<link rel="stylesheet" href="/assets/motion/motion.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1446,39 +1545,52 @@ html:not([data-bg]) .bgx{display:none}
     </div>
     <p class="pr-vat">Prices exclude VAT.</p>
 
+    <!-- Estimator (2026-12-11): one block for community, challenge and competition, built from homepage parts:
+         the "Ways to play" tabs (.stabs/.stab), the League card's rolling numbers (.rl) and momentum bar (.bar, .mrow),
+         and the primary button. Add-on prices are drafts until Adrian sets them. -->
     <form class="pr-calc" id="estimate" aria-labelledby="prCalcT" onsubmit="return false">
       <div class="pr-calc-in">
         <h2 class="pr-calc-t" id="prCalcT">Estimate your price</h2>
-        <span class="pr-lab" id="prKindL">What do you want to run?</span>
-        <div class="pr-seg" role="radiogroup" aria-labelledby="prKindL">
-          <label><input type="radio" name="prKind" value="challenge" checked><span>Challenge</span></label>
-          <label><input type="radio" name="prKind" value="competition"><span>Competition</span></label>
+        <div class="stabs" role="tablist" aria-label="What do you want to run?">
+          <button class="stab" type="button" role="tab" data-kind="community" aria-selected="false" aria-controls="prOut"><span>Community</span><i></i></button>
+          <button class="stab" type="button" role="tab" data-kind="challenge" aria-selected="true" aria-controls="prOut"><span>Challenge</span><i></i></button>
+          <button class="stab" type="button" role="tab" data-kind="competition" aria-selected="false" aria-controls="prOut"><span>Competition</span><i></i></button>
         </div>
+
         <label class="pr-lab" for="prPeople">Number of people</label>
         <div class="pr-people">
           <input type="range" id="prPeople" min="10" max="5000" step="10" value="250">
           <input type="number" id="prPeopleN" min="10" max="5000" step="10" value="250" aria-label="Number of people">
         </div>
-        <p class="pr-hint">100 people included. 1.99 € for each person above.</p>
+        <p class="pr-hint" id="prHint">100 people included. 1.99 € for each person above.</p>
+
         <div class="pr-months" id="prMonthsBox" hidden>
-          <label class="pr-lab" for="prMonths">Months</label>
-          <div class="pr-people">
-            <input type="range" id="prMonths" min="3" max="12" step="1" value="3">
-            <output id="prMonthsN" for="prMonths">3</output>
+          <span class="pr-lab">Months</span>
+          <div class="stabs" role="tablist" aria-label="Months">
+            <button class="stab" type="button" role="tab" data-months="3" aria-selected="true"><span>3</span><i></i></button>
+            <button class="stab" type="button" role="tab" data-months="6" aria-selected="false"><span>6</span><i></i></button>
+            <button class="stab" type="button" role="tab" data-months="9" aria-selected="false"><span>9</span><i></i></button>
+            <button class="stab" type="button" role="tab" data-months="12" aria-selected="false"><span>12</span><i></i></button>
           </div>
-          <p class="pr-hint">Minimum 3 months.</p>
+        </div>
+
+        <div class="pr-adds" id="prAdds">
+          <span class="pr-lab">Add-ons</span>
+          <ul class="pr-base-r">
+            <li><button type="button" role="checkbox" aria-checked="false" data-add="live"><i aria-hidden="true"></i><span><b>Live commentary</b> A voice calls the race as your people move.</span><em data-addp="live"></em></button></li>
+            <li><button type="button" role="checkbox" aria-checked="false" data-add="tpl"><i aria-hidden="true"></i><span><b>Personalised templates</b> Your logo, colours and words on every screen.</span><em data-addp="tpl"></em></button></li>
+          </ul>
+          <p class="pr-hint" id="prAddsOff" hidden>Add-ons come with a challenge or a competition.</p>
         </div>
       </div>
-      <div class="pr-calc-out" aria-live="polite">
-        <span class="pr-lab" id="prBaseL">Challenge, up to 30 days</span>
-        <div class="pr-big sm" id="prBasePrice">200 €</div>
-        <span class="pr-lab">People above 100</span>
-        <div class="pr-big sm" id="prExtra">298.50 €</div>
-        <div class="pr-total">
-          <span class="pr-lab" id="prTotL">Total for the challenge</span>
-          <div class="pr-big" id="prTot">498.50 €</div>
-          <p id="prTotNote">250 people · excl. VAT</p>
-        </div>
+
+      <div class="pr-calc-out" id="prOut" aria-live="polite">
+        <span class="pr-lab" id="prTotL">Total for the challenge</span>
+        <div class="pr-big"><span class="rl" id="prTot"><span>498.50 €</span></span></div>
+        <p class="pr-note" id="prTotNote">250 people · excl. VAT</p>
+        <div class="mrow"><span>Plan</span><span>People and add-ons</span></div>
+        <div class="bar" id="prBar" style="--m:40%"><i></i></div>
+        <div class="pr-lines" id="prLines"></div>
         <a class="btn pri" href="https://calendly.com/sportin?utm_source=pricing-estimate" target="_blank" rel="noopener">Talk it through</a>
       </div>
     </form>
@@ -1491,7 +1603,7 @@ html:not([data-bg]) .bgx{display:none}
    dots leave the corner handles and ride the arcs, the label reads the radius. Then the element opens (class hin) and
    onOpen runs. The element is held (class hhold, clipped) from the call until it opens. Callers skip it under reduced
    motion. Options: el, host (positioned box the layer lives in), guides ('hv', 'v' or ''), labelIn (keep the label
-   inside the box at the end), dur, gap, rdur (ms), onOpen. */
+   inside the box at the end), name (shown before the size in the label), dur, gap, rdur (ms), onOpen. */
 window.spBuild=function(o){
   var el=o.el,host=o.host,R=parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,LINE=.45,k=null,t0=0,over=false,started=false;
   var DUR=o.dur||900,GAP=R?(o.gap||100):0,RDUR=R?(o.rdur||420):0,G=o.guides||'';
@@ -1536,7 +1648,7 @@ window.spBuild=function(o){
         k.rd[i].style.transform='translate('+px(v[0])+','+px(v[1])+')';k.rd[i].style.opacity=ro.toFixed(2);
       });}
     k.dim.style.transform='translate('+px(sx/2)+','+px(o.labelIn?Math.min(sy+10,H-30):sy+10)+') translateX(-50%)';
-    var x=q>0?'Radius '+Math.round(rr):Math.round(sx)+' × '+Math.round(sy);if(k.t!==x){k.t=x;k.dim.textContent=x;}
+    var x=R&&q>0?'Radius '+Math.round(rr):(o.name?o.name+' · ':'')+Math.round(sx)+' × '+Math.round(sy);if(k.t!==x){k.t=x;k.dim.textContent=x;}
     if(q>=1){setTimeout(finish,120);return;}
     requestAnimationFrame(tick);
   }
@@ -1570,11 +1682,11 @@ window.spBuild=function(o){
 
 </main>
 <footer class="sfoot">
-  <div class="fpanel">
-  <div class="fcube ft" aria-hidden="true"></div><div class="fcube fb" aria-hidden="true"></div>
-  <div class="wrap">
-    <h2 class="sr">SportIn</h2>
-    <div class="fdir">
+  <div class="frim" aria-hidden="true"><i class="fend"></i></div>
+  <div class="ftrack"><div class="fstg">
+    <div class="fcube ft" aria-hidden="true"></div><div class="fcube fb" aria-hidden="true"></div><div class="fvig" aria-hidden="true"></div><div class="fback" aria-hidden="true"></div><div class="ffloor" aria-hidden="true"></div><div class="fmk" aria-hidden="true"><div class="fmark flet"><i class="flt" style="left:0.000%;width:13.803%;-webkit-mask-size:724.486% 100%;mask-size:724.486% 100%;-webkit-mask-position:0.000% 0;mask-position:0.000% 0" data-l="S"></i><i class="flt" style="left:15.582%;width:14.029%;-webkit-mask-size:712.817% 100%;mask-size:712.817% 100%;-webkit-mask-position:18.124% 0;mask-position:18.124% 0" data-l="P"></i><i class="flt" style="left:31.428%;width:14.971%;-webkit-mask-size:667.951% 100%;mask-size:667.951% 100%;-webkit-mask-position:36.961% 0;mask-position:36.961% 0" data-l="O"></i><i class="flt" style="left:48.284%;width:14.620%;-webkit-mask-size:683.986% 100%;mask-size:683.986% 100%;-webkit-mask-position:56.552% 0;mask-position:56.552% 0" data-l="R"></i><i class="flt" style="left:64.361%;width:14.072%;-webkit-mask-size:710.625% 100%;mask-size:710.625% 100%;-webkit-mask-position:74.901% 0;mask-position:74.901% 0" data-l="T"></i><i class="flt" style="left:79.933%;width:3.875%;-webkit-mask-size:2580.645% 100%;mask-size:2580.645% 100%;-webkit-mask-position:83.155% 0;mask-position:83.155% 0" data-l="I"></i><i class="flt" style="left:85.654%;width:14.312%;-webkit-mask-size:698.690% 100%;mask-size:698.690% 100%;-webkit-mask-position:99.961% 0;mask-position:99.961% 0" data-l="N"></i></div></div>
+    <div class="wrap finner">
+      <h2 class="sr">SportIn</h2>
       <div class="fbrand">
         <a class="logo" href="/" aria-label="SportIn home"><svg viewBox="46 44 122 126" aria-hidden="true"><path fill="currentColor" d="M155.297 47.8312C155.938 49.2677 155.626 49.7109 150.183 55.0829C147.579 57.6532 142.511 62.6569 138.92 66.2021C135.329 69.7474 129.746 75.2193 126.514 78.3627C123.281 81.5057 118.823 85.8567 116.607 88.0315C106.819 97.6379 104.218 100.179 99.3649 104.877C96.5287 107.622 93.4131 110.631 92.441 111.563C91.469 112.495 89.1124 114.793 87.2037 116.67C85.2951 118.547 83.3868 120.347 82.9633 120.669C80.9692 122.188 78.2204 122.838 75.8853 122.342C74.2387 121.992 72.9096 121.165 71.1589 119.4C69.5809 117.809 63.7293 111.716 61.1661 108.995C60.4606 108.247 59.0457 106.76 58.0214 105.692C52.7126 100.154 52.1769 99.5037 51.2742 97.4912C49.6343 93.8367 49.5699 88.5379 51.124 85.1966C51.911 83.5046 52.7081 82.3827 56.6665 77.3948C58.9242 74.5499 60.9882 71.9554 61.2537 71.6292C62.3985 70.2237 66.5265 64.9722 67.3568 63.8655C67.8553 63.2009 68.8435 61.9246 69.5525 61.0299C70.2616 60.1346 71.748 58.2176 72.8561 56.7692C76.7062 51.7368 77.4736 50.9108 79.7049 49.4005C81.93 47.8944 84.1706 46.9066 86.6342 46.3455C87.6414 46.116 91.2379 46.0818 120.234 46.0274C150.255 45.9703 152.759 45.9861 153.43 46.2349C154.287 46.5524 154.997 47.1599 155.297 47.8312Z"/><path fill="currentColor" d="M164.939 120.107C165.215 121.663 164.467 126.811 163.832 127.718C163.694 127.914 163.582 128.186 163.582 128.321C163.58 128.823 161.967 131.165 159.057 134.889C157.411 136.995 155.221 139.807 154.19 141.136C151.512 144.593 145.017 152.833 142.611 155.828C141.958 156.64 140.592 158.381 139.576 159.695C137.302 162.637 136 163.968 134.336 165.055C132.304 166.381 130.443 167.151 127.807 167.754C126.683 168.011 124.392 168.027 95.0134 167.98C64.8062 167.932 63.4033 167.917 62.8489 167.636C61.3454 166.872 61.143 164.974 62.4074 163.497C63.1677 162.61 82.266 143.398 112.27 113.338C127.579 98.0007 133.512 92.1568 134.188 91.7478C134.812 91.3704 135.569 91.0945 136.498 90.9043C138.207 90.5547 138.857 90.5482 140.089 90.8673C141.787 91.3072 142.519 91.8313 144.689 94.1611C145.804 95.3581 147.483 97.1392 148.421 98.1189C150.559 100.353 152.099 101.983 154.96 105.042C156.201 106.367 157.728 107.997 158.352 108.663C162.019 112.572 162.765 113.483 163.394 114.823C164.129 116.39 164.468 117.406 164.7 118.737C164.792 119.269 164.899 119.885 164.939 120.107Z"/></svg></a>
         <p>Your fans, in motion.</p>
@@ -1611,31 +1723,19 @@ window.spBuild=function(o){
             <li><a class="fmail" href="mailto:press@sportin.io">Press <span>press@sportin.io</span></a></li>
           </ul>
         </div>
+        <div class="fcol">
+          <h3 id="ftLegal">Legal</h3>
+          <ul aria-labelledby="ftLegal">
+            <li><a href="/privacy-policy">Privacy</a></li>
+            <li><a href="/terms">Terms</a></li>
+            <li><a href="/trophies-terms"><span class="fsl">Trophies and rewards terms</span><span class="fss">Rewards terms</span></a></li>
+            <li><a href="mailto:hello@sportin.io">Contact</a></li>
+          </ul>
+        </div>
       </nav>
+      <div class="fnotes"><span>&copy; 2026 SportIn SL</span><span>Made in Romania</span></div>
     </div>
-  </div>
-  <div class="sbar">
-    <div class="wrap"><span>&copy; 2026 SportIn SL &middot; Valencia, Spain</span><nav aria-label="Legal"><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a><a href="/trophies-terms"><span class="fsl">Trophies and rewards terms</span><span class="fss">Rewards terms</span></a><a href="mailto:hello@sportin.io">Contact</a></nav></div>
-  </div>
-  </div>
-<script>
-/* Footer panel build: spBuild() (build-v4.html, in the audience section above) draws it like the rows, the logo tiles
-   and the audience cards: straight box first, then the four corners pulled round. Once, by time, when the footer is
-   about a third on screen (the footer is the page end, so scroll cannot always carry it to the end). A panel already
-   on screen at load is left alone. Keyboard focus inside the held panel opens it at once. Reduced motion: none of it. */
-(function(){
-  var foot=document.querySelector('.sfoot'),pan=foot&&foot.querySelector('.fpanel');
-  if(!pan||!window.spBuild||!window.requestAnimationFrame||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  if(pan.getBoundingClientRect().top<innerHeight*.9)return;
-  var b=spBuild({el:pan,host:foot,guides:'hv',labelIn:true,dur:1100,gap:140,rdur:560});
-  function check(){
-    var r=pan.getBoundingClientRect();if(r.top>innerHeight-r.height/3)return;
-    removeEventListener('scroll',check);removeEventListener('resize',check);b.start();
-  }
-  addEventListener('scroll',check,{passive:true});addEventListener('resize',check);
-  pan.addEventListener('focusin',b.finish);
-})();
-</script>
+  </div></div>
 <script>
 /* Phone footer (Adrian, 2026-12-08): each link group's heading becomes a button that opens its list; closed at first.
    Wider screens keep the open lists and plain headings. */
@@ -1660,6 +1760,41 @@ window.spBuild=function(o){
 })();
 </script>
 </footer>
+<script>
+/* footer logo build (Adrian, 2026-12-10: "each letter built separately, as much detail as you can"). As soon as the logo
+   comes into view, the cap line and baseline guides run across it, then spBuild() draws each letter on its own, left to
+   right, the way the cards are drawn: a line along its top, the box opening down with guides, handles and its size
+   label, the letter inside. As each letter lands, a spacing marker shows the gap to the letter before it. Then the
+   guides fade. Once. Skipped under reduced motion and when the logo is already on screen at load. */
+(function(){
+  var m=document.querySelector('.sfoot .fmark'),host=document.querySelector('.sfoot .fstg');
+  if(!m||!host||!window.spBuild||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var r=m.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)return;
+  var ls=[].slice.call(m.querySelectorAll('.flt')),small=innerWidth<601,marks=[];
+  var bs=ls.map(function(l,i){return spBuild({el:l,host:host,name:l.getAttribute('data-l'),guides:i===0?'hv':'v',labelIn:small,dur:small?520:640,gap:0,rdur:0,
+    onOpen:function(){if(i>0&&!small)gap(ls[i-1],l);if(i===ls.length-1)setTimeout(done,900)}})});
+  function rel(e){var a=e.getBoundingClientRect(),h=host.getBoundingClientRect();return {l:a.left-h.left,t:a.top-h.top,r:a.right-h.left,b:a.bottom-h.top,w:a.width,h:a.height}}
+  function add(cls,html){var n=document.createElement('div');n.className=cls;n.setAttribute('aria-hidden','true');n.innerHTML=html||'';host.appendChild(n);marks.push(n);return n}
+  function gap(a,b){var A=rel(a),B=rel(b),n=add('fgap','<b>'+Math.round(B.l-A.r)+'</b>');
+    n.style.left=A.r+'px';n.style.width=Math.max(1,B.l-A.r)+'px';n.style.top=(A.t+A.h*.5)+'px';requestAnimationFrame(function(){n.classList.add('on')})}
+  function guides(){var M=rel(m);[[M.t,'Cap '+Math.round(M.h)],[M.b,'Baseline']].forEach(function(g,i){
+    var n=add('fbase','<b>'+g[1]+'</b>');n.style.left=M.l+'px';n.style.width=M.w+'px';n.style.top=g[0]+'px';
+    setTimeout(function(){n.classList.add('on')},i*120)})}
+  function done(){marks.forEach(function(n){n.style.opacity='0';setTimeout(function(){if(n.parentNode)n.parentNode.removeChild(n)},400)})}
+  function go(){guides();bs.forEach(function(b,i){setTimeout(b.start,350+i*260)})}
+  /* start as soon as the logo's top is on screen, also after a jump (End, a link) */
+  function check(){var q=m.getBoundingClientRect();if(q.top>innerHeight-8||q.bottom<0)return;
+    removeEventListener('scroll',check);removeEventListener('resize',check);go()}
+  addEventListener('scroll',check,{passive:true});addEventListener('resize',check);
+})();
+</script>
+<script>
+/* phone footer slide-up: keep --fh equal to the footer content's height */
+(function(){var f=document.querySelector('.sfoot'),s=f&&f.querySelector('.fstg');if(!f||!s||!window.ResizeObserver)return;
+  var mq=matchMedia('(max-width: 900px) and (prefers-reduced-motion: no-preference)');
+  function sync(){if(mq.matches){f.style.setProperty('--fh',s.offsetHeight+'px');f.classList.add('fcur')}else{f.classList.remove('fcur');f.style.removeProperty('--fh')}}
+  new ResizeObserver(sync).observe(s);mq.addEventListener('change',sync);sync()})();
+</script>
 <script>
 {
 const root=document.documentElement,$=id=>document.getElementById(id);
@@ -1901,7 +2036,7 @@ kick();
 (function(){
   var mq=matchMedia('(max-width:767px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   var ugc=document.querySelector('.plays.vh .pv.ugc');
-  if(ugc&&!ugc.querySelector('.ugt')){var t=document.createElement('div');t.className='ugt';[].slice.call(ugc.querySelectorAll('img')).forEach(function(i){t.appendChild(i)});ugc.insertBefore(t,ugc.firstChild);}
+  if(ugc&&!ugc.querySelector('.ugt')){var t=document.createElement('div');t.className='ugt';[].slice.call(ugc.querySelectorAll('.uv,img')).forEach(function(i){t.appendChild(i)});ugc.insertBefore(t,ugc.firstChild);}
   function setup(track,items,auto){
     if(!track||items.length<2)return;
     var dots=document.createElement('div');dots.className='sdots';dots.setAttribute('aria-hidden','true');
@@ -1924,53 +2059,84 @@ kick();
   var rw=document.querySelector('.plays.vh .rwg');
   setup(rw,rw?[].slice.call(rw.querySelectorAll('.rwc')):[],'follow');
   var ut=ugc&&ugc.querySelector('.ugt');
-  setup(ut,ut?[].slice.call(ut.querySelectorAll('img')):[],true);
+  setup(ut,ut?[].slice.call(ut.children):[],true);
+  /* Run Cam video: still poster when motion is reduced */
+  var uvv=ugc&&ugc.querySelector('.uv video');if(uvv&&reduce){uvv.removeAttribute('autoplay');uvv.pause();}
 })();
 </script>
 <script src="/cookie-consent.js" defer></script>
+<script src="/assets/motion/motion.js" defer></script>
 <script>
-/* Pricing estimator (Adrian, 2026-12-09). Prices only what is paid; the community itself is free.
+/* Pricing estimator (Adrian, 2026-12-09; one block for all three, 2026-12-11). Prices only what is paid; the community
+   itself is free up to 100 people.
    Challenge: CH_PRICE euro per challenge (up to 30 days), INCLUDED people; EXTRA euro for each person above.
-   Competition: CO_PRICE euro per month, at least CO_MIN months, INCLUDED people; EXTRA euro for each person above,
-   per month. */
+   Competition: CO_PRICE euro per month, CO_MIN to 12 months, INCLUDED people; EXTRA euro for each person above, per month.
+   Add-ons: DRAFT prices until Adrian sets them. 'run' = per challenge, or per month of a competition; 'once' = one-off.
+   Numbers roll with the homepage's roll() (League card), so the page and the homepage move the same way. */
 (()=>{
   const INCLUDED=100,EXTRA=1.99,CH_PRICE=200,CO_PRICE=400,CO_MIN=3;
+  const ADDS={live:{name:'Live commentary',price:150,per:'run'},tpl:{name:'Personalised templates',price:250,per:'once'}};
   const $=id=>document.getElementById(id);
-  const r=$('prPeople'),n=$('prPeopleN'),m=$('prMonths'),mo=$('prMonthsN'),box=$('prMonthsBox');
-  const kinds=[...document.querySelectorAll('input[name=prKind]')];
-  if(!r||!n||!m||!kinds.length)return;
+  const form=$('estimate');if(!form)return;
+  const r=$('prPeople'),n=$('prPeopleN');
+  const kinds=[...form.querySelectorAll('[data-kind]')],months=[...form.querySelectorAll('[data-months]')],adds=[...form.querySelectorAll('[data-add]')];
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const E='cubic-bezier(.22,1,.28,1)';
+  const st={kind:'challenge',m:CO_MIN,a:new Set()};
   const eur=v=>(Math.round(v*100)%100?v.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}):v.toLocaleString('en-GB'))+' €';
+  const ppl=v=>v.toLocaleString('en-GB');
   const clamp=v=>Math.min(5000,Math.max(10,Math.round((+v||0)/10)*10));
-  function show(){
-    const p=clamp(n.value),comp=kinds.find(k=>k.checked).value==='competition',months=Math.max(CO_MIN,+m.value||CO_MIN);
-    const extra=Math.max(0,p-INCLUDED)*EXTRA;
-    box.hidden=!comp;mo.textContent=months;
-    if(comp){
-      $('prBaseL').textContent='Competition, '+months+' months × '+CO_PRICE+' €';
-      $('prBasePrice').textContent=eur(CO_PRICE*months);
-      $('prExtra').textContent=eur(extra*months);
-      $('prTotL').textContent='Total for the competition';
-      $('prTot').textContent=eur((CO_PRICE+extra)*months);
-      $('prTotNote').textContent=p.toLocaleString('en-GB')+' people · '+eur(CO_PRICE+extra)+' a month · excl. VAT';
-    }else{
-      $('prBaseL').textContent='Challenge, up to 30 days';
-      $('prBasePrice').textContent=eur(CH_PRICE);
-      $('prExtra').textContent=eur(extra);
-      $('prTotL').textContent='Total for the challenge';
-      $('prTot').textContent=eur(CH_PRICE+extra);
-      $('prTotNote').textContent=p.toLocaleString('en-GB')+' people · excl. VAT';
-    }
+
+  // Same as the homepage League card: the old text rolls up and out, the new one rolls in from below.
+  function roll(el,txt,now){const o=el.lastElementChild;if(o&&o.textContent===txt)return;const s=document.createElement('span');s.textContent=txt;el.appendChild(s);
+    if(!o)return;if(now||reduced){o.remove();return}
+    o.animate([{transform:'none',opacity:1},{transform:'translateY(-100%)',opacity:0}],{duration:480,easing:E,fill:'forwards'}).onfinish=()=>o.remove();
+    setTimeout(()=>o.remove(),520); // also when frames are paused (background tab)
+    s.animate([{transform:'translateY(100%)',opacity:0},{transform:'none',opacity:1}],{duration:480,easing:E})}
+
+  let rowsKey='';
+  function show(now){
+    const p=clamp(n.value),comm=st.kind==='community',comp=st.kind==='competition',m=comp?st.m:1;
+    const extraP=Math.max(0,p-INCLUDED);
+    const base=comm?0:comp?CO_PRICE*m:CH_PRICE, extra=comm?0:extraP*EXTRA*m;
+    const addRows=comm?[]:[...st.a].map(id=>{const a=ADDS[id];return [a.name+(a.per==='once'?', one-off':comp?', '+m+' months':''),a.per==='run'?a.price*m:a.price]});
+    const addSum=addRows.reduce((t,x)=>t+x[1],0), total=base+extra+addSum;
+
+    kinds.forEach(b=>b.setAttribute('aria-selected',b.dataset.kind===st.kind));
+    months.forEach(b=>b.setAttribute('aria-selected',+b.dataset.months===st.m));
+    $('prMonthsBox').hidden=!comp;
+    adds.forEach(b=>{const a=ADDS[b.dataset.add];b.disabled=comm;b.setAttribute('aria-checked',!comm&&st.a.has(b.dataset.add));
+      b.querySelector('em').innerHTML='+'+eur(a.price)+' <span class="pr-chip">Draft</span><small>'+(a.per==='once'?'one-off':comp?'per month':'per challenge')+'</small>'});
+    $('prAddsOff').hidden=!comm;
+    $('prHint').textContent=comm?'Free for up to 100 people.':'100 people included. 1.99 € for each person above.';
+
+    $('prTotL').textContent=comm?'Your community':comp?'Total for '+m+' months':'Total for the challenge';
+    roll($('prTot'),comm?'Free':eur(total),now);
+    $('prTotNote').textContent=comm?(p<=INCLUDED?ppl(p)+' people · always free':'Free up to 100 people. For '+ppl(p)+', run a challenge or a competition.')
+      :comp?ppl(p)+' people · '+eur(total/m)+' a month · excl. VAT':ppl(p)+' people · excl. VAT';
+    $('prBar').style.setProperty('--m',(comm||!total?100:Math.max(8,Math.round(base/total*100)))+'%');
+
+    const rows=comm?[['Community, up to 100 people','Free']]
+      :[[comp?'Competition, '+m+' × 400 €':'Challenge, up to 30 days',eur(base)],[ppl(extraP)+' people above 100'+(comp?', '+m+' months':''),eur(extra)],...addRows.map(x=>[x[0],eur(x[1])])];
+    const L=$('prLines'),key=st.kind+rows.length+[...st.a].join();
+    if(key!==rowsKey){L.innerHTML=rows.map(x=>'<div><span></span><span class="rl"><span></span></span></div>').join('');rowsKey=key;
+      [...L.children].forEach((d,i)=>{d.firstChild.textContent=rows[i][0];d.querySelector('.rl span').textContent=rows[i][1]})}
+    else [...L.children].forEach((d,i)=>{d.firstChild.textContent=rows[i][0];roll(d.querySelector('.rl'),rows[i][1],now)});
   }
+  const pick=k=>{st.kind=k;show()};
   r.addEventListener('input',()=>{n.value=r.value;show()});
   n.addEventListener('input',()=>{r.value=clamp(n.value);show()});
   n.addEventListener('change',()=>{n.value=clamp(n.value);r.value=n.value;show()});
-  m.addEventListener('input',show);
-  kinds.forEach(k=>k.addEventListener('change',show));
+  kinds.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.kind)));
+  months.forEach(b=>b.addEventListener('click',()=>{st.m=+b.dataset.months;show()}));
+  adds.forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.add;st.a.has(id)?st.a.delete(id):st.a.add(id);show()}));
+  // arrow keys move along each row of tabs, as on the homepage
+  [kinds,months].forEach(g=>g.forEach((b,i)=>b.addEventListener('keydown',e=>{
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();
+    const t=g[(i+(e.key==='ArrowRight'?1:g.length-1))%g.length];t.click();t.focus()})));
   /* the plan cards' buttons pick the matching option in the estimator */
-  document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{
-    const k=kinds.find(x=>x.value===a.dataset.pick);if(k){k.checked=true;show()}
-  }));
-  show();
+  document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>pick(a.dataset.pick)));
+  show(true);
 })();
 
 </script>

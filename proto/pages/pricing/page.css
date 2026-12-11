@@ -67,3 +67,38 @@
 .pr-months output{width:96px;height:44px;display:grid;place-items:center end;padding:0 12px;border:1px solid var(--line);border-radius:8px;font:600 16px/1 var(--body);color:var(--ink)}
 .pr-months input[type=range]{flex:1;accent-color:var(--blue);height:24px}
 @media (prefers-reduced-motion:reduce){.pr-seg span{transition:none}}
+/* estimator v2 (2026-12-11): homepage parts. .rl, .bar and .mrow come from the homepage CSS the shell carries.
+   The homepage scopes its "Ways to play" tabs to .plays .sl, so the same tab rules are repeated here, values unchanged. */
+.pr-calc .stabs{display:flex;gap:16px;margin:0 0 24px}
+.pr-calc .stab{position:relative;flex:1 1 0;min-width:0;padding:0 0 14px;border:0;background:none;text-align:left;cursor:pointer;
+  font:600 15px/20px var(--body);color:var(--ink3);transition:color .3s var(--E)}
+.pr-calc .stab:hover,.pr-calc .stab[aria-selected=true]{color:var(--ink)}
+.pr-calc .stab:focus-visible{outline:2px solid var(--rot);outline-offset:4px;border-radius:4px}
+.pr-calc .stab i{position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:1px;background:light-dark(rgba(10,16,32,.1),rgba(255,255,255,.14));overflow:hidden}
+.pr-calc .stab i::after{content:"";position:absolute;inset:0;background:var(--rot);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--E)}
+.pr-calc .stab[aria-selected=true] i::after{transform:none}
+.pr-months .stabs{margin:0}
+.pr-months .stab{text-align:center}
+.pr-calc-out .pr-big{display:flex}
+.pr-calc-out .pr-big .rl{font:inherit;letter-spacing:inherit;height:56px;color:var(--ink)}
+.pr-note{margin:0 0 8px;font:400 14px/20px var(--body);color:var(--ink3)}
+.pr-calc-out .mrow{margin-top:16px}
+.pr-calc-out .bar i{transition:left .8s var(--E)}
+.pr-lines{display:grid;margin:4px 0 24px}
+.pr-lines div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font:400 14px/20px var(--body);color:var(--ink3)}
+.pr-lines div:last-child{border-bottom:0}
+.pr-lines .rl{font:600 14px/20px var(--body);height:20px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr-adds{margin-top:20px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.pr-adds button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:18px 1fr auto;gap:12px;align-items:flex-start;width:100%;cursor:pointer;
+  font:400 15px/22px var(--body);color:var(--ink3)}
+.pr-adds button b{display:block;font-weight:600;color:var(--ink)}
+.pr-adds button em{font:600 14px/22px var(--body);font-style:normal;color:var(--ink);white-space:nowrap;text-align:right}
+.pr-adds button em small{display:block;font-weight:400;font-size:13px;color:var(--ink3)}
+.pr-adds button:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:4px}
+/* unticked: an empty ring; ticked: the page's own tick */
+.pr-adds .pr-base-r li i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);transition:background-color .25s var(--S),box-shadow .25s var(--S)}
+.pr-adds .pr-base-r li i::after{opacity:0;transition:opacity .2s var(--S)}
+.pr-adds .pr-base-r li [aria-checked=true] i{background:var(--chipbg);box-shadow:none}
+.pr-adds .pr-base-r li [aria-checked=true] i::after{opacity:1}
+.pr-adds button[disabled]{opacity:.45;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){.pr-calc .stab i::after,.pr-calc-out .bar i,.pr-adds .pr-base-r li i,.pr-adds .pr-base-r li i::after{transition:none}}

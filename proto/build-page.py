@@ -129,7 +129,8 @@ def build(slug):
 
     css, js = d / "page.css", d / "page.js"
     if css.exists():
-        t = t.replace("</style>\n</head>", css.read_text() + "</style>\n</head>", 1)
+        # the homepage's last <style> may be followed by stylesheet links (motion.css) before </head>
+        t = must_sub(t, r"</style>\n((?:<link [^>]*>\n)*</head>)", lambda m: css.read_text() + "</style>\n" + m.group(1), "head style end")
     if js.exists():
         t = must_sub(t, r"</body>\n</html>", lambda m: "<script>\n" + js.read_text() + "\n</script>\n</body>\n</html>", "body end")
 
