@@ -1,7 +1,7 @@
 {
-  "_note": "Shared pricing page for all audiences (Adrian, 2026-12-08: prices live on one page, not on each audience page). Own hero, template stage: dummy words and grey boxes, no motion. Started from proto/pages/employees/pricing-template.html. Prices are placeholders, to confirm with Adrian.",
-  "title": "SportIn pricing · Draft",
-  "description": "Draft: placeholder description for the pricing page.",
+  "_note": "Shared pricing page for every community, companies included (Adrian, 2026-12-08 and 2026-12-09). Model (Adrian, 2026-12-09, final): community free up to 100 people with leaderboard and levels; challenge 200 euro up to 30 days, 100 people included, 1.99 euro per extra person; competition 400 euro per month, minimum 3 months, 100 people included, 1.99 euro per extra person per month. Own hero.",
+  "title": "SportIn pricing · Free community, paid challenges and competitions",
+  "description": "Your SportIn community is free for up to 100 people. A challenge costs 200 euro for up to 30 days; a competition 400 euro a month, minimum 3 months.",
   "path": "/pricing",
   "hero": "own"
 }

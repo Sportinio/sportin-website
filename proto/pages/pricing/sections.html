@@ -1,57 +1,94 @@
-<!-- Pricing page, template stage (2026-12-09). One shared page for every audience (Adrian, 2026-12-08). Started
-     from the approved pricing template (proto/pages/employees/pricing-template.html); layout follows
-     sportin.io/brands #pricing and #calculator: centred heading (the page's h1, its hero), two plan cards, a VAT
-     note, then an estimator. Model from Adrian, 2026-12-08, to confirm: the leaderboard with levels is free for the
-     first 20 people, then priced per person; challenges, rewards and competitions are paid. Every price is a
-     placeholder with a confirm tag. Grey boxes and dummy words, no motion. -->
+<!-- Pricing page (2026-12-09). One shared page for every community, companies included: a private community can be a
+     company. Model (Adrian, 2026-12-09, final version of that day):
+     - Community: free by default, leaderboard and levels, up to 100 people. Every challenge and competition runs
+       inside a community, so the community is shown as the base, not as a plan with its own button.
+     - Challenge: 200 euro per challenge, up to 30 days, 100 people included; 1.99 euro for each person above 100.
+     - Competition (like League of Brands): 400 euro per month, minimum 3 months, 100 people included; 1.99 euro for
+       each person above 100, per month.
+     The estimator prices only what is paid: a challenge or a competition. Words are drafts for Adrian. -->
 <section class="pr-top" id="pricing" aria-labelledby="prH1">
   <div class="wrap">
     <div class="pr-head">
-      <h1 id="prH1">Draft heading, start free, add what you run.</h1>
-      <p>Draft line, about twenty words: the leaderboard is free for your first 20 people.</p>
+      <h1 id="prH1">Your community is free. Pay for what you play.</h1>
+      <p>Leaderboard and levels are free for up to 100 people. Run a challenge or a competition when you want more.</p>
     </div>
+
+    <div class="pr-base" aria-labelledby="prBaseT">
+      <div class="pr-base-l">
+        <span class="pr-chip">Included</span>
+        <h2 id="prBaseT">Community</h2>
+        <p>Every challenge and competition runs inside your community.</p>
+      </div>
+      <div class="pr-base-m"><b>Free</b><span>up to 100 people</span></div>
+      <ul class="pr-base-r">
+        <li><i aria-hidden="true"></i><span>Leaderboard with levels</span></li>
+        <li><i aria-hidden="true"></i><span>Public or private, a private one can be your company</span></li>
+        <li><i aria-hidden="true"></i><span>Sentry anti-cheat on every result</span></li>
+      </ul>
+    </div>
+
     <div class="pr-plans">
       <article class="pr-plan">
-        <h2>Leaderboard · with levels</h2>
-        <div class="pr-price"><b>Free</b><span>for the first 20 people</span></div>
-        <p class="pr-psub">Then € · per person / month · placeholder <span class="tbc-g">confirm</span></p>
-        <ul><li><i></i><span>Draft feature line, about eight words.</span></li><li><i></i><span>Draft feature line, about eight words.</span></li><li><i></i><span>Draft feature line, about eight words.</span></li><li><i></i><span>Draft feature line, about eight words.</span></li></ul>
-        <div class="pr-btn" aria-hidden="true">Button</div>
+        <h2>Challenge</h2>
+        <p class="pr-what">A shared goal for your people, up to 30 days.</p>
+        <div class="pr-price"><b>200 €</b><span>per challenge</span></div>
+        <ul>
+          <li><i aria-hidden="true"></i><span>Up to 30 days</span></li>
+          <li><i aria-hidden="true"></i><span>100 people included</span></li>
+          <li><i aria-hidden="true"></i><span>1.99 € for each person above 100</span></li>
+        </ul>
+        <a class="btn pri" href="#estimate" data-pick="challenge">Price a challenge</a>
       </article>
       <article class="pr-plan is-rec">
-        <span class="pr-rec">Add when you run them</span>
-        <h2>Challenges · rewards · competitions</h2>
-        <div class="pr-price"><b>€ ·</b><span>per · placeholder <span class="tbc-g">confirm unit</span></span></div>
-        <p class="pr-psub">Draft line: pay only for what you run.</p>
-        <ul class="pr-three">
-          <li><i></i><span><b>Challenges</b> · draft line, six words.</span></li>
-          <li><i></i><span><b>Rewards</b> · draft line, six words.</span></li>
-          <li><i></i><span><b>Competitions</b> · draft line, six words.</span></li>
+        <span class="pr-rec">Like League of Brands</span>
+        <h2>Competition</h2>
+        <p class="pr-what">A league your people play for a whole season.</p>
+        <div class="pr-price"><b>400 €</b><span>per month</span></div>
+        <ul>
+          <li><i aria-hidden="true"></i><span>Minimum 3 months</span></li>
+          <li><i aria-hidden="true"></i><span>100 people included</span></li>
+          <li><i aria-hidden="true"></i><span>1.99 € for each person above 100, per month</span></li>
         </ul>
-        <div class="pr-btn is-pri" aria-hidden="true">Button</div>
+        <a class="btn pri" href="#estimate" data-pick="competition">Price a competition</a>
       </article>
     </div>
-    <p class="pr-vat">Draft note: prices exclude VAT · placeholder</p>
+    <p class="pr-vat">Prices exclude VAT.</p>
 
-    <div class="pr-calc" id="estimate" aria-label="Placeholder: estimate panel">
+    <form class="pr-calc" id="estimate" aria-labelledby="prCalcT" onsubmit="return false">
       <div class="pr-calc-in">
-        <span class="pr-lab">Number of people · placeholder</span>
-        <div class="pr-slider" aria-hidden="true"><span class="pr-freez">First 20 free</span><i></i><b></b></div>
-        <span class="pr-lab">Add what you run · placeholder</span>
-        <ul class="pr-toggles" aria-hidden="true">
-          <li><span>Challenges</span><span class="pr-sw"></span></li>
-          <li><span>Rewards</span><span class="pr-sw"></span></li>
-          <li><span>Competitions</span><span class="pr-sw"></span></li>
-        </ul>
+        <h2 class="pr-calc-t" id="prCalcT">Estimate your price</h2>
+        <span class="pr-lab" id="prKindL">What do you want to run?</span>
+        <div class="pr-seg" role="radiogroup" aria-labelledby="prKindL">
+          <label><input type="radio" name="prKind" value="challenge" checked><span>Challenge</span></label>
+          <label><input type="radio" name="prKind" value="competition"><span>Competition</span></label>
+        </div>
+        <label class="pr-lab" for="prPeople">Number of people</label>
+        <div class="pr-people">
+          <input type="range" id="prPeople" min="10" max="5000" step="10" value="250">
+          <input type="number" id="prPeopleN" min="10" max="5000" step="10" value="250" aria-label="Number of people">
+        </div>
+        <p class="pr-hint">100 people included. 1.99 € for each person above.</p>
+        <div class="pr-months" id="prMonthsBox" hidden>
+          <label class="pr-lab" for="prMonths">Months</label>
+          <div class="pr-people">
+            <input type="range" id="prMonths" min="3" max="12" step="1" value="3">
+            <output id="prMonthsN" for="prMonths">3</output>
+          </div>
+          <p class="pr-hint">Minimum 3 months.</p>
+        </div>
       </div>
-      <div class="pr-calc-out">
-        <span class="pr-lab">Leaderboard · placeholder</span>
-        <div class="pr-big sm">€ ·<small>/ month</small></div>
-        <span class="pr-lab">Challenges, rewards, competitions · placeholder</span>
-        <div class="pr-big sm">€ ·</div>
-        <div class="pr-total"><span class="pr-lab">Total per month · placeholder</span><div class="pr-big">€ ·</div><p>Draft line: people · billed monthly.</p></div>
-        <div class="pr-btn is-pri" aria-hidden="true">Button</div>
+      <div class="pr-calc-out" aria-live="polite">
+        <span class="pr-lab" id="prBaseL">Challenge, up to 30 days</span>
+        <div class="pr-big sm" id="prBasePrice">200 €</div>
+        <span class="pr-lab">People above 100</span>
+        <div class="pr-big sm" id="prExtra">298.50 €</div>
+        <div class="pr-total">
+          <span class="pr-lab" id="prTotL">Total for the challenge</span>
+          <div class="pr-big" id="prTot">498.50 €</div>
+          <p id="prTotNote">250 people · excl. VAT</p>
+        </div>
+        <a class="btn pri" href="https://calendly.com/sportin?utm_source=pricing-estimate" target="_blank" rel="noopener">Talk it through</a>
       </div>
-    </div>
+    </form>
   </div>
 </section>

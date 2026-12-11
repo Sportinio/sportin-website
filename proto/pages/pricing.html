@@ -3,22 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SportIn pricing · Draft</title>
-<meta name="description" content="Draft: placeholder description for the pricing page.">
+<title>SportIn pricing · Free community, paid challenges and competitions</title>
+<meta name="description" content="Your SportIn community is free for up to 100 people. A challenge costs 200 euro for up to 30 days; a competition 400 euro a month, minimum 3 months.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://www.sportin.io/pricing">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SportIn">
-<meta property="og:title" content="SportIn pricing · Draft">
-<meta property="og:description" content="Draft: placeholder description for the pricing page.">
+<meta property="og:title" content="SportIn pricing · Free community, paid challenges and competitions">
+<meta property="og:description" content="Your SportIn community is free for up to 100 people. A challenge costs 200 euro for up to 30 days; a competition 400 euro a month, minimum 3 months.">
 <meta property="og:url" content="https://www.sportin.io/pricing">
-<meta property="og:image" content="https://www.sportin.io/hero-banner.png">
-<meta property="og:image:width" content="1983">
-<meta property="og:image:height" content="793">
+<meta property="og:image" content="https://www.sportin.io/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SportIn: Turn your community into revenue. Six level medals climbing a route.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SportIn pricing · Draft">
-<meta name="twitter:description" content="Draft: placeholder description for the pricing page.">
-<meta name="twitter:image" content="https://www.sportin.io/hero-banner.png">
+<meta name="twitter:title" content="SportIn pricing · Free community, paid challenges and competitions">
+<meta name="twitter:description" content="Your SportIn community is free for up to 100 people. A challenge costs 200 euro for up to 30 days; a competition 400 euro a month, minimum 3 months.">
+<meta name="twitter:image" content="https://www.sportin.io/og-home.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -578,23 +579,39 @@ html:not([data-bg]) .bgx{display:none}
 .hero-in{padding-bottom:0}
 .boards .pstrip{margin-bottom:0}
 .plays{position:relative;width:min(var(--pw),calc(100vw - 48px));margin:96px auto 128px}
-/* explainer video, below the partner strip: a 16:9 frame on the strip's width; nothing plays until asked; the whole
-   poster is the play button and its disc sits under the poster's line; it hides while the video plays */
-.xv{position:relative;width:min(var(--pw),calc(100vw - 48px));margin:96px auto 0}
-.xvf{position:relative;margin:0;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#F5F8FF;box-shadow:0 24px 48px -32px rgba(10,16,32,.18)}
-.xvf::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(10,16,32,.06)}
-.xvf video{display:block;width:100%;height:100%;object-fit:cover}
-.xvp{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:none;cursor:pointer;color:#fff}
-.xvp i{color:#fff;position:absolute;left:50%;top:59.4%;translate:-50% -50%;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--blue);transition:background-color .2s var(--S),scale .2s var(--E)}
-.xvp:hover i{background:var(--blueh);scale:1.06}
+/* explainer video, below the partner strip: inside the same frame as the How it works boxes (hairline, plus marks
+   in the corners, small drop shadow). No player. It plays muted and loops while on screen; one pill turns the sound on (and starts the
+   story again); a click on the picture pauses. Reduced motion: a still poster with a play disc and the browser's
+   own controls after play. */
+.xv{position:relative;width:min(calc(var(--pw)*.7),calc(100vw - 48px));margin:96px auto 0}
+.xv{--fl:light-dark(rgba(7,81,251,.18),rgba(110,155,255,.22));
+  --plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13'%3E%3Cpath d='M6.5 0v13M0 6.5h13' stroke='%230751FB' stroke-opacity='.55'/%3E%3C/svg%3E")}
+.xvf{position:relative;margin:0;aspect-ratio:16/9;border:1px solid var(--fl);background:#F5F8FF;box-shadow:0 10px 14px -12px rgba(10,16,32,.26)}
+.xvf::before{content:"";position:absolute;inset:-7.5px;pointer-events:none;z-index:1;
+  background:var(--plus) left top/13px no-repeat,var(--plus) right top/13px no-repeat,var(--plus) left bottom/13px no-repeat,var(--plus) right bottom/13px no-repeat}
+.xvf video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+/* wide version (desktop, not Safari): one see-through video as wide as the window sits over the frame, so cards that
+   leave the frame keep going, dim, over the page and dissolve toward the window sides. The plain video stays underneath
+   (covered, paused) as the fallback and keeps the keyboard focus. */
+.xvc{position:absolute;top:0;left:50%;translate:-50% 0;width:100vw;height:100%;overflow:hidden;pointer-events:none;z-index:2}
+.xvc video{position:absolute;top:0;left:50%;translate:-50% 0;width:auto;height:100%;aspect-ratio:2880/972;object-fit:fill;cursor:auto}
+.xvf.wide:has(>video:focus-visible){outline:2px solid var(--rot);outline-offset:4px}
+.xvf.wide{cursor:pointer}
+.xvs{z-index:3}
+.xvf video:focus-visible{outline:2px solid var(--rot);outline-offset:-12px}
+.xvs{position:absolute;left:50%;top:20px;translate:-50% 0;height:36px;padding:0 16px;border:0;border-radius:999px;cursor:pointer;
+  font:600 14px/1 var(--body);color:#fff;background:var(--ink);transition:background-color .2s var(--S),scale .12s var(--S)}
+.xvs:hover{background:#1B2233}.xvs:active{scale:.97}
+.xvs:focus-visible{outline:2px solid var(--rot);outline-offset:2px}
+.xvs[hidden]{display:none}
+.xvp{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;color:#fff}
+.xvp i{color:#fff;position:absolute;left:50%;top:59.4%;translate:-50% -50%;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--blue)}
 .xvp:focus-visible{outline:none}.xvp:focus-visible i{outline:2px solid var(--rot);outline-offset:2px}
-.xvp svg{width:24px;height:24px}.xvp .xpl{translate:2px 0}
-.xvp .xrp{display:none}
-.xvf.done .xvp .xpl{display:none}.xvf.done .xvp .xrp{display:block}
-.xvf.on .xvp{display:none}
+.xvp svg{width:24px;height:24px;translate:2px 0}
+.xvp[hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){.xv.hold .xvf{opacity:0;translate:0 20px;filter:blur(5px)}.xv .xvf{transition:opacity .5s var(--E),translate .5s var(--E),filter .5s var(--E)}}
-@media(prefers-reduced-motion:reduce){.xvp i{transition:none}.xvp:hover i{scale:1}}
-@media(max-width:767px){.xv{width:calc(100vw - 32px);margin-top:64px}.xvf{border-radius:20px}.xvp i{width:56px;height:56px}}
+@media(prefers-reduced-motion:reduce){.xvs{transition:none}}
+@media(max-width:767px){.xv{width:calc(100vw - 32px);margin-top:64px}.xvs{top:8px;height:32px;font-size:13px}.xvp i{width:56px;height:56px}}
 .plh{margin:0 auto;text-align:center;font:400 48px/56px var(--title);letter-spacing:-1.2px;color:var(--ink);text-wrap:balance}
 @media(min-width:1700px){.plh{font-size:56px;line-height:64px}}
 .plg{display:grid;grid-template-columns:460px minmax(0,1fr);column-gap:56px;margin-top:72px;timeline-scope:--s1,--s2,--s3}
@@ -1110,6 +1127,9 @@ html:not([data-bg]) .bgx{display:none}
 .hero .desc{max-width:620px;font-size:20px;line-height:30px;letter-spacing:-.2px}
 @media(max-width:767px){.hero .desc{font-size:17px;line-height:26px}}
 @media(max-width:767px){.hero .desc .dbr{display:none}}
+/* One plain line that names the product and what kind of thing it is, for search and AI answer engines. */
+.hero .what{margin:12px 0 0;max-width:560px;font-size:14px;line-height:20px;color:var(--ink3);text-wrap:balance}
+.copy>.what{transition-delay:105ms}
 
 .btn.cc{height:52px;gap:12px;padding:0 10px 0 24px;font-size:17px;letter-spacing:-.2px}
 .btn.cc .cf{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:7px;
@@ -1134,6 +1154,35 @@ html:not([data-bg]) .bgx{display:none}
 .btn.cc.hhold .cf{opacity:0}
 .hero .cgl,.hero .ced{transition:opacity .8s var(--E) .1s}
 .hero .act:has(.cc.hhold) .cgl,.hero .act:has(.cc.hhold) .ced{opacity:0;animation-play-state:paused}
+
+@media(max-width:767px){
+  .plays.vh .pv.rw,.plays.vh .pv.ugc{display:block;min-height:0}
+  .plays.vh .rwg,.plays.vh .pv.ugc .ugt{display:flex;gap:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .plays.vh .rwg::-webkit-scrollbar,.plays.vh .pv.ugc .ugt::-webkit-scrollbar{display:none}
+  .plays.vh .rwc{flex:0 0 100%;scroll-snap-align:center;margin:0;padding:32px 24px 24px}
+  .plays.vh .rwc.on{transform:none;box-shadow:none}
+  .plays.vh .rwc .rwi{width:128px;height:128px}
+  .plays.vh .pv.ugc .ugt{padding:8px 0}
+  .plays.vh .pv.ugc .ugt img,.plays.vh .pv.ugc .ugt .u1,.plays.vh .pv.ugc .ugt .u2,.plays.vh .pv.ugc .ugt .u3{position:static;transform:none;flex:0 0 100%;width:100%;height:360px;object-fit:contain;scroll-snap-align:center;border-radius:0;box-shadow:none;background:none}
+  .plays.vh .sdots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+  .plays.vh .sdots i{width:6px;height:6px;border-radius:3px;background:rgba(10,16,32,.18);transition:width .3s var(--E),background-color .3s var(--E)}
+  .plays.vh .sdots i.on{width:18px;background:var(--blue)}
+}
+@media(min-width:768px){.plays.vh .sdots{display:none}.plays.vh .pv.ugc .ugt{display:contents}}
+
+@media(max-width:767px){
+  .hdr{transition:padding-top .25s var(--E)}
+  .hdr-in{transition:background-color .35s var(--S),box-shadow .35s var(--S),border-radius .25s var(--E),max-width .25s var(--E)}
+  html:root:not([data-theme=dark]) .hdr.stuck{padding-top:0}
+  html:root:not([data-theme=dark]) .hdr.stuck .hdr-in{max-width:none;border-radius:0;padding-left:20px;padding-right:12px;background:rgba(255,255,255,.92);box-shadow:0 1px 0 rgba(10,16,32,.08);padding-top:env(safe-area-inset-top);height:calc(64px + env(safe-area-inset-top))}
+}
+
+@media(max-width:767px){
+  html .plays.vh .pv.ugc,html .plays.vh .pv.rw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+  html .plays.vh .pv.ugc .ugt,html .plays.vh .rwg{width:100%;align-self:stretch}
+  html .plays.vh .pv.ugc .ugt img{object-position:center}
+  html .plays.vh .rwc{align-items:center;justify-content:center;text-align:center}
+}
 
 .sfoot{height:auto;padding:56px 24px 24px}
 .sfoot .fpanel{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:680px;border-radius:24px;
@@ -1254,51 +1303,75 @@ html:not([data-bg]) .bgx{display:none}
 :root:not([data-theme=dark]) .hdr.stuck .hdr-in{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(24px) saturate(130%);backdrop-filter:blur(24px) saturate(130%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),0 0 0 1px rgba(10,16,32,.05),0 8px 16px -14px rgba(10,16,32,.28)}
 @media(prefers-reduced-motion:reduce){.hdr-in{transition:none}}
 #theme[hidden]{display:none}
-/* Pricing page, template stage: the approved pricing template (from the Employees page) as the page's own hero.
-   Centred h1 and line; two plan cards (second recommended); a VAT note; an estimator below, inputs left and result
-   right. Grey only, no motion. */
+/* Pricing page: centred h1 and line; two plan cards (second recommended); a VAT note; an estimator below, inputs left
+   and result right. Cards sit on the homepage glass (white, hairline, soft ring); blue only where it means
+   something: the recommended card, ticks, the primary buttons, the slider. */
 .pr-top{position:relative;padding:calc(var(--hh) + 96px) 0 200px}
-.pr-head{max-width:640px;margin:0 auto;text-align:center}
+.pr-top .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.pr-head{max-width:720px;margin:0 auto;text-align:center}
 .pr-head h1{margin:0;font:400 56px/64px var(--title);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
-.pr-head p{margin:24px 0 0;font:400 20px/30px var(--body);color:var(--ink3);text-wrap:pretty}
-.pr-plans{display:grid;grid-template-columns:repeat(2,minmax(0,440px));justify-content:center;gap:32px;margin-top:64px}
-.pr-plan{position:relative;padding:40px;border-radius:16px;background:#EEF1F6;border:1px solid #E3E7EF;display:flex;flex-direction:column}
-.pr-plan.is-rec{background:#E3E7EF;border:2px solid #B9C0CD}
-.pr-rec{position:absolute;top:-14px;left:40px;padding:4px 12px;border-radius:999px;background:#B9C0CD;font:600 12px/20px var(--body);color:#fff}
+.pr-head p{margin:24px auto 0;max-width:600px;font:400 20px/30px var(--body);color:var(--ink3);text-wrap:balance}
+.pr-plans{display:grid;grid-template-columns:repeat(2,minmax(0,440px));justify-content:center;gap:32px;margin-top:48px}
+.pr-plan{position:relative;padding:40px;border-radius:16px;background:var(--g-solid);border:1px solid var(--line);
+  box-shadow:0 1px 2px rgba(10,16,32,.04),0 12px 32px -12px rgba(10,16,32,.10);display:flex;flex-direction:column}
+.pr-plan.is-rec{border:2px solid var(--blue);box-shadow:0 1px 2px rgba(7,81,251,.06),0 20px 48px -16px rgba(7,81,251,.28)}
+.pr-rec{position:absolute;top:-14px;left:40px;padding:4px 12px;border-radius:999px;background:var(--blue);font:600 12px/20px var(--body);color:#fff}
 .pr-plan h2{margin:0;font:600 20px/28px var(--body);letter-spacing:0;color:var(--ink)}
-.pr-price{display:flex;align-items:baseline;gap:8px;margin-top:16px}
-.pr-price b{font:400 48px/56px var(--title);color:#5A6377;white-space:nowrap}
-.pr-price span,.pr-psub{font:400 15px/22px var(--body);color:var(--ink3)}
-.pr-psub{margin:8px 0 0}
+.pr-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pr-price b{word-spacing:-.08em;font:400 48px/56px var(--title);letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.pr-price span{font:400 15px/22px var(--body);color:var(--ink3)}
 .pr-plan ul{list-style:none;margin:24px 0 32px;padding:0;display:grid;gap:12px}
-.pr-plan li{display:flex;gap:12px;align-items:center;font:400 15px/22px var(--body);color:var(--ink3)}
-.pr-plan li i{flex:none;width:16px;height:16px;border-radius:50%;background:#C9CFDA}
+.pr-plan li{display:flex;gap:12px;align-items:flex-start;font:400 15px/22px var(--body);color:var(--ink3)}
+.pr-plan li i{flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--chipbg);position:relative}
+.pr-plan li i::after{content:"";position:absolute;left:6px;top:3.5px;width:4px;height:8px;border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .pr-three b{color:var(--ink);font-weight:600}
-.pr-btn{height:52px;border-radius:12px;background:#D5DAE4;display:grid;place-items:center;font:600 14px/20px var(--body);color:#5A6377}
-.pr-btn.is-pri{background:#B9C0CD;color:#fff}
-.pr-plan .pr-btn,.pr-calc-out .pr-btn{margin-top:auto;width:100%}
-.pr-vat{margin:24px 0 0;text-align:center;font:400 14px/20px var(--body);color:#5A6377}
+.pr-plan .btn,.pr-calc-out .btn{margin-top:auto;width:100%;height:52px}
+.pr-plan .btn:not(.pri){background:var(--g-solid);color:var(--ink);border-color:var(--line)}
+.pr-plan .btn:not(.pri):hover{border-color:var(--ink3)}
+.pr-vat{margin:24px 0 0;text-align:center;font:400 14px/20px var(--body);color:var(--ink3)}
 /* estimator: same 912px measure as the two cards together */
-.pr-calc{display:grid;grid-template-columns:minmax(0,1fr) 400px;margin:96px auto 0;max-width:912px;border-radius:16px;background:#EEF1F6;border:1px solid #E3E7EF;overflow:hidden}
-.pr-calc-in{padding:40px;display:flex;flex-direction:column;gap:16px}
-.pr-calc-out{padding:40px;background:#E3E7EF;display:flex;flex-direction:column;gap:12px}
-.pr-lab{font:600 13px/20px var(--body);color:#5A6377}
-.pr-slider{position:relative;height:8px;border-radius:4px;background:#D5DAE4;margin:36px 0 8px}
-.pr-slider::before{content:"";position:absolute;left:0;top:-4px;bottom:-4px;width:6%;border-right:2px dashed #8A93A6}
-.pr-slider i{position:absolute;left:0;top:0;bottom:0;width:30%;border-radius:4px;background:#B9C0CD}
-.pr-slider b{position:absolute;left:30%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;border:2px solid #B9C0CD}
-.pr-freez{position:absolute;left:0;bottom:16px;padding:2px 8px;border-radius:6px;background:#D5DAE4;font:600 12px/16px var(--body);color:#5A6377;white-space:nowrap}
-.pr-toggles{list-style:none;margin:0;padding:0}
-.pr-toggles li{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #D5DAE4;font:400 15px/22px var(--body);color:var(--ink3)}
-.pr-sw{width:36px;height:20px;border-radius:999px;background:#C9CFDA}
-.pr-big{font:400 48px/56px var(--title);color:#5A6377}
-.pr-big small{margin-left:8px;font:400 15px/22px var(--body);color:var(--ink3)}
-.pr-big.sm{font-size:36px;line-height:44px}
-.pr-total{padding-top:16px;border-top:1px solid #C9CFDA}
+.pr-calc{display:grid;grid-template-columns:minmax(0,1fr) 400px;margin:96px auto 0;max-width:912px;border-radius:16px;background:var(--g-solid);
+  border:1px solid var(--line);box-shadow:0 1px 2px rgba(10,16,32,.04),0 12px 32px -12px rgba(10,16,32,.10);overflow:hidden}
+.pr-calc-in{padding:40px;display:flex;flex-direction:column;gap:12px}
+.pr-calc-t{margin:0 0 16px;font:600 20px/28px var(--body);letter-spacing:0;color:var(--ink)}
+.pr-calc-out{padding:40px;background:#F2F5FB;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.pr-lab{font:600 13px/20px var(--body);color:var(--ink3)}
+.pr-people{display:flex;align-items:center;gap:16px}
+.pr-people input[type=range]{flex:1;accent-color:var(--blue);height:24px}
+.pr-people input[type=number]{width:96px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;font:600 16px/1 var(--body);color:var(--ink);background:var(--g-solid);text-align:right}
+.pr-hint{margin:0;font:400 14px/20px var(--body);color:var(--ink3)}
+.pr-big{font:400 48px/56px var(--title);letter-spacing:-.02em;color:var(--ink)}
+.pr-big{word-spacing:-.04em}
+.pr-big.sm{font-size:32px;line-height:40px;margin-bottom:12px}
+.pr-total{padding-top:16px;margin-bottom:16px;border-top:1px solid var(--line)}
 .pr-total p{margin:4px 0 0;font:400 14px/20px var(--body);color:var(--ink3)}
-.tbc-g,.pr-price .tbc-g{display:inline-block;margin-left:6px;padding:0 6px;border:1px dashed #8A93A6;border-radius:4px;font:600 11px/16px var(--body);color:#5A6377;text-transform:uppercase;letter-spacing:.04em}
-/* The homepage explainer video (#explainer, added 2026-12-08) is not yet dropped by build-page.py; hide it here until the builder drops it. */
-#explainer{display:none}
+/* community: the free base every challenge and competition sits on, one row across the 912px measure */
+.pr-base{display:grid;grid-template-columns:minmax(0,1.15fr) auto minmax(0,1fr);align-items:center;gap:40px;max-width:912px;margin:64px auto 0;
+  padding:32px 40px;border-radius:16px;background:var(--g-bg);-webkit-backdrop-filter:saturate(150%) blur(16px);backdrop-filter:saturate(150%) blur(16px);
+  border:1px solid var(--g-bd);outline:var(--g-ol)}
+.pr-chip{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--chipbg);color:var(--chipc);font:600 12px/20px var(--body)}
+.pr-base h2{margin:8px 0 4px;font:600 20px/28px var(--body);letter-spacing:0;color:var(--ink)}
+.pr-base-l p{margin:0;font:400 15px/22px var(--body);color:var(--ink3)}
+.pr-base-m{display:flex;flex-direction:column;align-items:center;padding:0 8px}
+.pr-base-m b{font:400 48px/56px var(--title);letter-spacing:-.02em;color:var(--ink)}
+.pr-base-m span{font:400 15px/22px var(--body);color:var(--ink3);white-space:nowrap}
+.pr-base-r{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pr-base-r li{display:flex;gap:12px;align-items:flex-start;font:400 15px/22px var(--body);color:var(--ink3)}
+.pr-base-r li i,.pr-plan li i{flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--chipbg);position:relative}
+.pr-base-r li i::after{content:"";position:absolute;left:6px;top:3.5px;width:4px;height:8px;border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pr-what{margin:8px 0 0;font:400 15px/22px var(--body);color:var(--ink3)}
+/* estimator: challenge or competition */
+.pr-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 20px;padding:4px;border-radius:10px;background:#EEF1F6}
+.pr-seg label{position:relative;cursor:pointer}
+.pr-seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pr-seg span{display:grid;place-items:center;height:40px;border-radius:8px;font:600 15px/1 var(--body);color:var(--ink3);transition:background-color .2s var(--S),color .2s var(--S)}
+.pr-seg input:checked+span{background:var(--g-solid);color:var(--ink);box-shadow:0 1px 2px rgba(10,16,32,.08),0 2px 8px -2px rgba(10,16,32,.10)}
+.pr-seg input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.pr-months{margin-top:20px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.pr-months[hidden]{display:none}
+.pr-months output{width:96px;height:44px;display:grid;place-items:center end;padding:0 12px;border:1px solid var(--line);border-radius:8px;font:600 16px/1 var(--body);color:var(--ink)}
+.pr-months input[type=range]{flex:1;accent-color:var(--blue);height:24px}
+@media (prefers-reduced-motion:reduce){.pr-seg span{transition:none}}
 </style>
 </head>
 <body>
@@ -1317,61 +1390,98 @@ html:not([data-bg]) .bgx{display:none}
 <main id="main" tabindex="-1">
 <div class="wash" aria-hidden="true"></div>
 
-<!-- Pricing page, template stage (2026-12-09). One shared page for every audience (Adrian, 2026-12-08). Started
-     from the approved pricing template (proto/pages/employees/pricing-template.html); layout follows
-     sportin.io/brands #pricing and #calculator: centred heading (the page's h1, its hero), two plan cards, a VAT
-     note, then an estimator. Model from Adrian, 2026-12-08, to confirm: the leaderboard with levels is free for the
-     first 20 people, then priced per person; challenges, rewards and competitions are paid. Every price is a
-     placeholder with a confirm tag. Grey boxes and dummy words, no motion. -->
+<!-- Pricing page (2026-12-09). One shared page for every community, companies included: a private community can be a
+     company. Model (Adrian, 2026-12-09, final version of that day):
+     - Community: free by default, leaderboard and levels, up to 100 people. Every challenge and competition runs
+       inside a community, so the community is shown as the base, not as a plan with its own button.
+     - Challenge: 200 euro per challenge, up to 30 days, 100 people included; 1.99 euro for each person above 100.
+     - Competition (like League of Brands): 400 euro per month, minimum 3 months, 100 people included; 1.99 euro for
+       each person above 100, per month.
+     The estimator prices only what is paid: a challenge or a competition. Words are drafts for Adrian. -->
 <section data-field-end class="pr-top" id="pricing" aria-labelledby="prH1">
   <div class="wrap">
     <div class="pr-head">
-      <h1 id="prH1">Draft heading, start free, add what you run.</h1>
-      <p>Draft line, about twenty words: the leaderboard is free for your first 20 people.</p>
+      <h1 id="prH1">Your community is free. Pay for what you play.</h1>
+      <p>Leaderboard and levels are free for up to 100 people. Run a challenge or a competition when you want more.</p>
     </div>
+
+    <div class="pr-base" aria-labelledby="prBaseT">
+      <div class="pr-base-l">
+        <span class="pr-chip">Included</span>
+        <h2 id="prBaseT">Community</h2>
+        <p>Every challenge and competition runs inside your community.</p>
+      </div>
+      <div class="pr-base-m"><b>Free</b><span>up to 100 people</span></div>
+      <ul class="pr-base-r">
+        <li><i aria-hidden="true"></i><span>Leaderboard with levels</span></li>
+        <li><i aria-hidden="true"></i><span>Public or private, a private one can be your company</span></li>
+        <li><i aria-hidden="true"></i><span>Sentry anti-cheat on every result</span></li>
+      </ul>
+    </div>
+
     <div class="pr-plans">
       <article class="pr-plan">
-        <h2>Leaderboard · with levels</h2>
-        <div class="pr-price"><b>Free</b><span>for the first 20 people</span></div>
-        <p class="pr-psub">Then € · per person / month · placeholder <span class="tbc-g">confirm</span></p>
-        <ul><li><i></i><span>Draft feature line, about eight words.</span></li><li><i></i><span>Draft feature line, about eight words.</span></li><li><i></i><span>Draft feature line, about eight words.</span></li><li><i></i><span>Draft feature line, about eight words.</span></li></ul>
-        <div class="pr-btn" aria-hidden="true">Button</div>
+        <h2>Challenge</h2>
+        <p class="pr-what">A shared goal for your people, up to 30 days.</p>
+        <div class="pr-price"><b>200 €</b><span>per challenge</span></div>
+        <ul>
+          <li><i aria-hidden="true"></i><span>Up to 30 days</span></li>
+          <li><i aria-hidden="true"></i><span>100 people included</span></li>
+          <li><i aria-hidden="true"></i><span>1.99 € for each person above 100</span></li>
+        </ul>
+        <a class="btn pri" href="#estimate" data-pick="challenge">Price a challenge</a>
       </article>
       <article class="pr-plan is-rec">
-        <span class="pr-rec">Add when you run them</span>
-        <h2>Challenges · rewards · competitions</h2>
-        <div class="pr-price"><b>€ ·</b><span>per · placeholder <span class="tbc-g">confirm unit</span></span></div>
-        <p class="pr-psub">Draft line: pay only for what you run.</p>
-        <ul class="pr-three">
-          <li><i></i><span><b>Challenges</b> · draft line, six words.</span></li>
-          <li><i></i><span><b>Rewards</b> · draft line, six words.</span></li>
-          <li><i></i><span><b>Competitions</b> · draft line, six words.</span></li>
+        <span class="pr-rec">Like League of Brands</span>
+        <h2>Competition</h2>
+        <p class="pr-what">A league your people play for a whole season.</p>
+        <div class="pr-price"><b>400 €</b><span>per month</span></div>
+        <ul>
+          <li><i aria-hidden="true"></i><span>Minimum 3 months</span></li>
+          <li><i aria-hidden="true"></i><span>100 people included</span></li>
+          <li><i aria-hidden="true"></i><span>1.99 € for each person above 100, per month</span></li>
         </ul>
-        <div class="pr-btn is-pri" aria-hidden="true">Button</div>
+        <a class="btn pri" href="#estimate" data-pick="competition">Price a competition</a>
       </article>
     </div>
-    <p class="pr-vat">Draft note: prices exclude VAT · placeholder</p>
+    <p class="pr-vat">Prices exclude VAT.</p>
 
-    <div class="pr-calc" id="estimate" aria-label="Placeholder: estimate panel">
+    <form class="pr-calc" id="estimate" aria-labelledby="prCalcT" onsubmit="return false">
       <div class="pr-calc-in">
-        <span class="pr-lab">Number of people · placeholder</span>
-        <div class="pr-slider" aria-hidden="true"><span class="pr-freez">First 20 free</span><i></i><b></b></div>
-        <span class="pr-lab">Add what you run · placeholder</span>
-        <ul class="pr-toggles" aria-hidden="true">
-          <li><span>Challenges</span><span class="pr-sw"></span></li>
-          <li><span>Rewards</span><span class="pr-sw"></span></li>
-          <li><span>Competitions</span><span class="pr-sw"></span></li>
-        </ul>
+        <h2 class="pr-calc-t" id="prCalcT">Estimate your price</h2>
+        <span class="pr-lab" id="prKindL">What do you want to run?</span>
+        <div class="pr-seg" role="radiogroup" aria-labelledby="prKindL">
+          <label><input type="radio" name="prKind" value="challenge" checked><span>Challenge</span></label>
+          <label><input type="radio" name="prKind" value="competition"><span>Competition</span></label>
+        </div>
+        <label class="pr-lab" for="prPeople">Number of people</label>
+        <div class="pr-people">
+          <input type="range" id="prPeople" min="10" max="5000" step="10" value="250">
+          <input type="number" id="prPeopleN" min="10" max="5000" step="10" value="250" aria-label="Number of people">
+        </div>
+        <p class="pr-hint">100 people included. 1.99 € for each person above.</p>
+        <div class="pr-months" id="prMonthsBox" hidden>
+          <label class="pr-lab" for="prMonths">Months</label>
+          <div class="pr-people">
+            <input type="range" id="prMonths" min="3" max="12" step="1" value="3">
+            <output id="prMonthsN" for="prMonths">3</output>
+          </div>
+          <p class="pr-hint">Minimum 3 months.</p>
+        </div>
       </div>
-      <div class="pr-calc-out">
-        <span class="pr-lab">Leaderboard · placeholder</span>
-        <div class="pr-big sm">€ ·<small>/ month</small></div>
-        <span class="pr-lab">Challenges, rewards, competitions · placeholder</span>
-        <div class="pr-big sm">€ ·</div>
-        <div class="pr-total"><span class="pr-lab">Total per month · placeholder</span><div class="pr-big">€ ·</div><p>Draft line: people · billed monthly.</p></div>
-        <div class="pr-btn is-pri" aria-hidden="true">Button</div>
+      <div class="pr-calc-out" aria-live="polite">
+        <span class="pr-lab" id="prBaseL">Challenge, up to 30 days</span>
+        <div class="pr-big sm" id="prBasePrice">200 €</div>
+        <span class="pr-lab">People above 100</span>
+        <div class="pr-big sm" id="prExtra">298.50 €</div>
+        <div class="pr-total">
+          <span class="pr-lab" id="prTotL">Total for the challenge</span>
+          <div class="pr-big" id="prTot">498.50 €</div>
+          <p id="prTotNote">250 people · excl. VAT</p>
+        </div>
+        <a class="btn pri" href="https://calendly.com/sportin?utm_source=pricing-estimate" target="_blank" rel="noopener">Talk it through</a>
       </div>
-    </div>
+    </form>
   </div>
 </section>
 <script>
@@ -1785,6 +1895,84 @@ new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(seen)kick()}).observe
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
 kick();
 }}
+</script>
+<script>
+/* phone sliders (Adrian, 2026-12-09): rewards and share templates, one card at a time with dots. */
+(function(){
+  var mq=matchMedia('(max-width:767px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var ugc=document.querySelector('.plays.vh .pv.ugc');
+  if(ugc&&!ugc.querySelector('.ugt')){var t=document.createElement('div');t.className='ugt';[].slice.call(ugc.querySelectorAll('img')).forEach(function(i){t.appendChild(i)});ugc.insertBefore(t,ugc.firstChild);}
+  function setup(track,items,auto){
+    if(!track||items.length<2)return;
+    var dots=document.createElement('div');dots.className='sdots';dots.setAttribute('aria-hidden','true');
+    items.forEach(function(){dots.appendChild(document.createElement('i'))});track.parentNode.appendChild(dots);
+    var idx=0,touched=0,seen=false;
+    function mark(i){idx=i;[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i)})}
+    function go(i){if(!mq.matches)return;track.scrollTo({left:items[i].offsetLeft-track.offsetLeft,behavior:reduce?'auto':'smooth'})}
+    mark(0);
+    track.addEventListener('scroll',function(){var i=Math.round(track.scrollLeft/track.clientWidth);if(i!==idx&&items[i])mark(i)},{passive:true});
+    track.addEventListener('pointerdown',function(){touched=Date.now()},{passive:true});
+    track.addEventListener('touchstart',function(){touched=Date.now()},{passive:true});
+    new IntersectionObserver(function(e){seen=e[0].isIntersecting},{threshold:.5}).observe(track);
+    if(auto==='follow'){
+      /* rewards: the existing loop moves .on; the slider follows it unless the visitor touched it in the last 8 s */
+      new MutationObserver(function(){if(!seen||Date.now()-touched<8000)return;var i=items.findIndex(function(x){return x.classList.contains('on')});if(i>-1&&i!==idx)go(i)}).observe(track,{subtree:true,attributes:true,attributeFilter:['class']});
+    }else if(auto&&!reduce){
+      setInterval(function(){if(!mq.matches||!seen||document.hidden||touched)return;go((idx+1)%items.length)},3600);
+    }
+  }
+  var rw=document.querySelector('.plays.vh .rwg');
+  setup(rw,rw?[].slice.call(rw.querySelectorAll('.rwc')):[],'follow');
+  var ut=ugc&&ugc.querySelector('.ugt');
+  setup(ut,ut?[].slice.call(ut.querySelectorAll('img')):[],true);
+})();
+</script>
+<script src="/cookie-consent.js" defer></script>
+<script>
+/* Pricing estimator (Adrian, 2026-12-09). Prices only what is paid; the community itself is free.
+   Challenge: CH_PRICE euro per challenge (up to 30 days), INCLUDED people; EXTRA euro for each person above.
+   Competition: CO_PRICE euro per month, at least CO_MIN months, INCLUDED people; EXTRA euro for each person above,
+   per month. */
+(()=>{
+  const INCLUDED=100,EXTRA=1.99,CH_PRICE=200,CO_PRICE=400,CO_MIN=3;
+  const $=id=>document.getElementById(id);
+  const r=$('prPeople'),n=$('prPeopleN'),m=$('prMonths'),mo=$('prMonthsN'),box=$('prMonthsBox');
+  const kinds=[...document.querySelectorAll('input[name=prKind]')];
+  if(!r||!n||!m||!kinds.length)return;
+  const eur=v=>(Math.round(v*100)%100?v.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}):v.toLocaleString('en-GB'))+' €';
+  const clamp=v=>Math.min(5000,Math.max(10,Math.round((+v||0)/10)*10));
+  function show(){
+    const p=clamp(n.value),comp=kinds.find(k=>k.checked).value==='competition',months=Math.max(CO_MIN,+m.value||CO_MIN);
+    const extra=Math.max(0,p-INCLUDED)*EXTRA;
+    box.hidden=!comp;mo.textContent=months;
+    if(comp){
+      $('prBaseL').textContent='Competition, '+months+' months × '+CO_PRICE+' €';
+      $('prBasePrice').textContent=eur(CO_PRICE*months);
+      $('prExtra').textContent=eur(extra*months);
+      $('prTotL').textContent='Total for the competition';
+      $('prTot').textContent=eur((CO_PRICE+extra)*months);
+      $('prTotNote').textContent=p.toLocaleString('en-GB')+' people · '+eur(CO_PRICE+extra)+' a month · excl. VAT';
+    }else{
+      $('prBaseL').textContent='Challenge, up to 30 days';
+      $('prBasePrice').textContent=eur(CH_PRICE);
+      $('prExtra').textContent=eur(extra);
+      $('prTotL').textContent='Total for the challenge';
+      $('prTot').textContent=eur(CH_PRICE+extra);
+      $('prTotNote').textContent=p.toLocaleString('en-GB')+' people · excl. VAT';
+    }
+  }
+  r.addEventListener('input',()=>{n.value=r.value;show()});
+  n.addEventListener('input',()=>{r.value=clamp(n.value);show()});
+  n.addEventListener('change',()=>{n.value=clamp(n.value);r.value=n.value;show()});
+  m.addEventListener('input',show);
+  kinds.forEach(k=>k.addEventListener('change',show));
+  /* the plan cards' buttons pick the matching option in the estimator */
+  document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{
+    const k=kinds.find(x=>x.value===a.dataset.pick);if(k){k.checked=true;show()}
+  }));
+  show();
+})();
+
 </script>
 </body>
 </html>
