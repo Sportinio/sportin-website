@@ -1,0 +1,48 @@
+/* Homepage motion. Each effect is gated by a class on <html> that motion.js adds.
+   Mouse effects run only on fine pointers. */
+
+/* 1 Magnetic button: uses the separate `translate` property so the existing
+   :active scale on .btn keeps working. */
+html.fx-magnet .fx-mag{transition:translate .35s cubic-bezier(.22,1,.28,1)}
+html.fx-magnet .fx-mag.fx-on{transition:translate .12s linear}
+html.fx-magnet .fx-mag{translate:var(--fx-mx,0px) var(--fx-my,0px)}
+
+/* 2 Spotlight: a glow and a lit border that follow the cursor on the cards. */
+.fx-spot{position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .3s}
+html.fx-spotlight .fx-host:hover .fx-spot{opacity:1}
+.fx-spot{background:radial-gradient(260px circle at var(--fx-sx,50%) var(--fx-sy,50%),rgba(255,255,255,.22),transparent 60%)}
+.fx-spot::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;
+  background:radial-gradient(220px circle at var(--fx-sx,50%) var(--fx-sy,50%),rgba(255,255,255,.95),transparent 65%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+
+/* 3 Tilt card: small 3D tilt toward the cursor. */
+html.fx-tilt .fx-host{transition:transform .5s cubic-bezier(.22,1,.28,1);transform:perspective(900px) rotateX(var(--fx-rx,0deg)) rotateY(var(--fx-ry,0deg))}
+html.fx-tilt .fx-host.fx-on{transition:transform .1s linear}
+
+/* 4 Fade in on scroll. */
+html.fx-reveal .fx-rv{opacity:0;translate:0 24px;filter:blur(4px);transition:opacity .7s cubic-bezier(.22,1,.28,1),translate .7s cubic-bezier(.22,1,.28,1),filter .7s cubic-bezier(.22,1,.28,1);transition-delay:var(--fx-d,0ms)}
+html.fx-reveal .fx-rv.fx-in{opacity:1;translate:0 0;filter:none}
+
+/* 5 Sticky menu shrinks once you scroll (desktop; the phone already has its own). */
+@media(min-width:768px){
+  html.fx-shrink .hdr-in{transition:height .3s cubic-bezier(.22,1,.28,1)}
+  html.fx-shrink .hdr.stuck .hdr-in{height:62px}
+}
+
+/* 6 Parallax: hero background drifts slower than the page. */
+html.fx-parallax #hero .rmap{translate:0 var(--fx-py,0px)}
+
+/* 7 Back to top. */
+.fx-top{position:fixed;right:24px;bottom:24px;z-index:80;width:48px;height:48px;border-radius:24px;border:1px solid rgba(10,16,32,.1);
+  background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 20px rgba(10,16,32,.12);
+  display:grid;place-items:center;cursor:pointer;color:#0A1020;opacity:0;translate:0 12px;pointer-events:none;
+  transition:opacity .3s,translate .3s cubic-bezier(.22,1,.28,1),background-color .2s}
+.fx-top:hover{background:#fff}
+.fx-top:active{scale:.94}
+html.fx-totop .fx-top.fx-show{opacity:1;translate:0 0;pointer-events:auto}
+html:not(.fx-totop) .fx-top{display:none}
+
+@media(prefers-reduced-motion:reduce){
+  html .fx-rv{opacity:1!important;translate:none!important;filter:none!important}
+  html .fx-mag,html .fx-host,html #hero .rmap{translate:none!important;transform:none!important}
+}
