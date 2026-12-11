@@ -1,0 +1,9 @@
+{
+  "_note": "Copy to proto/pages/<slug>.json and make proto/pages/<slug>/ with sections.html (required), page.css and page.js (optional). Hero limits: h1 12 words, desc 20. Sections are free: build one section at a time, desktop first (sportin-web-design skill). Words are drafts for Adrian.",
+  "title": "SportIn for [audience] · [promise]",
+  "description": "One sentence for search results.",
+  "path": "/[slug]",
+  "h1": "Draft headline,<br class=\"h1br\"> second line.",
+  "desc": "Draft sub line.<br class=\"dbr\"> Second sentence.",
+  "button": "Create your community"
+}

@@ -1,0 +1,165 @@
+/* Gyms page, template stage. Grey boxes only; real plates, words and motion come after Adrian approves. */
+.gy-hero{position:relative;padding:calc(var(--hh) + 64px) 0 96px;min-height:calc(100vh - 0px);display:flex;align-items:center}
+/* the hero wrap lines up with the header logo (left) and the header button (right) */
+.gy-hero .wrap{max-width:calc(1172px + 2*var(--gut));transform:translateX(4px)}
+.gy-hero-in{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.gy-copy{display:flex;flex-direction:column;align-items:flex-start}
+.gy-label{display:inline-flex;height:28px;align-items:center;padding:0 12px;border-radius:999px;background:#FFFFFF;border:1px solid var(--line);font:500 13px/1 var(--desc);color:var(--ink3);margin:0 0 24px}
+.gy-hero h1{margin:0;font:400 56px/64px var(--title);letter-spacing:-1.6px;color:var(--ink);text-wrap:balance;white-space:normal}
+.gy-desc{margin:24px 0 0;max-width:440px;font:400 20px/30px var(--desc);letter-spacing:-.2px;color:var(--ink3);text-wrap:pretty}
+.gy-act{margin:40px 0 0;display:flex;align-items:center;gap:16px}
+.gy-note{font:400 14px/20px var(--desc);color:var(--ink3)}
+
+/* the app plate: one framed screen, a reward card over its lower edge */
+.gy-plate{position:relative;margin:0;height:520px;padding:32px;border-radius:16px;background:#FFFFFF;border:1px solid var(--line)}
+.gy-b{border-radius:12px;background:#EEF0F4;display:flex;align-items:center;justify-content:center}
+.gy-b span{font:500 14px/20px var(--desc);color:var(--ink3)}
+
+/* Gyms hero plate: the real iOS light challenge screen (rork-sportin-io testing-ios), scoped under .gy-plate.
+   App values are noted per rule; site tokens are used where they match the app (ink, ink3, line).
+   Final state is the default; motion hooks are the gy-m-* classes. Replaces page.css .gy-b, .gy-b-*, .gy-rows,
+   .gy-reward (delete those). */
+.gy-plate{--a-brand:#0751FB;--a-warn:#B87F00;--a-ink:#11131A;--a-sunk:#F3F4F7;--a-bd:rgba(0,0,0,.09);
+  font-family:var(--app);letter-spacing:0;color:var(--ink)}
+.gy-plate .gy-scr{height:100%;display:flex;flex-direction:column;gap:12px}
+
+/* header: sheet title (24 heavy) and ChallengeDetailStatCards (4 tiles, spacing 8, radius 12) */
+.gy-plate .gy-hd{display:flex;flex-direction:column;gap:14px}
+.gy-plate .gy-ttl{margin:0;font:800 24px/29px var(--app);color:var(--ink)}
+.gy-plate .gy-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gy-plate .gy-stats li{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border-radius:12px;
+  background:var(--a-sunk);border:1px solid var(--a-bd)}
+.gy-plate .gy-stats svg{width:13px;height:13px;color:var(--a-brand)}
+.gy-plate .gy-stats b{font:800 13px/16px var(--app);color:var(--ink);white-space:nowrap}
+.gy-plate .gy-stats small{font:400 9.5px/12px var(--app);color:var(--ink3);white-space:nowrap}
+
+/* progress card: label 13 semibold, percent 13 semibold, 10px capsule bar (hairline track, brand fill) */
+.gy-plate .gy-prog{display:flex;flex-direction:column;gap:8px;padding:16px 18px;border-radius:16px;
+  background:var(--a-sunk);border:1px solid var(--a-bd)}
+.gy-plate .gy-prog-l{display:flex;justify-content:space-between;align-items:baseline;font:600 13px/16px var(--app);color:var(--ink3)}
+.gy-plate .gy-prog-l b{font-weight:600;color:var(--ink)}
+.gy-plate .gy-bar{position:relative;display:block;height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.gy-plate .gy-bar i{position:absolute;inset:0 auto 0 0;width:var(--p,0%);border-radius:999px;background:var(--a-brand)}
+
+/* leaderboard rows: LeaderboardRowView (padding 12/14, radius 14, white, 1px rgba(0,0,0,.09)) */
+.gy-plate .gy-lb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.gy-plate .gy-row{position:relative;display:flex;align-items:center;padding:12px 14px;border-radius:14px;background:#FFFFFF;border:1px solid var(--a-bd)}
+/* RankBadgeView: 32x46, radius 8, ink .04 fill, 2px ink .1 track; rank 13 semibold; steady dash 8px */
+.gy-plate .gy-rk{flex:none;width:32px;height:46px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  border-radius:8px;background:rgba(17,19,26,.04);border:2px solid rgba(17,19,26,.1)}
+.gy-plate .gy-rk b{font:600 13px/16px var(--app);color:var(--a-ink)}
+.gy-plate .gy-rk i{font:400 8px/10px var(--app);font-style:normal;color:rgba(17,19,26,.2)}
+/* GlassAvatar 44 with the tier badge (20px) 8px under its bottom edge */
+.gy-plate .gy-av{position:relative;flex:none;width:44px;height:44px;margin-left:12px}
+.gy-plate .gy-av>img:first-child{width:44px;height:44px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.gy-plate .gy-tier{position:absolute;left:12px;bottom:-8px;width:20px;height:20px}
+/* name: round flag 14.4px, 15 semibold */
+.gy-plate .gy-nm{display:flex;align-items:center;gap:4px;margin-left:12px;flex:1;min-width:0}
+.gy-plate .gy-flag{width:14.4px;height:14.4px;border-radius:50%;object-fit:cover}
+.gy-plate .gy-nm b{font:600 15px/20px var(--app);color:var(--a-ink);white-space:nowrap}
+/* value column: 15 bold rounded, suffix 9 medium */
+.gy-plate .gy-val{display:flex;align-items:flex-start;gap:2px}
+.gy-plate .gy-val b{font:700 15px/20px ui-rounded,var(--app);font-variant-numeric:tabular-nums;color:var(--a-ink)}
+.gy-plate .gy-val small{font:500 9px/11px var(--app);color:var(--ink3);padding-top:1px}
+/* winner crown (ChallengeLeaderboardPane): 10px crown, 5px padding, warning circle, offset (6,-6) */
+.gy-plate .gy-crown{position:absolute;top:-6px;right:-6px;width:20px;height:20px;box-sizing:border-box;padding:5px;border-radius:50%;
+  background:var(--a-warn);border:1px solid rgba(0,0,0,.15);color:#000}
+.gy-plate .gy-crown svg{display:block;width:100%;height:100%}
+
+/* reward: RewardRowView, ready state (padding 13, spacing 13, radius 18, 64px art radius 12,
+   2px brand outline, clock countdown, 37px partner tile radius 6). Keeps the template anchor. */
+.gy-plate .gy-rw{position:absolute;right:32px;bottom:-60px;width:256px;box-sizing:border-box;display:flex;align-items:center;gap:13px;
+  padding:13px;min-height:90px;border-radius:18px;background:#FFFFFF;border:2px solid var(--a-brand);
+  box-shadow:0 6px 8px -4px rgba(10,16,32,.12)}
+.gy-plate .gy-rw-art{flex:none;width:64px;height:64px;border-radius:12px;object-fit:cover}
+.gy-plate .gy-rw-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gy-plate .gy-rw-tx>b{font:700 14px/18px var(--app);letter-spacing:-.2px;color:var(--a-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gy-plate .gy-rw-tx>span{font:400 12px/15px var(--app);color:var(--ink3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gy-plate .gy-rw-tx em{display:flex;align-items:center;gap:5px;margin-top:4px;font:600 12px/14px var(--app);font-style:normal;
+  font-variant-numeric:tabular-nums;color:var(--a-brand)}
+.gy-plate .gy-rw-tx em svg{width:13px;height:13px;flex:none}
+.gy-plate .gy-rw-logo{flex:none;width:37px;height:37px;box-sizing:border-box;display:grid;place-items:center;border-radius:6px;
+  background:var(--a-sunk);border:1px solid var(--a-bd);font:700 15px/1 var(--app);color:var(--ink3)}
+
+/* hero entrance (Syrio): copy as the homepage hero; then members join, each one pushes the bar, the reward lands. Runs once, under 2s. */
+.pre .gy-copy>*,.pre .gy-plate{opacity:0;transform:translateY(14px)}
+.pre .gy-label{transform:none}
+.gy-copy>*,.gy-plate{transition:opacity .7s var(--E),transform .7s var(--E)}
+.gy-desc{transition-delay:70ms}.gy-act{transition-delay:140ms}.gy-plate{transition-delay:100ms}
+.done .gy-copy>*,.done .gy-plate{transition-delay:0s!important}
+.gy-plate .gy-bar i.gy-m-fill{inset:0;width:auto}
+.gy-plate .gy-m-reward{transform-origin:50% 100%}
+html:not(.pre) .gy-m-row{animation:gyjoin .42s var(--E) backwards}
+html:not(.pre) .gy-m-row:nth-child(1){animation-delay:.52s}
+html:not(.pre) .gy-m-row:nth-child(2){animation-delay:.76s}
+html:not(.pre) .gy-m-row:nth-child(3){animation-delay:.96s}
+html:not(.pre) .gy-m-fill{animation:gyfill .84s linear .62s backwards}
+html:not(.pre) .gy-m-reward{animation:gyland .48s var(--E) 1.4s backwards}
+@keyframes gyjoin{from{opacity:0;transform:translateY(8px)}}
+@keyframes gyfill{
+  0%{transform:translateX(-100%);animation-timing-function:cubic-bezier(.22,1,.28,1)}
+  28.57%{transform:translateX(-66.67%);animation-timing-function:cubic-bezier(.22,1,.28,1)}
+  52.38%{transform:translateX(-33.33%);animation-timing-function:cubic-bezier(.22,1,.28,1)}
+  100%{transform:none}}
+@keyframes gyland{from{opacity:0;transform:translateY(-12px) scale(1.03)}}
+@media(prefers-reduced-motion:reduce){.pre .gy-copy>*,.pre .gy-plate{transform:none}}
+
+/* section 2: funnel that narrows. Everything centred on one axis; bands step down by 160px each */
+.gy-fn{position:relative;padding:160px 0 200px}
+.gy-fn .wrap{max-width:calc(1172px + 2*var(--gut));transform:translateX(4px)}
+.gy-fn-hd{text-align:center;margin:0 auto 64px;max-width:720px}
+.gy-fn-hd h2{margin:0;font:400 44px/52px var(--title);letter-spacing:-1.2px;color:var(--ink);text-wrap:balance}
+.gy-fn-hd p{margin:16px 0 0;font:400 18px/28px var(--desc);color:var(--ink3)}
+.gy-fn-bands{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.gy-band{height:88px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:24px;padding:0 32px;background:#E3E7EF}
+.gy-band.b1{width:100%}
+.gy-band.b2{width:calc(100% - 160px);background:#E8EBF1}
+.gy-band.b3{width:calc(100% - 320px);background:#EDEFF4}
+.gy-band.b4{width:calc(100% - 480px);background:#F1F3F7;border:1px solid var(--line)}
+.gy-st{font:500 16px/24px var(--desc);color:var(--ink3)}
+.gy-band b{font:500 28px/32px var(--title);color:var(--ink3);outline:1px dashed #B8C0CF;outline-offset:4px;border-radius:4px}
+
+/* section 3: a member's month, before and after. One shared left edge; one wide split panel with a centre handle */
+.gy-mo{position:relative;padding:160px 0 200px}
+.gy-mo .wrap{max-width:calc(1172px + 2*var(--gut));transform:translateX(4px)}
+.gy-mo-hd{max-width:640px;margin:0 0 56px}
+.gy-mo-hd h2{margin:0;font:400 44px/52px var(--title);letter-spacing:-1.2px;color:var(--ink);text-wrap:balance}
+.gy-mo-hd p{margin:16px 0 0;font:400 18px/28px var(--desc);color:var(--ink3)}
+.gy-split{position:relative;display:grid;grid-template-columns:1fr 1fr;height:520px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#FFFFFF}
+.gy-side{position:relative;padding:72px 64px 48px;display:flex;flex-direction:column;gap:32px}
+.gy-side.a{background:#F1F3F7}
+.gy-side.b{background:#FFFFFF}
+.gy-tag{position:absolute;top:24px;left:24px;height:28px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:#FFFFFF;border:1px solid var(--line);font:500 13px/1 var(--desc);color:var(--ink3)}
+.gy-side.b .gy-tag{left:auto;right:24px}
+.gy-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;flex:1}
+.gy-cal i{border-radius:6px;background:#E3E7EF}
+.gy-cal i.on{background:#9AA4B8}
+.gy-sum{height:64px}
+.gy-handle{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#9AA4B8}
+.gy-handle b{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#FFFFFF;border:2px solid #9AA4B8}
+
+/* section 4: live in three steps. Heading and action share one row; one line joins three numbered nodes */
+.gy-go{position:relative;padding:160px 0 200px}
+.gy-go .wrap{max-width:calc(1172px + 2*var(--gut));transform:translateX(4px)}
+.gy-go-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:48px;margin:0 0 72px}
+.gy-go-hd h2{margin:0;max-width:640px;font:400 44px/52px var(--title);letter-spacing:-1.2px;color:var(--ink);text-wrap:balance}
+.gy-track{position:relative}
+.gy-line{position:absolute;top:24px;left:24px;right:calc((100% - 96px)/3 - 24px);height:2px;background:#C9D0DC}
+.gy-steps{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.gy-step{display:flex;flex-direction:column;align-items:flex-start}
+.gy-node{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#FFFFFF;border:2px solid #9AA4B8;font:500 18px/1 var(--title);color:var(--ink3)}
+.gy-step h3{margin:32px 0 0;font:500 22px/30px var(--title);letter-spacing:-.4px;color:var(--ink)}
+.gy-step p{margin:8px 0 0;max-width:320px;font:400 16px/24px var(--desc);color:var(--ink3)}
+.gy-shot{margin:32px 0 0;width:100%;height:280px;border:1px solid var(--line)}
+
+/* section 5: closing. One wide footage frame; heading, line and action centred over it */
+.gy-end{position:relative;padding:120px 0 160px}
+.gy-end .wrap{max-width:calc(1172px + 2*var(--gut));transform:translateX(4px)}
+.gy-film{position:relative;height:560px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.gy-film-bg{position:absolute;inset:0;background:#D5DAE3;display:flex;align-items:flex-end;justify-content:flex-start;padding:24px}
+.gy-film-bg span{font:500 14px/20px var(--desc);color:var(--ink3)}
+.gy-film-copy{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 64px}
+.gy-film-copy h2{margin:0;max-width:720px;font:400 48px/56px var(--title);letter-spacing:-1.4px;color:var(--ink);text-wrap:balance}
+.gy-film-copy p{margin:16px 0 0;font:400 18px/28px var(--desc);color:var(--ink3)}
+.gy-film-copy .btn{margin:40px 0 0}
+

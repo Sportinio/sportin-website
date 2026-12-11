@@ -695,10 +695,15 @@ def colour_logos(t):
     found = pat.findall(t)
     assert len(found) == 7, found
 
+    # optical size: Carrefour is near square, so at the strip's shared height it reads smaller than the wide logos;
+    # it gets 30 % more height (the tile stays the same). Decathlon's file is cropped to its artwork instead.
+    boost = {"carrefour": 1.3}
+
     def sub(m):
         z = sizes[m.group(2)]
+        h = round(int(m.group(3)) * boost.get(m.group(2), 1))
         return (m.group(0) + '<img class="plc" src="media/partners-colour/%s" alt="%s" width="%d" height="%d" '
-                'style="--ar:%d/%d;--h:%spx" decoding="async">' % (z["file"], m.group(1), z["w"], z["h"], z["w"], z["h"], m.group(3)))
+                'style="--ar:%d/%d;--h:%dpx" decoding="async">' % (z["file"], m.group(1), z["w"], z["h"], z["w"], z["h"], h))
     return pat.sub(sub, t)
 
 

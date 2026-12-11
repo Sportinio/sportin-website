@@ -1,0 +1,84 @@
+/* Golden Circle video, part 3 (How, end, 24.04 to 41.01): cards on the band (shots/how-end*.js).
+   White theme only: surfaces the app pins dark are drawn with the light tokens of parts 1 and 2. Inside each
+   .app the layout is in pt, scaled to the card. One shadow token (--shadow), no glow, no gradients. */
+.hl--s18 { font-size: 56px; line-height: 76px; }
+.hl--s18 .pill { font-size: 49px; padding: 0 23px; }
+
+/* S13: the leaderboard, 682 x 470 pt at 1.4. */
+.hlb3 { background: #F2F3F7; border-radius: 39.2px; }
+.tc3 { overflow: hidden; }
+/* LeaderboardTierCard selected look, Silver: mark #737B87 at 10% fill, 1.5 pt mark outline (TierCard.swift:50-58). */
+.tc__sel { position: absolute; inset: 0; border-radius: 14px; background: rgba(115, 123, 135, 0.10);
+  box-shadow: inset 0 0 0 1.5px #737B87; opacity: 0; }
+.tc3 b, .tc3 img, .tc3 .tc__n { position: relative; }
+
+/* S14, S15: Matches pane, 395 x 278 pt at 2.25 (S9's drawing). */
+.p3front { border-radius: 45px !important; background: #F2F3F7 !important; border-color: rgba(0, 0, 0, 0.11) !important; }
+.p3mp { height: 278px; }
+.dhw { position: relative; height: 42px; }
+.dhw .dh { position: absolute; inset: 0; }
+.vr__logo .yl { display: block; width: 44px; height: 44px; border-radius: 4px; overflow: hidden; background: #F2F4F8; }
+.vr__logo .yl img { position: static; display: block; width: 44px; height: 44px; border-radius: 0; }
+
+/* S16, S17: League of Brands match share card, 360 pt wide cut at 240 pt, 2.5 px/pt, straight corners
+   (LeagueBrandMatchShareCardView.swift:183). White face, 1 px black 9% edge. */
+.p3back, .hfx3 { border-radius: 0 !important; background: #fff !important; }
+.p3back { transform: rotateY(180deg) translateZ(9px); }
+.lbs { position: absolute; color: #11131A; }
+.lbs > * { position: absolute; }
+.lbs__s { left: 20px; top: 18px; width: 26px; height: 26px; }
+.lbs__wm { right: 20px; top: 23.5px; height: 15px; }
+.lbs__lg { left: 0; right: 0; top: 60px; text-align: center; font-size: 9px; font-weight: 800; letter-spacing: 3px; line-height: 11px;
+  color: #0751FB; padding-left: 3px; }
+.lbs__st { left: 50%; top: 76px; transform: translateX(-50%); height: 19px; padding: 0 12px 0 13.5px; border-radius: 999px;
+  background: rgba(0, 0, 0, 0.035); font-size: 9px; font-weight: 800; letter-spacing: 1.5px; line-height: 19px; color: rgba(17, 19, 26, 0.66); white-space: nowrap; }
+.lbs__dp { left: 50%; top: 76px; transform: translateX(-50%); width: 94px; height: 20px; border-radius: 999px;
+  background: rgba(7, 81, 251, 0.08); box-shadow: inset 0 0 0 1px rgba(7, 81, 251, 0.24); }
+.lbs__dp i { position: absolute; left: 12px; right: 12px; top: 7px; height: 6px; border-radius: 999px; background: rgba(7, 81, 251, 0.30); }
+.lbs__team { top: 0; width: 108px; height: 240px; }
+.lbs__team.h { left: 20px; } .lbs__team.a { left: 232px; }
+.lbs__team > * { position: absolute; }
+.lbs__crest { left: 50%; display: block; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 0.4px rgba(0, 0, 0, 0.09);
+  transform-origin: 50% 50%; }
+.lbs__crest svg, .lbs__crest img { display: block; width: 100%; height: 100%; }
+.lbs__flag { left: 43px; width: 22px; height: 22px; border-radius: 50%; object-fit: cover; transform: scale(1.32); clip-path: circle(37.9%); }
+.lbs__nm { left: 22px; width: 64px; height: 9px; background: rgba(17, 19, 26, 0.10); }
+.lbs__meta { left: 28px; width: 52px; height: 6.5px; background: rgba(17, 19, 26, 0.07); }
+.lbs__win { left: 0; right: 0; text-align: center; font-size: 8px; font-weight: 800; letter-spacing: 1.5px; line-height: 10px; color: #0751FB; padding-left: 1.5px; }
+/* fix round 2026-12-08: the score is the picture's headline figure: 34.4 pt (86 px at 2.5), the raised unit 11.2 pt
+   (28 px), the colon 24 pt (60 px), centred between the crests on their centre line (crest top 111 + 26 = 137 pt). */
+.lbs__mid { left: 100px; width: 160px; top: 115px; height: 44px; display: flex; justify-content: center; align-items: center; }
+.lbs__mid.fx { top: 136px; height: 34px; }
+.lbs__sc { position: static; display: flex; align-items: center; gap: 1px; white-space: nowrap; }
+.lbs__sc b { font-size: 34.4px; font-weight: 600; line-height: 42px; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.lbs__sc b.h { color: #0751FB; } .lbs__sc b.a { color: #C62828; }
+.lbs__sc small { align-self: flex-start; margin: 5px 0 0 0; font-size: 11.2px; font-weight: 700; line-height: 13px; color: rgba(17, 19, 26, 0.40); }
+.lbs__sc span { margin: -3px 1px 0; font-size: 24px; font-weight: 600; line-height: 30px; color: rgba(17, 19, 26, 0.60); }
+.lbs__vs { position: static; font-size: 28px; font-weight: 800; letter-spacing: 1px; line-height: 34px; color: rgba(17, 19, 26, 0.60); padding-left: 1px; }
+
+/* S18, S19: the Rewards hub, 385 x 250 pt at 2.6; page fill flat #F2F3F7 (the app's page gradient, drawn flat). */
+.hrw3 { background: #F2F3F7; border-radius: 28px; }
+.rw__view { position: absolute; left: 0; right: 0; top: 80px; bottom: 0; overflow: hidden; }
+.rw__list { position: absolute; left: 12px; right: 12px; top: 0; height: 400px; }
+.rw { position: absolute; left: 0; width: 361px; height: 90px; padding: 13px; display: flex; align-items: center; gap: 13px;
+  border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px rgba(17, 19, 26, 0.06); }
+.rw__ring { position: absolute; left: 1px; top: 1px; width: 359px; height: 88px; overflow: visible; }
+.rw__arc { fill: none; stroke: rgba(17, 19, 26, 0.5); stroke-width: 2; }
+.rw__lead { position: relative; flex: none; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: #EEF1F5; }
+.rw__lead img { display: block; width: 64px; height: 64px; object-fit: cover; }
+.rw__copy { position: relative; display: flex; flex-direction: column; gap: 2px; }
+.rw__copy b { font-size: 14px; font-weight: 700; letter-spacing: -0.2px; line-height: 16.7px; color: #11131A; }
+.rw__line { width: 150px; height: 8px; margin: 3px 0 3.3px; background: rgba(17, 19, 26, 0.10); }
+.rw__pips { display: flex; gap: 6px; height: 10px; margin-top: 4px; }
+.pip { position: relative; width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(17, 19, 26, 0.5); }
+.pip i { position: absolute; inset: 0; border-radius: 50%; background: #187534; opacity: 0; }
+.rw__sp { flex: 1; }
+.rw__tile { position: relative; flex: none; width: 37px; height: 37px; border-radius: 6px; overflow: hidden; background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.07); opacity: 0; }
+.rw__tile img { display: block; width: 37px; height: 37px; }
+/* The claim footer of the reward details screen (RewardDetailsContent.swift:198-213): 48 pt capsule,
+   brandPrimary, 17 pt semibold white, 16 pt edges; drawn here as a dock pinned to the panel's foot. */
+.rw__dock { position: absolute; left: 0; right: 0; bottom: 0; height: 72px; padding: 12px 16px; background: #fff;
+  border-radius: 20px 20px 27px 27px; box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.06); opacity: 0; }
+.rw__cta { display: flex; height: 48px; border-radius: 999px; background: #0751FB; color: #fff; align-items: center; justify-content: center;
+  font-size: 17px; font-weight: 600; }
