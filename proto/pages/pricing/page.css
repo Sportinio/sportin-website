@@ -1,45 +1,69 @@
-/* Pricing page, template stage: the approved pricing template (from the Employees page) as the page's own hero.
-   Centred h1 and line; two plan cards (second recommended); a VAT note; an estimator below, inputs left and result
-   right. Grey only, no motion. */
+/* Pricing page: centred h1 and line; two plan cards (second recommended); a VAT note; an estimator below, inputs left
+   and result right. Cards sit on the homepage glass (white, hairline, soft ring); blue only where it means
+   something: the recommended card, ticks, the primary buttons, the slider. */
 .pr-top{position:relative;padding:calc(var(--hh) + 96px) 0 200px}
-.pr-head{max-width:640px;margin:0 auto;text-align:center}
+.pr-top .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.pr-head{max-width:720px;margin:0 auto;text-align:center}
 .pr-head h1{margin:0;font:400 56px/64px var(--title);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
-.pr-head p{margin:24px 0 0;font:400 20px/30px var(--body);color:var(--ink3);text-wrap:pretty}
-.pr-plans{display:grid;grid-template-columns:repeat(2,minmax(0,440px));justify-content:center;gap:32px;margin-top:64px}
-.pr-plan{position:relative;padding:40px;border-radius:16px;background:#EEF1F6;border:1px solid #E3E7EF;display:flex;flex-direction:column}
-.pr-plan.is-rec{background:#E3E7EF;border:2px solid #B9C0CD}
-.pr-rec{position:absolute;top:-14px;left:40px;padding:4px 12px;border-radius:999px;background:#B9C0CD;font:600 12px/20px var(--body);color:#fff}
+.pr-head p{margin:24px auto 0;max-width:600px;font:400 20px/30px var(--body);color:var(--ink3);text-wrap:balance}
+.pr-plans{display:grid;grid-template-columns:repeat(2,minmax(0,440px));justify-content:center;gap:32px;margin-top:48px}
+.pr-plan{position:relative;padding:40px;border-radius:16px;background:var(--g-solid);border:1px solid var(--line);
+  box-shadow:0 1px 2px rgba(10,16,32,.04),0 12px 32px -12px rgba(10,16,32,.10);display:flex;flex-direction:column}
+.pr-plan.is-rec{border:2px solid var(--blue);box-shadow:0 1px 2px rgba(7,81,251,.06),0 20px 48px -16px rgba(7,81,251,.28)}
+.pr-rec{position:absolute;top:-14px;left:40px;padding:4px 12px;border-radius:999px;background:var(--blue);font:600 12px/20px var(--body);color:#fff}
 .pr-plan h2{margin:0;font:600 20px/28px var(--body);letter-spacing:0;color:var(--ink)}
-.pr-price{display:flex;align-items:baseline;gap:8px;margin-top:16px}
-.pr-price b{font:400 48px/56px var(--title);color:#5A6377;white-space:nowrap}
-.pr-price span,.pr-psub{font:400 15px/22px var(--body);color:var(--ink3)}
-.pr-psub{margin:8px 0 0}
+.pr-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pr-price b{word-spacing:-.08em;font:400 48px/56px var(--title);letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.pr-price span{font:400 15px/22px var(--body);color:var(--ink3)}
 .pr-plan ul{list-style:none;margin:24px 0 32px;padding:0;display:grid;gap:12px}
-.pr-plan li{display:flex;gap:12px;align-items:center;font:400 15px/22px var(--body);color:var(--ink3)}
-.pr-plan li i{flex:none;width:16px;height:16px;border-radius:50%;background:#C9CFDA}
+.pr-plan li{display:flex;gap:12px;align-items:flex-start;font:400 15px/22px var(--body);color:var(--ink3)}
+.pr-plan li i{flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--chipbg);position:relative}
+.pr-plan li i::after{content:"";position:absolute;left:6px;top:3.5px;width:4px;height:8px;border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .pr-three b{color:var(--ink);font-weight:600}
-.pr-btn{height:52px;border-radius:12px;background:#D5DAE4;display:grid;place-items:center;font:600 14px/20px var(--body);color:#5A6377}
-.pr-btn.is-pri{background:#B9C0CD;color:#fff}
-.pr-plan .pr-btn,.pr-calc-out .pr-btn{margin-top:auto;width:100%}
-.pr-vat{margin:24px 0 0;text-align:center;font:400 14px/20px var(--body);color:#5A6377}
+.pr-plan .btn,.pr-calc-out .btn{margin-top:auto;width:100%;height:52px}
+.pr-plan .btn:not(.pri){background:var(--g-solid);color:var(--ink);border-color:var(--line)}
+.pr-plan .btn:not(.pri):hover{border-color:var(--ink3)}
+.pr-vat{margin:24px 0 0;text-align:center;font:400 14px/20px var(--body);color:var(--ink3)}
 /* estimator: same 912px measure as the two cards together */
-.pr-calc{display:grid;grid-template-columns:minmax(0,1fr) 400px;margin:96px auto 0;max-width:912px;border-radius:16px;background:#EEF1F6;border:1px solid #E3E7EF;overflow:hidden}
-.pr-calc-in{padding:40px;display:flex;flex-direction:column;gap:16px}
-.pr-calc-out{padding:40px;background:#E3E7EF;display:flex;flex-direction:column;gap:12px}
-.pr-lab{font:600 13px/20px var(--body);color:#5A6377}
-.pr-slider{position:relative;height:8px;border-radius:4px;background:#D5DAE4;margin:36px 0 8px}
-.pr-slider::before{content:"";position:absolute;left:0;top:-4px;bottom:-4px;width:6%;border-right:2px dashed #8A93A6}
-.pr-slider i{position:absolute;left:0;top:0;bottom:0;width:30%;border-radius:4px;background:#B9C0CD}
-.pr-slider b{position:absolute;left:30%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;border:2px solid #B9C0CD}
-.pr-freez{position:absolute;left:0;bottom:16px;padding:2px 8px;border-radius:6px;background:#D5DAE4;font:600 12px/16px var(--body);color:#5A6377;white-space:nowrap}
-.pr-toggles{list-style:none;margin:0;padding:0}
-.pr-toggles li{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #D5DAE4;font:400 15px/22px var(--body);color:var(--ink3)}
-.pr-sw{width:36px;height:20px;border-radius:999px;background:#C9CFDA}
-.pr-big{font:400 48px/56px var(--title);color:#5A6377}
-.pr-big small{margin-left:8px;font:400 15px/22px var(--body);color:var(--ink3)}
-.pr-big.sm{font-size:36px;line-height:44px}
-.pr-total{padding-top:16px;border-top:1px solid #C9CFDA}
+.pr-calc{display:grid;grid-template-columns:minmax(0,1fr) 400px;margin:96px auto 0;max-width:912px;border-radius:16px;background:var(--g-solid);
+  border:1px solid var(--line);box-shadow:0 1px 2px rgba(10,16,32,.04),0 12px 32px -12px rgba(10,16,32,.10);overflow:hidden}
+.pr-calc-in{padding:40px;display:flex;flex-direction:column;gap:12px}
+.pr-calc-t{margin:0 0 16px;font:600 20px/28px var(--body);letter-spacing:0;color:var(--ink)}
+.pr-calc-out{padding:40px;background:#F2F5FB;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.pr-lab{font:600 13px/20px var(--body);color:var(--ink3)}
+.pr-people{display:flex;align-items:center;gap:16px}
+.pr-people input[type=range]{flex:1;accent-color:var(--blue);height:24px}
+.pr-people input[type=number]{width:96px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;font:600 16px/1 var(--body);color:var(--ink);background:var(--g-solid);text-align:right}
+.pr-hint{margin:0;font:400 14px/20px var(--body);color:var(--ink3)}
+.pr-big{font:400 48px/56px var(--title);letter-spacing:-.02em;color:var(--ink)}
+.pr-big{word-spacing:-.04em}
+.pr-big.sm{font-size:32px;line-height:40px;margin-bottom:12px}
+.pr-total{padding-top:16px;margin-bottom:16px;border-top:1px solid var(--line)}
 .pr-total p{margin:4px 0 0;font:400 14px/20px var(--body);color:var(--ink3)}
-.tbc-g,.pr-price .tbc-g{display:inline-block;margin-left:6px;padding:0 6px;border:1px dashed #8A93A6;border-radius:4px;font:600 11px/16px var(--body);color:#5A6377;text-transform:uppercase;letter-spacing:.04em}
-/* The homepage explainer video (#explainer, added 2026-12-08) is not yet dropped by build-page.py; hide it here until the builder drops it. */
-#explainer{display:none}
+/* community: the free base every challenge and competition sits on, one row across the 912px measure */
+.pr-base{display:grid;grid-template-columns:minmax(0,1.15fr) auto minmax(0,1fr);align-items:center;gap:40px;max-width:912px;margin:64px auto 0;
+  padding:32px 40px;border-radius:16px;background:var(--g-bg);-webkit-backdrop-filter:saturate(150%) blur(16px);backdrop-filter:saturate(150%) blur(16px);
+  border:1px solid var(--g-bd);outline:var(--g-ol)}
+.pr-chip{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--chipbg);color:var(--chipc);font:600 12px/20px var(--body)}
+.pr-base h2{margin:8px 0 4px;font:600 20px/28px var(--body);letter-spacing:0;color:var(--ink)}
+.pr-base-l p{margin:0;font:400 15px/22px var(--body);color:var(--ink3)}
+.pr-base-m{display:flex;flex-direction:column;align-items:center;padding:0 8px}
+.pr-base-m b{font:400 48px/56px var(--title);letter-spacing:-.02em;color:var(--ink)}
+.pr-base-m span{font:400 15px/22px var(--body);color:var(--ink3);white-space:nowrap}
+.pr-base-r{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pr-base-r li{display:flex;gap:12px;align-items:flex-start;font:400 15px/22px var(--body);color:var(--ink3)}
+.pr-base-r li i,.pr-plan li i{flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--chipbg);position:relative}
+.pr-base-r li i::after{content:"";position:absolute;left:6px;top:3.5px;width:4px;height:8px;border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pr-what{margin:8px 0 0;font:400 15px/22px var(--body);color:var(--ink3)}
+/* estimator: challenge or competition */
+.pr-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 20px;padding:4px;border-radius:10px;background:#EEF1F6}
+.pr-seg label{position:relative;cursor:pointer}
+.pr-seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pr-seg span{display:grid;place-items:center;height:40px;border-radius:8px;font:600 15px/1 var(--body);color:var(--ink3);transition:background-color .2s var(--S),color .2s var(--S)}
+.pr-seg input:checked+span{background:var(--g-solid);color:var(--ink);box-shadow:0 1px 2px rgba(10,16,32,.08),0 2px 8px -2px rgba(10,16,32,.10)}
+.pr-seg input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.pr-months{margin-top:20px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.pr-months[hidden]{display:none}
+.pr-months output{width:96px;height:44px;display:grid;place-items:center end;padding:0 12px;border:1px solid var(--line);border-radius:8px;font:600 16px/1 var(--body);color:var(--ink)}
+.pr-months input[type=range]{flex:1;accent-color:var(--blue);height:24px}
+@media (prefers-reduced-motion:reduce){.pr-seg span{transition:none}}
