@@ -1435,74 +1435,162 @@ html:not([data-bg]) .bgx{display:none}
 .pr-months output{width:96px;height:44px;display:grid;place-items:center end;padding:0 12px;border:1px solid var(--line);border-radius:8px;font:600 16px/1 var(--body);color:var(--ink)}
 .pr-months input[type=range]{flex:1;accent-color:var(--blue);height:24px}
 @media (prefers-reduced-motion:reduce){.pr-seg span{transition:none}}
-/* estimator v2 (2026-12-11): homepage parts. .rl, .bar and .mrow come from the homepage CSS the shell carries.
-   The homepage scopes its "Ways to play" tabs to .plays .sl, so the same tab rules are repeated here, values unchanged. */
-.pr-calc .stabs{display:flex;gap:16px;margin:0 0 24px}
-.pr-calc .stab{position:relative;flex:1 1 0;min-width:0;padding:0 0 14px;border:0;background:none;text-align:left;cursor:pointer;
-  font:600 15px/20px var(--body);color:var(--ink3);transition:color .3s var(--E)}
-.pr-calc .stab:hover,.pr-calc .stab[aria-selected=true]{color:var(--ink)}
-.pr-calc .stab:focus-visible{outline:2px solid var(--rot);outline-offset:4px;border-radius:4px}
-.pr-calc .stab i{position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:1px;background:light-dark(rgba(10,16,32,.1),rgba(255,255,255,.14));overflow:hidden}
-.pr-calc .stab i::after{content:"";position:absolute;inset:0;background:var(--rot);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--E)}
-.pr-calc .stab[aria-selected=true] i::after{transform:none}
-.pr-months .stabs{margin:0}
-.pr-months .stab{text-align:center}
-.pr-calc-out .pr-big{display:flex}
-.pr-calc-out .pr-big .rl{font:inherit;letter-spacing:inherit;height:56px;color:var(--ink)}
-.pr-note{margin:0 0 8px;font:400 14px/20px var(--body);color:var(--ink3)}
-.pr-calc-out .mrow{margin-top:16px}
-.pr-calc-out .bar i{transition:left .8s var(--E)}
-.pr-lines{display:grid;margin:4px 0 24px}
-.pr-lines div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font:400 14px/20px var(--body);color:var(--ink3)}
-.pr-lines div:last-child{border-bottom:0}
-.pr-lines .rl{font:600 14px/20px var(--body);height:20px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-.pr-adds{margin-top:20px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
-.pr-adds button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:18px 1fr auto;gap:12px;align-items:flex-start;width:100%;cursor:pointer;
-  font:400 15px/22px var(--body);color:var(--ink3)}
-.pr-adds button b{display:block;font-weight:600;color:var(--ink)}
-.pr-adds button em{font:600 14px/22px var(--body);font-style:normal;color:var(--ink);white-space:nowrap;text-align:right}
-.pr-adds button em small{display:block;font-weight:400;font-size:13px;color:var(--ink3)}
-.pr-adds button:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:4px}
-/* unticked: an empty ring; ticked: the page's own tick */
-.pr-adds .pr-base-r li i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);transition:background-color .25s var(--S),box-shadow .25s var(--S)}
-.pr-adds .pr-base-r li i::after{opacity:0;transition:opacity .2s var(--S)}
-.pr-adds .pr-base-r li [aria-checked=true] i{background:var(--chipbg);box-shadow:none}
-.pr-adds .pr-base-r li [aria-checked=true] i::after{opacity:1}
-.pr-adds button[disabled]{opacity:.45;cursor:not-allowed}
-@media (prefers-reduced-motion:reduce){.pr-calc .stab i::after,.pr-calc-out .bar i,.pr-adds .pr-base-r li i,.pr-adds .pr-base-r li i::after{transition:none}}
-/* one block for all (2026-12-11): the plan's price and what it includes sit inside the estimator, under the tabs */
-.pr-top .pr-calc{margin-top:56px}
-.pr-plan-sum{margin:0 0 20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
-.pr-plan-sum .pr-price{margin:0 0 16px}
-.pr-plan-sum .pr-price .rl,.pr-plan-sum .pr-price .rl span{height:56px;font:400 48px/56px var(--title);letter-spacing:-.02em;color:var(--ink)}
-.pr-plan-sum .pr-base-r li{animation:prIn .45s var(--E) backwards;animation-delay:calc(var(--i,0) * 60ms)}
-@keyframes prIn{from{opacity:0;transform:translateY(6px)}}
-@media (prefers-reduced-motion:reduce){.pr-plan-sum .pr-base-r li{animation:none}}
-/* design review (2026-12-11) */
-/* one focal number: the total leads; the plan price steps down to the result lines' size */
-.pr-plan-sum .pr-price .rl,.pr-plan-sum .pr-price .rl span{height:40px;font-size:32px;line-height:40px}
-/* the result stays in view while the inputs scroll; the button follows the lines, no empty column */
-.pr-out-in{position:sticky;top:calc(var(--hh) + 24px);display:flex;flex-direction:column;gap:8px}
-.pr-calc-out .pr-out-in .btn{margin-top:8px}
-.pr-calc-out .pct{margin-bottom:8px}
-/* add-ons: a findable ring when unticked, ink on hover */
-.pr-adds .pr-base-r li i{box-shadow:inset 0 0 0 1.5px rgba(90,99,119,.45)}
-.pr-adds button:not([disabled]):hover{color:var(--ink)}
-.pr-adds button:not([disabled]):hover i{box-shadow:inset 0 0 0 1.5px var(--blue)}
-.pr-adds .pr-lab .pr-chip{margin-left:6px;vertical-align:1px}
-/* phones and narrow tablets: one column, result under the inputs */
-@media (max-width:860px){
+/* Estimator, high-tech version (2026-12-11). A dark console in the homepage League card's language: Inter 800
+   tabular numbers that roll, the momentum bar, a live dot, a scan line on change. Tabs are the homepage "Ways to play"
+   tabs (repeated here: the homepage scopes them to .plays .sl). Dark surface = the homepage's dark theme values. */
+.px{--px-bg:#0A0D16;--px-s1:rgba(255,255,255,.035);--px-s2:rgba(255,255,255,.06);--px-hair:rgba(255,255,255,.08);--px-hair2:rgba(255,255,255,.14);
+  --px-t1:rgba(255,255,255,.96);--px-t2:rgba(255,255,255,.62);--px-t3:rgba(255,255,255,.40);--px-blue:#3D7BFF;--px-cyan:#19C6E6;--px-live:#30D158;
+  --rot:#6E9BFF;--ink:var(--px-t1);--ink3:var(--px-t2);
+  color-scheme:dark;position:relative;max-width:1040px;margin:56px auto 0;border-radius:24px;color:var(--px-t1);overflow:clip;isolation:isolate;
+  background:
+    radial-gradient(900px 420px at 18% -10%,rgba(7,81,251,.34),transparent 60%),
+    radial-gradient(700px 380px at 100% 110%,rgba(25,198,230,.14),transparent 60%),
+    var(--px-bg);
+  box-shadow:0 0 0 1px rgba(255,255,255,.06) inset,0 30px 80px -30px rgba(7,81,251,.45),0 12px 32px -12px rgba(10,16,32,.4)}
+/* faint engineering grid, fading out toward the bottom */
+.px::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--px-hair) 1px,transparent 1px),linear-gradient(90deg,var(--px-hair) 1px,transparent 1px);background-size:32px 32px;
+  -webkit-mask:linear-gradient(#000,transparent 70%);mask:linear-gradient(#000,transparent 70%);opacity:.5}
+
+.px-top{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:28px 36px 0;border-bottom:1px solid var(--px-hair)}
+.px-live{display:inline-flex;align-items:center;gap:10px;margin:0 0 16px;font:700 11px/1 Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--px-t2)}
+.px-live i{width:8px;height:8px;border-radius:50%;background:var(--px-live);box-shadow:0 0 0 0 rgba(48,209,88,.6);animation:pxPulse 2s var(--E) infinite}
+@keyframes pxPulse{0%{box-shadow:0 0 0 0 rgba(48,209,88,.55)}70%{box-shadow:0 0 0 8px rgba(48,209,88,0)}100%{box-shadow:0 0 0 0 rgba(48,209,88,0)}}
+
+/* homepage tabs, dark */
+.px .stabs{display:flex;gap:24px;margin:0}
+.px-top .stabs{flex:0 1 460px}
+.px .stab{position:relative;flex:1 1 0;min-width:0;padding:0 0 16px;border:0;background:none;text-align:left;cursor:pointer;
+  font:600 15px/20px var(--body);color:var(--px-t3);transition:color .3s var(--E)}
+.px .stab:hover,.px .stab[aria-selected=true]{color:var(--px-t1)}
+.px .stab:focus-visible{outline:2px solid var(--rot);outline-offset:4px;border-radius:4px}
+.px .stab i{position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:1px;background:transparent;overflow:hidden}
+.px .stab i::after{content:"";position:absolute;inset:0;background:var(--rot);box-shadow:0 0 12px var(--rot);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--E)}
+.px .stab[aria-selected=true] i::after{transform:none}
+
+.px-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px}
+.px-in{padding:8px 36px 36px}
+.px-sec{padding:28px 0;border-bottom:1px solid var(--px-hair)}
+.px-sec:last-child{border-bottom:0;padding-bottom:0}
+.px-sec[hidden]{display:none}
+.px-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.px-k{font:700 11px/1 Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--px-t3)}
+
+/* plan */
+.px-price{display:flex;align-items:baseline;gap:12px}
+.px-price .rl,.px-price .rl span{height:44px;font:800 40px/44px Inter,sans-serif;letter-spacing:-1.2px;font-variant-numeric:tabular-nums;color:var(--px-t1)}
+.px-unit{font:400 15px/22px var(--body);color:var(--px-t2)}
+.px-feats{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.px-feats li{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:999px;background:var(--px-s2);box-shadow:inset 0 0 0 1px var(--px-hair);
+  font:500 13px/1 var(--body);color:var(--px-t2);animation:pxIn .45s var(--E) backwards;animation-delay:calc(var(--i,0) * 60ms)}
+.px-feats li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rot);box-shadow:0 0 8px var(--rot)}
+@keyframes pxIn{from{opacity:0;transform:translateY(6px)}}
+
+/* people: exact number, a field of dots (one per 25 people), the slider */
+.px-n input{width:120px;height:44px;padding:0 14px;border-radius:10px;border:0;background:var(--px-s2);box-shadow:inset 0 0 0 1px var(--px-hair2);
+  font:800 20px/1 Inter,sans-serif;letter-spacing:-.4px;font-variant-numeric:tabular-nums;color:var(--px-t1);text-align:right;-moz-appearance:textfield}
+.px-n input::-webkit-inner-spin-button{-webkit-appearance:none}
+.px-n input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--rot),0 0 0 4px rgba(110,155,255,.18)}
+.px-field{display:grid;grid-template-columns:repeat(40,1fr);gap:4px;margin:4px 0 18px}
+.px-field i{aspect-ratio:1;border-radius:2px;background:var(--px-s2);transition:background-color .35s var(--S),box-shadow .35s var(--S),transform .35s var(--E);transition-delay:var(--d,0ms)}
+.px-field i.inc{background:var(--px-blue);box-shadow:0 0 8px rgba(61,123,255,.7)}
+.px-field i.ext{background:var(--px-cyan);box-shadow:0 0 6px rgba(25,198,230,.5)}
+.px-field i.cap{background:rgba(255,90,54,.55)}
+.px-range{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:none;cursor:pointer;margin:0}
+.px-range::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--px-blue),var(--px-cyan) var(--p,5%),var(--px-hair2) var(--p,5%))}
+.px-range::-moz-range-track{height:4px;border-radius:2px;background:var(--px-hair2)}
+.px-range::-moz-range-progress{height:4px;border-radius:2px;background:var(--px-cyan)}
+.px-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(25,198,230,.25),0 0 18px rgba(25,198,230,.6);transition:transform .2s var(--E)}
+.px-range::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(25,198,230,.25),0 0 18px rgba(25,198,230,.6)}
+.px-range:active::-webkit-slider-thumb{transform:scale(1.15)}
+.px-range:focus-visible{outline:2px solid var(--rot);outline-offset:6px;border-radius:4px}
+.px-legend{display:flex;flex-wrap:wrap;gap:20px;margin-top:12px;font:500 12px/16px var(--body);color:var(--px-t3)}
+.px-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:8px;background:var(--px-s2);box-shadow:inset 0 0 0 1px var(--px-hair2)}
+.px-legend i.inc{background:var(--px-blue);box-shadow:0 0 6px var(--px-blue)}
+.px-legend i.ext{background:var(--px-cyan);box-shadow:0 0 6px var(--px-cyan)}
+.px-tabs .stab{text-align:center}
+
+
+/* add-on modules: a light follows the pointer and lights the border (homepage spotlight); on = glowing, live dot */
+.px-draft{padding:4px 8px;border-radius:6px;background:rgba(255,178,56,.14);color:#FFB238;font:700 10px/1 Inter,sans-serif;letter-spacing:1px;text-transform:uppercase}
+.px-mods{display:grid;gap:12px}
+.px-mod{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:48px 1fr auto;gap:16px;align-items:center;width:100%;padding:16px 18px;border-radius:16px;cursor:pointer;
+  background:var(--px-s1);box-shadow:inset 0 0 0 1px var(--px-hair);transition:background-color .3s var(--S),box-shadow .3s var(--S),transform .2s var(--E)}
+.px-mod::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.08),transparent 60%)}
+.px-mod::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(200px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.7),transparent 65%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.px-mod:hover::before,.px-mod:hover::after{opacity:1}
+.px-mod:active{transform:scale(.99)}
+.px-mod:focus-visible{outline:2px solid var(--rot);outline-offset:3px}
+.px-mod[aria-checked=true]{background:linear-gradient(135deg,rgba(61,123,255,.16),rgba(25,198,230,.06));box-shadow:inset 0 0 0 1px rgba(110,155,255,.55),0 0 32px -8px rgba(61,123,255,.55)}
+.px-mod[disabled]{opacity:.4;cursor:not-allowed}
+.px-ic{position:relative;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--px-s2);box-shadow:inset 0 0 0 1px var(--px-hair);color:var(--px-t2);transition:color .3s,background-color .3s}
+.px-ic svg{width:22px;height:22px}
+.px-mod[aria-checked=true] .px-ic{color:#fff;background:var(--px-blue);box-shadow:0 0 20px rgba(61,123,255,.6)}
+/* live commentary: a small voice wave plays while it is on */
+.px-wave{position:absolute;right:-6px;bottom:-6px;display:none;gap:2px;align-items:flex-end;height:14px;padding:3px 4px;border-radius:6px;background:var(--px-bg);box-shadow:inset 0 0 0 1px var(--px-hair2)}
+.px-wave i{width:2px;height:100%;border-radius:1px;background:var(--px-live);animation:pxWave .9s ease-in-out infinite;animation-delay:calc(var(--k) * -150ms)}
+.px-wave i:nth-child(1){--k:1}.px-wave i:nth-child(2){--k:3}.px-wave i:nth-child(3){--k:0}.px-wave i:nth-child(4){--k:4}.px-wave i:nth-child(5){--k:2}
+@keyframes pxWave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.px-mod[aria-checked=true] .px-wave{display:flex}
+.px-mt b{display:block;font:600 15px/20px var(--body);color:var(--px-t1)}
+.px-mt span{display:block;margin-top:2px;font:400 13px/18px var(--body);color:var(--px-t2)}
+.px-st{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.px-st em{font:800 14px/1 Inter,sans-serif;font-style:normal;font-variant-numeric:tabular-nums;color:var(--px-t1);white-space:nowrap}
+.px-st em small{display:block;margin-top:4px;font:500 11px/1 var(--body);color:var(--px-t3);text-align:right}
+.px-sw{position:relative;display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;background:var(--px-s2);box-shadow:inset 0 0 0 1px var(--px-hair2);
+  font:700 10px/1 Inter,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--px-t3)}
+.px-sw i{width:6px;height:6px;border-radius:50%;background:var(--px-t3)}
+.px-on{display:none}
+.px-mod[aria-checked=true] .px-sw{color:var(--px-live);box-shadow:inset 0 0 0 1px rgba(48,209,88,.4)}
+.px-mod[aria-checked=true] .px-sw i{background:var(--px-live);animation:pxPulse 2s var(--E) infinite}
+.px-mod[aria-checked=true] .px-on{display:inline}.px-mod[aria-checked=true] .px-off{display:none}
+.px-hint{margin:12px 0 0;font:400 13px/18px var(--body);color:var(--px-t3)}
+
+/* result: the total leads; scan line sweeps across when it changes */
+.px-out{position:relative;border-left:1px solid var(--px-hair);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
+.px-out-in{position:sticky;top:calc(var(--hh) + 24px);display:flex;flex-direction:column;padding:32px 32px 36px;overflow:hidden}
+.px-out-in::after{content:"";position:absolute;top:0;bottom:0;left:0;width:60%;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(110,155,255,.16),transparent)}
+.px-out-in.scan::after{animation:pxScan .7s var(--E)}
+@keyframes pxScan{0%{opacity:1;transform:translateX(-100%)}100%{opacity:0;transform:translateX(180%)}}
+.px-total{margin:14px 0 8px}
+.px-total .rl,.px-total .rl span{height:60px;font:800 56px/60px Inter,sans-serif;letter-spacing:-2px;font-variant-numeric:tabular-nums;color:var(--px-t1)}
+.px-note{margin:0 0 20px;font:400 13px/18px var(--body);color:var(--px-t2)}
+.px .mrow{margin-top:0;color:var(--px-t3)}
+.px .bar::before{background:linear-gradient(90deg,var(--px-blue),var(--px-cyan) var(--m),rgba(255,255,255,.14) var(--m))}
+.px .bar i{left:calc(var(--m) - 3px);background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 0 12px rgba(25,198,230,.8);transition:left .8s var(--E)}
+.px .pct .h{color:var(--rot)}.px .pct .a{color:var(--px-cyan)}
+.px-lines{display:grid;margin:20px 0 24px}
+.px-lines div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed var(--px-hair2);font:400 13px/18px var(--body);color:var(--px-t2)}
+.px-lines div:last-child{border-bottom:0}
+.px-lines .rl{height:18px;font:700 13px/18px Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--px-t1);white-space:nowrap}
+.px-out .btn{width:100%;height:52px;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 10px 30px -8px rgba(7,81,251,.8)}
+.px-vat{margin:12px 0 0;text-align:center;font:400 12px/16px var(--body);color:var(--px-t3)}
+
+@media (max-width:900px){
   .pr-top{padding-top:calc(var(--hh) + 48px)}
   .pr-head h1{font-size:40px;line-height:46px}
   .pr-head p{font-size:17px;line-height:26px}
-  .pr-calc{grid-template-columns:1fr;margin-top:40px}
-  .pr-calc-in,.pr-calc-out{padding:28px 20px}
-  .pr-calc-out{border-left:0;border-top:1px solid var(--line)}
-  .pr-out-in{position:static}
-  .pr-calc .stabs{gap:12px}
+  .px{margin-top:40px;border-radius:20px}
+  .px-top{flex-direction:column;align-items:stretch;gap:4px;padding:22px 20px 0}
+  .px-top .stabs{flex:none;gap:14px}
+  .px-grid{grid-template-columns:1fr}
+  .px-in{padding:0 20px 24px}
+  .px-out{border-left:0;border-top:1px solid var(--px-hair)}
+  .px-out-in{position:static;padding:24px 20px 28px}
+  .px-field{grid-template-columns:repeat(20,1fr)}
+  .px-mod{grid-template-columns:40px 1fr;gap:12px}.px-ic{width:40px;height:40px}
+  .px-st{grid-column:2;flex-direction:row;justify-content:space-between;align-items:center}
+  .px-total .rl,.px-total .rl span{font-size:44px;height:50px;line-height:50px}
 }
-/* overflow:clip keeps the rounded corners without making a scroll box, so the sticky result works */
-.pr-calc{overflow:clip}
+@media (prefers-reduced-motion:reduce){
+  .px-live i,.px-mod[aria-checked=true] .px-sw i,.px-wave i,.px-feats li{animation:none}
+  .px .stab i::after,.px-field i,.px-mod,.px .bar i{transition:none}
+  .px-out-in.scan::after{animation:none}
+}
 </style>
 <link rel="stylesheet" href="/assets/motion/motion.css">
 </head>
@@ -1538,62 +1626,75 @@ html:not([data-bg]) .bgx{display:none}
     </div>
 
 
-    <!-- Estimator (2026-12-11): one block for community, challenge and competition, built from homepage parts:
-         the "Ways to play" tabs (.stabs/.stab), the League card's rolling numbers (.rl) and momentum bar (.bar, .mrow),
-         and the primary button. Add-on prices are drafts until Adrian sets them. -->
-    <form class="pr-calc" id="estimate" aria-labelledby="prCalcT" onsubmit="return false">
-      <div class="pr-calc-in">
-        <h2 class="pr-calc-t" id="prCalcT">Estimate your price</h2>
-        <div class="stabs" role="tablist" aria-label="What do you want to run?">
+    <!-- Estimator, high-tech version (2026-12-11): a dark console in the homepage League card's language (Inter 800
+         rolling numbers, momentum bar, live dot, scan line), one block for community, challenge and competition.
+         Add-on prices are drafts until Adrian sets them. -->
+    <form class="px" id="estimate" aria-labelledby="prCalcT" onsubmit="return false">
+      <div class="px-top">
+        <h2 class="px-live" id="prCalcT"><i aria-hidden="true"></i>Live estimate</h2>
+        <div class="stabs px-tabs" role="tablist" aria-label="What do you want to run?">
           <button class="stab" type="button" role="tab" data-kind="community" aria-selected="false" aria-controls="prOut"><span>Community</span><i></i></button>
           <button class="stab" type="button" role="tab" data-kind="challenge" aria-selected="true" aria-controls="prOut"><span>Challenge</span><i></i></button>
           <button class="stab" type="button" role="tab" data-kind="competition" aria-selected="false" aria-controls="prOut"><span>Competition</span><i></i></button>
         </div>
-
-        <div class="pr-plan-sum" id="prPlan">
-          <div class="pr-price"><b><span class="rl" id="prPlanP"><span>200 €</span></span></b><span id="prPlanU">per challenge</span></div>
-          <ul class="pr-base-r" id="prFeats"></ul>
-        </div>
-
-        <label class="pr-lab" for="prPeople">Number of people</label>
-        <div class="pr-people">
-          <input type="range" id="prPeople" min="10" max="5000" step="10" value="250">
-          <input type="number" id="prPeopleN" min="10" max="5000" step="10" value="250" aria-label="Number of people">
-        </div>
-        <p class="pr-hint" id="prHint">100 people included. 1.99 € for each person above.</p>
-
-        <div class="pr-months" id="prMonthsBox" hidden>
-          <span class="pr-lab">Months</span>
-          <div class="stabs" role="tablist" aria-label="Months">
-            <button class="stab" type="button" role="tab" data-months="3" aria-selected="true"><span>3</span><i></i></button>
-            <button class="stab" type="button" role="tab" data-months="6" aria-selected="false"><span>6</span><i></i></button>
-            <button class="stab" type="button" role="tab" data-months="9" aria-selected="false"><span>9</span><i></i></button>
-            <button class="stab" type="button" role="tab" data-months="12" aria-selected="false"><span>12</span><i></i></button>
-          </div>
-        </div>
-
-        <div class="pr-adds" id="prAdds">
-          <span class="pr-lab">Add-ons <span class="pr-chip">Draft prices</span></span>
-          <ul class="pr-base-r">
-            <li><button type="button" role="checkbox" aria-checked="false" data-add="live"><i aria-hidden="true"></i><span><b>Live commentary</b> A voice calls the race as your people move.</span><em data-addp="live"></em></button></li>
-            <li><button type="button" role="checkbox" aria-checked="false" data-add="tpl"><i aria-hidden="true"></i><span><b>Personalised templates</b> Your logo, colours and words on every screen.</span><em data-addp="tpl"></em></button></li>
-          </ul>
-          <p class="pr-hint" id="prAddsOff" hidden>Add-ons come with a challenge or a competition.</p>
-        </div>
       </div>
 
-      <div class="pr-calc-out" id="prOut" aria-live="polite"><div class="pr-out-in">
-        <span class="pr-lab" id="prTotL">Total for the challenge</span>
-        <div class="pr-big"><span class="rl" id="prTot"><span>498.50 €</span></span></div>
-        <p class="pr-note" id="prTotNote">250 people · excl. VAT</p>
-        <div class="mrow"><span>Plan</span><span>People and add-ons</span></div>
-        <div class="bar" id="prBar" style="--m:40%"><i></i></div>
-        <div class="pct"><span class="rl h" id="prPctP"><span>40%</span></span><span class="rl a" id="prPctX"><span>60%</span></span></div>
-        <div class="pr-lines" id="prLines"></div>
-        <a class="btn pri" href="https://calendly.com/sportin?utm_source=pricing-estimate" target="_blank" rel="noopener">Talk it through</a>
-      </div></div>
+      <div class="px-grid">
+        <div class="px-in">
+          <section class="px-sec px-plan" aria-label="Plan">
+            <div class="px-price"><span class="rl" id="prPlanP"><span>200 €</span></span><span class="px-unit" id="prPlanU">per challenge</span></div>
+            <ul class="px-feats" id="prFeats"></ul>
+          </section>
+
+          <section class="px-sec" aria-labelledby="prPeopleL">
+            <div class="px-head"><span class="px-k" id="prPeopleL">People</span>
+              <label class="px-n"><input type="number" id="prPeopleN" min="10" max="5000" step="10" value="250" aria-label="Number of people, exact"></label></div>
+            <div class="px-field" id="prField" aria-hidden="true"></div>
+            <input class="px-range" type="range" id="prPeople" min="10" max="5000" step="10" value="250" aria-labelledby="prPeopleL">
+            <div class="px-legend"><span><i class="inc"></i>Included, 100</span><span><i class="ext"></i><span id="prExtraP">150 more</span></span><span><i></i>Each dot, 25 people</span></div>
+          </section>
+
+          <section class="px-sec" id="prMonthsBox" hidden aria-labelledby="prMonthsL">
+            <div class="px-head"><span class="px-k" id="prMonthsL">Season length, months</span></div>
+            <div class="stabs px-tabs" role="tablist" aria-labelledby="prMonthsL">
+              <button class="stab" type="button" role="tab" data-months="3" aria-selected="true"><span>3</span><i></i></button>
+              <button class="stab" type="button" role="tab" data-months="6" aria-selected="false"><span>6</span><i></i></button>
+              <button class="stab" type="button" role="tab" data-months="9" aria-selected="false"><span>9</span><i></i></button>
+              <button class="stab" type="button" role="tab" data-months="12" aria-selected="false"><span>12</span><i></i></button>
+            </div>
+          </section>
+
+          <section class="px-sec" aria-labelledby="prAddsL">
+            <div class="px-head"><span class="px-k" id="prAddsL">Add-ons</span><span class="px-draft">Draft prices</span></div>
+            <div class="px-mods">
+              <button type="button" class="px-mod" role="switch" aria-checked="false" data-add="live">
+                <span class="px-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg><b class="px-wave"><i></i><i></i><i></i><i></i><i></i></b></span>
+                <span class="px-mt"><b>Live commentary</b><span>A voice calls the race as your people move.</span></span>
+                <span class="px-st"><em data-addp="live"></em><span class="px-sw"><i></i><span class="px-on">On</span><span class="px-off">Off</span></span></span>
+              </button>
+              <button type="button" class="px-mod" role="switch" aria-checked="false" data-add="tpl">
+                <span class="px-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></span>
+                <span class="px-mt"><b>Personalised templates</b><span>Your logo, colours and words on every screen.</span></span>
+                <span class="px-st"><em data-addp="tpl"></em><span class="px-sw"><i></i><span class="px-on">On</span><span class="px-off">Off</span></span></span>
+              </button>
+            </div>
+            <p class="px-hint" id="prAddsOff" hidden>Add-ons come with a challenge or a competition.</p>
+          </section>
+        </div>
+
+        <aside class="px-out" id="prOut" aria-live="polite"><div class="px-out-in" id="prOutIn">
+          <span class="px-k" id="prTotL">Total for the challenge</span>
+          <div class="px-total"><span class="rl" id="prTot"><span>498.50 €</span></span></div>
+          <p class="px-note" id="prTotNote">250 people · excl. VAT</p>
+          <div class="mrow"><span>Plan</span><span>People and add-ons</span></div>
+          <div class="bar" id="prBar" style="--m:40%"><i></i></div>
+          <div class="pct"><span class="rl h" id="prPctP"><span>40%</span></span><span class="rl a" id="prPctX"><span>60%</span></span></div>
+          <div class="px-lines" id="prLines"></div>
+          <a class="btn pri" href="https://calendly.com/sportin?utm_source=pricing-estimate" target="_blank" rel="noopener">Talk it through</a>
+          <p class="px-vat">Prices exclude VAT. No card needed to start.</p>
+        </div></aside>
+      </div>
     </form>
-    <p class="pr-vat">Prices exclude VAT.</p>
   </div>
 </section>
 <script>
@@ -2067,18 +2168,22 @@ kick();
 <script src="/cookie-consent.js" defer></script>
 <script src="/assets/motion/motion.js" defer></script>
 <script>
-/* Pricing estimator (Adrian, 2026-12-09; one block for all three, 2026-12-11). Prices only what is paid; the community
-   itself is free up to 100 people.
+/* Pricing estimator (Adrian, 2026-12-09; one block for all three and the high-tech console, 2026-12-11). Prices only
+   what is paid; the community itself is free up to 100 people.
    Challenge: CH_PRICE euro per challenge (up to 30 days), INCLUDED people; EXTRA euro for each person above.
    Competition: CO_PRICE euro per month, CO_MIN to 12 months, INCLUDED people; EXTRA euro for each person above, per month.
    Add-ons: DRAFT prices until Adrian sets them. 'run' = per challenge, or per month of a competition; 'once' = one-off.
-   Numbers roll with the homepage's roll() (League card), so the page and the homepage move the same way. */
+   Numbers roll with the homepage's roll() (League card). */
 (()=>{
-  const INCLUDED=100,EXTRA=1.99,CH_PRICE=200,CO_PRICE=400,CO_MIN=3;
+  const INCLUDED=100,EXTRA=1.99,CH_PRICE=200,CO_PRICE=400,CO_MIN=3,PER_DOT=25,DOTS=200;
   const ADDS={live:{name:'Live commentary',price:150,per:'run'},tpl:{name:'Personalised templates',price:250,per:'once'}};
+  const PLANS={
+    community:{p:'Free',u:'up to 100 people',f:['Leaderboard with levels','Public or private','Sentry anti-cheat']},
+    challenge:{p:'200 €',u:'per challenge, up to 30 days',f:['100 people included','1.99 € each above 100','Up to 30 days']},
+    competition:{p:'400 €',u:'per month, like League of Brands',f:['100 people included','1.99 € each above 100, a month','3 to 12 months']}};
   const $=id=>document.getElementById(id);
   const form=$('estimate');if(!form)return;
-  const r=$('prPeople'),n=$('prPeopleN');
+  const r=$('prPeople'),n=$('prPeopleN'),field=$('prField'),outIn=$('prOutIn');
   const kinds=[...form.querySelectorAll('[data-kind]')],months=[...form.querySelectorAll('[data-months]')],adds=[...form.querySelectorAll('[data-add]')];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const E='cubic-bezier(.22,1,.28,1)';
@@ -2086,6 +2191,8 @@ kick();
   const eur=v=>(Math.round(v*100)%100?v.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}):v.toLocaleString('en-GB'))+' €';
   const ppl=v=>v.toLocaleString('en-GB');
   const clamp=v=>Math.min(5000,Math.max(10,Math.round((+v||0)/10)*10));
+  field.innerHTML='<i></i>'.repeat(DOTS);
+  const dots=[...field.children];
 
   // Same as the homepage League card: the old text rolls up and out, the new one rolls in from below.
   function roll(el,txt,now){const o=el.lastElementChild;if(o&&o.textContent===txt)return;const s=document.createElement('span');s.textContent=txt;el.appendChild(s);
@@ -2094,12 +2201,7 @@ kick();
     setTimeout(()=>o.remove(),520); // also when frames are paused (background tab)
     s.animate([{transform:'translateY(100%)',opacity:0},{transform:'none',opacity:1}],{duration:480,easing:E})}
 
-  const PLANS={
-    community:{p:'Free',u:'up to 100 people',f:['Leaderboard with levels','Public or private, a private one can be your company','Sentry anti-cheat on every result']},
-    challenge:{p:'200 €',u:'per challenge',f:['Up to 30 days','100 people included','1.99 € for each person above 100']},
-    competition:{p:'400 €',u:'per month, like League of Brands',f:['Minimum 3 months','100 people included','1.99 € for each person above 100, per month']}};
-  let planShown='';
-  let rowsKey='';
+  let planShown='',rowsKey='',lastLit=0,lastTotal=null;
   function show(now){
     const p=clamp(n.value),comm=st.kind==='community',comp=st.kind==='competition',m=comp?st.m:1;
     const extraP=Math.max(0,p-INCLUDED);
@@ -2108,18 +2210,27 @@ kick();
     const addSum=addRows.reduce((t,x)=>t+x[1],0), total=base+extra+addSum;
 
     kinds.forEach(b=>b.setAttribute('aria-selected',b.dataset.kind===st.kind));
-    if(planShown!==st.kind){planShown=st.kind;const P=PLANS[st.kind];
-      roll($('prPlanP'),P.p,now);$('prPlanU').textContent=P.u;
-      $('prFeats').innerHTML=P.f.map((t,i)=>'<li style="--i:'+i+'"><i aria-hidden="true"></i><span>'+t+'</span></li>').join('')}
     months.forEach(b=>b.setAttribute('aria-selected',+b.dataset.months===st.m));
     $('prMonthsBox').hidden=!comp;
+    if(planShown!==st.kind){planShown=st.kind;const P=PLANS[st.kind];roll($('prPlanP'),P.p,now);$('prPlanU').textContent=P.u;
+      $('prFeats').innerHTML=P.f.map((t,i)=>'<li style="--i:'+i+'">'+t+'</li>').join('')}
+
+    // people: slider fill and the field of dots, lit in order from where the last change stopped
+    r.style.setProperty('--p',((p-10)/(4990)*100)+'%');
+    const lit=Math.ceil(p/PER_DOT),inc=INCLUDED/PER_DOT,up=lit>lastLit;
+    dots.forEach((d,i)=>{const c=i<Math.min(lit,inc)?'inc':i<lit?(comm?'cap':'ext'):'';if(d.className!==c){
+      d.style.setProperty('--d',reduced||now?'0ms':Math.min(Math.abs(i-(up?lastLit:lit)),40)*6+'ms');d.className=c}});
+    lastLit=lit;
+    $('prExtraP').textContent=comm?(extraP?ppl(extraP)+' over the free limit':'0 over the free limit'):ppl(extraP)+' more';
+
     adds.forEach(b=>{const a=ADDS[b.dataset.add];b.disabled=comm;b.setAttribute('aria-checked',!comm&&st.a.has(b.dataset.add));
       b.querySelector('em').innerHTML='+'+eur(a.price)+'<small>'+(a.per==='once'?'one-off':comp?'per month':'per challenge')+'</small>'});
     $('prAddsOff').hidden=!comm;
-    $('prHint').textContent=comm?'Free for up to 100 people.':'100 people included. 1.99 € for each person above.';
 
     $('prTotL').textContent=comm?'Your community':comp?'Total for '+m+' months':'Total for the challenge';
     roll($('prTot'),comm?'Free':eur(total),now);
+    if(!now&&!reduced&&lastTotal!==null&&total!==lastTotal){outIn.classList.remove('scan');void outIn.offsetWidth;outIn.classList.add('scan')}
+    lastTotal=total;
     $('prTotNote').textContent=comm?(p<=INCLUDED?ppl(p)+' people · always free':'Free up to 100 people. For '+ppl(p)+', run a challenge or a competition.')
       :comp?ppl(p)+' people · '+eur(total/m)+' a month · excl. VAT':ppl(p)+' people · excl. VAT';
     const share=comm||!total?100:Math.round(base/total*100);
@@ -2129,23 +2240,24 @@ kick();
     const rows=comm?[['Community, up to 100 people','Free']]
       :[[comp?'Competition, '+m+' × 400 €':'Challenge, up to 30 days',eur(base)],[ppl(extraP)+' people above 100'+(comp?', '+m+' months':''),eur(extra)],...addRows.map(x=>[x[0],eur(x[1])])];
     const L=$('prLines'),key=st.kind+rows.length+[...st.a].join();
-    if(key!==rowsKey){L.innerHTML=rows.map(x=>'<div><span></span><span class="rl"><span></span></span></div>').join('');rowsKey=key;
+    if(key!==rowsKey){L.innerHTML=rows.map(()=>'<div><span></span><span class="rl"><span></span></span></div>').join('');rowsKey=key;
       [...L.children].forEach((d,i)=>{d.firstChild.textContent=rows[i][0];d.querySelector('.rl span').textContent=rows[i][1]})}
     else [...L.children].forEach((d,i)=>{d.firstChild.textContent=rows[i][0];roll(d.querySelector('.rl'),rows[i][1],now)});
   }
-  const pick=k=>{st.kind=k;show()};
   r.addEventListener('input',()=>{n.value=r.value;show()});
   n.addEventListener('input',()=>{r.value=clamp(n.value);show()});
   n.addEventListener('change',()=>{n.value=clamp(n.value);r.value=n.value;show()});
-  kinds.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.kind)));
+  kinds.forEach(b=>b.addEventListener('click',()=>{st.kind=b.dataset.kind;show()}));
   months.forEach(b=>b.addEventListener('click',()=>{st.m=+b.dataset.months;show()}));
-  adds.forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.add;st.a.has(id)?st.a.delete(id):st.a.add(id);show()}));
+  adds.forEach(b=>{
+    b.addEventListener('click',()=>{const id=b.dataset.add;st.a.has(id)?st.a.delete(id):st.a.add(id);show()});
+    // spotlight: the light and lit border follow the pointer (homepage card spotlight)
+    b.addEventListener('pointermove',e=>{const k=b.getBoundingClientRect();b.style.setProperty('--mx',e.clientX-k.left+'px');b.style.setProperty('--my',e.clientY-k.top+'px')});
+  });
   // arrow keys move along each row of tabs, as on the homepage
   [kinds,months].forEach(g=>g.forEach((b,i)=>b.addEventListener('keydown',e=>{
     if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();
     const t=g[(i+(e.key==='ArrowRight'?1:g.length-1))%g.length];t.click();t.focus()})));
-  /* the plan cards' buttons pick the matching option in the estimator */
-  document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>pick(a.dataset.pick)));
   show(true);
 })();
 

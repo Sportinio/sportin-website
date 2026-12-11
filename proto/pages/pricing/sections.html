@@ -14,61 +14,74 @@
     </div>
 
 
-    <!-- Estimator (2026-12-11): one block for community, challenge and competition, built from homepage parts:
-         the "Ways to play" tabs (.stabs/.stab), the League card's rolling numbers (.rl) and momentum bar (.bar, .mrow),
-         and the primary button. Add-on prices are drafts until Adrian sets them. -->
-    <form class="pr-calc" id="estimate" aria-labelledby="prCalcT" onsubmit="return false">
-      <div class="pr-calc-in">
-        <h2 class="pr-calc-t" id="prCalcT">Estimate your price</h2>
-        <div class="stabs" role="tablist" aria-label="What do you want to run?">
+    <!-- Estimator, high-tech version (2026-12-11): a dark console in the homepage League card's language (Inter 800
+         rolling numbers, momentum bar, live dot, scan line), one block for community, challenge and competition.
+         Add-on prices are drafts until Adrian sets them. -->
+    <form class="px" id="estimate" aria-labelledby="prCalcT" onsubmit="return false">
+      <div class="px-top">
+        <h2 class="px-live" id="prCalcT"><i aria-hidden="true"></i>Live estimate</h2>
+        <div class="stabs px-tabs" role="tablist" aria-label="What do you want to run?">
           <button class="stab" type="button" role="tab" data-kind="community" aria-selected="false" aria-controls="prOut"><span>Community</span><i></i></button>
           <button class="stab" type="button" role="tab" data-kind="challenge" aria-selected="true" aria-controls="prOut"><span>Challenge</span><i></i></button>
           <button class="stab" type="button" role="tab" data-kind="competition" aria-selected="false" aria-controls="prOut"><span>Competition</span><i></i></button>
         </div>
-
-        <div class="pr-plan-sum" id="prPlan">
-          <div class="pr-price"><b><span class="rl" id="prPlanP"><span>200 €</span></span></b><span id="prPlanU">per challenge</span></div>
-          <ul class="pr-base-r" id="prFeats"></ul>
-        </div>
-
-        <label class="pr-lab" for="prPeople">Number of people</label>
-        <div class="pr-people">
-          <input type="range" id="prPeople" min="10" max="5000" step="10" value="250">
-          <input type="number" id="prPeopleN" min="10" max="5000" step="10" value="250" aria-label="Number of people">
-        </div>
-        <p class="pr-hint" id="prHint">100 people included. 1.99 € for each person above.</p>
-
-        <div class="pr-months" id="prMonthsBox" hidden>
-          <span class="pr-lab">Months</span>
-          <div class="stabs" role="tablist" aria-label="Months">
-            <button class="stab" type="button" role="tab" data-months="3" aria-selected="true"><span>3</span><i></i></button>
-            <button class="stab" type="button" role="tab" data-months="6" aria-selected="false"><span>6</span><i></i></button>
-            <button class="stab" type="button" role="tab" data-months="9" aria-selected="false"><span>9</span><i></i></button>
-            <button class="stab" type="button" role="tab" data-months="12" aria-selected="false"><span>12</span><i></i></button>
-          </div>
-        </div>
-
-        <div class="pr-adds" id="prAdds">
-          <span class="pr-lab">Add-ons <span class="pr-chip">Draft prices</span></span>
-          <ul class="pr-base-r">
-            <li><button type="button" role="checkbox" aria-checked="false" data-add="live"><i aria-hidden="true"></i><span><b>Live commentary</b> A voice calls the race as your people move.</span><em data-addp="live"></em></button></li>
-            <li><button type="button" role="checkbox" aria-checked="false" data-add="tpl"><i aria-hidden="true"></i><span><b>Personalised templates</b> Your logo, colours and words on every screen.</span><em data-addp="tpl"></em></button></li>
-          </ul>
-          <p class="pr-hint" id="prAddsOff" hidden>Add-ons come with a challenge or a competition.</p>
-        </div>
       </div>
 
-      <div class="pr-calc-out" id="prOut" aria-live="polite"><div class="pr-out-in">
-        <span class="pr-lab" id="prTotL">Total for the challenge</span>
-        <div class="pr-big"><span class="rl" id="prTot"><span>498.50 €</span></span></div>
-        <p class="pr-note" id="prTotNote">250 people · excl. VAT</p>
-        <div class="mrow"><span>Plan</span><span>People and add-ons</span></div>
-        <div class="bar" id="prBar" style="--m:40%"><i></i></div>
-        <div class="pct"><span class="rl h" id="prPctP"><span>40%</span></span><span class="rl a" id="prPctX"><span>60%</span></span></div>
-        <div class="pr-lines" id="prLines"></div>
-        <a class="btn pri" href="https://calendly.com/sportin?utm_source=pricing-estimate" target="_blank" rel="noopener">Talk it through</a>
-      </div></div>
+      <div class="px-grid">
+        <div class="px-in">
+          <section class="px-sec px-plan" aria-label="Plan">
+            <div class="px-price"><span class="rl" id="prPlanP"><span>200 €</span></span><span class="px-unit" id="prPlanU">per challenge</span></div>
+            <ul class="px-feats" id="prFeats"></ul>
+          </section>
+
+          <section class="px-sec" aria-labelledby="prPeopleL">
+            <div class="px-head"><span class="px-k" id="prPeopleL">People</span>
+              <label class="px-n"><input type="number" id="prPeopleN" min="10" max="5000" step="10" value="250" aria-label="Number of people, exact"></label></div>
+            <div class="px-field" id="prField" aria-hidden="true"></div>
+            <input class="px-range" type="range" id="prPeople" min="10" max="5000" step="10" value="250" aria-labelledby="prPeopleL">
+            <div class="px-legend"><span><i class="inc"></i>Included, 100</span><span><i class="ext"></i><span id="prExtraP">150 more</span></span><span><i></i>Each dot, 25 people</span></div>
+          </section>
+
+          <section class="px-sec" id="prMonthsBox" hidden aria-labelledby="prMonthsL">
+            <div class="px-head"><span class="px-k" id="prMonthsL">Season length, months</span></div>
+            <div class="stabs px-tabs" role="tablist" aria-labelledby="prMonthsL">
+              <button class="stab" type="button" role="tab" data-months="3" aria-selected="true"><span>3</span><i></i></button>
+              <button class="stab" type="button" role="tab" data-months="6" aria-selected="false"><span>6</span><i></i></button>
+              <button class="stab" type="button" role="tab" data-months="9" aria-selected="false"><span>9</span><i></i></button>
+              <button class="stab" type="button" role="tab" data-months="12" aria-selected="false"><span>12</span><i></i></button>
+            </div>
+          </section>
+
+          <section class="px-sec" aria-labelledby="prAddsL">
+            <div class="px-head"><span class="px-k" id="prAddsL">Add-ons</span><span class="px-draft">Draft prices</span></div>
+            <div class="px-mods">
+              <button type="button" class="px-mod" role="switch" aria-checked="false" data-add="live">
+                <span class="px-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg><b class="px-wave"><i></i><i></i><i></i><i></i><i></i></b></span>
+                <span class="px-mt"><b>Live commentary</b><span>A voice calls the race as your people move.</span></span>
+                <span class="px-st"><em data-addp="live"></em><span class="px-sw"><i></i><span class="px-on">On</span><span class="px-off">Off</span></span></span>
+              </button>
+              <button type="button" class="px-mod" role="switch" aria-checked="false" data-add="tpl">
+                <span class="px-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></span>
+                <span class="px-mt"><b>Personalised templates</b><span>Your logo, colours and words on every screen.</span></span>
+                <span class="px-st"><em data-addp="tpl"></em><span class="px-sw"><i></i><span class="px-on">On</span><span class="px-off">Off</span></span></span>
+              </button>
+            </div>
+            <p class="px-hint" id="prAddsOff" hidden>Add-ons come with a challenge or a competition.</p>
+          </section>
+        </div>
+
+        <aside class="px-out" id="prOut" aria-live="polite"><div class="px-out-in" id="prOutIn">
+          <span class="px-k" id="prTotL">Total for the challenge</span>
+          <div class="px-total"><span class="rl" id="prTot"><span>498.50 €</span></span></div>
+          <p class="px-note" id="prTotNote">250 people · excl. VAT</p>
+          <div class="mrow"><span>Plan</span><span>People and add-ons</span></div>
+          <div class="bar" id="prBar" style="--m:40%"><i></i></div>
+          <div class="pct"><span class="rl h" id="prPctP"><span>40%</span></span><span class="rl a" id="prPctX"><span>60%</span></span></div>
+          <div class="px-lines" id="prLines"></div>
+          <a class="btn pri" href="https://calendly.com/sportin?utm_source=pricing-estimate" target="_blank" rel="noopener">Talk it through</a>
+          <p class="px-vat">Prices exclude VAT. No card needed to start.</p>
+        </div></aside>
+      </div>
     </form>
-    <p class="pr-vat">Prices exclude VAT.</p>
   </div>
 </section>
