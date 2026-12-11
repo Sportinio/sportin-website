@@ -45,4 +45,7 @@ html:not(.fx-totop) .fx-top{display:none}
 @media(prefers-reduced-motion:reduce){
   html .fx-rv{opacity:1!important;translate:none!important;filter:none!important}
   html .fx-mag,html .fx-host,html #hero .rmap{translate:none!important;transform:none!important}
+  /* The menu changes height at once; the back-to-top button appears at once. */
+  html.fx-shrink .hdr-in{transition:none!important}
+  html .fx-top{transition:none!important;translate:none!important}
 }
