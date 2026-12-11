@@ -25,6 +25,11 @@
     setTimeout(()=>o.remove(),520); // also when frames are paused (background tab)
     s.animate([{transform:'translateY(100%)',opacity:0},{transform:'none',opacity:1}],{duration:480,easing:E})}
 
+  const PLANS={
+    community:{p:'Free',u:'up to 100 people',f:['Leaderboard with levels','Public or private, a private one can be your company','Sentry anti-cheat on every result']},
+    challenge:{p:'200 €',u:'per challenge',f:['Up to 30 days','100 people included','1.99 € for each person above 100']},
+    competition:{p:'400 €',u:'per month, like League of Brands',f:['Minimum 3 months','100 people included','1.99 € for each person above 100, per month']}};
+  let planShown='';
   let rowsKey='';
   function show(now){
     const p=clamp(n.value),comm=st.kind==='community',comp=st.kind==='competition',m=comp?st.m:1;
@@ -34,6 +39,9 @@
     const addSum=addRows.reduce((t,x)=>t+x[1],0), total=base+extra+addSum;
 
     kinds.forEach(b=>b.setAttribute('aria-selected',b.dataset.kind===st.kind));
+    if(planShown!==st.kind){planShown=st.kind;const P=PLANS[st.kind];
+      roll($('prPlanP'),P.p,now);$('prPlanU').textContent=P.u;
+      $('prFeats').innerHTML=P.f.map((t,i)=>'<li style="--i:'+i+'"><i aria-hidden="true"></i><span>'+t+'</span></li>').join('')}
     months.forEach(b=>b.setAttribute('aria-selected',+b.dataset.months===st.m));
     $('prMonthsBox').hidden=!comp;
     adds.forEach(b=>{const a=ADDS[b.dataset.add];b.disabled=comm;b.setAttribute('aria-checked',!comm&&st.a.has(b.dataset.add));

@@ -1470,6 +1470,14 @@ html:not([data-bg]) .bgx{display:none}
 .pr-adds .pr-base-r li [aria-checked=true] i::after{opacity:1}
 .pr-adds button[disabled]{opacity:.45;cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){.pr-calc .stab i::after,.pr-calc-out .bar i,.pr-adds .pr-base-r li i,.pr-adds .pr-base-r li i::after{transition:none}}
+/* one block for all (2026-12-11): the plan's price and what it includes sit inside the estimator, under the tabs */
+.pr-top .pr-calc{margin-top:56px}
+.pr-plan-sum{margin:0 0 20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.pr-plan-sum .pr-price{margin:0 0 16px}
+.pr-plan-sum .pr-price .rl,.pr-plan-sum .pr-price .rl span{height:56px;font:400 48px/56px var(--title);letter-spacing:-.02em;color:var(--ink)}
+.pr-plan-sum .pr-base-r li{animation:prIn .45s var(--E) backwards;animation-delay:calc(var(--i,0) * 60ms)}
+@keyframes prIn{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.pr-plan-sum .pr-base-r li{animation:none}}
 </style>
 <link rel="stylesheet" href="/assets/motion/motion.css">
 </head>
@@ -1504,46 +1512,6 @@ html:not([data-bg]) .bgx{display:none}
       <p>Leaderboard and levels are free for up to 100 people. Run a challenge or a competition when you want more.</p>
     </div>
 
-    <div class="pr-base" aria-labelledby="prBaseT">
-      <div class="pr-base-l">
-        <span class="pr-chip">Included</span>
-        <h2 id="prBaseT">Community</h2>
-        <p>Every challenge and competition runs inside your community.</p>
-      </div>
-      <div class="pr-base-m"><b>Free</b><span>up to 100 people</span></div>
-      <ul class="pr-base-r">
-        <li><i aria-hidden="true"></i><span>Leaderboard with levels</span></li>
-        <li><i aria-hidden="true"></i><span>Public or private, a private one can be your company</span></li>
-        <li><i aria-hidden="true"></i><span>Sentry anti-cheat on every result</span></li>
-      </ul>
-    </div>
-
-    <div class="pr-plans">
-      <article class="pr-plan">
-        <h2>Challenge</h2>
-        <p class="pr-what">A shared goal for your people, up to 30 days.</p>
-        <div class="pr-price"><b>200 €</b><span>per challenge</span></div>
-        <ul>
-          <li><i aria-hidden="true"></i><span>Up to 30 days</span></li>
-          <li><i aria-hidden="true"></i><span>100 people included</span></li>
-          <li><i aria-hidden="true"></i><span>1.99 € for each person above 100</span></li>
-        </ul>
-        <a class="btn pri" href="#estimate" data-pick="challenge">Price a challenge</a>
-      </article>
-      <article class="pr-plan is-rec">
-        <span class="pr-rec">Like League of Brands</span>
-        <h2>Competition</h2>
-        <p class="pr-what">A league your people play for a whole season.</p>
-        <div class="pr-price"><b>400 €</b><span>per month</span></div>
-        <ul>
-          <li><i aria-hidden="true"></i><span>Minimum 3 months</span></li>
-          <li><i aria-hidden="true"></i><span>100 people included</span></li>
-          <li><i aria-hidden="true"></i><span>1.99 € for each person above 100, per month</span></li>
-        </ul>
-        <a class="btn pri" href="#estimate" data-pick="competition">Price a competition</a>
-      </article>
-    </div>
-    <p class="pr-vat">Prices exclude VAT.</p>
 
     <!-- Estimator (2026-12-11): one block for community, challenge and competition, built from homepage parts:
          the "Ways to play" tabs (.stabs/.stab), the League card's rolling numbers (.rl) and momentum bar (.bar, .mrow),
@@ -1555,6 +1523,11 @@ html:not([data-bg]) .bgx{display:none}
           <button class="stab" type="button" role="tab" data-kind="community" aria-selected="false" aria-controls="prOut"><span>Community</span><i></i></button>
           <button class="stab" type="button" role="tab" data-kind="challenge" aria-selected="true" aria-controls="prOut"><span>Challenge</span><i></i></button>
           <button class="stab" type="button" role="tab" data-kind="competition" aria-selected="false" aria-controls="prOut"><span>Competition</span><i></i></button>
+        </div>
+
+        <div class="pr-plan-sum" id="prPlan">
+          <div class="pr-price"><b><span class="rl" id="prPlanP"><span>200 €</span></span></b><span id="prPlanU">per challenge</span></div>
+          <ul class="pr-base-r" id="prFeats"></ul>
         </div>
 
         <label class="pr-lab" for="prPeople">Number of people</label>
@@ -1594,6 +1567,7 @@ html:not([data-bg]) .bgx{display:none}
         <a class="btn pri" href="https://calendly.com/sportin?utm_source=pricing-estimate" target="_blank" rel="noopener">Talk it through</a>
       </div>
     </form>
+    <p class="pr-vat">Prices exclude VAT.</p>
   </div>
 </section>
 <script>
@@ -2094,6 +2068,11 @@ kick();
     setTimeout(()=>o.remove(),520); // also when frames are paused (background tab)
     s.animate([{transform:'translateY(100%)',opacity:0},{transform:'none',opacity:1}],{duration:480,easing:E})}
 
+  const PLANS={
+    community:{p:'Free',u:'up to 100 people',f:['Leaderboard with levels','Public or private, a private one can be your company','Sentry anti-cheat on every result']},
+    challenge:{p:'200 €',u:'per challenge',f:['Up to 30 days','100 people included','1.99 € for each person above 100']},
+    competition:{p:'400 €',u:'per month, like League of Brands',f:['Minimum 3 months','100 people included','1.99 € for each person above 100, per month']}};
+  let planShown='';
   let rowsKey='';
   function show(now){
     const p=clamp(n.value),comm=st.kind==='community',comp=st.kind==='competition',m=comp?st.m:1;
@@ -2103,6 +2082,9 @@ kick();
     const addSum=addRows.reduce((t,x)=>t+x[1],0), total=base+extra+addSum;
 
     kinds.forEach(b=>b.setAttribute('aria-selected',b.dataset.kind===st.kind));
+    if(planShown!==st.kind){planShown=st.kind;const P=PLANS[st.kind];
+      roll($('prPlanP'),P.p,now);$('prPlanU').textContent=P.u;
+      $('prFeats').innerHTML=P.f.map((t,i)=>'<li style="--i:'+i+'"><i aria-hidden="true"></i><span>'+t+'</span></li>').join('')}
     months.forEach(b=>b.setAttribute('aria-selected',+b.dataset.months===st.m));
     $('prMonthsBox').hidden=!comp;
     adds.forEach(b=>{const a=ADDS[b.dataset.add];b.disabled=comm;b.setAttribute('aria-checked',!comm&&st.a.has(b.dataset.add));

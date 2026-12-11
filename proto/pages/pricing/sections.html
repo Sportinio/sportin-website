@@ -13,46 +13,6 @@
       <p>Leaderboard and levels are free for up to 100 people. Run a challenge or a competition when you want more.</p>
     </div>
 
-    <div class="pr-base" aria-labelledby="prBaseT">
-      <div class="pr-base-l">
-        <span class="pr-chip">Included</span>
-        <h2 id="prBaseT">Community</h2>
-        <p>Every challenge and competition runs inside your community.</p>
-      </div>
-      <div class="pr-base-m"><b>Free</b><span>up to 100 people</span></div>
-      <ul class="pr-base-r">
-        <li><i aria-hidden="true"></i><span>Leaderboard with levels</span></li>
-        <li><i aria-hidden="true"></i><span>Public or private, a private one can be your company</span></li>
-        <li><i aria-hidden="true"></i><span>Sentry anti-cheat on every result</span></li>
-      </ul>
-    </div>
-
-    <div class="pr-plans">
-      <article class="pr-plan">
-        <h2>Challenge</h2>
-        <p class="pr-what">A shared goal for your people, up to 30 days.</p>
-        <div class="pr-price"><b>200 €</b><span>per challenge</span></div>
-        <ul>
-          <li><i aria-hidden="true"></i><span>Up to 30 days</span></li>
-          <li><i aria-hidden="true"></i><span>100 people included</span></li>
-          <li><i aria-hidden="true"></i><span>1.99 € for each person above 100</span></li>
-        </ul>
-        <a class="btn pri" href="#estimate" data-pick="challenge">Price a challenge</a>
-      </article>
-      <article class="pr-plan is-rec">
-        <span class="pr-rec">Like League of Brands</span>
-        <h2>Competition</h2>
-        <p class="pr-what">A league your people play for a whole season.</p>
-        <div class="pr-price"><b>400 €</b><span>per month</span></div>
-        <ul>
-          <li><i aria-hidden="true"></i><span>Minimum 3 months</span></li>
-          <li><i aria-hidden="true"></i><span>100 people included</span></li>
-          <li><i aria-hidden="true"></i><span>1.99 € for each person above 100, per month</span></li>
-        </ul>
-        <a class="btn pri" href="#estimate" data-pick="competition">Price a competition</a>
-      </article>
-    </div>
-    <p class="pr-vat">Prices exclude VAT.</p>
 
     <!-- Estimator (2026-12-11): one block for community, challenge and competition, built from homepage parts:
          the "Ways to play" tabs (.stabs/.stab), the League card's rolling numbers (.rl) and momentum bar (.bar, .mrow),
@@ -64,6 +24,11 @@
           <button class="stab" type="button" role="tab" data-kind="community" aria-selected="false" aria-controls="prOut"><span>Community</span><i></i></button>
           <button class="stab" type="button" role="tab" data-kind="challenge" aria-selected="true" aria-controls="prOut"><span>Challenge</span><i></i></button>
           <button class="stab" type="button" role="tab" data-kind="competition" aria-selected="false" aria-controls="prOut"><span>Competition</span><i></i></button>
+        </div>
+
+        <div class="pr-plan-sum" id="prPlan">
+          <div class="pr-price"><b><span class="rl" id="prPlanP"><span>200 €</span></span></b><span id="prPlanU">per challenge</span></div>
+          <ul class="pr-base-r" id="prFeats"></ul>
         </div>
 
         <label class="pr-lab" for="prPeople">Number of people</label>
@@ -103,5 +68,6 @@
         <a class="btn pri" href="https://calendly.com/sportin?utm_source=pricing-estimate" target="_blank" rel="noopener">Talk it through</a>
       </div>
     </form>
+    <p class="pr-vat">Prices exclude VAT.</p>
   </div>
 </section>

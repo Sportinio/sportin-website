@@ -102,3 +102,11 @@
 .pr-adds .pr-base-r li [aria-checked=true] i::after{opacity:1}
 .pr-adds button[disabled]{opacity:.45;cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){.pr-calc .stab i::after,.pr-calc-out .bar i,.pr-adds .pr-base-r li i,.pr-adds .pr-base-r li i::after{transition:none}}
+/* one block for all (2026-12-11): the plan's price and what it includes sit inside the estimator, under the tabs */
+.pr-top .pr-calc{margin-top:56px}
+.pr-plan-sum{margin:0 0 20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.pr-plan-sum .pr-price{margin:0 0 16px}
+.pr-plan-sum .pr-price .rl,.pr-plan-sum .pr-price .rl span{height:56px;font:400 48px/56px var(--title);letter-spacing:-.02em;color:var(--ink)}
+.pr-plan-sum .pr-base-r li{animation:prIn .45s var(--E) backwards;animation-delay:calc(var(--i,0) * 60ms)}
+@keyframes prIn{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.pr-plan-sum .pr-base-r li{animation:none}}
