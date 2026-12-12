@@ -1,0 +1,277 @@
+/* Golden Circle video. White theme only. Brand rules: no glow, no gradients, one neutral shadow
+   (cards), no CSS transitions or animations: anim.js sets every moving value from t. */
+:root {
+  --ink: #0A1020; --ink3: #5A6377; --blue: #0751FB; --blueh: #0546DC;
+  --line: #E3E7EF; --bar: #E3E7EF; --bar2: #EEF1F5; --chip: #F2F4F8; --you: #EBF2FF;
+  --shadow: 0 2px 8px rgba(10, 16, 32, 0.06);
+}
+/* SF Rounded, as the app's .rounded design numbers. Headless Chrome ignores ui-rounded, so the system
+   file is loaded directly (macOS only; elsewhere it falls back to SF Pro). */
+@font-face { font-family: 'SF Rounded Local'; src: url('file:///System/Library/Fonts/SFNSRounded.ttf'); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; overflow: hidden; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+  color: var(--ink); -webkit-font-smoothing: antialiased; }
+/* Why tint: one flat colour over the whole frame, under the grid. Cards stay pure white. */
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #F5F8FF; }
+.ghost { position: absolute; background: #fff; border: 1px solid var(--line); border-radius: 20px; opacity: 0.55; transform-origin: 50% 50%; }
+.ghost i { position: absolute; display: block; }
+
+/* Background grid, 120 px squares, moved at 0.3x the camera by anim.js. */
+#grid { position: absolute; left: -240px; top: -240px; }
+#shots { position: absolute; inset: 0; }
+.shot { position: absolute; inset: 0; display: none; }
+/* A 3D stage: perspective reaches only direct children, so each plane sits right under it. */
+.persp { position: absolute; inset: 0; perspective: 2000px; perspective-origin: 960px 540px; }
+.plane { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-style: preserve-3d; }
+
+/* ---------- HUD (fixed items on white shots) ---------- */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#hudmark { position: absolute; left: 80px; top: 64px; height: 24px; }
+#hudindex { position: absolute; left: 1800px; top: 52px; }
+#hudlabel { position: absolute; left: 80px; top: 1029px; font-size: 16px; line-height: 22px; font-weight: 500; color: var(--ink3); }
+
+/* ---------- Headline type: one line, words on the voice ---------- */
+.hl { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap;
+  font-size: 64px; font-weight: 600; letter-spacing: -0.015em; line-height: 76px; }
+.hl .w { display: inline-block; margin: 0 0.12em; }
+.hl .pill { display: inline-block; position: relative; margin: 0 0.12em; padding: 0 26px; font-size: 56px; color: #fff; vertical-align: 2px; }
+.hl .pill i { position: absolute; inset: -2px 0 -6px; border-radius: 999px; background: var(--blue); z-index: -1; }
+.hl .pill span { position: relative; display: inline-block; }
+.hl .punct { margin-left: -0.08em; }
+/* A full stop after a pill: its ink sits 4 px from the pill's outline, measured at the full stop's own height
+   (the round end curves away there, so the box gap of 5 px read as a space). Fix round 2026-12-08. */
+.hl .pstop { margin-left: calc(-0.08em - 5px); }
+.hl--s18 .pstop { margin-left: calc(-0.08em - 2px); }
+
+/* ---------- Cards ---------- */
+.card { position: absolute; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; }
+.gbar { display: block; height: 11px; border-radius: 999px; background: var(--bar); }
+.gbar.soft { background: var(--bar2); }
+.num { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+/* ---------- S1 Leaderboard: the iOS app's light theme, 393 pt phone width, scaled 1.3 by s1.js ----------
+   Tokens (ios/SportInIo/Utilities/Theme/): page #F2F3F7 (SportInBrand.lightPage), ink #11131A
+   (lightInk), text secondary ink 66%, tertiary ink 60%, row and card edge black 9% (glassBorder),
+   brand #0751FB (brandPrimary), success #187534, danger #C0392B, Bronze mark #A0622D (medalBronze). */
+.lb { left: 763.5px; top: 300px; width: 393px; height: 716px; border-radius: 28px; overflow: visible; transform-style: preserve-3d;
+  background: #F2F3F7; border-color: rgba(0, 0, 0, 0.09); color: #11131A; }
+.lb__clip { position: absolute; inset: 0; border-radius: 27px; overflow: hidden; }
+/* ScrubWheel: 76 pt frame, rail 5 / labels 48 / rail 5, centred; 17 pt medium, tracking -0.2. */
+.wh { position: absolute; left: 0; right: 0; top: 0; height: 76px; padding-top: 9px; }
+.wh .rail { display: block; }
+.wh__lbl { position: relative; height: 48px; }
+.wh__lbl span { position: absolute; top: 0; height: 48px; line-height: 48px; text-align: center; white-space: nowrap;
+  font-size: 17px; font-weight: 500; letter-spacing: -0.2px; color: rgba(17, 19, 26, 0.92); }
+/* LeaderboardTierCard: 100 x 110, corner 14, white tile, no edge; selected: 1.5 pt mark outline over a 10% mark tint. */
+.lb__tiers { position: absolute; left: 0; right: 0; top: 84px; height: 110px; }
+.tc { position: absolute; top: 0; width: 100px; height: 110px; border-radius: 14px; background: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.tc.on { background: #F6EFEA; /* #A0622D at 10% over white */ box-shadow: inset 0 0 0 1.5px #A0622D; }
+.tc b { font-size: 13px; font-weight: 500; line-height: 16px; color: rgba(17, 19, 26, 0.66); }
+.tc.on b { color: #11131A; }
+.tc img { width: 48px; height: 48px; }
+.tc__n { display: flex; align-items: center; gap: 3px; height: 13px; font-size: 11px; line-height: 13px; color: rgba(17, 19, 26, 0.60); }
+.tc.on .tc__n { color: rgba(17, 19, 26, 0.66); }
+.tc__n .gbar { width: 20px; height: 7px; background: rgba(17, 19, 26, 0.10); }
+/* LeaderboardRowView on RowSurface: white, 1 pt black 9% edge, corner 14; list inset 16, spacing 8. */
+.lb__rows { position: absolute; left: 16px; right: 16px; top: 204px; }
+.row { position: absolute; left: 0; right: 0; top: 0; height: 70px; display: flex; align-items: center; padding: 12px 14px;
+  border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.09); }
+/* Current user: brand 8% over the row fill, 0.5 pt brand 40% edge (LeaderboardRowView currentUserBackground). */
+.row.you { left: 12px; right: 12px; background: #EBF1FF; /* #0751FB at 8% over white */
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.09), inset 0 0 0 0.5px rgba(7, 81, 251, 0.4); }
+.rk { position: relative; flex: none; width: 32px; height: 46px; }
+.rk > svg { position: absolute; inset: 0; overflow: visible; }
+.rk__bg { fill: rgba(17, 19, 26, 0.04); }
+.rk__tr { fill: none; stroke: rgba(17, 19, 26, 0.10); stroke-width: 2; }
+.rk__pg { fill: none; stroke: #A0622D; stroke-width: 2; stroke-linecap: round; }
+.rk__in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.rk__n { font-size: 13px; font-weight: 600; line-height: 16px; color: #11131A; font-variant-numeric: tabular-nums; }
+.chev { width: 8px; height: 6px; overflow: visible; }
+.chev path { fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.chev.up path { stroke: #187534; } .chev.dn path { stroke: #C0392B; }
+.row .av { flex: none; width: 44px; height: 44px; margin-left: 12px; }
+.row .pi { flex: 1; min-width: 0; margin-left: 12px; display: flex; align-items: center; gap: 4px; }
+.row .flag { flex: none; width: 14.4px; height: 14.4px; border-radius: 50%; }
+.row .nm { height: 10px; background: rgba(17, 19, 26, 0.10); }
+.row .you-t { font-size: 15px; font-weight: 600; line-height: 18px; color: #11131A; }
+.val { flex: none; display: flex; align-items: flex-start; gap: 2px; }
+.val b { font-family: 'SF Rounded Local', ui-rounded, -apple-system, sans-serif; font-size: 15px; font-weight: 700; line-height: 18px;
+  font-variant-numeric: tabular-nums; color: #11131A; }
+.val small { font-size: 9px; font-weight: 500; line-height: 11px; color: rgba(17, 19, 26, 0.66); }
+/* CapsulePrimaryButtonStyle: 48 pt, full width, full capsule, brandPrimary, 17 pt semibold white;
+   LeaderboardCommunityJoinSheet's Label: plus.circle then "Join"; sheet padding 24. */
+/* The Join sheet's lower part: white, top corners 20 (presentationCornerRadius), the capsule plus 16 pt all round. */
+.jdock { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px; border-radius: 20px 20px 27px 27px; background: #fff;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.06); }
+.join { position: relative; height: 48px; border-radius: 999px; background: #0751FB;
+  color: #fff; display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 17px; font-weight: 600; }
+.join svg { display: block; }
+.tap { position: absolute; left: 0; top: 0; width: 80px; height: 80px; }
+.tap svg { display: block; overflow: visible; }
+.cursor { position: absolute; left: 0; top: 0; width: 36px; height: 36px; transform-origin: 3px 3px; }
+.push { position: absolute; inset: 0; }
+.wash { position: absolute; inset: 0; background: var(--you); opacity: 0; }
+
+/* ---------- S3: the iOS League match detail and Compete card, light theme ----------
+   Inside .app the layout is in pt and scaled to the card (League 1.25 px per pt, Compete 1.75). */
+.fx, .chl { width: 600px; }
+/* League: the score hero only (status row hidden), 276 pt at 1.25 = 345 px; centre kept at y 450. */
+.fx { left: 620px; top: 277.5px; height: 345px; border-radius: 30px; background: #fff; border-color: rgba(0, 0, 0, 0.09); }
+.chl { left: 700px; top: 256px; height: 367.5px; border-radius: 24.5px; overflow: visible; background: none; border: 0; box-shadow: none; transform-style: preserve-3d; }
+.face { position: absolute; inset: 0; border-radius: 24.5px; background: #fff; border: 1px solid rgba(0, 0, 0, 0.09); box-shadow: var(--shadow);
+  backface-visibility: hidden; overflow: hidden; }
+.face.back { transform: rotateY(180deg); }
+.app { position: absolute; left: 0; top: 0; transform-origin: 0 0; color: #11131A; }
+
+/* League match detail: the score hero alone, edge to edge in the card. */
+.mx { width: 480px; transform: scale(1.25); }
+.mhero { margin: 0; background: #fff; overflow: hidden; } /* the card carries the edge and the 24 pt (30 px) corner */
+.mhero__teams { display: flex; border-bottom: 1px solid rgba(0, 0, 0, 0.10); }
+.mteam { flex: 1; min-width: 0; min-height: 182px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+.mteam__top { display: flex; align-items: flex-start; gap: 10px; }
+.mteam.a .mteam__top { justify-content: flex-end; }
+.mlogo { position: relative; flex: none; width: 46px; height: 46px; }
+.mlogo svg { display: block; width: 46px; height: 46px; border-radius: 6px; }
+.mlogo img { position: absolute; left: 16px; bottom: -7px; width: 14px; height: 14px; border-radius: 50%; }
+.mnames { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding-top: 3px; }
+.mteam.a .mnames { align-items: flex-end; }
+.mname { width: 84px; height: 11px; background: rgba(17, 19, 26, 0.10); }
+.mmeta { display: flex; gap: 8px; }
+.mmeta .gbar { width: 30px; height: 8px; background: rgba(17, 19, 26, 0.07); }
+.mscore { display: flex; align-items: flex-start; gap: 3px; }
+.mteam.a .mscore { justify-content: flex-end; }
+.mscore b { font-size: 40px; font-weight: 800; line-height: 46px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.mscore.h b { color: #0751FB; } .mscore.a b { color: #C62828; }
+.mscore small { padding-top: 5px; font-size: 10px; font-weight: 700; line-height: 12px; color: rgba(17, 19, 26, 0.60); }
+/* MatchCenterColumn: 58 pt, black 3.5% strip, hairlines, VS on an ink 6% disc, live time left rotated. */
+.mcol { flex: none; width: 58px; padding: 10px 0; background: rgba(0, 0, 0, 0.035); display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.mcol__ln { display: block; width: 1px; height: 22px; background: rgba(0, 0, 0, 0.10); }
+.mvs { width: 36px; height: 36px; border-radius: 50%; background: rgba(17, 19, 26, 0.06); display: grid; place-items: center;
+  font-size: 11px; font-weight: 800; color: #11131A; }
+.mcd { width: 18px; height: 54px; display: grid; place-items: center; }
+.mcd { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 700; color: #187534; font-variant-numeric: tabular-nums; }
+/* MatchMomentumBar, padding 13. The app's blue to ink 12% to red gradient is drawn flat: blue up to the
+   split, red after it (brand rule: no gradients). */
+.mmom { padding: 13px; }
+.mmom__hd { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; line-height: 14px; }
+.mmom__hd b { color: rgba(17, 19, 26, 0.70); } .mmom__hd span { color: rgba(17, 19, 26, 0.60); }
+.mmom__bar { position: relative; height: 18px; margin-top: 10px; }
+.mmom__trk { position: absolute; left: 0; right: 0; top: 4px; height: 10px; border-radius: 999px; overflow: hidden; }
+.mmom__trk i { position: absolute; inset: 0; }
+.mmom__trk .h { background: #0751FB; transform-origin: 0 50%; }
+.mmom__trk .a { background: #FF3B30; transform-origin: 100% 50%; }
+.mmom__mk { position: absolute; left: 0; top: 0; width: 5px; height: 18px; border-radius: 2.5px; background: #11131A; }
+.mmom__pc { display: flex; justify-content: space-between; margin-top: 10px; font-size: 12px; font-weight: 800; line-height: 15px; font-variant-numeric: tabular-nums; }
+.mmom__pc .h { color: #0751FB; } .mmom__pc .a { color: #C62828; }
+
+/* Compete card, 343 x 210 pt at 1.75 px per pt (minHeight 210, CompeteCard.swift:36; a card under
+   358 pt takes the narrow strip insets 8 / 6 / 4), corner 14: top row 16 in (28 pt logo tile, status pill), body pinned to the
+   bottom (14 / 16 / 16), then the icon strip. */
+.cc { width: 343px; height: 210px; transform: scale(1.75); display: flex; flex-direction: column; }
+.cc__top { display: flex; align-items: flex-start; justify-content: space-between; padding: 16px 16px 0; }
+/* Logo tile 28 pt, corner 7: the neutral sample mark from the match card on its #F2F4F8 tile. */
+.cc__logo { width: 28px; height: 28px; border-radius: 7px; overflow: hidden; background: #F2F4F8; }
+.cc__logo svg { display: block; width: 28px; height: 28px; }
+.cc__pill { min-height: 24px; padding: 0 10px; display: flex; align-items: center; gap: 5px; border-radius: 999px;
+  background: rgba(24, 117, 52, 0.08); color: #187534; font-size: 12px; font-weight: 600; }
+.cc__pill i { width: 6px; height: 6px; border-radius: 50%; background: #187534; }
+.cc__text { margin-top: auto; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 2px; }
+.cc__title { font-size: 20px; font-weight: 800; line-height: 25px; letter-spacing: -0.01em; color: #11131A; }
+.cc__desc { width: 210px; height: 9px; margin: 5px 0 4px; background: rgba(17, 19, 26, 0.10); }
+.cc__strip { display: flex; background: rgba(0, 0, 0, 0.035); box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.07); }
+.cc__box { flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px; padding: 12px 6px 12px 8px; color: rgba(17, 19, 26, 0.70); }
+.cc__box + .cc__box { box-shadow: inset 1px 0 0 rgba(0, 0, 0, 0.07); }
+.cc__box svg { flex: none; width: 14px; height: 14px; }
+.cc__box b { font-size: 13.5px; font-weight: 600; line-height: 17px; color: #11131A; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cc__box b small { font-size: 9px; font-weight: 500; position: relative; top: -3px; }
+.cc__box .gbar { height: 8px; background: rgba(17, 19, 26, 0.10); }
+
+/* ---------- S2: the iOS Next reward card (NextRewardHeroCard.swift), light theme, 361 x 118 pt at 2.4 ----------
+   Building tier colour, light #1B93C7 (TierColor.lightBlue = tierMid). Stroke tier 40%, corner 18. */
+.nr { width: 866.4px; height: 283.2px; border-radius: 43.2px; background: #fff; border: 0;
+  box-shadow: var(--shadow), inset 0 0 0 3.6px rgba(27, 147, 199, 0.4); overflow: hidden; transform-origin: 50% 50%; }
+.nrc { width: 361px; padding: 16px; transform: scale(2.4); display: flex; flex-direction: column; gap: 12px; }
+.nrc__top { display: flex; align-items: center; gap: 10px; }
+.nrc__tile { flex: none; width: 44px; height: 44px; border-radius: 12px; background: rgba(27, 147, 199, 0.12); color: #1B93C7;
+  display: grid; place-items: center; }
+.nrc__tile svg { display: block; }
+.nrc__lbl { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.nrc__lbl b { font-size: 10px; font-weight: 600; letter-spacing: 0.8px; line-height: 12px; color: #1B93C7; }
+.nrc__lbl .gbar { width: 112px; height: 9px; background: rgba(17, 19, 26, 0.10); }
+.nrc__pc { flex: none; font-size: 18px; font-weight: 700; line-height: 22px; color: #1B93C7; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.nrc__mi { display: flex; align-items: baseline; gap: 5px; font-size: 12px; line-height: 14px; }
+.nrc__mi b { font-weight: 500; color: rgba(17, 19, 26, 0.70); font-variant-numeric: tabular-nums; }
+.nrc__mi span { color: rgba(17, 19, 26, 0.40); }
+.nrc__bar { position: relative; height: 4px; border-radius: 999px; background: rgba(17, 19, 26, 0.08); overflow: hidden; }
+.nrc__bar i { position: absolute; inset: 0; border-radius: 999px; background: #1B93C7; transform: translateX(-100%); }
+
+/* ---------- S4: the iOS share card, ShareCardTemplate9.swift, 360 x 640 pt, in light tokens ----------
+   On screen 460 x 818 px: the card box is 328.6 x 584.3 inside S4's scale(1.4), so 0.9127 px per pt. */
+@font-face { font-family: 'Big Shoulders Display'; src: url('assets/fonts/BigShouldersDisplay-ExtraBold.ttf'); font-weight: 800; }
+.s4c { overflow: visible; }
+.s4c .face { overflow: hidden; }
+.sc { width: 360px; height: 640px; transform: scale(0.91270); display: flex; flex-direction: column; align-items: center; background: #F2F3F7; }
+.sc__photo { position: absolute; inset: 0; width: 360px; height: 640px; }
+/* The app's dark scrim (black 30% / clear / 40%) drawn as one flat light veil, page #F2F3F7. */
+.sc__veil { position: absolute; inset: 0; background: #F2F3F7; opacity: 0.22; }
+.sc__stats { position: relative; margin-top: 64px; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+.sc__it { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.sc__it b { font-size: 11px; font-weight: 700; letter-spacing: 2px; line-height: 13px; color: rgba(17, 19, 26, 0.66); }
+.sc__it span { font-family: 'Big Shoulders Display', -apple-system, sans-serif; font-size: 32px; font-weight: 800; line-height: 38px; color: #11131A; }
+.sc__route { position: relative; margin-top: 20px; width: 220px; height: 220px; overflow: visible; }
+.sc__route path { fill: none; stroke: #FFFFFF; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+/* S4 brand check (2026-12-08): a flat light veil under the stats block only, so the values read over the dark
+   tower; the route moves into the clear sky right of the stats, 100 pt, stroke kept at 4 pt, clear of the runner. */
+.sc__veil2 { position: absolute; left: 0; right: 0; top: 0; height: 300px; background: #F2F3F7; opacity: 0.62; }
+.s4c .sc__route { position: absolute; left: 250px; top: 124px; width: 100px; height: 100px; margin: 0; }
+.s4c .sc__route path { stroke-width: 8.8; stroke: #0751FB; }   /* brand blue, as the template draws it: white would vanish on the veil */
+.sc__logo { position: absolute; left: 50%; bottom: 40px; height: 24px; transform: translateX(-50%); opacity: 0.7; }
+.s4blue { position: absolute; inset: 0; background: #0751FB; opacity: 0; }
+.s4full { position: absolute; inset: 0; background: #0751FB; opacity: 0; }
+
+/* ---------- S5: "We believe" on full-frame blue ---------- */
+.s5 { position: absolute; inset: 0; background: #0751FB; display: flex; align-items: center; justify-content: center; }
+.s5__t { font-size: 120px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; color: #fff; white-space: nowrap; }
+.s5__t span { display: inline-block; margin: 0 0.12em; opacity: 0; }
+
+/* ---------- S5 out, S6, S7: the ring (shots/s6.js) ---------- */
+.hl--s6 { font-size: 56px; line-height: 66px; }
+.ringsvg { position: absolute; left: 0; top: 0; overflow: visible; }
+.s6wb { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transform-origin: 960px 450px; }
+.s6wb .s5__t span { opacity: 1; }
+.s7why { position: absolute; left: 0; width: 1920px; top: 540px; height: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 48px; font-weight: 700; letter-spacing: -0.01em; color: #fff; white-space: nowrap; }
+.s7lab { position: absolute; left: 0; width: 1920px; height: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 30px; font-weight: 600; color: #0A1020; white-space: nowrap; }
+
+/* Founder pick B (2026-12-08): no national flags anywhere: match rows, share cards, the "Your logo" tile and
+   leaderboard rows. The markup keeps its places; the flag images are simply not drawn. */
+.row .flag, .mlogo > img, .vr__logo > img, .lbs__flag { display: none !important; }
+/* Pick D (2026-12-08): "10,000 km" is one box too wide at 13.5 pt; the app's minimumScaleFactor(0.8) shrinks the
+   value to fit (CompeteCardStrip.swift:75), drawn here as 12.4 pt (0.92). */
+.cc__box b.fit { font-size: 12.4px; }
+.cc__box b.fit small { font-size: 8.3px; }
+
+/* ---------- Wide live mode (?wide=1, 2026-12-09): see anim.js. Matches nothing in the renderer. ---------- */
+html.wide, html.wide body { background: transparent; overflow: hidden; }
+.wide #stage { position: absolute; top: 0; overflow: visible; background: transparent; transform-origin: 0 0; }
+.wide #wmask { position: fixed; inset: 0; overflow: hidden; }
+.wide #bgclip { position: absolute; inset: 0; overflow: hidden; background: #F5F8FF; }
+/* the How band (shots/how-band.js hbWideBox): open 3840 px each side (2 x 1920, so the offset is a whole number of screen px at any fw and the
+   layer rasterises on the same pixel grid as before), clipped to the frame's top and bottom; outside
+   the frame columns the last 140 px fade to the bottom edge (mask: frame box solid, feathered 64 px past the line so the
+   bottom fade meets it without a step, union a vertical fade). .wcut is
+   the plain frame clip, used before 13.66 and from 40.24 */
+.wide #how { overflow: visible; }
+.wide .wband { position: absolute; left: -3840px; top: 0; width: 9600px; height: 1080px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 64px, #000 calc(100% - 64px), transparent), linear-gradient(to bottom, #000 calc(100% - 140px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 64px, #000 calc(100% - 64px), transparent), linear-gradient(to bottom, #000 calc(100% - 140px), transparent);
+  -webkit-mask-size: 2048px 1080px, 100% 100%; mask-size: 2048px 1080px, 100% 100%;
+  -webkit-mask-position: 3776px 0, 0 0; mask-position: 3776px 0, 0 0; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.wide .wband.wcut { clip-path: inset(0 3840px); }
+.wide .wband__in { position: absolute; left: 3840px; top: 0; width: 1920px; height: 1080px; }
+/* every shot, the HUD and the What type stay in the frame box; the What card layer and WIDE_OPEN windows do not */
+.wide .shot, .wide #hud, .wide .w-type { overflow: hidden; }
+.wide .shot.wopen, .wide #what { overflow: visible; }

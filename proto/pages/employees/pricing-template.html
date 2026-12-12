@@ -1,0 +1,109 @@
+<!-- Approved pricing template (Adrian, 2026-12-08), moved off the Employees page: Adrian wants one separate
+     pricing page for all audiences. Kept here as the starting point for that page. Markup, then its CSS. -->
+
+<!-- Section 4, template stage (2026-12-08): pricing. Layout follows sportin.io/brands#pricing and #calculator
+     (two cards, then an estimate panel). Model from Adrian, 2026-12-08, to confirm: the leaderboard with levels is
+     free for the first 20 people, then priced per person; challenges, rewards and competitions are paid. Prices are
+     placeholders. Grey boxes and dummy words, no motion. -->
+<section class="em-s4" id="pricing" aria-labelledby="emS4T">
+  <div class="wrap">
+    <div class="em-s4-head">
+      <h2 id="emS4T">Draft heading, start free, add what you run.</h2>
+      <p>Draft line, about twenty words: the leaderboard is free for your first 20 people.</p>
+    </div>
+    <div class="em-plans">
+        <article class="em-plan">
+          <h3>Leaderboard · with levels</h3>
+          <div class="em-price"><b>Free</b><span>for the first 20 people</span></div>
+          <p class="em-psub">Then € · per person / month · placeholder <span class="tbc-g">confirm</span></p>
+          <ul><li><i></i><span>Draft feature line, about eight words.</span></li><li><i></i><span>Draft feature line, about eight words.</span></li><li><i></i><span>Draft feature line, about eight words.</span></li><li><i></i><span>Draft feature line, about eight words.</span></li></ul>
+          <div class="em-btn" aria-hidden="true">Button</div>
+        </article>
+        <article class="em-plan is-rec">
+          <span class="em-rec">Add when you run them</span>
+          <h3>Challenges · rewards · competitions</h3>
+          <div class="em-price"><b>€ ·</b><span>per · placeholder <span class="tbc-g">confirm unit</span></span></div>
+          <p class="em-psub">Draft line: pay only for what you run.</p>
+          <ul class="em-three">
+            <li><i></i><span><b>Challenges</b> · draft line, six words.</span></li>
+            <li><i></i><span><b>Rewards</b> · draft line, six words.</span></li>
+            <li><i></i><span><b>Competitions</b> · draft line, six words.</span></li>
+          </ul>
+          <div class="em-btn is-pri" aria-hidden="true">Button</div>
+        </article>
+    </div>
+    <p class="em-vat">Draft note: prices exclude VAT · placeholder</p>
+
+    <div class="em-calc" id="estimate" aria-label="Placeholder: estimate panel">
+      <div class="em-calc-in">
+        <span class="em-lab">Number of people · placeholder</span>
+        <div class="em-slider" aria-hidden="true"><span class="em-freez">First 20 free</span><i></i><b></b></div>
+        <span class="em-lab">Add what you run · placeholder</span>
+        <ul class="em-toggles" aria-hidden="true">
+          <li><span>Challenges</span><span class="em-sw"></span></li>
+          <li><span>Rewards</span><span class="em-sw"></span></li>
+          <li><span>Competitions</span><span class="em-sw"></span></li>
+        </ul>
+      </div>
+      <div class="em-calc-out">
+        <span class="em-lab">Leaderboard · placeholder</span>
+        <div class="em-big sm">€ ·<small>/ month</small></div>
+        <span class="em-lab">Challenges, rewards, competitions · placeholder</span>
+        <div class="em-big sm">€ ·</div>
+        <div class="em-total"><span class="em-lab">Total per month · placeholder</span><div class="em-big">€ ·</div><p>Draft line: people · billed monthly.</p></div>
+        <div class="em-btn is-pri" aria-hidden="true">Button</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* Section 4 template: pricing on the sportin.io/brands approach. Centred heading; two plan cards (second
+   recommended); a note line; an estimate panel, inputs left and result right. Grey only, no motion. */
+.em-s4{padding:0 0 200px}
+.em-s4-head{max-width:640px;margin:0 auto;text-align:center}
+.em-s4 h2{margin:0;font:400 44px/52px var(--title);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.em-s4-head p{margin:20px 0 0;font:400 18px/28px var(--body);color:var(--ink3)}
+.em-plans{display:grid;grid-template-columns:repeat(2,minmax(0,440px));justify-content:center;gap:32px;margin-top:64px}
+.em-plan{position:relative;padding:40px;border-radius:16px;background:#EEF1F6;border:1px solid #E3E7EF;display:flex;flex-direction:column}
+.em-plan.is-rec{background:#E3E7EF;border:2px solid #B9C0CD}
+.em-rec{position:absolute;top:-14px;left:40px;padding:4px 12px;border-radius:999px;background:#B9C0CD;font:600 12px/20px var(--body);color:#fff}
+.em-plan h3{margin:0;font:600 20px/28px var(--body);color:var(--ink)}
+.em-price{display:flex;align-items:baseline;gap:8px;margin-top:16px}
+.em-price b{font:400 48px/56px var(--title);color:#5A6377}
+.em-price span,.em-psub{font:400 15px/22px var(--body);color:var(--ink3)}
+.em-psub{margin:8px 0 0}
+.em-plan ul{list-style:none;margin:24px 0 32px;padding:0;display:grid;gap:12px}
+.em-plan li{display:flex;gap:12px;align-items:center;font:400 15px/22px var(--body);color:var(--ink3)}
+.em-plan li i{flex:none;width:16px;height:16px;border-radius:50%;background:#C9CFDA}
+.em-plan .em-btn{margin-top:auto;width:100%}
+.em-btn.is-pri{background:#B9C0CD;color:#fff}
+.em-vat{margin:24px 0 0;text-align:center;font:400 14px/20px var(--body);color:#8A93A6}
+.em-calc{display:grid;grid-template-columns:minmax(0,1fr) 400px;margin:96px auto 0;max-width:912px;border-radius:16px;background:#EEF1F6;border:1px solid #E3E7EF;overflow:hidden}
+.em-calc-in{padding:40px;display:flex;flex-direction:column;gap:16px}
+.em-calc-out{padding:40px;background:#E3E7EF;display:flex;flex-direction:column;gap:12px}
+.em-lab{font:600 13px/20px var(--body);color:#5A6377}
+.em-slider{position:relative;height:8px;border-radius:4px;background:#D5DAE4;margin:8px 0}
+.em-slider i{position:absolute;left:0;top:0;bottom:0;width:30%;border-radius:4px;background:#B9C0CD}
+.em-slider b{position:absolute;left:30%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;border:2px solid #B9C0CD}
+.em-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;list-style:none;margin:0 0 16px;padding:0}
+.em-chips li{padding:10px 8px;border-radius:10px;border:1px solid #D5DAE4;background:#fff;text-align:center}
+.em-chips b{display:block;font:600 14px/20px var(--body);color:#5A6377}
+.em-chips span{font:400 11px/16px var(--body);color:#8A93A6}
+.em-toggles{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.em-toggles li{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #D5DAE4;font:400 15px/22px var(--body);color:var(--ink3)}
+.em-sw{width:36px;height:20px;border-radius:999px;background:#C9CFDA}
+.em-big{font:400 48px/56px var(--title);color:#5A6377}
+.em-big small{margin-left:8px;font:400 15px/22px var(--body);color:var(--ink3)}
+.em-big.sm{font-size:36px;line-height:44px}
+.em-total{padding-top:16px;border-top:1px solid #C9CFDA}
+.em-total p{margin:4px 0 0;font:400 14px/20px var(--body);color:var(--ink3)}
+.em-calc-out .em-btn{margin-top:auto;width:100%}
+.tbc-g{display:inline-block;margin-left:6px;padding:0 6px;border:1px dashed #8A93A6;border-radius:4px;font:600 11px/16px var(--body);color:#5A6377;text-transform:uppercase;letter-spacing:.04em}
+.em-price b{white-space:nowrap}
+.em-three b{color:var(--ink);font-weight:600}
+.em-slider{margin-top:36px}
+.em-freez{position:absolute;left:0;bottom:16px;padding:2px 8px;border-radius:6px;background:#D5DAE4;font:600 12px/16px var(--body);color:#5A6377;white-space:nowrap}
+.em-slider::before{content:"";position:absolute;left:0;top:-4px;bottom:-4px;width:6%;border-right:2px dashed #8A93A6}
+.em-price .tbc-g{font:600 11px/16px var(--body);letter-spacing:.04em}
+</style>

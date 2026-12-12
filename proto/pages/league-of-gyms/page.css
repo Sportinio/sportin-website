@@ -1,0 +1,346 @@
+/* League of Gyms hero: homepage parts at homepage sizes (Galadriel, 2026-12-08). New here: layout only. */
+.lg-hero{position:relative;padding:72px 0 0}
+/* head: the homepage hero panel (.copy, .h1br, .desc, .act > .btn.pri.cc with its .cf tag, .pl), Galadriel 2026-12-09 */
+.lg-copy{margin:0 auto}
+.lg-desc{max-width:620px;font-size:20px;line-height:30px;letter-spacing:-.2px}
+.lg-seas{margin:16px 0 0;font:500 15px/20px var(--desc);color:var(--ink3)}
+.lg-copy .act{margin-top:28px;display:flex;justify-content:center;gap:12px}
+/* secondary button (new variant, for Adrian): white, hairline, ink text; hero size matches .cc */
+.btn.sec{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.sec:hover{background:var(--bg)}
+.act .btn.sec{height:52px;padding:0 24px;font-size:17px;letter-spacing:-.2px}
+
+
+/* the stage: the homepage MI plate (.pv.mi, the app's match screen) at hero size (previous design, restored by Adrian 2026-12-08) */
+.lg-stage.plate{max-width:880px;margin:48px auto 0;padding:32px 40px 28px;border-radius:20px}
+.lg-stage .mk.lg-mk{border-radius:8px;background:#E3E7EF;width:56px;height:56px}
+.lg-stage .tm b{font-size:20px}
+.lg-stage .vs{width:48px;height:48px;font-size:12px}
+.lg-stage .ms{margin-top:24px}
+.lg-stage .sc .rl{font-size:88px;height:88px;letter-spacing:-2px}
+.lg-stage .sc small{font-size:13px;padding-top:12px}
+.lg-sc{display:flex;flex-direction:column;gap:8px}
+.lg-sc-a{align-items:flex-end}
+.lg-st{font:400 13px/20px var(--desc);color:var(--ink3)}
+.lg-st .rl{height:20px;font:600 15px/20px var(--body);color:var(--ink);font-variant-numeric:tabular-nums}
+.lg-stage .mrow{margin-top:24px}
+.lg-stage .ms{align-items:flex-start}
+.lg-stage .mt{grid-template-columns:1fr 1fr}.lg-stage .tm.a{justify-self:end}
+.lg-stage .ms>.vs{flex:none;align-self:flex-start;margin-top:20px}
+.lg-who{display:flex;flex-direction:column;gap:4px}.tm.a .lg-who{align-items:flex-end}
+.lg-ppl{display:inline-flex;align-items:center;gap:4px;font:600 13px/16px var(--body);color:var(--ink3);font-variant-numeric:tabular-nums}
+.lg-ppl svg{width:12px;height:12px;fill:currentColor}
+.lg-logo{display:block;width:56px;height:56px;flex:none}.lg-logo svg{display:block;width:100%;height:100%}
+.lg-status{align-self:flex-start;margin-top:8px;display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;font:600 12px/1 var(--body);color:var(--ink3);white-space:nowrap}
+.lg-status b{font-weight:600;margin-left:4px}
+.lg-say{display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.lg-play{border:0;padding:0;cursor:pointer;transition:transform 120ms var(--E);width:36px;height:36px;border-radius:999px;flex:none;display:grid;place-items:center;
+  background:rgba(7,81,251,.12);box-shadow:inset 0 0 0 1px rgba(7,81,251,.4)}
+.lg-play svg{width:16px;height:16px;fill:var(--blue)}
+.lg-say .ppz{position:static;margin-left:auto;flex:none}
+.lg-say-t{font:400 15px/20px var(--desc);color:var(--ink3)}
+
+
+/* section headings (the season bracket keeps the old .lg-fmt-hd type: 48/56 title, 18/28 line) */
+.lg-fmt-hd{max-width:550px}
+.lg-fmt-hd h2{font:400 48px/56px var(--title);letter-spacing:-1.2px;color:var(--ink);margin:0;text-wrap:balance}
+.lg-fmt-hd p{font:400 18px/28px var(--desc);color:var(--ink3);margin:24px 0 0;text-wrap:balance}
+/* the homepage block has a fourth row (s4 sits in row 3, s3 in row 4); with three steps, step 3 takes row 3 */
+@media(min-width:960px){.plays.vh.lg-how .s3,.plays.vh.lg-how .p3{grid-row:3}}
+/* one page, one edge: the plays block at the page width (1124), 128px from the section above (homepage --sec) */
+.plays.lg-how{--pw:1124px;margin:128px auto 0}
+
+/* Section 2 v5: the season schema, Champions League style (Adrian, 2026-12-09), in his reference's look:
+   corner-bracketed boxes, hairline curves. Galadriel's fixes (2026-12-09): one 8-column grid for every stage, so round-of-16
+   pairs sit over their groups; brackets turn blue when lit (no ring); line grey from the homepage .rmap .rb (--ink3 at .5). */
+.lg-tree{padding:0}
+.lg-tr{position:relative;margin:0;display:flex;flex-direction:column;gap:120px}
+.lg-bk{--bk:rgba(90,99,119,.4);position:relative;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(var(--bk),var(--bk)) left top/8px 1px no-repeat,linear-gradient(var(--bk),var(--bk)) left top/1px 8px no-repeat,
+  linear-gradient(var(--bk),var(--bk)) right top/8px 1px no-repeat,linear-gradient(var(--bk),var(--bk)) right top/1px 8px no-repeat,
+  linear-gradient(var(--bk),var(--bk)) left bottom/8px 1px no-repeat,linear-gradient(var(--bk),var(--bk)) left bottom/1px 8px no-repeat,
+  linear-gradient(var(--bk),var(--bk)) right bottom/8px 1px no-repeat,linear-gradient(var(--bk),var(--bk)) right bottom/1px 8px no-repeat}
+/* the tree takes the full page width */
+.lg-row-t{position:relative}
+.lg-nodes{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));justify-items:center;align-items:start;list-style:none;margin:0;padding:0}
+.lg-row-t[data-l="3"] .lg-nodes>*{grid-column:span 2}
+.lg-row-t[data-l="4"] .lg-nodes>*{grid-column:span 4}
+.lg-row-cup .lg-nodes>*{grid-column:1 / -1}
+/* stage names as Miro-style connector labels (Adrian, 2026-12-09): each sits on the middle of one line into its stage,
+   on the page colour so the line breaks around it; stage type from the homepage .mrow */
+.lg-lb{position:absolute;inset:0;pointer-events:none;z-index:1}
+.lg-lb span{position:absolute;left:0;top:0;padding:2px 6px;background:var(--bg);font:600 13px/16px var(--body);color:var(--ink3);white-space:nowrap}
+.lg-cup{width:112px;height:152px}
+.lg-cup img{height:128px;width:auto}
+.lg-tn .lg-bk{width:52px;height:52px}
+.lg-tn .mk.lg-mk{width:40px;height:40px;border-radius:8px;background:var(--line)}
+.lg-pr{display:flex;gap:8px}
+/* every team box is the final's box (52, 40 mark), ready for a gym logo (Adrian, 2026-12-09) */
+.lg-pr .lg-bk,.lg-gq .lg-bk{width:52px;height:52px}
+.lg-pr .mk.lg-mk,.lg-gq .mk.lg-mk{width:40px;height:40px;border-radius:8px;background:var(--line)}
+.lg-gp{display:flex;flex-direction:column;align-items:center;gap:10px}
+.lg-gq{display:grid;grid-template-columns:repeat(2,52px);gap:8px}
+.lg-gp b{font:600 13px/16px var(--body);color:var(--ink3)}
+.lg-bk.on,.lg-gq.on .lg-bk{--bk:rgba(7,81,251,.5)}
+.lg-bk.on .mk.lg-mk,.lg-gq.on .mk.lg-mk{background:rgba(7,81,251,.12)}
+/* empty slots as hairline outlines, not grey fills, so the bracket stops reading as a wireframe (Galadriel audit) */
+.lg-tr .mk.lg-mk{background:rgba(7,81,251,.12);box-shadow:none;transition:background-color 320ms var(--E)}
+/* qualified boxes stay blue; a box knocked out turns red when the next stage shows (Adrian, 2026-12-09) */
+.lg-tr .lg-bk.lg-out{--bk:rgba(255,59,48,.4)}
+.lg-tr .lg-bk.lg-out .mk.lg-mk{background:rgba(255,59,48,.14)}
+/* v13 (Adrian, 2026-12-09): the heading, groups and caption are one pinned screen; one scroll gesture plays one stage
+   (wheel, touch and keys step in page.js). The track is the pinned screen plus five 120px steps. */
+.lg-scrolly{position:relative}
+/* no heading (Adrian, 2026-12-09): the bracket sits right under the hero's match plate */
+.lg-cam .lg-tr{margin-top:0}
+.lg-pinned{height:calc(100vh + 600px)}
+/* the pin runs under the glass header, so older rows slide under it like the rest of the site (Galadriel) */
+.lg-pinned .lg-pin{position:sticky;top:0;height:100vh;overflow:clip;padding-top:calc(var(--hh,80px) + 24px);box-sizing:border-box;
+ -webkit-mask-image:linear-gradient(to bottom,transparent 0 76px,#000 124px);mask-image:linear-gradient(to bottom,transparent 0 76px,#000 124px)}
+/* rows that move up fade out over 48px under the header instead of being cut by its edge (Galadriel) */
+.lg-cam{position:relative}
+.lg-pinned .lg-cam{transition:transform 350ms var(--E)}
+/* caption: one line, homepage .plays .step h3 type (40/48), 36px under the newest stage; each scroll it glides down
+   under the new stage, filling the screen (v14) (Adrian, 2026-12-09); key words blue */
+.lg-say2{position:absolute;left:0;right:0;top:0;z-index:3;margin:0;font:400 40px/48px var(--title);letter-spacing:-1px;color:var(--ink);text-align:center;white-space:nowrap;pointer-events:none;transition:transform 440ms var(--E)}
+.lg-say2 .t{display:block}
+.lg-say2 em{font-style:normal;color:var(--rot)}
+.lg-say2:empty{opacity:0}
+/* before each stage's turn (desktop, motion on): hidden; .in shows it */
+.lg-run .lg-row-t:not(.in){opacity:0}
+.lg-ln path.hid,.lg-lb span.hid{opacity:0}
+/* stages leave with one quick fade, faster than they arrive (homepage --S) */
+.lg-run .lg-row-t,.lg-run .lg-ln path,.lg-run .lg-lb span{transition:opacity 160ms var(--S)}
+.lg-lb span>i{font-style:normal}
+@media print{.lg-run .lg-row-t,.lg-run .lg-ln path,.lg-run .lg-lb span{opacity:1!important}.lg-pinned{height:auto}.lg-pinned .lg-pin{position:static;height:auto;overflow:visible;-webkit-mask-image:none;mask-image:none}.lg-cam{transform:none!important}}
+.lg-ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.lg-ln path{fill:none;stroke:var(--ink3);stroke-opacity:.25;stroke-width:1}
+.lg-ln path.on{stroke:var(--rot);stroke-opacity:.35;stroke-width:1.25}
+/* every team that goes through has a blue line, not only your gym's (Adrian, 2026-12-09) */
+.lg-ln path.q{stroke:var(--rot);stroke-opacity:.35;stroke-width:1.25}
+.lg-fx{position:absolute;inset:0;pointer-events:none;z-index:2}
+.lg-fx i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:1px;background:var(--rot)}
+
+/* Section 3 plates (2026-12-09) */
+.lg-how .mk.lg-mk{width:46px;height:46px;border-radius:8px;background:#E3E7EF}
+.lg-ros-hd{display:flex;align-items:center;justify-content:space-between}
+.lg-ros-hd .tm{display:flex;align-items:center;gap:12px}
+.lg-how .tm .mk.lg-mk{display:block}
+.lg-ros-hd .tm b{font:600 17px/1 var(--body);color:var(--ink)}
+.lg-ros-hd .sc{display:flex;align-items:baseline;gap:6px}
+.lg-ros-hd .sc .rl{font:800 40px/1 Inter,sans-serif;color:var(--rot);height:40px}
+.lg-ros-hd .sc small{font:600 13px/1 var(--body);color:var(--ink3)}
+.lg-ros .grh{display:flex;justify-content:space-between;margin:18px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line);font:600 13px/16px var(--body);color:var(--ink3)}
+.lg-ros-l{list-style:none;margin:0;padding:0}
+.lg-ros-l li{display:grid;grid-template-columns:minmax(0,1fr) auto 88px;align-items:center;gap:16px;height:48px;border-bottom:1px solid rgba(10,16,32,.06)}
+.lg-ros-l b{font:600 16px/1 var(--body);color:var(--ink)}
+.lg-role{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 12px/1 var(--body);color:var(--ink3)}
+.lg-ros-l .grv{text-align:right;font:800 20px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+/* step 2: SportIn pulls activity from every source (Syrio, 2026-12-09) */
+.lg-sy{display:block;width:100%;height:auto;overflow:visible}
+.lg-sy-ln path{fill:none;stroke:rgba(10,16,32,.14);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1}
+.lg-sy.on .lg-sy-ln path{stroke-dashoffset:0;transition:stroke-dashoffset 600ms var(--E) calc(var(--i) * 60ms)}
+.lg-sy-nd circle,.lg-sy-nd .b{fill:#fff;stroke:var(--line);stroke-width:1}
+.lg-sy text{font:600 14px var(--body);fill:var(--ink);text-anchor:middle}
+.lg-sy-pu circle,.lg-sy-c>circle{fill:var(--rot)}
+.lg-sy-mk{fill:#fff;color:#fff}
+.lg-sy-c{transform-origin:0 0}
+.lg-sy-ct{margin:16px 0 0;text-align:center;font:400 13px/20px var(--desc);color:var(--ink3)}
+.lg-sy-ct b{font:800 17px/1 Inter,sans-serif;color:var(--rot);font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.lg-sy-ln path{stroke-dashoffset:0;transition:none!important}}
+/* step 3: one 24-hour round, the homepage .pv.mi at homepage size, plus one member's share */
+.lg-rd .ms{align-items:center}
+.lg-rd .lg-status{margin-top:0;align-self:center}
+.lg-add{display:flex;align-items:center;gap:12px;margin:20px 0 0;padding:10px 14px;border-radius:12px;background:rgba(10,16,32,.04);font:400 15px/20px var(--desc);color:var(--ink3)}
+.lg-add .mk.lg-mk{display:block;width:30px;height:30px;border-radius:6px;flex:none;background:#E3E7EF}
+.lg-add b{font-weight:600;color:var(--ink)}
+.lg-add .lg-addv{color:var(--rot)}
+
+/* Section 4, why gyms join: an uneven bento in the plays cells (Galadriel) */
+.plays.lg-why{--pw:1124px;margin:128px auto 0}
+@media(min-width:960px){
+ .plays.vh.lg-why .plg{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:300px 300px;column-gap:24px;row-gap:24px}
+ .plays.vh.lg-why .step{grid-column:auto;grid-row:auto;padding:32px 32px 36px;border-right:1px solid var(--fl);display:flex;flex-direction:column}
+ .plays.vh.lg-why .step::before{background:var(--plus) left top/13px no-repeat,var(--plus) right top/13px no-repeat,var(--plus) left bottom/13px no-repeat,var(--plus) right bottom/13px no-repeat}
+ .plays.vh.lg-why .w1{grid-row:1/span 2;grid-column:1}
+ .plays.vh.lg-why .w2{grid-column:2;grid-row:1;flex-direction:row;gap:24px}
+ .plays.vh.lg-why .w3{grid-column:2;grid-row:2;flex-direction:row;gap:24px}
+ .plays.vh.lg-why .step h3{margin-top:0;font-size:28px;line-height:36px;letter-spacing:-.6px}
+ .plays.vh.lg-why .step p{font-size:16px;line-height:24px}
+}
+.lg-why-v{flex:1;display:grid;place-items:center}
+.w2 .lg-why-v,.w3 .lg-why-v{flex:none}
+.lg-gq-xl{grid-template-columns:repeat(2,72px);gap:12px}
+.lg-gq-xl .lg-bk{width:72px;height:72px}
+.lg-gq-xl .mk.lg-mk{width:56px;height:56px;border-radius:10px;background:var(--line)}
+.lg-you{font:600 13px/16px var(--body);color:var(--rot)}
+.lg-why-ugc{width:120px;height:213px;object-fit:cover;border-radius:12px;box-shadow:0 1px 2px rgba(10,16,32,.08)}
+.w3 .rwc{width:160px}
+.lg-rwi{display:block;width:112px;height:112px;margin:0 auto;border-radius:12px;background:var(--line)}
+
+/* Section 5, partners wanted (Galadriel) */
+.lg-ptn{padding:128px 0 0}
+.lg-ptn .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.lg-ptn-tx{max-width:520px}
+.lg-ptn-tx .btn{margin-top:32px}
+.lg-ptn-pl.plate{max-width:none;padding:8px 32px}
+.lg-ptn-r{display:grid;grid-template-columns:128px 1fr;gap:24px;align-items:center;padding:24px 0}
+.lg-ptn-r+.lg-ptn-r{border-top:1px solid var(--line)}
+.lg-slot{display:grid;place-items:center;height:72px;border:1px dashed #AEB7C6;border-radius:8px;font:500 13px/18px var(--desc);color:var(--ink3)}
+.lg-ptn-r h3{margin:0;font:600 20px/28px var(--body);color:var(--ink)}
+.lg-ptn-r p{margin:4px 0 0;font:400 15px/22px var(--desc);color:var(--ink3)}
+
+/* End block: the homepage hero glass panel, both buttons */
+.lg-end{padding:128px 0 160px}
+.lg-end-c h2{margin:0;font:400 48px/56px var(--title);letter-spacing:-1.6px;color:var(--ink);text-wrap:balance}
+.lg-end-c .desc{margin-top:16px}
+.lg-end-c .act{display:flex;justify-content:center;gap:12px}
+
+/* audit fixes (Galadriel, 2026-12-09) */
+.plays.vh.lg-how .chip{margin-bottom:16px}
+.plays.vh.lg-how .stx{justify-content:flex-start;padding-top:32px}
+.plays.vh.lg-how .step h3{margin-top:0}
+.lg-add .mk.lg-mk{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+/* step 3: the round clock and the 3 points */
+.lg-rd-clk{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.lg-rd-k{font:600 13px/16px var(--body);color:var(--ink3)}
+.lg-rd-t{font:800 64px/1 Inter,sans-serif;letter-spacing:-1.5px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.lg-rd-l{list-style:none;margin:28px 0 0;padding:0}
+.lg-rd-l li{display:grid;grid-template-columns:46px minmax(0,1fr) auto 76px;align-items:center;gap:14px;height:64px;border-top:1px solid var(--line)}
+.lg-rd-l li:last-child{border-bottom:1px solid var(--line)}
+.lg-rd-l b{font:600 17px/1 var(--body);color:var(--ink)}
+.lg-rd-mi{font:800 20px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.lg-rd-w .lg-rd-mi{color:var(--rot)}
+.lg-pts{justify-self:end;display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:var(--rot);color:#fff;font:700 13px/1 var(--body)}
+.lg-pts.o{background:none;color:var(--ink3);box-shadow:inset 0 0 0 1px var(--line)}
+/* why: the three season medals fill the big cell */
+.lg-pod{display:flex;align-items:flex-end;justify-content:center;gap:16px;padding-bottom:24px}
+.lg-pod img{width:112px;height:112px}
+.lg-pod img.p1{width:152px;height:152px;margin-bottom:24px}
+.lg-why-ugc{width:168px;height:298px;align-self:flex-start}
+.plays.vh.lg-why .w2{overflow:hidden}
+.w3 .lg-rwc{border:1px solid var(--line)!important;box-shadow:none}
+/* partners: what each partner type gets */
+.lg-ptn-v{height:88px;border-radius:12px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.lg-ptn-pz img{width:44px;height:44px}
+.lg-ptn-v span{font:600 12px/16px var(--body);color:var(--ink3)}
+.lg-ptn-vs .k{font:600 11px/14px var(--body);color:var(--ink3)}
+.lg-ptn-vs b{font:700 15px/20px var(--body);color:var(--ink)}
+.lg-ptn-r{grid-template-columns:128px 1fr}
+.lg-ptn-pl.plate{border-radius:20px}
+.lg-end{padding:128px 0 0}
+.lg-ptn{padding:128px 0 128px}
+
+/* How it works, gojiberry rows (Adrian, 2026-12-10): a sticky step list on the left lights the row in view;
+   a dashed line runs beside the rows; each row rises in the first time it reaches the screen */
+.plays.lg-how{--pw:1204px}
+.lg-hw{display:grid;grid-template-columns:168px minmax(0,1fr);column-gap:48px;position:relative;margin-top:64px}
+.plays.vh.lg-how .lg-hw .plg{margin-top:0}
+.lg-rail{position:sticky;top:calc(var(--hh,80px) + 32px);align-self:start;display:flex;flex-direction:column;gap:12px}
+.lg-rail a{display:flex;align-items:baseline;gap:10px;padding:0 0 10px;border-bottom:1px solid var(--line);font:400 17px/24px var(--body);color:var(--ink3);text-decoration:none;transition:color 240ms var(--E),border-color 240ms var(--E)}
+.lg-rail a i{font:600 12px/24px var(--body);font-style:normal;font-variant-numeric:tabular-nums}
+.lg-rail a:hover{color:var(--ink)}
+.lg-rail a.on{color:var(--rot);border-bottom-color:var(--rot)}
+.lg-rail a:focus-visible{outline:2px solid var(--rot);outline-offset:4px;border-radius:4px}
+/* gojiberry stacked rows: every row sticks at the same line under the header; the next row slides up over it,
+   and the stack leaves together at the end of the section. Rows are opaque so the one below is covered. */
+.plays.vh.lg-how .plg{display:flex;flex-direction:column;gap:24px}
+.lg-hr{position:sticky;top:calc(var(--hh,80px) + 32px);height:456px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);background:#F6F8FD}
+.plays.vh.lg-how .lg-hr>.step,.plays.vh.lg-how .lg-hr>.slot{grid-row:1}
+.lg-hr.cov{visibility:hidden}
+.plays.vh.lg-how .lg-hr>.step,.plays.vh.lg-how .lg-hr>.slot{min-height:0;height:100%;box-sizing:border-box}
+.plays.vh.lg-how .lg-hr>.step{grid-column:1}.plays.vh.lg-how .lg-hr>.slot{grid-column:2}
+
+
+/* How it works v3 cards (Meera's picks, Adrian 2026-12-10). Every card says Sample; every figure is a placeholder. */
+.lg-how .plate{position:relative}
+.lg-smp{position:absolute;top:16px;right:20px;font:600 11px/1 var(--body);letter-spacing:.2px;color:var(--ink3);padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:#fff;z-index:2}
+/* 1 Team: the count climbs past the 20 minimum; members come in one by one */
+.lg-tm>div{padding:8px 4px}
+.lg-tm-hd{display:flex;align-items:center;justify-content:space-between;margin-top:20px}
+.lg-tm-hd .tm{display:flex;align-items:center;gap:12px}
+.lg-tm-hd .lg-logo{width:44px;height:44px}
+.lg-tm-hd .tm b{font:600 17px/1 var(--body);color:var(--ink)}
+.lg-tm-c{margin:0;font:400 14px/1 var(--desc);color:var(--ink3)}
+.lg-tm-n{font:800 32px/1 Inter,sans-serif;color:var(--rot);font-variant-numeric:tabular-nums;margin-right:4px}
+.lg-tm-m{position:relative;height:6px;margin:44px 0 28px;border-radius:999px;background:rgba(10,16,32,.07)}
+.lg-tm-m>i{position:absolute;inset:0 auto 0 0;width:calc(var(--f) * 100%);border-radius:inherit;background:var(--rot)}
+.lg-tm-min{position:absolute;left:calc(var(--x) * 100%);top:-6px;bottom:-6px;width:0;border-left:1.5px dashed rgba(90,99,119,.55)}
+.lg-tm-min em{position:absolute;bottom:22px;left:0;transform:translateX(-50%);white-space:nowrap;font:600 12px/1 var(--body);font-style:normal;color:var(--ink3);transition:color 240ms var(--E)}
+.lg-tm-ok{position:absolute;bottom:18px;left:42px;width:18px;height:18px;border-radius:999px;background:var(--rot);display:grid;place-items:center}
+.lg-tm-ok svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lg-tm.ok .lg-tm-min em{color:var(--rot)}
+.lg-tm-l{list-style:none;margin:0;padding:0}
+.lg-tm-l li{display:flex;align-items:center;gap:12px;height:44px;border-top:1px solid rgba(10,16,32,.06)}
+.lg-tm-l img{width:32px;height:32px;border-radius:999px}
+.lg-tm-l b{flex:1;font:600 15px/1 var(--body);color:var(--ink)}
+/* 3 Score: each gym's dots gather into one Movement Index */
+.lg-fair-g{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+.lg-fair-k{margin:0 0 12px;font:400 14px/20px var(--desc);color:var(--ink3)}
+.lg-fair-k b{font:600 15px/20px var(--body);color:var(--ink)}
+.lg-fair-a{position:relative;height:220px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.lg-fair-d{position:absolute;inset:16px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px}
+.lg-fair-d i{width:12px;height:12px;border-radius:999px;background:rgba(90,99,119,.35)}
+.lg-fair-w .lg-fair-d i{background:rgba(7,81,251,.45)}
+.lg-fair-t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.lg-fair-t .rl{font:800 56px/1 Inter,sans-serif;letter-spacing:-1.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.lg-fair-w .lg-fair-t .rl{color:var(--rot)}
+.lg-fair-t small{font:600 13px/1 var(--body);color:var(--ink3)}
+.lg-lead{margin-top:6px;padding:4px 10px;border-radius:999px;background:var(--rot);color:#fff;font:600 12px/1 var(--body)}
+.lg-fair.pre .lg-fair-t{opacity:0}
+.lg-fair.go .lg-fair-d{opacity:0}
+/* 4 Play: the ring fills the 24 hours, then the winner takes 3 points and moves up the table */
+.lg-rr>div{padding:8px 4px}
+.lg-rr-top{display:flex;align-items:center;gap:20px;margin-top:20px}
+.lg-rr-ring{width:72px;height:72px;flex:none;transform:rotate(-90deg)}
+.lg-rr-ring circle{fill:none;stroke-width:5}
+.lg-rr-ring .t{stroke:rgba(10,16,32,.07)}
+.lg-rr-ring .f{stroke:var(--rot);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.lg-rr-k{margin:0 0 6px;font:600 13px/1 var(--body);color:var(--ink3)}
+.lg-rr-v{margin:0;display:flex;align-items:baseline;gap:8px;font:600 15px/1 var(--body);color:var(--ink)}
+.lg-rr-v .rl{font:800 28px/1 Inter,sans-serif;color:var(--rot);font-variant-numeric:tabular-nums}
+.lg-rr-v .rl.a{color:var(--ink)}
+.lg-rr-v i{font:600 12px/1 var(--body);font-style:normal;color:var(--ink3)}
+.lg-gt-h{display:flex;justify-content:space-between;margin:28px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line);font:600 12px/16px var(--body);color:var(--ink3)}
+.lg-gt{list-style:none;margin:0;padding:0;position:relative}
+.lg-gt li{display:flex;align-items:center;gap:14px;height:46px;border-bottom:1px solid rgba(10,16,32,.06);background:#fff;position:relative}
+.lg-gt-p{width:16px;font:600 13px/1 var(--body);color:var(--ink3);font-variant-numeric:tabular-nums}
+.lg-gt b{flex:1;font:600 15px/1 var(--body);color:var(--ink)}
+.lg-gt-v{font:800 18px/1 Inter,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;min-width:28px;text-align:right}
+.lg-gt .me b,.lg-gt .me .lg-gt-v{color:var(--rot)}
+.lg-gt .plus{position:absolute;right:44px;padding:3px 8px;border-radius:999px;background:var(--rot);color:#fff;font:600 12px/1 var(--body)}
+
+/* Galadriel audit, 2026-12-10: one top line for text and cards, one edge per row, two figure sizes */
+.plays.vh.lg-how>.plh{padding-left:216px;box-sizing:border-box}
+.plays.vh.lg-how .plate{justify-content:flex-start;padding:72px 56px 48px}
+.plays.vh.lg-how .lg-tm-hd,.plays.vh.lg-how .lg-rr-top,.plays.vh.lg-how .lg-fair-g{margin-top:0}
+.plays.vh.lg-how .lg-tm>div,.plays.vh.lg-how .lg-rr>div{padding:0}
+.plays.vh.lg-how .lg-fair-a{height:280px}
+/* the stacking edge: one soft shadow per row (down, and mirrored up as the row slides in); top corner marks only */
+.plays.vh.lg-how .lg-hr>.step,.plays.vh.lg-how .lg-hr>.slot{box-shadow:var(--gl-rim)}
+.plays.vh.lg-how .lg-hr{box-shadow:0 -10px 14px -12px light-dark(rgba(10,16,32,.26),rgba(0,0,0,.6)),var(--gl-drop)}
+.plays.vh.lg-how .lg-hr:not(:last-child)>.step::before{background:var(--plus) left top/13px no-repeat}
+.plays.vh.lg-how .lg-hr:not(:last-child)>.slot::before{background:var(--plus) right top/13px no-repeat}
+/* Score: both numbers on one line; the leader is the only blue */
+.plays.vh.lg-how .lg-lead{position:absolute;left:0;right:0;top:calc(50% + 48px);width:max-content;margin:0 auto}
+.plays.vh.lg-how .lg-fair-c:not(.lg-fair-w) .rl{color:var(--ink3)}
+/* Connect: labels at card size, visible lines, the count as the payoff */
+.plays.vh.lg-how .lg-sy text{font-size:17px}
+.plays.vh.lg-how .lg-sy-ln path{stroke:rgba(10,16,32,.2)}
+.plays.vh.lg-how .lg-sy-ct{font:400 15px/20px var(--desc)}
+/* two figure sizes: 48 focal, 28 secondary; points stay 18 */
+.plays.vh.lg-how .lg-tm-n,.plays.vh.lg-how .lg-fair-t .rl{font:800 48px/1 Inter,sans-serif;letter-spacing:-1.2px}
+.plays.vh.lg-how .lg-rr-v .rl,.plays.vh.lg-how .lg-sy-ct b{font:800 28px/1 Inter,sans-serif;letter-spacing:-1.2px}
+/* Play: the table on the same white surface as the Score tiles */
+.plays.vh.lg-how .lg-gt{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.plays.vh.lg-how .lg-gt li{padding:0 16px}
+.plays.vh.lg-how .lg-gt li:last-child{border-bottom:0}
+.plays.vh.lg-how .lg-gt-h{padding:0 16px 8px;border-bottom:0}
+/* Team: roles as quiet text so the count leads */
+.plays.vh.lg-how .lg-role{height:auto;padding:0;border:0;background:none;font:400 14px/20px var(--desc);color:var(--ink3)}
+/* step list: a clear 2px active line */
+.lg-rail a.on{border-bottom-color:transparent;box-shadow:inset 0 -2px 0 var(--rot);font-weight:500}
+/* step list: the number sits above its word, twice the size (Adrian, 2026-12-10) */
+.lg-rail a{flex-direction:column;align-items:flex-start;gap:4px}
+.lg-rail a i{font:600 24px/28px var(--body);letter-spacing:-.4px}

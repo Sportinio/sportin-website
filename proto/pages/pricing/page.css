@@ -1,0 +1,45 @@
+/* Pricing page, template stage: the approved pricing template (from the Employees page) as the page's own hero.
+   Centred h1 and line; two plan cards (second recommended); a VAT note; an estimator below, inputs left and result
+   right. Grey only, no motion. */
+.pr-top{position:relative;padding:calc(var(--hh) + 96px) 0 200px}
+.pr-head{max-width:640px;margin:0 auto;text-align:center}
+.pr-head h1{margin:0;font:400 56px/64px var(--title);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.pr-head p{margin:24px 0 0;font:400 20px/30px var(--body);color:var(--ink3);text-wrap:pretty}
+.pr-plans{display:grid;grid-template-columns:repeat(2,minmax(0,440px));justify-content:center;gap:32px;margin-top:64px}
+.pr-plan{position:relative;padding:40px;border-radius:16px;background:#EEF1F6;border:1px solid #E3E7EF;display:flex;flex-direction:column}
+.pr-plan.is-rec{background:#E3E7EF;border:2px solid #B9C0CD}
+.pr-rec{position:absolute;top:-14px;left:40px;padding:4px 12px;border-radius:999px;background:#B9C0CD;font:600 12px/20px var(--body);color:#fff}
+.pr-plan h2{margin:0;font:600 20px/28px var(--body);letter-spacing:0;color:var(--ink)}
+.pr-price{display:flex;align-items:baseline;gap:8px;margin-top:16px}
+.pr-price b{font:400 48px/56px var(--title);color:#5A6377;white-space:nowrap}
+.pr-price span,.pr-psub{font:400 15px/22px var(--body);color:var(--ink3)}
+.pr-psub{margin:8px 0 0}
+.pr-plan ul{list-style:none;margin:24px 0 32px;padding:0;display:grid;gap:12px}
+.pr-plan li{display:flex;gap:12px;align-items:center;font:400 15px/22px var(--body);color:var(--ink3)}
+.pr-plan li i{flex:none;width:16px;height:16px;border-radius:50%;background:#C9CFDA}
+.pr-three b{color:var(--ink);font-weight:600}
+.pr-btn{height:52px;border-radius:12px;background:#D5DAE4;display:grid;place-items:center;font:600 14px/20px var(--body);color:#5A6377}
+.pr-btn.is-pri{background:#B9C0CD;color:#fff}
+.pr-plan .pr-btn,.pr-calc-out .pr-btn{margin-top:auto;width:100%}
+.pr-vat{margin:24px 0 0;text-align:center;font:400 14px/20px var(--body);color:#5A6377}
+/* estimator: same 912px measure as the two cards together */
+.pr-calc{display:grid;grid-template-columns:minmax(0,1fr) 400px;margin:96px auto 0;max-width:912px;border-radius:16px;background:#EEF1F6;border:1px solid #E3E7EF;overflow:hidden}
+.pr-calc-in{padding:40px;display:flex;flex-direction:column;gap:16px}
+.pr-calc-out{padding:40px;background:#E3E7EF;display:flex;flex-direction:column;gap:12px}
+.pr-lab{font:600 13px/20px var(--body);color:#5A6377}
+.pr-slider{position:relative;height:8px;border-radius:4px;background:#D5DAE4;margin:36px 0 8px}
+.pr-slider::before{content:"";position:absolute;left:0;top:-4px;bottom:-4px;width:6%;border-right:2px dashed #8A93A6}
+.pr-slider i{position:absolute;left:0;top:0;bottom:0;width:30%;border-radius:4px;background:#B9C0CD}
+.pr-slider b{position:absolute;left:30%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;border:2px solid #B9C0CD}
+.pr-freez{position:absolute;left:0;bottom:16px;padding:2px 8px;border-radius:6px;background:#D5DAE4;font:600 12px/16px var(--body);color:#5A6377;white-space:nowrap}
+.pr-toggles{list-style:none;margin:0;padding:0}
+.pr-toggles li{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #D5DAE4;font:400 15px/22px var(--body);color:var(--ink3)}
+.pr-sw{width:36px;height:20px;border-radius:999px;background:#C9CFDA}
+.pr-big{font:400 48px/56px var(--title);color:#5A6377}
+.pr-big small{margin-left:8px;font:400 15px/22px var(--body);color:var(--ink3)}
+.pr-big.sm{font-size:36px;line-height:44px}
+.pr-total{padding-top:16px;border-top:1px solid #C9CFDA}
+.pr-total p{margin:4px 0 0;font:400 14px/20px var(--body);color:var(--ink3)}
+.tbc-g,.pr-price .tbc-g{display:inline-block;margin-left:6px;padding:0 6px;border:1px dashed #8A93A6;border-radius:4px;font:600 11px/16px var(--body);color:#5A6377;text-transform:uppercase;letter-spacing:.04em}
+/* The homepage explainer video (#explainer, added 2026-12-08) is not yet dropped by build-page.py; hide it here until the builder drops it. */
+#explainer{display:none}

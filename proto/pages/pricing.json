@@ -1,0 +1,7 @@
+{
+  "_note": "Shared pricing page for all audiences (Adrian, 2026-12-08: prices live on one page, not on each audience page). Own hero, template stage: dummy words and grey boxes, no motion. Started from proto/pages/employees/pricing-template.html. Prices are placeholders, to confirm with Adrian.",
+  "title": "SportIn pricing · Draft",
+  "description": "Draft: placeholder description for the pricing page.",
+  "path": "/pricing",
+  "hero": "own"
+}

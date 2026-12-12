@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>SportIn Golden Circle video</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style-how.css">
+<link rel="stylesheet" href="style-how-end.css">
+<link rel="stylesheet" href="style-what.css">
+</head>
+<body>
+<!-- One page paints any moment of the video through seek(t). No CSS transitions or animations:
+     every value derives from t. Each shot is a function of its local time and is shown only
+     inside its own window (see anim.js). Rendered frame by frame with tools/render.mjs. -->
+<div id="stage">
+  <svg id="grid" width="2400" height="1560" aria-hidden="true">
+    <defs><pattern id="gp" width="120" height="120" patternUnits="userSpaceOnUse">
+      <path d="M120 0.5H0.5V120" fill="none" stroke="#EFF2F6" stroke-width="1"/>
+    </pattern></defs>
+    <g id="cells"></g>
+    <rect width="2400" height="1560" fill="url(#gp)"/>
+  </svg>
+  <div id="shots"></div>
+  <div id="hud">
+    <img id="hudmark" src="assets/sportin-wordmark-black.svg" alt="">
+    <svg id="hudindex" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+      <circle cx="20" cy="20" r="19" fill="none" stroke="#C9CFDA" stroke-width="1.5"/>
+      <circle cx="20" cy="20" r="12.5" fill="none" stroke="#C9CFDA" stroke-width="1.5"/>
+      <circle cx="20" cy="20" r="6" fill="#0751FB"/>
+    </svg>
+    <div id="hudlabel">Sample screens, illustrative figures</div>
+  </div>
+</div>
+<script src="anim.js"></script>
+<script src="shots/s1.js"></script>
+<script src="shots/s2.js"></script>
+<script src="shots/s3.js"></script>
+<script src="shots/s4.js"></script>
+<script src="shots/s5.js"></script>
+<script src="shots/s6.js"></script>
+<script src="shots/how-cards.js"></script>
+<script src="shots/how-band.js"></script>
+<script src="shots/how-end-cards.js"></script>
+<script src="shots/how-end.js"></script>
+<script src="shots/how.js"></script>
+<script src="shots/what-cards.js"></script>
+<script src="shots/what.js"></script>
+<script>boot();</script>
+</body></html>

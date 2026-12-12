@@ -1,0 +1,170 @@
+<!-- League of Gyms hero, template v2 (2026-12-09). Adrian: an annual event (groups, knockouts, final, prizes), sold B2B;
+     a gym owner must see the competition and decide to enrol, and sponsors are wanted. Head: the event name and season,
+     one line, the main action "Enrol your gym" (homepage .btn.pri, the homepage's single-action pattern), the season dates
+     in one quiet line. Stage: the match plate as Adrian restored it (2026-12-08). The sponsor slot under the plate links to
+     the sponsor section. Dummy words; dates and season number are placeholders. -->
+<section class="lg-hero" aria-labelledby="lgH1">
+  <div class="wrap">
+    <div class="copy lg-copy">
+      <h1 id="lgH1">League of Clubs</h1>
+      <p class="desc lg-desc">An annual competition between gyms. Your clients and staff move as one team, through groups and knockouts, for the cup.</p>
+      <p class="pl lg-seas">Season <span data-ph>00</span> &middot; <span data-ph>0000</span></p>
+      <div class="act"><a class="btn pri cc" href="#enrol" aria-label="Enrol your gym, sign-up until 00 Month">Enrol your gym<span class="cf">Until&nbsp;<span data-ph>00 Month</span></span></a><a class="btn sec" href="#sponsors">Be a partner</a></div>
+    </div>
+
+    <figure class="plate lg-stage">
+      <figcaption class="sr">Example match between two gyms, scored on Movement Index. Sample figures.</figcaption>
+      <div class="pv mi" data-nosnippet aria-hidden="true">
+        <div class="fly" aria-hidden="true"></div>
+        <div class="mt">
+          <div class="tm h"><span class="lg-logo" data-ph aria-hidden="true"><svg viewBox="0 0 56 56"><rect width="56" height="56" rx="12" fill="#0B1A3A"/><path d="M15 38 28 16l13 22h-7l-6-10.5L22 38z" fill="#fff"/><rect x="15" y="41" width="26" height="3" rx="1.5" fill="#F5B301"/></svg></span><span class="lg-who"><b data-ph>Gym A</b><span class="lg-ppl"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3"/><path d="M2 14.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5z"/></svg><span data-ph>24</span></span></span></div>
+          <div class="tm a"><span class="lg-who"><b data-ph>Gym B</b><span class="lg-ppl"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3"/><path d="M2 14.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5z"/></svg><span data-ph>21</span></span></span><span class="lg-logo" data-ph aria-hidden="true"><svg viewBox="0 0 56 56"><rect width="56" height="56" rx="12" fill="#E8432E"/><rect x="12" y="24" width="32" height="8" rx="2" fill="#fff"/><rect x="10" y="18" width="6" height="20" rx="2" fill="#fff"/><rect x="40" y="18" width="6" height="20" rx="2" fill="#fff"/></svg></span></div>
+        </div>
+        <div class="ms">
+          <div class="lg-sc"><div class="sc h"><span class="rl"><span data-ph>0.0</span></span><small>MI</small></div>
+</div>
+          <span class="vs">VS</span>
+          <div class="lg-sc lg-sc-a"><div class="sc a"><span class="rl"><span data-ph>0.0</span></span><small>MI</small></div>
+</div>
+        </div>
+        <div class="mrow"><span>Lead</span><span class="rl gap"><span data-ph>0.0 MI gap</span></span></div>
+        <div class="bar" style="--m:50%"><i></i></div>
+        <div class="pct"><span class="rl h"><span data-ph>50%</span></span><span class="rl a"><span data-ph>50%</span></span></div>
+      </div>
+      <div class="lg-say">
+        <button class="lg-play" type="button" aria-label="Play the AI commentary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+        <span class="lg-say-t">Gym B&rsquo;s evening classes cut Gym A&rsquo;s lead to <span class="rl lg-gap"><span data-ph>0.0</span></span>&nbsp;MI.</span>
+        <audio preload="none" src="/ai-commentary.mp3"></audio>
+        <button class="ppz" type="button" aria-label="Pause the motion" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z"/></svg></button>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Section 2 v9 (2026-12-09): the season as a scroll explainer. Adrian approved the v5 bracket (Champions League style,
+     corner-bracketed squares all the final's size for gym logos, groups of four as 2x2 blocks, round of 16 crossed A1 v B2,
+     Miro-style stage labels on the lines on both halves), then asked for: groups on top and the cup at the bottom, nothing
+     shown until you scroll, big room between stages (120px since v11), and one short line of text in a single centred column in the
+     room under the newest stage. Stages appear as you scroll and go away when you scroll back (page.js). Galadriel's and
+     Syrio's review fixes applied 2026-12-09. v10: one big caption line with the key words in blue ({braces} in data-cap),
+     earlier stages fade to 50% and 15% while the blue winning route stays full (Galadriel and Syrio specs).
+     v11 (Adrian): caption (40px, one line). v13 (Adrian): the heading, groups and caption are one pinned screen; the groups stay on top, each scroll adds the next stage below and the caption glides down under it, filling the screen; the bracket moves up only when the caption would leave the screen (v14); one stage per scroll gesture (wheel steps, not CSS snap) low on screen; 120px between stages; the section is pinned and each scroll
+     gesture plays one stage (scroll snapping), the bracket glides up when a stage would fall too low. Screen readers get the six steps as a list (figcaption.sr); the moving
+     caption is hidden from them. Placeholders: 32 gyms in 8 groups (a proposal; Adrian gave "group of four"), the caption
+     words (drafts for Meera), the League of Brands cup image (until a League of Gyms cup). -->
+<section class="lg-tree" id="season" aria-label="The season, from the groups to the cup">
+  <div class="wrap">
+    <div class="lg-scrolly">
+    <div class="lg-pin">
+    <div class="lg-cam">
+
+    <figure class="lg-tr">
+      <figcaption class="sr"><ol><li>Every gym is drawn into a group of four.</li><li>Then the top two of each group go through.</li><li>Knockout: win on Movement Index to go on.</li><li>Eight become four in the semi-finals.</li><li>Two gyms meet in the final.</li><li>One gym lifts the cup.</li></ol></figcaption>
+      <svg class="lg-ln" aria-hidden="true"></svg>
+      <div class="lg-lb" aria-hidden="true"></div>
+      <div class="lg-fx" aria-hidden="true"></div>
+      <div aria-hidden="true" class="lg-row-t" data-l="0" data-cap="Every gym is drawn into a {group of four}."><ol class="lg-nodes"><li class="lg-gp"><b>Group <span data-ph>A</span></b><span class="lg-gq"><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span></span></li><li class="lg-gp"><b>Group <span data-ph>B</span></b><span class="lg-gq"><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span></span></li><li class="lg-gp"><b>Group <span data-ph>C</span></b><span class="lg-gq"><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span></span></li><li class="lg-gp"><b>Group <span data-ph>D</span></b><span class="lg-gq"><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span></span></li><li class="lg-gp"><b>Group <span data-ph>E</span></b><span class="lg-gq"><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span></span></li><li class="lg-gp"><b>Group <span data-ph>F</span></b><span class="lg-gq"><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span></span></li><li class="lg-gp"><b>Group <span data-ph>G</span></b><span class="lg-gq"><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span></span></li><li class="lg-gp"><b>Group <span data-ph>H</span></b><span class="lg-gq"><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span><span class="lg-bk"><span class="mk lg-mk"></span></span></span></li></ol></div>
+      <div aria-hidden="true" class="lg-row-t" data-l="1" data-cap="Then the {top two} of each group go through."><ol class="lg-nodes"><li class="lg-pr"><span class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></span><span class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></span></li><li class="lg-pr"><span class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></span><span class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></span></li><li class="lg-pr"><span class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></span><span class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></span></li><li class="lg-pr"><span class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></span><span class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></span></li><li class="lg-pr"><span class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></span><span class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></span></li><li class="lg-pr"><span class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></span><span class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></span></li><li class="lg-pr"><span class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></span><span class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></span></li><li class="lg-pr"><span class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></span><span class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></span></li></ol></div>
+      <div aria-hidden="true" class="lg-row-t" data-l="2" data-cap="Knockout: {win on Movement Index} to go on."><ol class="lg-nodes"><li class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></li><li class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></li><li class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></li><li class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></li><li class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></li><li class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></li><li class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></li><li class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></li></ol></div>
+      <div aria-hidden="true" class="lg-row-t" data-l="3" data-cap="{Eight become four} in the semi-finals."><ol class="lg-nodes"><li class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></li><li class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></li><li class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></li><li class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></li></ol></div>
+      <div aria-hidden="true" class="lg-row-t" data-l="4" data-cap="{Two gyms} meet in the final."><ol class="lg-nodes"><li class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></li><li class="lg-tn"><span class="lg-bk"><span class="mk lg-mk"></span></span></li></ol></div>
+      <div aria-hidden="true" class="lg-row-t lg-row-cup" data-l="5" data-cap="{One gym} lifts the cup."><div class="lg-nodes"><div class="lg-cup lg-bk"><img src="/leagueofbrands/lob_cup.png" alt=""></div></div></div>
+    </figure>
+    <p class="lg-say2" aria-hidden="true"></p>
+    </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Section 3 v3 (Adrian, 2026-12-10): four stacked rows, team, connect, score, play; words by Meera, cards her picks, chosen by Adrian.
+     v2 (Adrian, 2026-12-09): how it works in three steps, team, connect, play. The homepage plays block as is.
+     Plates: (a) a team roster (homepage .gr look), (b) SportIn pulling data from wearables and the phone (Syrio's spec,
+     motion in page.js), (c) a 24-hour round (homepage .pv.mi). Words: Meera (2026-12-09), for Eowyn. Garmin is the only
+     real device logo; other devices are plain category words. Figures are placeholders. -->
+<section class="plays v vh gl lg-how" id="how" aria-labelledby="lgHowT">
+  <h2 class="plh" id="lgHowT">How your gym takes part, start to finish.</h2>
+  <div class="lg-hw">
+  <nav class="lg-rail" aria-label="Steps"><a href="#lgHow1" data-s="1"><i>01</i>Team</a><a href="#lgHow2" data-s="2"><i>02</i>Connect</a><a href="#lgHow3" data-s="3"><i>03</i>Score</a><a href="#lgHow4" data-s="4"><i>04</i>Play</a></nav>
+  <div class="plg">
+    <div class="lg-hr"><article class="step s1" aria-labelledby="lgHow1"><div class="stx"><span class="chip">Team</span><h3 id="lgHow1">Build one team of 20 or more people.</h3><p>Trainers, staff and clients all count, with no maximum. Split into sub-teams, by location for example, and each one adds to your gym&rsquo;s score.</p></div></article>
+    <div class="slot p1"><figure class="plate lg-tm"><span class="lg-smp" aria-hidden="true">Sample</span><figcaption class="sr">A sample gym team passing the 20-member minimum, with trainers, staff and clients. Sample figures.</figcaption>
+      <div aria-hidden="true">
+        <div class="lg-tm-hd"><div class="tm h"><span class="lg-logo" data-ph aria-hidden="true"><svg viewBox="0 0 56 56"><rect width="56" height="56" rx="12" fill="#0B1A3A"/><path d="M15 38 28 16l13 22h-7l-6-10.5L22 38z" fill="#fff"/><rect x="15" y="41" width="26" height="3" rx="1.5" fill="#F5B301"/></svg></span><b data-ph>Gym A</b></div><p class="lg-tm-c"><b class="lg-tm-n" data-ph data-to="24">24</b> members</p></div>
+        <div class="lg-tm-m" style="--f:.8"><i></i><span class="lg-tm-min" style="--x:.667"><em>20 minimum</em><span class="lg-tm-ok"><svg viewBox="0 0 16 16"><path d="M4 8.5 7 11.5 12 5"/></svg></span></span></div>
+        <ol class="lg-tm-l"><li><img src="/proto/media/app/default_avatar_male_1.png" alt="" width="32" height="32"><b data-ph>Member A</b><span class="lg-role">Trainer</span></li><li><img src="/proto/media/app/default_avatar_female_1.png" alt="" width="32" height="32"><b data-ph>Member B</b><span class="lg-role">Staff</span></li><li><img src="/proto/media/app/default_avatar_male_2.png" alt="" width="32" height="32"><b data-ph>Member C</b><span class="lg-role">Client</span></li><li><img src="/proto/media/app/default_avatar_female_2.png" alt="" width="32" height="32"><b data-ph>Member D</b><span class="lg-role">Client</span></li><li><img src="/proto/media/app/default_avatar_male_3.png" alt="" width="32" height="32"><b data-ph>Member E</b><span class="lg-role">Client</span></li></ol>
+      </div></figure></div></div>
+    <div class="lg-hr"><article class="step s2" aria-labelledby="lgHow2"><div class="stx"><span class="chip">Connect</span><h3 id="lgHow2">Connect a wearable, or just carry a phone.</h3><p>SportIn reads Garmin and other wearables, or the phone&rsquo;s own motion sensors, so every member can take part, with or without a watch.</p></div></article>
+    <div class="slot p2"><figure class="plate lg-sync"><span class="lg-smp" aria-hidden="true">Sample</span><figcaption class="sr">SportIn takes activity, live, from Garmin, other wearables and the phone&rsquo;s own motion sensors. Sample figures.</figcaption>
+      <svg class="lg-sy" viewBox="0 0 520 360" aria-hidden="true">
+        <g class="lg-sy-ln"></g><g class="lg-sy-pu"></g>
+        <g transform="translate(260 180)"><g class="lg-sy-c"><circle r="40"/><svg class="lg-sy-mk" x="-19" y="-20" width="38" height="40" viewBox="46 44 122 126"></svg></g></g>
+        <g class="lg-sy-nd">
+          <g data-x="96" data-y="72" data-r="64"><rect class="b" x="-72" y="-22" width="144" height="44" rx="22"/><image href="/proto/media/partners-colour/garmin.png" x="-37" y="-10" width="74" height="20"/></g>
+          <g data-x="424" data-y="72" data-r="64"><rect class="b" x="-72" y="-22" width="144" height="44" rx="22"/><text y="5">Smartwatch</text></g>
+          <g data-x="96" data-y="288" data-r="64"><rect class="b" x="-72" y="-22" width="144" height="44" rx="22"/><text y="5">Fitness band</text></g>
+          <g data-x="424" data-y="288" data-r="64"><rect class="b" x="-72" y="-22" width="144" height="44" rx="22"/><text y="5">Phone motion</text></g>
+        </g>
+      </svg>
+      <p class="lg-sy-ct" aria-hidden="true"><b data-ph>0</b> members connected &middot; live</p>
+    </figure></div></div>
+        <div class="lg-hr"><article class="step s3" aria-labelledby="lgHow3"><div class="stx"><span class="chip">Score</span><h3 id="lgHow3">A small gym can beat a big one.</h3><p>Steps and distance become one Movement Index, averaged per member. What counts is how much your people move, not how many people you have.</p></div></article>
+    <div class="slot p3"><figure class="plate lg-fair"><span class="lg-smp" aria-hidden="true">Sample</span><figcaption class="sr">Two sample gyms: a bigger one and a smaller one. Each gym&rsquo;s members average into one Movement Index, and the smaller gym leads. Sample figures.</figcaption>
+      <div class="lg-fair-g" aria-hidden="true">
+        <div class="lg-fair-c" data-n="60"><p class="lg-fair-k"><b data-ph>Gym E</b> &middot; <span data-ph>60</span> members</p><div class="lg-fair-a"><div class="lg-fair-d"></div><div class="lg-fair-t"><span class="rl" data-ph>4.8</span><small>MI</small></div></div></div>
+        <div class="lg-fair-c lg-fair-w" data-n="22"><p class="lg-fair-k"><b data-ph>Gym F</b> &middot; <span data-ph>22</span> members</p><div class="lg-fair-a"><div class="lg-fair-d"></div><div class="lg-fair-t"><span class="rl" data-ph>5.3</span><small>MI</small><span class="lg-lead">Leads</span></div></div></div>
+      </div></figure></div></div>
+    <div class="lg-hr"><article class="step s4" aria-labelledby="lgHow4"><div class="stx"><span class="chip">Play</span><h3 id="lgHow4">Each round runs for 24 hours, live.</h3><p>In the groups, the higher Movement Index wins 3 points. Your members can watch the score change as they move.</p></div></article>
+    <div class="slot p4"><figure class="plate lg-rr"><span class="lg-smp" aria-hidden="true">Sample</span><figcaption class="sr">A sample 24-hour round: when it ends, the winning gym takes 3 points and moves up the group table. Sample figures.</figcaption>
+      <div aria-hidden="true">
+        <div class="lg-rr-top"><svg class="lg-rr-ring" viewBox="0 0 64 64"><circle class="t" cx="32" cy="32" r="28"/><circle class="f" cx="32" cy="32" r="28" pathLength="1"/></svg>
+          <div class="lg-rr-r"><p class="lg-rr-k">Round <span data-ph>4</span> &middot; 24 hours</p><p class="lg-rr-v"><b data-ph>Gym A</b> <span class="rl" data-ph>5.4</span> <i>vs</i> <span class="rl a" data-ph>4.9</span> <b data-ph>Gym B</b></p></div></div>
+        <p class="lg-gt-h"><span>Group <span data-ph>A</span></span><span>Pts</span></p>
+        <ol class="lg-gt"><li data-g="C"><span class="lg-gt-p">1</span><b data-ph>Gym C</b><span class="lg-gt-v" data-ph>6</span></li><li data-g="B"><span class="lg-gt-p">2</span><b data-ph>Gym B</b><span class="lg-gt-v" data-ph>4</span></li><li data-g="A" class="me"><span class="lg-gt-p">3</span><b data-ph>Gym A</b><span class="lg-gt-v" data-ph>3</span></li><li data-g="D"><span class="lg-gt-p">4</span><b data-ph>Gym D</b><span class="lg-gt-v" data-ph>1</span></li></ol>
+      </div></figure></div></div>
+  </div>
+  </div>
+</section>
+
+<!-- Section 4 (Adrian, 2026-12-09): why gyms join. Galadriel: an uneven bento of real plates (not three equal cards),
+     the homepage plays cells (glass, plus corners). Words: Meera. -->
+<section class="plays v vh gl lg-why" id="why" aria-labelledby="lgWhyT">
+  <h2 class="plh" id="lgWhyT">What your gym gets from a season.</h2>
+  <div class="plg">
+    <article class="step w1" aria-labelledby="lgWhy1"><div class="stx"><h3 id="lgWhy1">Prizes for your gym and your members.</h3><p>Play other gyms round after round. The season ends with a final and prizes for the winners.</p></div>
+      <div class="lg-why-v lg-pod" aria-hidden="true"><img src="/medals/silver.png" alt="" width="256" height="256"><img class="p1" src="/medals/gold.png" alt="" width="256" height="256"><img src="/medals/bronze.png" alt="" width="256" height="256"></div></article>
+    <article class="step w2" aria-labelledby="lgWhy2"><div class="stx"><h3 id="lgWhy2">A bond with your brand.</h3><p>Clients and staff push together for something bigger than themselves, and they do it under your gym&rsquo;s name.</p></div>
+      <div class="lg-why-v" aria-hidden="true"><img class="lg-why-ugc" src="/proto/media/ugc/weekly.jpg" alt="" width="1080" height="1920" loading="lazy" decoding="async"></div></article>
+    <article class="step w3" aria-labelledby="lgWhy3"><div class="stx"><h3 id="lgWhy3">Add your own prizes.</h3><p>Offer your own rewards on top of the league prizes to keep members moving.</p></div>
+      <div class="lg-why-v pv rw" aria-hidden="true"><div class="rwc lg-rwc" style="--p:62%"><span class="rws">Your prize</span><img class="rwi" src="/proto/media/rewards/focus.png" alt="" width="140" height="140" loading="lazy" decoding="async"><h4 data-ph>Focus drink</h4><p class="stp" data-ph>50,000 steps</p><span class="rwb"><i></i></span></div></div></article>
+  </div>
+</section>
+
+
+<!-- End block (Galadriel): #enrol had no target. The homepage hero glass panel, one action. -->
+<section class="lg-end" id="enrol" aria-labelledby="lgEndT">
+  <div class="wrap">
+    <div class="copy lg-end-c">
+      <h2 id="lgEndT">Enrol your gym for the next season.</h2>
+      <p class="desc">Any gym with a team of 20 or more people can take part.</p>
+      <div class="act"><button class="btn pri cc" type="button" data-todo="enrol">Enrol your gym<span class="cf">Until&nbsp;<span data-ph>00 Month</span></span></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 6 (Adrian, 2026-12-09): partners wanted, the last, quieter band after enrol (Galadriel audit). Each partner
+     type shows what it gets, not an empty slot. Where a visibility partner appears is a draft (not decided). Words: Meera. -->
+<section class="lg-ptn" id="sponsors" aria-labelledby="lgPtnT">
+  <div class="wrap">
+    <div class="lg-ptn-tx lg-fmt-hd">
+      <h2 id="lgPtnT">Put your brand in the League of Clubs.</h2>
+      <p>We are looking for partners who give prizes or want their brand in the competition.</p>
+      <button class="btn sec" type="button" data-todo="partner">Be a partner</button>
+    </div>
+    <div class="plate lg-ptn-pl">
+      <div class="lg-ptn-r"><div class="lg-ptn-v lg-ptn-pz" aria-hidden="true"><img src="/medals/gold.png" alt="" width="256" height="256"><span>Your product</span></div><div><h3>Prize partner</h3><p>Your product on the podium: the prizes gyms and their members compete for.</p></div></div>
+      <div class="lg-ptn-r"><div class="lg-ptn-v lg-ptn-vs" aria-hidden="true"><span class="k">Presented by</span><b data-ph>Your logo</b></div><div><h3>Visibility partner</h3><p>Your logo on every round screen, in front of gyms and their members.</p></div></div>
+    </div>
+  </div>
+</section>
