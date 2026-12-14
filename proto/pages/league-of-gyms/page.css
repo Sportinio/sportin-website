@@ -322,9 +322,9 @@
 .plays.vh.lg-how .lg-hr{box-shadow:0 -10px 14px -12px light-dark(rgba(10,16,32,.26),rgba(0,0,0,.6)),var(--gl-drop)}
 .plays.vh.lg-how .lg-hr:not(:last-child)>.step::before{background:var(--plus) left top/13px no-repeat}
 .plays.vh.lg-how .lg-hr:not(:last-child)>.slot::before{background:var(--plus) right top/13px no-repeat}
-/* How rows: one small-glass card per row (SS-2182); opaque base so the next row still covers this one. */
+/* How rows: one small-glass card per row; opaque base so the next row still covers this one. */
 .plays.vh.lg-how .lg-hr{
-  background:var(--gl-bg),light-dark(#F6F8FD,#101626);
+  background:#F6F8FD;background-image:var(--gl-bg);background-color:light-dark(#F6F8FD,#101626);
   box-shadow:var(--gl-rim),
     0 0 0 1px light-dark(rgba(10,16,32,.06),rgba(255,255,255,.06)),
     0 -10px 14px -12px light-dark(rgba(10,16,32,.26),rgba(0,0,0,.6)),
@@ -333,9 +333,9 @@
   border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
 .plays.vh.lg-how .lg-hr>.step{background:none}
 .plays.vh.lg-how .lg-hr>.slot{background:linear-gradient(var(--tint),var(--tint))}
-/* no backdrop-filter support: nothing changes, the row never relied on it (the opaque base is the fallback) */
+/* no backdrop-filter or light-dark(): the plain #F6F8FD base above stays, so rows stay opaque */
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
-  .plays.vh.lg-how .lg-hr{background:var(--gl-solid);
+  .plays.vh.lg-how .lg-hr{background:#FFFFFF;background-color:light-dark(#FFFFFF,#101626);
     box-shadow:0 0 0 1px var(--line),
       0 -10px 14px -12px light-dark(rgba(10,16,32,.26),rgba(0,0,0,.6)),
       var(--gl-drop)}}
