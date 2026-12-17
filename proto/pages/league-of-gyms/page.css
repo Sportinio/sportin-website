@@ -248,7 +248,7 @@
 .lg-sh-c h3{margin:6px 0 0;font:600 28px/32px var(--body);letter-spacing:-.4px;color:var(--ink);text-wrap:balance}
 .lg-sh-c article>p:not(.lg-sh-e){margin:10px 0 0;font:400 17px/25px var(--desc);color:var(--ink3)}
 .lg-sh-v{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center}
-.lg-sh .lg-pod{padding-bottom:40px}
+.lg-sh .lg-pod{padding-bottom:76px}
 .lg-sh-ugc{display:block;width:200px;height:270px;object-fit:cover;object-position:top;border-radius:20px 20px 0 0;box-shadow:0 -1px 12px rgba(10,16,32,.10)}
 .lg-sh .pv.rw{align-items:flex-end;padding-bottom:40px}
 /* the homepage reward card rules are scoped to .plays.vh; the shelf is not a plays block, so they are repeated here */
@@ -261,6 +261,14 @@
 .lg-sh .rwb{display:block;width:100%;height:4px;margin-top:14px;border-radius:2px;background:rgba(10,16,32,.08);overflow:hidden}
 .lg-sh .rwb i{display:block;height:100%;width:var(--p);border-radius:inherit;background:#1f7a3a}
 .lg-sh .lg-rwc{width:180px;background:#fff;border:0!important;box-shadow:0 2px 12px rgba(10,16,32,.10)}
+/* each card is one link, like a store product card, marked by a round chevron button in the bottom right corner:
+   prizes go to the season, the brand card to how it works, your own prizes to the end block */
+.lg-sh-a{display:block;height:100%;color:inherit;text-decoration:none;border-radius:inherit}
+.lg-sh-a:focus-visible{outline:2px solid var(--rot);outline-offset:-4px}
+.lg-sh-go{position:absolute;right:20px;bottom:20px;z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.9);color:var(--ink);box-shadow:0 1px 3px rgba(10,16,32,.12)}
+.lg-sh-go svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme=dark] .lg-sh-go{background:rgba(255,255,255,.16)}
 .lg-sh-nav{width:var(--sw);margin:0 auto;display:flex;justify-content:flex-end;gap:16px}
 .lg-sh-nav[hidden]{display:none}
 .lg-sh-b{width:36px;height:36px;border:0;border-radius:50%;padding:0;cursor:pointer;background:rgba(10,16,32,.08);color:rgba(10,16,32,.56);transition:background-color .2s,color .2s,opacity .2s}
