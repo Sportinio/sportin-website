@@ -250,6 +250,10 @@
 .lg-rail a:hover{color:var(--ink)}
 .lg-rail a.on{color:var(--rot);border-bottom-color:var(--rot)}
 .lg-rail a:focus-visible{outline:2px solid var(--rot);outline-offset:4px;border-radius:4px}
+/* progress line (Galadriel, 2026-12-17): ties the step list to the rows; it fills with the scroll from the first row
+   sticking to the last, set as --p in page.js; no transition, so it moves only with the finger or wheel */
+.plays.vh.lg-how .lg-rail::after{content:"";position:absolute;top:0;bottom:10px;right:-24px;width:2px;border-radius:1px;
+  background:linear-gradient(var(--rot),var(--rot)) top/100% calc(var(--p,0) * 100%) no-repeat,var(--line)}
 /* gojiberry stacked rows: every row sticks at the same line under the header; the next row slides up over it,
    and the stack leaves together at the end of the section. Each row is a light transparent glass; the row below shows softly only while the next one slides over it, and is hidden once covered. */
 .plays.vh.lg-how .plg{display:flex;flex-direction:column;gap:24px}
