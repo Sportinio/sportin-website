@@ -304,3 +304,82 @@ if(still.matches)ct.textContent=24; /* reduced motion: the end value */
  nav.addEventListener('click',e=>{const b=e.target.closest('.lg-sh-b');if(!b||b.disabled)return;
   sc.scrollBy({left:step()*+b.dataset.d,behavior:still.matches?'auto':'smooth'})});
  sc.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()})();
+
+/* Section 2, Night Final on white (2026-12-17, founder request). Scroll drives six stages (groups, top two, knockout,
+   semi-finals, final, cup); nothing plays by itself. One season: gym 5 (Group B) wins it. Each win draws its line with a
+   pulse and lights the next box; losers fade. The finalists meet under a VS, then the cup rises with rays and confetti.
+   Under 1100px wide or 640px high: the finished bracket. Reduced motion: whole stages only, no confetti, no light sway. */
+(()=>{const sec=document.querySelector('.lg-nf');if(!sec)return;
+const svg=sec.querySelector('.lg-nf-svg'),track=sec.querySelector('.lg-nf-track'),stage=sec.querySelector('.lg-nf-stage'),cap=sec.querySelector('.lg-nf-cap'),prog=sec.querySelector('.lg-nf-prog'),
+ wide=matchMedia('(min-width:1100px) and (min-height:640px)'),still=matchMedia('(prefers-reduced-motion:reduce)'),NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out=t=>1-Math.pow(1-t,3);
+const CNT=[32,16,8,4,2],LABELS=['Groups','Round of 16','Quarter-finals','Semi-finals','Final'],
+ CAPS=[['Every gym is drawn into a ','group of four','.'],['Then the ','top two',' of each group go through.'],['Knockout: ','win on Movement Index',' to go on.'],['','Eight become four',' in the semi-finals.'],['','Two gyms',' meet in the final.'],['','One gym',' lifts the cup.']];
+/* the season: each group's top two go through, then one winner per match; gym 5 takes the cup */
+const W=5,g2r1=new Array(32).fill(-1);
+for(let g=0;g<8;g++){g2r1[4*g+(g%4)]=2*g;g2r1[4*g+((g%4)+1)%4]=2*g+1}
+const route=[W,g2r1[W]];for(let r=2;r<=5;r++)route[r]=route[r-1]>>1;
+const win={};for(let r=1;r<=4;r++){win[r]=[];for(let j=0;j<CNT[r]/2;j++){const w=(route[r]>>1)===j?route[r]:2*j+((j*7+r*3)%2);win[r][2*j]=w===2*j;win[r][2*j+1]=w===2*j+1}}
+const adv=(r,i)=>r===0?g2r1[i]>=0:!!win[r][i],par=(r,i)=>r===0?g2r1[i]:i>>1,ghost=(r,i)=>r===0?2*(i>>2)+((i%4)<2?0:1):i>>1,onR=(r,i)=>route[r]===i;
+const litT=(T,r)=>r===0?1:cl((T(r)-.7)/.3),dimT=(T,r,i)=>adv(r,i)?0:out(T(r+1)),linkU=(T,r)=>io(cl(T(r+1)/.75));
+/* layout: 16 gyms a side, columns toward the middle, the cup at the centre */
+const XL=[86,246,396,520,620],SZ=[16,20,22,24,28],CX=700,F="Instrument Sans,'Helvetica Neue',Arial,sans-serif";
+const right=(r,i)=>i>=CNT[r]/2,X=(r,i)=>right(r,i)?1400-XL[r]:XL[r],Y0=i=>{const l=i%16;return 100+l*37+Math.floor(l/4)*26};
+const memo={},Y=(r,i)=>{const k=r+'_'+i;if(k in memo)return memo[k];return memo[k]=r===0?Y0(i):r===1?(Y0(2*i)+Y0(2*i+1))/2:(Y(r-1,2*i)+Y(r-1,2*i+1))/2};
+const CY=Y(4,0);
+const elbow=(x1,y1,x2,y2)=>{const xm=(x1+x2)/2,dx=Math.sign(x2-x1),dy=Math.sign(y2-y1);if(!dy)return`M${x1} ${y1}H${x2}`;
+ const rr=Math.min(10,Math.abs(y2-y1)/2,Math.abs(xm-x1));return`M${x1} ${y1}H${xm-dx*rr}Q${xm} ${y1} ${xm} ${y1+dy*rr}V${y2-dy*rr}Q${xm} ${y2} ${xm+dx*rr} ${y2}H${x2}`};
+const dpath=(r,i,j)=>r===4?`M${X(4,i)} ${CY}H${right(4,i)?CX+66:CX-66}`:elbow(X(r,i),Y(r,i),X(r+1,j),Y(r+1,j));
+const defs=el('defs',{},svg);
+const glow=(id,sd)=>{const f=el('filter',{id,x:'-50%',y:'-50%',width:'200%',height:'200%'},defs);el('feGaussianBlur',{stdDeviation:sd,result:'b'},f);const m=el('feMerge',{},f);el('feMergeNode',{in:'b'},m);el('feMergeNode',{in:'SourceGraphic'},m)};
+glow('lgNfG',5);glow('lgNfG2',10);
+const rg=el('linearGradient',{id:'lgNfR',x1:'0',y1:'0',x2:'1',y2:'0'},defs);el('stop',{offset:'0','stop-color':'#6E9BFF','stop-opacity':'.32'},rg);el('stop',{offset:'1','stop-color':'#6E9BFF','stop-opacity':'0'},rg);
+for(let r=0;r<5;r++)[0,1].forEach(sd=>{el('text',{x:sd?1400-XL[r]:XL[r],y:58,'text-anchor':'middle',fill:'#8A93A6','font-family':F,'font-size':12,'font-weight':600,'letter-spacing':'.4'},svg).textContent=LABELS[r]});
+for(let g=0;g<8;g++){const x=X(0,4*g),y1=Y0(4*g)-17,y2=Y0(4*g+3)+17;
+ el('rect',{x:x-18,y:y1,width:36,height:y2-y1,rx:10,fill:'rgba(7,81,251,.03)',stroke:g===1?'rgba(7,81,251,.45)':'rgba(7,81,251,.14)'},svg);
+ el('text',{x:g<4?x-34:x+34,y:(y1+y2)/2,'text-anchor':'middle','dominant-baseline':'middle',fill:g===1?'#0751FB':'#A3ACBD','font-family':F,'font-size':13,'font-weight':600},svg).textContent='ABCDEFGH'[g]}
+for(let r=0;r<5;r++)for(let i=0;i<CNT[r];i++)el('path',{d:dpath(r,i,r===4?0:ghost(r,i)),fill:'none',stroke:'rgba(7,81,251,.14)','stroke-width':1.2},svg);
+const links=[];
+for(let r=0;r<5;r++)for(let i=0;i<CNT[r];i++)if(adv(r,i)){const rt=onR(r,i),d=dpath(r,i,par(r,i));
+ links.push({r,e:el('path',{d,fill:'none',stroke:rt?'#0751FB':'#6E9BFF','stroke-width':rt?3:1.8,'stroke-linecap':'round',pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':1,filter:'url(#lgNfG)'},svg),
+  c:el('path',{d,fill:'none',stroke:'#2E6BFF','stroke-width':rt?5:3.5,'stroke-linecap':'round',pathLength:1,'stroke-dasharray':'.07 3',opacity:0,filter:'url(#lgNfG2)'},svg)})}
+const nodes=[];
+for(let r=0;r<5;r++)for(let i=0;i<CNT[r];i++){const x=X(r,i),y=Y(r,i),z=SZ[r],g=el('g',{},svg),rt=onR(r,i);
+ el('rect',{x:x-z/2,y:y-z/2,width:z,height:z,rx:z*.28,fill:'#fff',stroke:'#D3DAE8'},g);
+ nodes.push({r,i,g,x,y,f:el('rect',{x:x-z/2,y:y-z/2,width:z,height:z,rx:z*.28,fill:rt?'#0751FB':'#DCE6FF',stroke:rt?'#0751FB':'#6E9BFF',opacity:0,filter:'url(#lgNfG)'},g)})}
+const you=el('g',{opacity:0},svg);{const x=X(0,W)+20,y=Y0(W);el('rect',{x,y:y-11,width:70,height:22,rx:11,fill:'#0751FB'},you);el('text',{x:x+35,y:y+1,'text-anchor':'middle','dominant-baseline':'middle',fill:'#fff','font-family':F,'font-size':12,'font-weight':600},you).textContent='Your gym'}
+const rays=el('g',{opacity:0},svg);for(let k=0;k<14;k++)el('polygon',{points:'0,-7 520,-38 520,38 0,7',fill:'url(#lgNfR)',transform:`rotate(${k*360/14})`},rays);
+const vs=el('text',{x:CX,y:CY+2,'text-anchor':'middle','dominant-baseline':'middle',fill:'#0A1020','font-family':"Fustat,'Helvetica Neue',Arial,sans-serif",'font-size':54,'font-weight':700,opacity:0},svg);vs.textContent='VS';
+const cw=96,ch=cw*1886/834,cup=el('image',{href:'/leagueofbrands/lob_cup.png',x:CX-cw/2,y:CY-ch/2,width:cw,height:ch,opacity:0},svg);
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,COL=['#0751FB','#6E9BFF','#FFC83D','#0A1020','#BFD2FF'];
+const parts=[...Array(90)].map(()=>{const a=-Math.PI/2+(rnd()-.5)*Math.PI*1.5,v=260+rnd()*460,w=4+rnd()*6;return{a,v,sp:(rnd()-.5)*4,e:el('rect',{x:-w/2,y:-w*.3,width:w,height:w*.6,fill:COL[Math.floor(rnd()*5)],opacity:0},svg)}});
+for(let i=0;i<6;i++)prog.appendChild(document.createElement('i'));const bars=[...prog.children];
+function render(p){const calm=still.matches;let s=.35+p*5.65;if(calm)s=Math.min(5,Math.floor(s))+.999;const T=k=>cl(s-k);
+ const ci=Math.min(5,Math.floor(s)),c=CAPS[ci];if(cap._i!==ci){cap._i=ci;cap.innerHTML=c[0]+'<em>'+c[1]+'</em>'+c[2]}
+ const f=s-ci;cap.style.opacity=calm||ci===5?1:ci===0?(f>.9?(1-f)/.1:1):(f<.1?f/.1:f>.9?(1-f)/.1:1);
+ bars.forEach((b,k)=>b.style.setProperty('--f',cl(s-k).toFixed(3)));
+ if(!calm){stage.style.setProperty('--fl',(-30+18*Math.sin(p*Math.PI*2)).toFixed(2)+'deg');stage.style.setProperty('--fr',(30-18*Math.sin(p*Math.PI*2+1)).toFixed(2)+'deg')}
+ stage.style.setProperty('--fo',(.35+.45*T(5)).toFixed(3));
+ const t0=T(0);
+ for(const n of nodes){const sc=n.r===0?out(cl((t0-.15-(n.i%16)/16*.5)/.3)):1;
+  n.g.setAttribute('transform',`translate(${n.x} ${n.y}) scale(${sc.toFixed(3)}) translate(${-n.x} ${-n.y})`);
+  n.g.setAttribute('opacity',(1-.75*dimT(T,n.r,n.i)).toFixed(3));
+  n.f.setAttribute('opacity',(n.r===0?(onR(0,n.i)?cl((t0-.6)/.3):0):litT(T,n.r)).toFixed(3))}
+ you.setAttribute('opacity',(cl((t0-.65)/.25)*(1-T(2))).toFixed(3));
+ for(const l of links){const u=linkU(T,l.r);l.e.setAttribute('stroke-dashoffset',(1-u).toFixed(4));
+  l.c.setAttribute('stroke-dashoffset',(.07-u*1.07).toFixed(4));l.c.setAttribute('opacity',!calm&&u>0&&u<1?1:0)}
+ const v=cl((T(4)-.7)/.3)*(1-cl(T(5)/.35));vs.setAttribute('opacity',v.toFixed(3));
+ vs.setAttribute('transform',`translate(${CX} ${CY}) scale(${(.8+.2*out(cl((T(4)-.7)/.3))).toFixed(3)}) translate(${-CX} ${-CY})`);
+ const ct=cl((T(5)-.3)/.5);cup.setAttribute('opacity',ct.toFixed(3));cup.setAttribute('transform',`translate(0 ${(70*(1-out(ct))).toFixed(1)})`);
+ rays.setAttribute('opacity',(ct*.9).toFixed(3));rays.setAttribute('transform',`translate(${CX} ${CY}) rotate(${(T(5)*50).toFixed(2)})`);
+ const tt=calm?0:cl((T(5)-.38)/.62);
+ for(const q of parts){if(tt<=0||tt>=1){q.e.setAttribute('opacity',0);continue}
+  const x=CX+Math.cos(q.a)*q.v*tt,y=CY+Math.sin(q.a)*q.v*tt+480*tt*tt;
+  q.e.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(q.sp*tt*360).toFixed(1)})`);q.e.setAttribute('opacity',(tt<.06?tt/.06:1-tt).toFixed(3))}}
+/* the section's progress: 0 when the stage pins, 1 a little before it lets go */
+const pOf=()=>{const r=track.getBoundingClientRect();return cl(-r.top/((r.height-innerHeight)*.92))};
+function mode(){const flat=!wide.matches;sec.classList.toggle('flat',flat);render(flat?1:pOf())}
+let raf=0;addEventListener('scroll',()=>{if(!raf&&wide.matches)raf=requestAnimationFrame(()=>{raf=0;render(pOf())})},{passive:true});
+wide.addEventListener('change',mode);still.addEventListener('change',mode);addEventListener('beforeprint',()=>render(1));mode();
+})();
