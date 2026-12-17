@@ -314,7 +314,7 @@ const svg=sec.querySelector('.lg-nf-svg'),track=sec.querySelector('.lg-nf-track'
  wide=matchMedia('(min-width:1100px) and (min-height:640px)'),still=matchMedia('(prefers-reduced-motion:reduce)'),NS='http://www.w3.org/2000/svg';
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out=t=>1-Math.pow(1-t,3);
-const CNT=[32,16,8,4,2],LABELS=['Groups','Round of 16','Quarter-finals','Semi-finals','Final'],
+const CNT=[32,16,8,4,2],
  CAPS=[['Every gym is drawn into a ','group of four','.'],['Then the ','top two',' of each group go through.'],['Knockout: ','win on Movement Index',' to go on.'],['','Eight become four',' in the semi-finals.'],['','Two gyms',' meet in the final.'],['','One gym',' lifts the cup.']];
 /* the season: each group's top two go through, then one winner per match; gym 5 takes the cup */
 const W=5,g2r1=new Array(32).fill(-1);
@@ -325,12 +325,12 @@ const win={};for(let r=1;r<=4;r++){win[r]=[];for(let j=0;j<CNT[r]/2;j++){const w
 const adv=(r,i)=>r===0?g2r1[i]>=0:!!win[r][i],par=(r,i)=>r===0?g2r1[i]:i>>1,ghost=(r,i)=>r===0?g2r1[i]:i>>1,onR=(r,i)=>route[r]===i;
 const litT=(T,r)=>r===0?1:cl((T(r)-.7)/.3),dimT=(T,r,i)=>adv(r,i)?0:out(T(r+1)),linkU=(T,r)=>io(cl(T(r+1)/.75));
 /* layout: 16 gyms a side, columns toward the middle, the cup at the centre. Every box is 56-64 units (about 46px on a
-   1440 x 900 screen), big enough to recognise a gym's logo; each group is a 2 x 2 block (founder, 2026-12-17) */
+   1440 x 900 screen), big enough to recognise a gym's logo; each group is a 2 x 2 block, with room between groups and no stage or group titles (founder, 2026-12-17) */
 const XL=[86,236,372,488,584],SZ=[56,56,58,60,64],CX=700,F="Instrument Sans,'Helvetica Neue',Arial,sans-serif";
-const right=(r,i)=>i>=CNT[r]/2,mx=(rt,x)=>rt?1400-x:x,GT=k=>96+k*148,
+const right=(r,i)=>i>=CNT[r]/2,mx=(rt,x)=>rt?1400-x:x,GT=k=>70+k*170,
  gymXY=i=>{const g=i>>2,l=i%4;return[mx(g>=4,86+(l%2?31:-31)),GT(g%4)+(l>>1?90:28)]},
  X=(r,i)=>r===0?gymXY(i)[0]:mx(right(r,i),XL[r]);
-const memo={},Y=(r,i)=>{const k=r+'_'+i;if(k in memo)return memo[k];return memo[k]=r===0?gymXY(i)[1]:r===1?((i%8)>>2?525:229)+((i%4)-1.5)*66:(Y(r-1,2*i)+Y(r-1,2*i+1))/2};
+const memo={},Y=(r,i)=>{const k=r+'_'+i;if(k in memo)return memo[k];return memo[k]=r===0?gymXY(i)[1]:r===1?((i%8)>>2?554:214)+((i%4)-1.5)*66:(Y(r-1,2*i)+Y(r-1,2*i+1))/2};
 const CY=Y(4,0);
 const elbow=(x1,y1,x2,y2)=>{const xm=(x1+x2)/2,dx=Math.sign(x2-x1),dy=Math.sign(y2-y1);if(!dy)return`M${x1} ${y1}H${x2}`;
  const rr=Math.min(10,Math.abs(y2-y1)/2,Math.abs(xm-x1));return`M${x1} ${y1}H${xm-dx*rr}Q${xm} ${y1} ${xm} ${y1+dy*rr}V${y2-dy*rr}Q${xm} ${y2} ${xm+dx*rr} ${y2}H${x2}`};
@@ -338,10 +338,8 @@ const elbow=(x1,y1,x2,y2)=>{const xm=(x1+x2)/2,dx=Math.sign(x2-x1),dy=Math.sign(
 const dpath=(r,i,j)=>r===4?`M${X(4,i)} ${CY}H${right(4,i)?CX+70:CX-70}`:r===0?elbow(mx(right(0,i),145),gymXY(i)[1]+((i%4)%2?7:-7),X(1,j),Y(1,j)):elbow(X(r,i),Y(r,i),X(r+1,j),Y(r+1,j));
 const defs=el('defs',{},svg);
 const rg=el('linearGradient',{id:'lgNfR',x1:'0',y1:'0',x2:'1',y2:'0'},defs);el('stop',{offset:'0','stop-color':'#6E9BFF','stop-opacity':'.32'},rg);el('stop',{offset:'1','stop-color':'#6E9BFF','stop-opacity':'0'},rg);
-for(let r=0;r<5;r++)[0,1].forEach(sd=>{el('text',{x:sd?1400-XL[r]:XL[r],y:58,'text-anchor':'middle',fill:'#8A93A6','font-family':F,'font-size':12,'font-weight':600,'letter-spacing':'.4'},svg).textContent=LABELS[r]});
 for(let g=0;g<8;g++){const rt=g>=4,t=GT(g%4);
- el('rect',{x:rt?1400-149:23,y:t-4,width:126,height:126,rx:14,fill:'rgba(7,81,251,.03)',stroke:g===1?'rgba(7,81,251,.45)':'rgba(7,81,251,.14)'},svg);
- el('text',{x:rt?1373:27,y:t-14,'text-anchor':rt?'end':'start',fill:g===1?'#0751FB':'#8A93A6','font-family':F,'font-size':13,'font-weight':600},svg).textContent='Group '+'ABCDEFGH'[g]}
+ el('rect',{x:rt?1400-149:23,y:t-4,width:126,height:126,rx:14,fill:'rgba(7,81,251,.03)',stroke:g===1?'rgba(7,81,251,.45)':'rgba(7,81,251,.14)'},svg);}
 for(let r=0;r<5;r++)for(let i=0;i<CNT[r];i++)if(r||adv(0,i))el('path',{d:dpath(r,i,r===4?0:ghost(r,i)),fill:'none',stroke:'rgba(7,81,251,.14)','stroke-width':1.2},svg);
 const links=[];
 for(let r=0;r<5;r++)for(let i=0;i<CNT[r];i++)if(adv(r,i)){const rt=onR(r,i),d=dpath(r,i,par(r,i));
@@ -358,7 +356,13 @@ for(let r=0;r<5;r++)for(let i=0;i<CNT[r];i++){const x=X(r,i),y=Y(r,i),z=SZ[r],g=
  nodes.push({r,i,g,x,y,f})}
 const you=el('g',{opacity:0},svg);{const x=86,y=GT((W>>2)%4)-18;el('rect',{x,y:y-11,width:70,height:22,rx:11,fill:'#0751FB'},you);el('text',{x:x+35,y:y+1,'text-anchor':'middle','dominant-baseline':'middle',fill:'#fff','font-family':F,'font-size':12,'font-weight':600},you).textContent='Your gym'}
 const rays=el('g',{opacity:0},svg);for(let k=0;k<14;k++)el('polygon',{points:'0,-7 520,-38 520,38 0,7',fill:'url(#lgNfR)',transform:`rotate(${k*360/14})`},rays);
-const vs=el('text',{x:CX,y:CY+2,'text-anchor':'middle','dominant-baseline':'middle',fill:'#0A1020','font-family':"Fustat,'Helvetica Neue',Arial,sans-serif",'font-size':54,'font-weight':700,opacity:0},svg);vs.textContent='VS';
+/* the final's VS, in the style of a big European cup final broadcast (founder, 2026-12-17): a small spaced FINAL label,
+   a light silver VS with wide letter spacing, and hairlines above and below that open outward. No glow. */
+const sg=el('linearGradient',{id:'lgNfS',x1:'0',y1:'0',x2:'0',y2:'1'},defs);el('stop',{offset:'0','stop-color':'#0A1020'},sg);el('stop',{offset:'.55','stop-color':'#4A5368'},sg);el('stop',{offset:'1','stop-color':'#0A1020'},sg);
+const hl=el('linearGradient',{id:'lgNfH',x1:'0',y1:'0',x2:'1',y2:'0'},defs);el('stop',{offset:'0','stop-color':'#0A1020','stop-opacity':'0'},hl);el('stop',{offset:'.5','stop-color':'#0A1020','stop-opacity':'.5'},hl);el('stop',{offset:'1','stop-color':'#0A1020','stop-opacity':'0'},hl);
+const vs=el('g',{opacity:0},svg),vl=[CY-33,CY+35].map(y=>el('rect',{x:CX-62,y,width:124,height:1,fill:'url(#lgNfH)'},vs));
+el('text',{x:CX+2,y:CY-44,'text-anchor':'middle',fill:'#5A6377','font-family':F,'font-size':11,'font-weight':600,'letter-spacing':'4'},vs).textContent='FINAL';
+el('text',{x:CX+4,y:CY+3,'text-anchor':'middle','dominant-baseline':'middle',fill:'url(#lgNfS)','font-family':"Fustat,'Helvetica Neue',Arial,sans-serif",'font-size':56,'font-weight':400,'letter-spacing':'8'},vs).textContent='VS';
 const cw=96,ch=cw*1886/834,cup=el('image',{href:'/leagueofbrands/lob_cup.png',x:CX-cw/2,y:CY-ch/2,width:cw,height:ch,opacity:0},svg);
 let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,COL=['#0751FB','#6E9BFF','#FFC83D','#0A1020','#BFD2FF'];
 const parts=[...Array(90)].map(()=>{const a=-Math.PI/2+(rnd()-.5)*Math.PI*1.5,v=260+rnd()*460,w=4+rnd()*6;return{a,v,sp:(rnd()-.5)*4,e:el('rect',{x:-w/2,y:-w*.3,width:w,height:w*.6,fill:COL[Math.floor(rnd()*5)],opacity:0},svg)}});
@@ -377,8 +381,8 @@ function render(p){const calm=still.matches;let s=.35+p*5.65;if(calm)s=Math.min(
  you.setAttribute('opacity',(cl((t0-.65)/.25)*(1-T(2))).toFixed(3));
  for(const l of links){const u=linkU(T,l.r);l.e.setAttribute('stroke-dashoffset',(1-u).toFixed(4));
   l.c.setAttribute('stroke-dashoffset',(.07-u*1.07).toFixed(4));l.c.setAttribute('opacity',!calm&&u>0&&u<1?1:0)}
- const v=cl((T(4)-.7)/.3)*(1-cl(T(5)/.35));vs.setAttribute('opacity',v.toFixed(3));
- vs.setAttribute('transform',`translate(${CX} ${CY}) scale(${(.8+.2*out(cl((T(4)-.7)/.3))).toFixed(3)}) translate(${-CX} ${-CY})`);
+ const vu=cl((T(4)-.7)/.3),v=vu*(1-cl(T(5)/.35));vs.setAttribute('opacity',v.toFixed(3));
+ vl.forEach(l=>l.setAttribute('transform',`translate(${CX} 0) scale(${out(vu).toFixed(3)} 1) translate(${-CX} 0)`));
  const ct=cl((T(5)-.3)/.5);cup.setAttribute('opacity',ct.toFixed(3));cup.setAttribute('transform',`translate(0 ${(70*(1-out(ct))).toFixed(1)})`);
  rays.setAttribute('opacity',(ct*.9).toFixed(3));rays.setAttribute('transform',`translate(${CX} ${CY}) rotate(${(T(5)*50).toFixed(2)})`);
  const tt=calm?0:cl((T(5)-.38)/.62);
