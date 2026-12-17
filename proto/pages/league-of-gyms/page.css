@@ -84,6 +84,11 @@
 .lg-gp b{font:600 13px/16px var(--body);color:var(--ink3)}
 .lg-bk.on,.lg-gq.on .lg-bk{--bk:rgba(7,81,251,.5)}
 .lg-bk.on .mk.lg-mk,.lg-gq.on .mk.lg-mk{background:rgba(7,81,251,.12)}
+/* the winning route reads once the carrier has passed (Galadriel, 2026-12-17): its boxes go full blue, corners and mark;
+   a lit group keeps its tinted marks, only its corners go full blue */
+.lg-tr .lg-bk.on{--bk:var(--rot)}
+.lg-tr .lg-bk.on .mk.lg-mk{background:var(--rot)}
+.lg-tr .lg-gq.on .lg-bk{--bk:var(--rot)}
 /* empty slots as hairline outlines, not grey fills, so the bracket stops reading as a wireframe (Galadriel audit) */
 .lg-tr .mk.lg-mk{background:rgba(7,81,251,.12);box-shadow:none;transition:background-color 320ms var(--E)}
 /* qualified boxes stay blue; a box knocked out turns red when the next stage shows (Adrian, 2026-12-09) */
@@ -119,6 +124,8 @@
 .lg-ln path.on{stroke:var(--rot);stroke-opacity:.35;stroke-width:1.25}
 /* every team that goes through has a blue line, not only your gym's (Adrian, 2026-12-09) */
 .lg-ln path.q{stroke:var(--rot);stroke-opacity:.35;stroke-width:1.25}
+/* the winning route line: solid blue, 2px; every other qualifying line stays at .35 (Galadriel, 2026-12-17) */
+.lg-ln path.on,.lg-ln path.q.on{stroke:var(--rot);stroke-opacity:1;stroke-width:2}
 .lg-fx{position:absolute;inset:0;pointer-events:none;z-index:2}
 .lg-fx i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:1px;background:var(--rot)}
 
