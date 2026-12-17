@@ -250,7 +250,9 @@ if(still.matches)ct.textContent=24; /* reduced motion: the end value */
  const rows=[1,2,3,4].map(n=>[sec.querySelector('.s'+n),sec.querySelector('.p'+n)]);
  const hrs=[...sec.querySelectorAll('.lg-hr')];
  /* perfect overlap: a row hides once the next row sits exactly on it, so no edge, corner or shadow of it shows */
- function cover(){hrs.forEach((r,i)=>{const n=hrs[i+1];r.classList.toggle('cov',!!n&&Math.abs(n.getBoundingClientRect().top-r.getBoundingClientRect().top)<1)})}
+ /* text fade: while the next row slides over, the covered row's words and sample fade out, so only its plain surface shows through the glass */
+ function cover(){hrs.forEach((r,i)=>{const n=hrs[i+1],a=r.getBoundingClientRect(),d=n?n.getBoundingClientRect().top-a.top:Infinity,f=Math.min(1,Math.max(0,d/a.height));
+  r.classList.toggle('cov',!!n&&Math.abs(d)<1);r.classList.toggle('lg-fd',f<1);r.style.setProperty('--fd',f.toFixed(3))})}
  let cur=-1;function pick(){cover();const mid=innerHeight*.35;let k=0;rows.forEach(([s],i)=>{if(s.getBoundingClientRect().top<mid)k=i});
   if(k!==cur){cur=k;rail.forEach((a,i)=>{a.classList.toggle('on',i===k);if(i===k)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')})}}
  let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;pick()})},{passive:true});pick();
