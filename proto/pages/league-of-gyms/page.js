@@ -359,7 +359,7 @@ const rays=el('g',{opacity:0},svg);for(let k=0;k<14;k++)el('polygon',{points:'0,
 /* the final's VS (founder's reference, 2026-12-17): a heavy slanted V and S slide in from each side and meet at a
    diagonal slash, with thin speed strokes along it; brand blue to ink, no glow */
 const sg=el('linearGradient',{id:'lgNfS',x1:'0',y1:'0',x2:'.35',y2:'1'},defs);el('stop',{offset:'0','stop-color':'#0751FB'},sg);el('stop',{offset:'1','stop-color':'#0A1020'},sg);
-const vs=el('g',{opacity:0},svg),VF="Inter,'Helvetica Neue',Arial,sans-serif",sk=`translate(${CX} ${CY}) skewX(-14) translate(${-CX} ${-CY})`;
+const vs=el('g',{opacity:0,transform:`translate(${CX} ${CY}) scale(.6) translate(${-CX} ${-CY})`},svg),VF="Inter,'Helvetica Neue',Arial,sans-serif",sk=`translate(${CX} ${CY}) skewX(-14) translate(${-CX} ${-CY})`;
 const vsL=[['V',CX-26],['S',CX+25]].map(([c,x])=>{const g=el('g',{},vs),k=el('g',{transform:sk},g);el('text',{x,y:CY+27,'text-anchor':'middle',fill:'url(#lgNfS)','font-family':VF,'font-size':76,'font-weight':800,'letter-spacing':'-1'},k).textContent=c;return g});
 const vsK=el('g',{},vs);
 [[14,20,44,38,92],[30,34,52,30,64]].forEach(([a,b,t,y0,y1])=>[1,-1].forEach(d=>el('polygon',{points:`${CX+d*a},${CY-d*y0} ${CX+d*b},${CY-d*y0} ${CX+d*t},${CY-d*y1}`,fill:'url(#lgNfS)'},vsK)));
