@@ -304,3 +304,95 @@ if(still.matches)ct.textContent=24; /* reduced motion: the end value */
  nav.addEventListener('click',e=>{const b=e.target.closest('.lg-sh-b');if(!b||b.disabled)return;
   sc.scrollBy({left:step()*+b.dataset.d,behavior:still.matches?'auto':'smooth'})});
  sc.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()})();
+
+/* Section 2, Night Final on white (2026-12-17, founder request). Scroll drives six stages (groups, top two, knockout,
+   semi-finals, final, cup); nothing plays by itself. One season: gym 5 (Group B) wins it. Each win draws its line with a
+   pulse (no glow, founder 2026-12-17) and lights the next box; losers fade. The finalists meet under a VS, then the cup rises with rays and confetti.
+   Under 1100px wide or 640px high: the finished bracket. Reduced motion: whole stages only, no confetti, no light sway. */
+(()=>{const sec=document.querySelector('.lg-nf');if(!sec)return;
+const svg=sec.querySelector('.lg-nf-svg'),track=sec.querySelector('.lg-nf-track'),stage=sec.querySelector('.lg-nf-stage'),cap=sec.querySelector('.lg-nf-cap'),prog=sec.querySelector('.lg-nf-prog'),
+ wide=matchMedia('(min-width:1100px) and (min-height:640px)'),still=matchMedia('(prefers-reduced-motion:reduce)'),NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out=t=>1-Math.pow(1-t,3);
+const CNT=[32,16,8,4,2],
+ CAPS=[['Every gym is drawn into a ','group of four','.'],['Then the ','top two',' of each group go through.'],['Knockout: ','win on Movement Index',' to go on.'],['','Eight become four',' in the semi-finals.'],['','Two gyms',' meet in the final.'],['','One gym',' lifts the cup.']];
+/* the season: each group's top two go through, then one winner per match; gym 5 takes the cup */
+const W=5,g2r1=new Array(32).fill(-1);
+const q1=g=>4*g+(g%4),q2=g=>4*g+((g%4)+1)%4;
+for(let k=0;k<4;k++){const a=2*k,b=2*k+1;g2r1[q1(a)]=4*k;g2r1[q2(b)]=4*k+1;g2r1[q1(b)]=4*k+2;g2r1[q2(a)]=4*k+3}
+const route=[W,g2r1[W]];for(let r=2;r<=5;r++)route[r]=route[r-1]>>1;
+const win={};for(let r=1;r<=4;r++){win[r]=[];for(let j=0;j<CNT[r]/2;j++){const w=(route[r]>>1)===j?route[r]:2*j+((j*7+r*3)%2);win[r][2*j]=w===2*j;win[r][2*j+1]=w===2*j+1}}
+const adv=(r,i)=>r===0?g2r1[i]>=0:!!win[r][i],par=(r,i)=>r===0?g2r1[i]:i>>1,ghost=(r,i)=>r===0?g2r1[i]:i>>1,onR=(r,i)=>route[r]===i;
+const litT=(T,r)=>r===0?1:cl((T(r)-.7)/.3),dimT=(T,r,i)=>adv(r,i)?0:out(T(r+1)),linkU=(T,r)=>io(cl(T(r+1)/.75));
+/* layout: 16 gyms a side, columns toward the middle, the cup at the centre. Every box is 56-64 units (about 46px on a
+   1440 x 900 screen), big enough to recognise a gym's logo; each group is a 2 x 2 block, with room between groups and no stage or group titles (founder, 2026-12-17) */
+const XL=[86,236,372,488,584],SZ=[56,56,58,60,64],CX=700,F="Instrument Sans,'Helvetica Neue',Arial,sans-serif";
+const right=(r,i)=>i>=CNT[r]/2,mx=(rt,x)=>rt?1400-x:x,GT=k=>70+k*170,
+ gymXY=i=>{const g=i>>2,l=i%4;return[mx(g>=4,86+(l%2?31:-31)),GT(g%4)+(l>>1?90:28)]},
+ X=(r,i)=>r===0?gymXY(i)[0]:mx(right(r,i),XL[r]);
+const memo={},Y=(r,i)=>{const k=r+'_'+i;if(k in memo)return memo[k];return memo[k]=r===0?gymXY(i)[1]:r===1?((i%8)>>2?554:214)+((i%4)-1.5)*66:(Y(r-1,2*i)+Y(r-1,2*i+1))/2};
+const CY=Y(4,0);
+const elbow=(x1,y1,x2,y2)=>{const xm=(x1+x2)/2,dx=Math.sign(x2-x1),dy=Math.sign(y2-y1);if(!dy)return`M${x1} ${y1}H${x2}`;
+ const rr=Math.min(10,Math.abs(y2-y1)/2,Math.abs(xm-x1));return`M${x1} ${y1}H${xm-dx*rr}Q${xm} ${y1} ${xm} ${y1+dy*rr}V${y2-dy*rr}Q${xm} ${y2} ${xm+dx*rr} ${y2}H${x2}`};
+/* a qualifier's line leaves its group block's inner edge at its row (offset by column, so two in one row stay apart) */
+const dpath=(r,i,j)=>r===4?`M${X(4,i)} ${CY}H${right(4,i)?CX+70:CX-70}`:r===0?elbow(mx(right(0,i),145),gymXY(i)[1]+((i%4)%2?7:-7),X(1,j),Y(1,j)):elbow(X(r,i),Y(r,i),X(r+1,j),Y(r+1,j));
+const defs=el('defs',{},svg);
+const rg=el('linearGradient',{id:'lgNfR',x1:'0',y1:'0',x2:'1',y2:'0'},defs);el('stop',{offset:'0','stop-color':'#6E9BFF','stop-opacity':'.32'},rg);el('stop',{offset:'1','stop-color':'#6E9BFF','stop-opacity':'0'},rg);
+for(let g=0;g<8;g++){const rt=g>=4,t=GT(g%4);
+ el('rect',{x:rt?1400-149:23,y:t-4,width:126,height:126,rx:14,fill:'rgba(7,81,251,.03)',stroke:g===1?'rgba(7,81,251,.45)':'rgba(7,81,251,.14)'},svg);}
+for(let r=0;r<5;r++)for(let i=0;i<CNT[r];i++)if(r||adv(0,i))el('path',{d:dpath(r,i,r===4?0:ghost(r,i)),fill:'none',stroke:'rgba(7,81,251,.14)','stroke-width':1.2},svg);
+const links=[];
+for(let r=0;r<5;r++)for(let i=0;i<CNT[r];i++)if(adv(r,i)){const rt=onR(r,i),d=dpath(r,i,par(r,i));
+ links.push({r,e:el('path',{d,fill:'none',stroke:rt?'#0751FB':'#6E9BFF','stroke-width':rt?3:1.8,'stroke-linecap':'round',pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':1},svg),
+  c:el('path',{d,fill:'none',stroke:'#2E6BFF','stroke-width':rt?5:3.5,'stroke-linecap':'round',pathLength:1,'stroke-dasharray':'.07 3',opacity:0},svg)})}
+const nodes=[];
+/* each box: white tile with a logo slot (a gym's logo replaces the grey mark); winning: blue frame, tinted slot */
+for(let r=0;r<5;r++)for(let i=0;i<CNT[r];i++){const x=X(r,i),y=Y(r,i),z=SZ[r],g=el('g',{},svg),rt=onR(r,i),m=z-16;
+ el('rect',{x:x-z/2,y:y-z/2,width:z,height:z,rx:12,fill:'#fff',stroke:'#D3DAE8','stroke-width':1.5},g);
+ el('rect',{x:x-m/2,y:y-m/2,width:m,height:m,rx:8,fill:'#EEF2FA'},g);
+ const f=el('g',{opacity:0},g);
+ el('rect',{x:x-m/2,y:y-m/2,width:m,height:m,rx:8,fill:rt?'rgba(7,81,251,.22)':'rgba(7,81,251,.10)'},f);
+ el('rect',{x:x-z/2,y:y-z/2,width:z,height:z,rx:12,fill:'none',stroke:rt?'#0751FB':'#6E9BFF','stroke-width':rt?3:2},f);
+ nodes.push({r,i,g,x,y,f})}
+const you=el('g',{opacity:0},svg);{const x=86,y=GT((W>>2)%4)-18;el('rect',{x,y:y-11,width:70,height:22,rx:11,fill:'#0751FB'},you);el('text',{x:x+35,y:y+1,'text-anchor':'middle','dominant-baseline':'middle',fill:'#fff','font-family':F,'font-size':12,'font-weight':600},you).textContent='Your gym'}
+const rays=el('g',{opacity:0},svg);for(let k=0;k<14;k++)el('polygon',{points:'0,-7 520,-38 520,38 0,7',fill:'url(#lgNfR)',transform:`rotate(${k*360/14})`},rays);
+/* the final's VS (founder's reference, 2026-12-17): a heavy slanted V and S slide in from each side and meet at a
+   diagonal slash, with thin speed strokes along it; brand blue to ink, no glow */
+const sg=el('linearGradient',{id:'lgNfS',x1:'0',y1:'0',x2:'.35',y2:'1'},defs);el('stop',{offset:'0','stop-color':'#0751FB'},sg);el('stop',{offset:'1','stop-color':'#0A1020'},sg);
+const vs=el('g',{opacity:0,transform:`translate(${CX} ${CY}) scale(.6) translate(${-CX} ${-CY})`},svg),VF="Inter,'Helvetica Neue',Arial,sans-serif",sk=`translate(${CX} ${CY}) skewX(-14) translate(${-CX} ${-CY})`;
+const vsL=[['V',CX-26],['S',CX+25]].map(([c,x])=>{const g=el('g',{},vs),k=el('g',{transform:sk},g);el('text',{x,y:CY+27,'text-anchor':'middle',fill:'url(#lgNfS)','font-family':VF,'font-size':76,'font-weight':800,'letter-spacing':'-1'},k).textContent=c;return g});
+const vsK=el('g',{},vs);
+[[14,20,44,38,92],[30,34,52,30,64]].forEach(([a,b,t,y0,y1])=>[1,-1].forEach(d=>el('polygon',{points:`${CX+d*a},${CY-d*y0} ${CX+d*b},${CY-d*y0} ${CX+d*t},${CY-d*y1}`,fill:'url(#lgNfS)'},vsK)));
+const cw=96,ch=cw*1886/834,cup=el('image',{href:'/leagueofbrands/lob_cup.png',x:CX-cw/2,y:CY-ch/2,width:cw,height:ch,opacity:0},svg);
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,COL=['#0751FB','#6E9BFF','#FFC83D','#0A1020','#BFD2FF'];
+const parts=[...Array(90)].map(()=>{const a=-Math.PI/2+(rnd()-.5)*Math.PI*1.5,v=260+rnd()*460,w=4+rnd()*6;return{a,v,sp:(rnd()-.5)*4,e:el('rect',{x:-w/2,y:-w*.3,width:w,height:w*.6,fill:COL[Math.floor(rnd()*5)],opacity:0},svg)}});
+for(let i=0;i<6;i++)prog.appendChild(document.createElement('i'));const bars=[...prog.children];
+function render(p){const calm=still.matches;let s=.35+p*5.65;if(calm)s=Math.min(5,Math.floor(s))+.999;const T=k=>cl(s-k);
+ const ci=Math.min(5,Math.floor(s)),c=CAPS[ci];if(cap._i!==ci){cap._i=ci;cap.innerHTML=c[0]+'<em>'+c[1]+'</em>'+c[2]}
+ const f=s-ci;cap.style.opacity=calm||ci===5?1:ci===0?(f>.9?(1-f)/.1:1):(f<.1?f/.1:f>.9?(1-f)/.1:1);
+ bars.forEach((b,k)=>b.style.setProperty('--f',cl(s-k).toFixed(3)));
+ if(!calm){stage.style.setProperty('--fl',(-30+18*Math.sin(p*Math.PI*2)).toFixed(2)+'deg');stage.style.setProperty('--fr',(30-18*Math.sin(p*Math.PI*2+1)).toFixed(2)+'deg')}
+ stage.style.setProperty('--fo',(.35+.45*T(5)).toFixed(3));
+ const t0=T(0);
+ for(const n of nodes){const sc=n.r===0?out(cl((t0-.15-(n.i%16)/16*.5)/.3)):1;
+  n.g.setAttribute('transform',`translate(${n.x} ${n.y}) scale(${sc.toFixed(3)}) translate(${-n.x} ${-n.y})`);
+  n.g.setAttribute('opacity',(1-.75*dimT(T,n.r,n.i)).toFixed(3));
+  n.f.setAttribute('opacity',(n.r===0?(onR(0,n.i)?cl((t0-.6)/.3):0):litT(T,n.r)).toFixed(3))}
+ you.setAttribute('opacity',(cl((t0-.65)/.25)*(1-T(2))).toFixed(3));
+ for(const l of links){const u=linkU(T,l.r);l.e.setAttribute('stroke-dashoffset',(1-u).toFixed(4));
+  l.c.setAttribute('stroke-dashoffset',(.07-u*1.07).toFixed(4));l.c.setAttribute('opacity',!calm&&u>0&&u<1?1:0)}
+ const vu=cl((T(4)-.7)/.3),v=vu*(1-cl(T(5)/.35));vs.setAttribute('opacity',v.toFixed(3));
+ {const u=out(vu);vsL[0].setAttribute('transform',`translate(${(-40*(1-u)).toFixed(1)} 0)`);vsL[1].setAttribute('transform',`translate(${(40*(1-u)).toFixed(1)} 0)`);
+  vsK.setAttribute('transform',`translate(${CX} ${CY}) scale(${u.toFixed(3)}) translate(${-CX} ${-CY})`)}
+ const ct=cl((T(5)-.3)/.5);cup.setAttribute('opacity',ct.toFixed(3));cup.setAttribute('transform',`translate(0 ${(70*(1-out(ct))).toFixed(1)})`);
+ rays.setAttribute('opacity',(ct*.9).toFixed(3));rays.setAttribute('transform',`translate(${CX} ${CY}) rotate(${(T(5)*50).toFixed(2)})`);
+ const tt=calm?0:cl((T(5)-.38)/.62);
+ for(const q of parts){if(tt<=0||tt>=1){q.e.setAttribute('opacity',0);continue}
+  const x=CX+Math.cos(q.a)*q.v*tt,y=CY+Math.sin(q.a)*q.v*tt+480*tt*tt;
+  q.e.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(q.sp*tt*360).toFixed(1)})`);q.e.setAttribute('opacity',(tt<.06?tt/.06:1-tt).toFixed(3))}}
+/* the section's progress: 0 when the stage pins, 1 a little before it lets go */
+const pOf=()=>{const r=track.getBoundingClientRect();return cl(-r.top/((r.height-innerHeight)*.92))};
+function mode(){const flat=!wide.matches;sec.classList.toggle('flat',flat);render(flat?1:pOf())}
+let raf=0;addEventListener('scroll',()=>{if(!raf&&wide.matches)raf=requestAnimationFrame(()=>{raf=0;render(pOf())})},{passive:true});
+wide.addEventListener('change',mode);still.addEventListener('change',mode);addEventListener('beforeprint',()=>render(1));mode();
+})();

@@ -186,6 +186,34 @@
 .w3 .rwc{width:160px}
 .lg-rwi{display:block;width:112px;height:112px;margin:0 auto;border-radius:12px;background:var(--line)}
 
+/* Section 2, Night Final on white (2026-12-17, founder request): see the comment above the section in sections.html */
+.lg-nf{position:relative}
+.lg-nf-track{position:relative;height:380vh}
+.lg-nf-stage{position:sticky;top:0;height:100vh;overflow:hidden;
+  background:linear-gradient(var(--bg),rgba(247,249,252,0) 14%,rgba(247,249,252,0) 86%,var(--bg)),radial-gradient(70% 60% at 50% 50%,#FFFFFF 0%,#F4F7FD 60%,#E9EFFB 100%)}
+.lg-nf-fig{position:absolute;left:50%;top:calc(var(--hh,80px) + 4px);margin:0;transform:translateX(-50%);width:min(94vw,calc((100vh - var(--hh,80px) - 150px) * 1400 / 820))}
+.lg-nf-svg{display:block;width:100%;height:auto;overflow:visible}
+.lg-nf-cap{position:absolute;left:0;right:0;bottom:44px;z-index:2;margin:0;padding:0 24px;text-align:center;pointer-events:none;
+  font:400 40px/48px var(--title);letter-spacing:-1px;color:var(--ink);text-wrap:balance}
+.lg-nf-cap em{font-style:normal;color:var(--rot)}
+.lg-nf-prog{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:6px}
+.lg-nf-prog i{position:relative;width:24px;height:3px;border-radius:2px;overflow:hidden;background:rgba(10,16,32,.1)}
+.lg-nf-prog i::after{content:"";position:absolute;inset:0;background:var(--rot);transform-origin:left;transform:scaleX(var(--f,0))}
+.lg-nf-fl{position:absolute;top:-20vh;width:70vw;height:130vh;pointer-events:none;mix-blend-mode:multiply;filter:blur(10px);opacity:var(--fo,.5);
+  background:conic-gradient(from 180deg at 50% 0%,transparent 0deg,rgba(7,81,251,0) 160deg,rgba(7,81,251,.05) 176deg,rgba(7,81,251,.09) 180deg,rgba(7,81,251,.05) 184deg,rgba(7,81,251,0) 200deg,transparent 360deg)}
+.lg-nf-fl.l{left:-22vw;transform-origin:50% 0;transform:rotate(var(--fl,-24deg))}
+.lg-nf-fl.r{right:-22vw;transform-origin:50% 0;transform:rotate(var(--fr,24deg))}
+.lg-nf-gr{position:absolute;inset:0;pointer-events:none;background:radial-gradient(rgba(7,81,251,.07) 1px,transparent 1px) 0 0/22px 22px;
+  -webkit-mask-image:radial-gradient(70% 60% at 50% 50%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 50%,#000,transparent)}
+/* narrow or short screens: the finished bracket, scrollable sideways, no pin */
+.lg-nf.flat .lg-nf-track{height:auto}
+.lg-nf.flat .lg-nf-stage{position:relative;height:auto;padding:24px 0 40px;background:none}
+.lg-nf.flat .lg-nf-fig{position:relative;left:auto;top:auto;transform:none;width:auto;overflow-x:auto;padding:0 16px}
+.lg-nf.flat .lg-nf-svg{min-width:960px}
+.lg-nf.flat .lg-nf-cap{position:static;margin-top:16px;font-size:28px;line-height:36px}
+.lg-nf.flat .lg-nf-prog,.lg-nf.flat .lg-nf-fl,.lg-nf.flat .lg-nf-gr{display:none}
+@media print{.lg-nf-track{height:auto}.lg-nf-stage{position:static;height:auto}.lg-nf-fig{position:static;transform:none;width:100%}.lg-nf-cap{position:static}.lg-nf-fl,.lg-nf-prog{display:none}}
+
 /* Section 5, partners wanted (Galadriel) */
 .lg-ptn{padding:128px 0 0}
 .lg-ptn .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
