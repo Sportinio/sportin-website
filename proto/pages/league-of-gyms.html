@@ -1467,6 +1467,56 @@ html:not([data-bg]) .bgx{display:none}
 .lg-why-ugc{width:168px;height:298px;align-self:flex-start}
 .plays.vh.lg-why .w2{overflow:hidden}
 .w3 .lg-rwc{border:1px solid var(--line)!important;box-shadow:none}
+/* why: the card shelf (2026-12-17, founder request). One row of tall tinted cards that scrolls sideways and snaps
+   card by card. The first card lines up with the page column; the row runs to the right edge so the next card peeks.
+   Hover lifts a card 1% with a deeper shadow. Previous and next buttons show only when the row overflows. */
+.lg-sh{--sw:min(1124px,calc(100vw - 48px));--sp:calc((100vw - var(--sw)) / 2);margin:128px 0 0}
+.lg-sh-hd{width:var(--sw);margin:0 auto}
+.lg-sh .plh{text-align:left;margin:0}
+.lg-sh-sc{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--sp);scrollbar-width:none;padding:24px 0 32px;margin-top:16px}
+.lg-sh-sc::-webkit-scrollbar{display:none}
+.lg-sh-sc:focus-visible{outline:2px solid var(--rot);outline-offset:-2px}
+.lg-sh-l{list-style:none;margin:0;padding:0 var(--sp);display:flex;gap:20px;width:max-content}
+.lg-sh-c{flex:none;width:min(440px,calc(100vw - 72px));height:500px;scroll-snap-align:start;border-radius:18px;overflow:hidden;position:relative;
+  background:var(--sh-bg);box-shadow:2px 4px 12px rgba(10,16,32,.08);transition:transform .3s cubic-bezier(0,0,.5,1),box-shadow .3s cubic-bezier(0,0,.5,1)}
+.lg-sh-c article{height:100%;display:flex;flex-direction:column;padding:30px 30px 0;box-sizing:border-box}
+.lg-sh-c.c1{--sh-bg:#FBF1DA}.lg-sh-c.c2{--sh-bg:#E5EDFF}.lg-sh-c.c3{--sh-bg:#E3F3EA}
+:root[data-theme=dark] .lg-sh-c.c1{--sh-bg:#2A2416}:root[data-theme=dark] .lg-sh-c.c2{--sh-bg:#16203A}:root[data-theme=dark] .lg-sh-c.c3{--sh-bg:#14271E}
+@media(hover:hover) and (pointer:fine){.lg-sh-c:hover{transform:scale(1.01);box-shadow:2px 4px 16px rgba(10,16,32,.16)}}
+.lg-sh-e{margin:0;font:600 12px/16px var(--body);color:var(--ink3)}
+.lg-sh-c h3{margin:6px 0 0;font:600 28px/32px var(--body);letter-spacing:-.4px;color:var(--ink);text-wrap:balance}
+.lg-sh-c article>p:not(.lg-sh-e){margin:10px 0 0;font:400 17px/25px var(--desc);color:var(--ink3)}
+.lg-sh-v{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center}
+.lg-sh .lg-pod{padding-bottom:76px}
+.lg-sh-ugc{display:block;width:200px;height:270px;object-fit:cover;object-position:top;border-radius:20px 20px 0 0;box-shadow:0 -1px 12px rgba(10,16,32,.10)}
+.lg-sh .pv.rw{align-items:flex-end;padding-bottom:40px}
+/* the homepage reward card rules are scoped to .plays.vh; the shelf is not a plays block, so they are repeated here */
+.lg-sh .rwc{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:44px 16px 20px;border-radius:16px;background:#fff}
+.lg-sh .rws{position:absolute;top:14px;left:50%;transform:translateX(-50%);height:22px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;
+  font:600 12px/1 var(--body);color:var(--ink3);background:rgba(10,16,32,.05);white-space:nowrap}
+.lg-sh .rwc .rwi{width:112px;height:112px;object-fit:contain;mix-blend-mode:multiply}
+.lg-sh .rwc h4{margin:12px 0 0;font:600 17px/22px var(--body);color:var(--ink)}
+.lg-sh .rwc .stp{justify-content:center;margin:6px 0 0}
+.lg-sh .rwb{display:block;width:100%;height:4px;margin-top:14px;border-radius:2px;background:rgba(10,16,32,.08);overflow:hidden}
+.lg-sh .rwb i{display:block;height:100%;width:var(--p);border-radius:inherit;background:#1f7a3a}
+.lg-sh .lg-rwc{width:180px;background:#fff;border:0!important;box-shadow:0 2px 12px rgba(10,16,32,.10)}
+/* each card is one link, like a store product card, marked by a round chevron button in the bottom right corner:
+   prizes go to the season, the brand card to how it works, your own prizes to the end block */
+.lg-sh-a{display:block;height:100%;color:inherit;text-decoration:none;border-radius:inherit}
+.lg-sh-a:focus-visible{outline:2px solid var(--rot);outline-offset:-4px}
+.lg-sh-go{position:absolute;right:20px;bottom:20px;z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.9);color:var(--ink);box-shadow:0 1px 3px rgba(10,16,32,.12)}
+.lg-sh-go svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme=dark] .lg-sh-go{background:rgba(255,255,255,.16)}
+.lg-sh-nav{width:var(--sw);margin:0 auto;display:flex;justify-content:flex-end;gap:16px}
+.lg-sh-nav[hidden]{display:none}
+.lg-sh-b{width:36px;height:36px;border:0;border-radius:50%;padding:0;cursor:pointer;background:rgba(10,16,32,.08);color:rgba(10,16,32,.56);transition:background-color .2s,color .2s,opacity .2s}
+.lg-sh-b svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lg-sh-b:hover:not(:disabled){background:rgba(10,16,32,.14);color:rgba(10,16,32,.72)}
+.lg-sh-b:disabled{opacity:.42;cursor:default}
+:root[data-theme=dark] .lg-sh-b{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+@media(max-width:1099px){.lg-sh{--sw:calc(100vw - 32px);margin-top:96px}.lg-sh-c{height:460px}.lg-sh-c h3{font-size:24px;line-height:28px}}
+@media(prefers-reduced-motion:reduce){.lg-sh-c{transition:none}.lg-sh-c:hover{transform:none}}
 /* partners: what each partner type gets */
 .lg-ptn-v{height:88px;border-radius:12px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .lg-ptn-pz img{width:44px;height:44px}
@@ -1749,18 +1799,22 @@ html:not([data-bg]) .bgx{display:none}
   </div>
 </section>
 
-<!-- Section 4 (Adrian, 2026-12-09): why gyms join. Galadriel: an uneven bento of real plates (not three equal cards),
-     the homepage plays cells (glass, plus corners). Words: Meera. -->
-<section class="plays v vh gl lg-why" id="why" aria-labelledby="lgWhyT">
-  <h2 class="plh" id="lgWhyT">What your gym gets from a season.</h2>
-  <div class="plg">
-    <article class="step w1" aria-labelledby="lgWhy1"><div class="stx"><h3 id="lgWhy1">Prizes for your gym and your members.</h3><p>Play other gyms round after round. The season ends with a final and prizes for the winners.</p></div>
-      <div class="lg-why-v lg-pod" aria-hidden="true"><img src="/medals/silver.png" alt="" width="256" height="256"><img class="p1" src="/medals/gold.png" alt="" width="256" height="256"><img src="/medals/bronze.png" alt="" width="256" height="256"></div></article>
-    <article class="step w2" aria-labelledby="lgWhy2"><div class="stx"><h3 id="lgWhy2">A bond with your brand.</h3><p>Clients and staff push together for something bigger than themselves, and they do it under your gym&rsquo;s name.</p></div>
-      <div class="lg-why-v" aria-hidden="true"><img class="lg-why-ugc" src="/proto/media/ugc/weekly.jpg" alt="" width="1080" height="1920" loading="lazy" decoding="async"></div></article>
-    <article class="step w3" aria-labelledby="lgWhy3"><div class="stx"><h3 id="lgWhy3">Add your own prizes.</h3><p>Offer your own rewards on top of the league prizes to keep members moving.</p></div>
-      <div class="lg-why-v pv rw" aria-hidden="true"><div class="rwc lg-rwc" style="--p:62%"><span class="rws">Your prize</span><img class="rwi" src="/proto/media/rewards/focus.png" alt="" width="140" height="140" loading="lazy" decoding="async"><h4 data-ph>Focus drink</h4><p class="stp" data-ph>50,000 steps</p><span class="rwb"><i></i></span></div></div></article>
+<!-- Section 4 (Adrian, 2026-12-09): why gyms join. Words: Meera. 2026-12-17 (founder request): the bento becomes a card shelf
+     like a store product row: tall tinted cards in one row that scrolls sideways, snapping card by card, with round
+     previous and next buttons under it. -->
+<section class="lg-why lg-sh" id="why" aria-labelledby="lgWhyT">
+  <div class="lg-sh-hd"><h2 class="plh" id="lgWhyT">What your gym gets from a season.</h2></div>
+  <div class="lg-sh-sc" role="region" aria-labelledby="lgWhyT" tabindex="0">
+    <ul class="lg-sh-l" role="list">
+      <li class="lg-sh-c c1"><a class="lg-sh-a" href="#season" aria-labelledby="lgWhy1"><article><p class="lg-sh-e">Season prizes</p><h3 id="lgWhy1">Prizes for your gym and your members.</h3><p>Play other gyms round after round. The season ends with a final and prizes for the winners.</p>
+        <div class="lg-sh-v lg-pod" aria-hidden="true"><img src="/medals/silver.png" alt="" width="256" height="256"><img class="p1" src="/medals/gold.png" alt="" width="256" height="256"><img src="/medals/bronze.png" alt="" width="256" height="256"></div></article><span class="lg-sh-go" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M15.5 12l6 6-6 6"/></svg></span></a></li>
+      <li class="lg-sh-c c2"><a class="lg-sh-a" href="#how" aria-labelledby="lgWhy2"><article><p class="lg-sh-e">Your brand</p><h3 id="lgWhy2">A bond with your brand.</h3><p>Clients and staff push together for something bigger than themselves, and they do it under your gym&rsquo;s name.</p>
+        <div class="lg-sh-v" aria-hidden="true"><img class="lg-sh-ugc" src="/proto/media/ugc/weekly.jpg" alt="" width="1080" height="1920" loading="lazy" decoding="async"></div></article><span class="lg-sh-go" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M15.5 12l6 6-6 6"/></svg></span></a></li>
+      <li class="lg-sh-c c3"><a class="lg-sh-a" href="#enrol" aria-labelledby="lgWhy3"><article><p class="lg-sh-e">Your rewards</p><h3 id="lgWhy3">Add your own prizes.</h3><p>Offer your own rewards on top of the league prizes to keep members moving.</p>
+        <div class="lg-sh-v pv rw" aria-hidden="true"><div class="rwc lg-rwc" style="--p:62%"><span class="rws">Your prize</span><img class="rwi" src="/proto/media/rewards/focus.png" alt="" width="140" height="140" loading="lazy" decoding="async"><h4 data-ph>Focus drink</h4><p class="stp" data-ph>50,000 steps</p><span class="rwb"><i></i></span></div></div></article><span class="lg-sh-go" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M15.5 12l6 6-6 6"/></svg></span></a></li>
+    </ul>
   </div>
+  <div class="lg-sh-nav" hidden><button type="button" class="lg-sh-b" data-d="-1" aria-label="Previous card"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M20.5 12l-6 6 6 6"/></svg></button><button type="button" class="lg-sh-b" data-d="1" aria-label="Next card"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M15.5 12l6 6-6 6"/></svg></button></div>
 </section>
 
 
@@ -2498,6 +2552,17 @@ if(still.matches)ct.textContent=24; /* reduced motion: the end value */
   if(still)finish(false);else{ring.style.strokeDashoffset=1;
    once(rr,()=>{ring.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:1800,easing:'cubic-bezier(.45,0,.25,1)',fill:'forwards'}).onfinish=()=>{ring.style.strokeDashoffset=0;finish(true)}})}}
 })();
+
+/* why card shelf: the previous and next buttons move one card; they show only when the row overflows and
+   grey out at each end. Reduced motion jumps instead of gliding. */
+(()=>{const sh=document.querySelector('.lg-sh');if(!sh)return;
+ const sc=sh.querySelector('.lg-sh-sc'),nav=sh.querySelector('.lg-sh-nav'),[pv,nx]=nav.querySelectorAll('.lg-sh-b'),
+  still=matchMedia('(prefers-reduced-motion:reduce)');
+ const step=()=>{const c=sc.querySelectorAll('.lg-sh-c');return c.length>1?c[1].offsetLeft-c[0].offsetLeft:sc.clientWidth};
+ function upd(){const max=sc.scrollWidth-sc.clientWidth;nav.hidden=max<2;pv.disabled=sc.scrollLeft<2;nx.disabled=sc.scrollLeft>max-2}
+ nav.addEventListener('click',e=>{const b=e.target.closest('.lg-sh-b');if(!b||b.disabled)return;
+  sc.scrollBy({left:step()*+b.dataset.d,behavior:still.matches?'auto':'smooth'})});
+ sc.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()})();
 
 </script>
 <script src="/assets/motion/motion.js" defer></script>

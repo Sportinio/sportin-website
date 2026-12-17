@@ -293,3 +293,14 @@ if(still.matches)ct.textContent=24; /* reduced motion: the end value */
   if(still)finish(false);else{ring.style.strokeDashoffset=1;
    once(rr,()=>{ring.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:1800,easing:'cubic-bezier(.45,0,.25,1)',fill:'forwards'}).onfinish=()=>{ring.style.strokeDashoffset=0;finish(true)}})}}
 })();
+
+/* why card shelf: the previous and next buttons move one card; they show only when the row overflows and
+   grey out at each end. Reduced motion jumps instead of gliding. */
+(()=>{const sh=document.querySelector('.lg-sh');if(!sh)return;
+ const sc=sh.querySelector('.lg-sh-sc'),nav=sh.querySelector('.lg-sh-nav'),[pv,nx]=nav.querySelectorAll('.lg-sh-b'),
+  still=matchMedia('(prefers-reduced-motion:reduce)');
+ const step=()=>{const c=sc.querySelectorAll('.lg-sh-c');return c.length>1?c[1].offsetLeft-c[0].offsetLeft:sc.clientWidth};
+ function upd(){const max=sc.scrollWidth-sc.clientWidth;nav.hidden=max<2;pv.disabled=sc.scrollLeft<2;nx.disabled=sc.scrollLeft>max-2}
+ nav.addEventListener('click',e=>{const b=e.target.closest('.lg-sh-b');if(!b||b.disabled)return;
+  sc.scrollBy({left:step()*+b.dataset.d,behavior:still.matches?'auto':'smooth'})});
+ sc.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()})();
