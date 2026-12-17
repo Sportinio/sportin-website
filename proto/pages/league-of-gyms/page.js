@@ -307,7 +307,7 @@ if(still.matches)ct.textContent=24; /* reduced motion: the end value */
 
 /* Section 2, Night Final on white (2026-12-17, founder request). Scroll drives six stages (groups, top two, knockout,
    semi-finals, final, cup); nothing plays by itself. One season: gym 5 (Group B) wins it. Each win draws its line with a
-   pulse and lights the next box; losers fade. The finalists meet under a VS, then the cup rises with rays and confetti.
+   pulse (no glow, founder 2026-12-17) and lights the next box; losers fade. The finalists meet under a VS, then the cup rises with rays and confetti.
    Under 1100px wide or 640px high: the finished bracket. Reduced motion: whole stages only, no confetti, no light sway. */
 (()=>{const sec=document.querySelector('.lg-nf');if(!sec)return;
 const svg=sec.querySelector('.lg-nf-svg'),track=sec.querySelector('.lg-nf-track'),stage=sec.querySelector('.lg-nf-stage'),cap=sec.querySelector('.lg-nf-cap'),prog=sec.querySelector('.lg-nf-prog'),
@@ -318,37 +318,45 @@ const CNT=[32,16,8,4,2],LABELS=['Groups','Round of 16','Quarter-finals','Semi-fi
  CAPS=[['Every gym is drawn into a ','group of four','.'],['Then the ','top two',' of each group go through.'],['Knockout: ','win on Movement Index',' to go on.'],['','Eight become four',' in the semi-finals.'],['','Two gyms',' meet in the final.'],['','One gym',' lifts the cup.']];
 /* the season: each group's top two go through, then one winner per match; gym 5 takes the cup */
 const W=5,g2r1=new Array(32).fill(-1);
-for(let g=0;g<8;g++){g2r1[4*g+(g%4)]=2*g;g2r1[4*g+((g%4)+1)%4]=2*g+1}
+const q1=g=>4*g+(g%4),q2=g=>4*g+((g%4)+1)%4;
+for(let k=0;k<4;k++){const a=2*k,b=2*k+1;g2r1[q1(a)]=4*k;g2r1[q2(b)]=4*k+1;g2r1[q1(b)]=4*k+2;g2r1[q2(a)]=4*k+3}
 const route=[W,g2r1[W]];for(let r=2;r<=5;r++)route[r]=route[r-1]>>1;
 const win={};for(let r=1;r<=4;r++){win[r]=[];for(let j=0;j<CNT[r]/2;j++){const w=(route[r]>>1)===j?route[r]:2*j+((j*7+r*3)%2);win[r][2*j]=w===2*j;win[r][2*j+1]=w===2*j+1}}
-const adv=(r,i)=>r===0?g2r1[i]>=0:!!win[r][i],par=(r,i)=>r===0?g2r1[i]:i>>1,ghost=(r,i)=>r===0?2*(i>>2)+((i%4)<2?0:1):i>>1,onR=(r,i)=>route[r]===i;
+const adv=(r,i)=>r===0?g2r1[i]>=0:!!win[r][i],par=(r,i)=>r===0?g2r1[i]:i>>1,ghost=(r,i)=>r===0?g2r1[i]:i>>1,onR=(r,i)=>route[r]===i;
 const litT=(T,r)=>r===0?1:cl((T(r)-.7)/.3),dimT=(T,r,i)=>adv(r,i)?0:out(T(r+1)),linkU=(T,r)=>io(cl(T(r+1)/.75));
-/* layout: 16 gyms a side, columns toward the middle, the cup at the centre */
-const XL=[86,246,396,520,620],SZ=[16,20,22,24,28],CX=700,F="Instrument Sans,'Helvetica Neue',Arial,sans-serif";
-const right=(r,i)=>i>=CNT[r]/2,X=(r,i)=>right(r,i)?1400-XL[r]:XL[r],Y0=i=>{const l=i%16;return 100+l*37+Math.floor(l/4)*26};
-const memo={},Y=(r,i)=>{const k=r+'_'+i;if(k in memo)return memo[k];return memo[k]=r===0?Y0(i):r===1?(Y0(2*i)+Y0(2*i+1))/2:(Y(r-1,2*i)+Y(r-1,2*i+1))/2};
+/* layout: 16 gyms a side, columns toward the middle, the cup at the centre. Every box is 56-64 units (about 46px on a
+   1440 x 900 screen), big enough to recognise a gym's logo; each group is a 2 x 2 block (founder, 2026-12-17) */
+const XL=[86,236,372,488,584],SZ=[56,56,58,60,64],CX=700,F="Instrument Sans,'Helvetica Neue',Arial,sans-serif";
+const right=(r,i)=>i>=CNT[r]/2,mx=(rt,x)=>rt?1400-x:x,GT=k=>96+k*148,
+ gymXY=i=>{const g=i>>2,l=i%4;return[mx(g>=4,86+(l%2?31:-31)),GT(g%4)+(l>>1?90:28)]},
+ X=(r,i)=>r===0?gymXY(i)[0]:mx(right(r,i),XL[r]);
+const memo={},Y=(r,i)=>{const k=r+'_'+i;if(k in memo)return memo[k];return memo[k]=r===0?gymXY(i)[1]:r===1?((i%8)>>2?525:229)+((i%4)-1.5)*66:(Y(r-1,2*i)+Y(r-1,2*i+1))/2};
 const CY=Y(4,0);
 const elbow=(x1,y1,x2,y2)=>{const xm=(x1+x2)/2,dx=Math.sign(x2-x1),dy=Math.sign(y2-y1);if(!dy)return`M${x1} ${y1}H${x2}`;
  const rr=Math.min(10,Math.abs(y2-y1)/2,Math.abs(xm-x1));return`M${x1} ${y1}H${xm-dx*rr}Q${xm} ${y1} ${xm} ${y1+dy*rr}V${y2-dy*rr}Q${xm} ${y2} ${xm+dx*rr} ${y2}H${x2}`};
-const dpath=(r,i,j)=>r===4?`M${X(4,i)} ${CY}H${right(4,i)?CX+66:CX-66}`:elbow(X(r,i),Y(r,i),X(r+1,j),Y(r+1,j));
+/* a qualifier's line leaves its group block's inner edge at its row (offset by column, so two in one row stay apart) */
+const dpath=(r,i,j)=>r===4?`M${X(4,i)} ${CY}H${right(4,i)?CX+70:CX-70}`:r===0?elbow(mx(right(0,i),145),gymXY(i)[1]+((i%4)%2?7:-7),X(1,j),Y(1,j)):elbow(X(r,i),Y(r,i),X(r+1,j),Y(r+1,j));
 const defs=el('defs',{},svg);
-const glow=(id,sd)=>{const f=el('filter',{id,x:'-50%',y:'-50%',width:'200%',height:'200%'},defs);el('feGaussianBlur',{stdDeviation:sd,result:'b'},f);const m=el('feMerge',{},f);el('feMergeNode',{in:'b'},m);el('feMergeNode',{in:'SourceGraphic'},m)};
-glow('lgNfG',5);glow('lgNfG2',10);
 const rg=el('linearGradient',{id:'lgNfR',x1:'0',y1:'0',x2:'1',y2:'0'},defs);el('stop',{offset:'0','stop-color':'#6E9BFF','stop-opacity':'.32'},rg);el('stop',{offset:'1','stop-color':'#6E9BFF','stop-opacity':'0'},rg);
 for(let r=0;r<5;r++)[0,1].forEach(sd=>{el('text',{x:sd?1400-XL[r]:XL[r],y:58,'text-anchor':'middle',fill:'#8A93A6','font-family':F,'font-size':12,'font-weight':600,'letter-spacing':'.4'},svg).textContent=LABELS[r]});
-for(let g=0;g<8;g++){const x=X(0,4*g),y1=Y0(4*g)-17,y2=Y0(4*g+3)+17;
- el('rect',{x:x-18,y:y1,width:36,height:y2-y1,rx:10,fill:'rgba(7,81,251,.03)',stroke:g===1?'rgba(7,81,251,.45)':'rgba(7,81,251,.14)'},svg);
- el('text',{x:g<4?x-34:x+34,y:(y1+y2)/2,'text-anchor':'middle','dominant-baseline':'middle',fill:g===1?'#0751FB':'#A3ACBD','font-family':F,'font-size':13,'font-weight':600},svg).textContent='ABCDEFGH'[g]}
-for(let r=0;r<5;r++)for(let i=0;i<CNT[r];i++)el('path',{d:dpath(r,i,r===4?0:ghost(r,i)),fill:'none',stroke:'rgba(7,81,251,.14)','stroke-width':1.2},svg);
+for(let g=0;g<8;g++){const rt=g>=4,t=GT(g%4);
+ el('rect',{x:rt?1400-149:23,y:t-4,width:126,height:126,rx:14,fill:'rgba(7,81,251,.03)',stroke:g===1?'rgba(7,81,251,.45)':'rgba(7,81,251,.14)'},svg);
+ el('text',{x:rt?1373:27,y:t-14,'text-anchor':rt?'end':'start',fill:g===1?'#0751FB':'#8A93A6','font-family':F,'font-size':13,'font-weight':600},svg).textContent='Group '+'ABCDEFGH'[g]}
+for(let r=0;r<5;r++)for(let i=0;i<CNT[r];i++)if(r||adv(0,i))el('path',{d:dpath(r,i,r===4?0:ghost(r,i)),fill:'none',stroke:'rgba(7,81,251,.14)','stroke-width':1.2},svg);
 const links=[];
 for(let r=0;r<5;r++)for(let i=0;i<CNT[r];i++)if(adv(r,i)){const rt=onR(r,i),d=dpath(r,i,par(r,i));
- links.push({r,e:el('path',{d,fill:'none',stroke:rt?'#0751FB':'#6E9BFF','stroke-width':rt?3:1.8,'stroke-linecap':'round',pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':1,filter:'url(#lgNfG)'},svg),
-  c:el('path',{d,fill:'none',stroke:'#2E6BFF','stroke-width':rt?5:3.5,'stroke-linecap':'round',pathLength:1,'stroke-dasharray':'.07 3',opacity:0,filter:'url(#lgNfG2)'},svg)})}
+ links.push({r,e:el('path',{d,fill:'none',stroke:rt?'#0751FB':'#6E9BFF','stroke-width':rt?3:1.8,'stroke-linecap':'round',pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':1},svg),
+  c:el('path',{d,fill:'none',stroke:'#2E6BFF','stroke-width':rt?5:3.5,'stroke-linecap':'round',pathLength:1,'stroke-dasharray':'.07 3',opacity:0},svg)})}
 const nodes=[];
-for(let r=0;r<5;r++)for(let i=0;i<CNT[r];i++){const x=X(r,i),y=Y(r,i),z=SZ[r],g=el('g',{},svg),rt=onR(r,i);
- el('rect',{x:x-z/2,y:y-z/2,width:z,height:z,rx:z*.28,fill:'#fff',stroke:'#D3DAE8'},g);
- nodes.push({r,i,g,x,y,f:el('rect',{x:x-z/2,y:y-z/2,width:z,height:z,rx:z*.28,fill:rt?'#0751FB':'#DCE6FF',stroke:rt?'#0751FB':'#6E9BFF',opacity:0,filter:'url(#lgNfG)'},g)})}
-const you=el('g',{opacity:0},svg);{const x=X(0,W)+20,y=Y0(W);el('rect',{x,y:y-11,width:70,height:22,rx:11,fill:'#0751FB'},you);el('text',{x:x+35,y:y+1,'text-anchor':'middle','dominant-baseline':'middle',fill:'#fff','font-family':F,'font-size':12,'font-weight':600},you).textContent='Your gym'}
+/* each box: white tile with a logo slot (a gym's logo replaces the grey mark); winning: blue frame, tinted slot */
+for(let r=0;r<5;r++)for(let i=0;i<CNT[r];i++){const x=X(r,i),y=Y(r,i),z=SZ[r],g=el('g',{},svg),rt=onR(r,i),m=z-16;
+ el('rect',{x:x-z/2,y:y-z/2,width:z,height:z,rx:12,fill:'#fff',stroke:'#D3DAE8','stroke-width':1.5},g);
+ el('rect',{x:x-m/2,y:y-m/2,width:m,height:m,rx:8,fill:'#EEF2FA'},g);
+ const f=el('g',{opacity:0},g);
+ el('rect',{x:x-m/2,y:y-m/2,width:m,height:m,rx:8,fill:rt?'rgba(7,81,251,.22)':'rgba(7,81,251,.10)'},f);
+ el('rect',{x:x-z/2,y:y-z/2,width:z,height:z,rx:12,fill:'none',stroke:rt?'#0751FB':'#6E9BFF','stroke-width':rt?3:2},f);
+ nodes.push({r,i,g,x,y,f})}
+const you=el('g',{opacity:0},svg);{const x=86,y=GT((W>>2)%4)-18;el('rect',{x,y:y-11,width:70,height:22,rx:11,fill:'#0751FB'},you);el('text',{x:x+35,y:y+1,'text-anchor':'middle','dominant-baseline':'middle',fill:'#fff','font-family':F,'font-size':12,'font-weight':600},you).textContent='Your gym'}
 const rays=el('g',{opacity:0},svg);for(let k=0;k<14;k++)el('polygon',{points:'0,-7 520,-38 520,38 0,7',fill:'url(#lgNfR)',transform:`rotate(${k*360/14})`},rays);
 const vs=el('text',{x:CX,y:CY+2,'text-anchor':'middle','dominant-baseline':'middle',fill:'#0A1020','font-family':"Fustat,'Helvetica Neue',Arial,sans-serif",'font-size':54,'font-weight':700,opacity:0},svg);vs.textContent='VS';
 const cw=96,ch=cw*1886/834,cup=el('image',{href:'/leagueofbrands/lob_cup.png',x:CX-cw/2,y:CY-ch/2,width:cw,height:ch,opacity:0},svg);
