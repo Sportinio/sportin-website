@@ -36,9 +36,9 @@
     });
   }
 
-  // 2 Spotlight and 3 Tilt on the four audience cards (homepage) and the three Why cells (League of Clubs)
+  // 2 Spotlight and 3 Tilt on the four audience cards
   if (fine && !reduced) {
-    $$('.wcard, .lg-why .step').forEach((c) => {
+    $$('.wcard').forEach((c) => {
       c.classList.add('fx-host');
       const s = document.createElement('span');
       s.className = 'fx-spot';

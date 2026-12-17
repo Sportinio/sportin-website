@@ -228,6 +228,48 @@
 .lg-why-ugc{width:168px;height:298px;align-self:flex-start}
 .plays.vh.lg-why .w2{overflow:hidden}
 .w3 .lg-rwc{border:1px solid var(--line)!important;box-shadow:none}
+/* why: the card shelf (2026-12-17, founder request). One row of tall tinted cards that scrolls sideways and snaps
+   card by card. The first card lines up with the page column; the row runs to the right edge so the next card peeks.
+   Hover lifts a card 1% with a deeper shadow. Previous and next buttons show only when the row overflows. */
+.lg-sh{--sw:min(1124px,calc(100vw - 48px));--sp:calc((100vw - var(--sw)) / 2);margin:128px 0 0}
+.lg-sh-hd{width:var(--sw);margin:0 auto}
+.lg-sh .plh{text-align:left;margin:0}
+.lg-sh-sc{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--sp);scrollbar-width:none;padding:24px 0 32px;margin-top:16px}
+.lg-sh-sc::-webkit-scrollbar{display:none}
+.lg-sh-sc:focus-visible{outline:2px solid var(--rot);outline-offset:-2px}
+.lg-sh-l{list-style:none;margin:0;padding:0 var(--sp);display:flex;gap:20px;width:max-content}
+.lg-sh-c{flex:none;width:min(440px,calc(100vw - 72px));height:500px;scroll-snap-align:start;border-radius:18px;overflow:hidden;position:relative;
+  background:var(--sh-bg);box-shadow:2px 4px 12px rgba(10,16,32,.08);transition:transform .3s cubic-bezier(0,0,.5,1),box-shadow .3s cubic-bezier(0,0,.5,1)}
+.lg-sh-c article{height:100%;display:flex;flex-direction:column;padding:30px 30px 0;box-sizing:border-box}
+.lg-sh-c.c1{--sh-bg:#FBF1DA}.lg-sh-c.c2{--sh-bg:#E5EDFF}.lg-sh-c.c3{--sh-bg:#E3F3EA}
+:root[data-theme=dark] .lg-sh-c.c1{--sh-bg:#2A2416}:root[data-theme=dark] .lg-sh-c.c2{--sh-bg:#16203A}:root[data-theme=dark] .lg-sh-c.c3{--sh-bg:#14271E}
+@media(hover:hover) and (pointer:fine){.lg-sh-c:hover{transform:scale(1.01);box-shadow:2px 4px 16px rgba(10,16,32,.16)}}
+.lg-sh-e{margin:0;font:600 12px/16px var(--body);color:var(--ink3)}
+.lg-sh-c h3{margin:6px 0 0;font:600 28px/32px var(--body);letter-spacing:-.4px;color:var(--ink);text-wrap:balance}
+.lg-sh-c article>p:not(.lg-sh-e){margin:10px 0 0;font:400 17px/25px var(--desc);color:var(--ink3)}
+.lg-sh-v{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center}
+.lg-sh .lg-pod{padding-bottom:40px}
+.lg-sh-ugc{display:block;width:200px;height:270px;object-fit:cover;object-position:top;border-radius:20px 20px 0 0;box-shadow:0 -1px 12px rgba(10,16,32,.10)}
+.lg-sh .pv.rw{align-items:flex-end;padding-bottom:40px}
+/* the homepage reward card rules are scoped to .plays.vh; the shelf is not a plays block, so they are repeated here */
+.lg-sh .rwc{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:44px 16px 20px;border-radius:16px;background:#fff}
+.lg-sh .rws{position:absolute;top:14px;left:50%;transform:translateX(-50%);height:22px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;
+  font:600 12px/1 var(--body);color:var(--ink3);background:rgba(10,16,32,.05);white-space:nowrap}
+.lg-sh .rwc .rwi{width:112px;height:112px;object-fit:contain;mix-blend-mode:multiply}
+.lg-sh .rwc h4{margin:12px 0 0;font:600 17px/22px var(--body);color:var(--ink)}
+.lg-sh .rwc .stp{justify-content:center;margin:6px 0 0}
+.lg-sh .rwb{display:block;width:100%;height:4px;margin-top:14px;border-radius:2px;background:rgba(10,16,32,.08);overflow:hidden}
+.lg-sh .rwb i{display:block;height:100%;width:var(--p);border-radius:inherit;background:#1f7a3a}
+.lg-sh .lg-rwc{width:180px;background:#fff;border:0!important;box-shadow:0 2px 12px rgba(10,16,32,.10)}
+.lg-sh-nav{width:var(--sw);margin:0 auto;display:flex;justify-content:flex-end;gap:16px}
+.lg-sh-nav[hidden]{display:none}
+.lg-sh-b{width:36px;height:36px;border:0;border-radius:50%;padding:0;cursor:pointer;background:rgba(10,16,32,.08);color:rgba(10,16,32,.56);transition:background-color .2s,color .2s,opacity .2s}
+.lg-sh-b svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lg-sh-b:hover:not(:disabled){background:rgba(10,16,32,.14);color:rgba(10,16,32,.72)}
+.lg-sh-b:disabled{opacity:.42;cursor:default}
+:root[data-theme=dark] .lg-sh-b{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+@media(max-width:1099px){.lg-sh{--sw:calc(100vw - 32px);margin-top:96px}.lg-sh-c{height:460px}.lg-sh-c h3{font-size:24px;line-height:28px}}
+@media(prefers-reduced-motion:reduce){.lg-sh-c{transition:none}.lg-sh-c:hover{transform:none}}
 /* partners: what each partner type gets */
 .lg-ptn-v{height:88px;border-radius:12px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .lg-ptn-pz img{width:44px;height:44px}
