@@ -36,9 +36,9 @@
     });
   }
 
-  // 2 Spotlight and 3 Tilt on the four audience cards
+  // 2 Spotlight and 3 Tilt on the four audience cards (homepage) and the three Why cells (League of Clubs)
   if (fine && !reduced) {
-    $$('.wcard').forEach((c) => {
+    $$('.wcard, .lg-why .step').forEach((c) => {
       c.classList.add('fx-host');
       const s = document.createElement('span');
       s.className = 'fx-spot';
@@ -65,7 +65,9 @@
   // 4 Fade in on scroll: section titles, the audience cards, the footer.
   if (!reduced) {
     // Cards and footer keep their own draw-in animations; only headings and intro text fade in.
-    const targets = $$('#explainer h2, #plays h2, #plays .sec-hd p, #where h2, #where .sec-hd p');
+    const targets = $$('#explainer h2, #plays h2, #plays .sec-hd p, #where h2, #where .sec-hd p, '
+      // League of Clubs headings and intro text
+      + '#how .plh, #why .plh, #enrol h2, #enrol .desc, #sponsors h2, #sponsors .lg-ptn-tx p');
     const groups = new Map();
     targets.forEach((el) => {
       el.classList.add('fx-rv');
