@@ -253,7 +253,11 @@ if(still.matches)ct.textContent=24; /* reduced motion: the end value */
  /* text fade: while the next row slides over, the covered row's words and sample fade out, so only its plain surface shows through the glass */
  function cover(){hrs.forEach((r,i)=>{const n=hrs[i+1],a=r.getBoundingClientRect(),d=n?n.getBoundingClientRect().top-a.top:Infinity,f=Math.min(1,Math.max(0,d/a.height));
   r.classList.toggle('cov',!!n&&Math.abs(d)<1);r.classList.toggle('lg-fd',f<1);r.style.setProperty('--fd',f.toFixed(3))})}
- let cur=-1;function pick(){cover();const mid=innerHeight*.35;let k=0;rows.forEach(([s],i)=>{if(s.getBoundingClientRect().top<mid)k=i});
+ /* progress line: 0 when the first row sticks, 1 when the last row sits on the stack; reduced motion snaps to the active step */
+ const still=matchMedia('(prefers-reduced-motion:reduce)');
+ function prog(k){let p=0;if(still.matches)p=k/3;else for(let i=1;i<hrs.length;i++){const a=hrs[i-1].getBoundingClientRect(),b=hrs[i].getBoundingClientRect();p+=Math.min(1,Math.max(0,1-(b.top-a.top)/(a.height+24)))}
+  if(!still.matches)p/=hrs.length-1;sec.querySelector('.lg-rail').style.setProperty('--p',p.toFixed(4))}
+ let cur=-1;function pick(){cover();const mid=innerHeight*.35;let k=0;rows.forEach(([s],i)=>{if(s.getBoundingClientRect().top<mid)k=i});prog(k);
   if(k!==cur){cur=k;rail.forEach((a,i)=>{a.classList.toggle('on',i===k);if(i===k)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')})}}
  let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;pick()})},{passive:true});pick();
  rail.forEach((a,i)=>a.addEventListener('click',ev=>{ev.preventDefault();const r=rows[i][0].parentElement,t=parseFloat(getComputedStyle(r).top)||0;r.style.position='static';const y=r.getBoundingClientRect().top+scrollY-t;r.style.position='';
