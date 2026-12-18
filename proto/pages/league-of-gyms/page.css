@@ -244,11 +244,12 @@
 .lg-rail a.on{color:var(--rot);border-bottom-color:var(--rot)}
 .lg-rail a:focus-visible{outline:2px solid var(--rot);outline-offset:4px;border-radius:4px}
 /* gojiberry stacked rows: every row sticks at the same line under the header; the next row slides up over it,
-   and the stack leaves together at the end of the section. Rows are opaque so the one below is covered. */
+   and the stack leaves together at the end of the section. Each row is a light transparent glass; the row below shows softly only while the next one slides over it, and is hidden once covered. */
 .plays.vh.lg-how .plg{display:flex;flex-direction:column;gap:24px}
 .lg-hr{position:sticky;top:calc(var(--hh,80px) + 32px);height:456px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);background:#F6F8FD}
 .plays.vh.lg-how .lg-hr>.step,.plays.vh.lg-how .lg-hr>.slot{grid-row:1}
 .lg-hr.cov{visibility:hidden}
+.plays.vh.lg-how .lg-hr.cov>.slot{visibility:hidden}
 .plays.vh.lg-how .lg-hr>.step,.plays.vh.lg-how .lg-hr>.slot{min-height:0;height:100%;box-sizing:border-box}
 .plays.vh.lg-how .lg-hr>.step{grid-column:1}.plays.vh.lg-how .lg-hr>.slot{grid-column:2}
 
@@ -322,6 +323,10 @@
 .plays.vh.lg-how .lg-hr{box-shadow:0 -10px 14px -12px light-dark(rgba(10,16,32,.26),rgba(0,0,0,.6)),var(--gl-drop)}
 .plays.vh.lg-how .lg-hr:not(:last-child)>.step::before{background:var(--plus) left top/13px no-repeat}
 .plays.vh.lg-how .lg-hr:not(:last-child)>.slot::before{background:var(--plus) right top/13px no-repeat}
+/* How rows: the whole row is one small transparent glass; same shape, lines and crosses as before */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){@media(scripting:enabled){
+  .plays.vh.lg-how .lg-hr{background:rgba(246,248,253,.55);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.plays.vh.lg-how .lg-hr{background:#F6F8FD;-webkit-backdrop-filter:none;backdrop-filter:none}}
 /* Score: both numbers on one line; the leader is the only blue */
 .plays.vh.lg-how .lg-lead{position:absolute;left:0;right:0;top:calc(50% + 48px);width:max-content;margin:0 auto}
 .plays.vh.lg-how .lg-fair-c:not(.lg-fair-w) .rl{color:var(--ink3)}
