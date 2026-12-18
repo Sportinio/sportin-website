@@ -1585,8 +1585,10 @@ html:not([data-bg]) .bgx{display:none}
 })();
 </script>
 <script>
-/* DIAGNOSTIC BUILD, never merge (debug/explainer-ios-diag): live state of the explainer video for an iPhone test. */
+/* Explainer video diagnostics for an iPhone test (Adrian, 2026-12-18). Off for every visitor: it shows only when the
+   address has ?diag=1. Remove once the iPhone bug is fixed. */
 (function(){
+  if(!/[?&]diag=1(&|$)/.test(location.search))return;
   var v=document.getElementById('xvV');if(!v)return;
   var box=document.createElement('pre');
   box.style.cssText='position:fixed;left:6px;right:6px;top:6px;z-index:99999;margin:0;padding:8px;max-height:46vh;overflow:auto;font:11px/1.35 ui-monospace,Menlo,monospace;color:#0f0;background:rgba(0,0,0,.82);border-radius:8px;white-space:pre-wrap;pointer-events:auto';
