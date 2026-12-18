@@ -1595,6 +1595,15 @@ html:not([data-bg]) .bgx{display:none}
   document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(box)});if(document.body)document.body.appendChild(box);
   var log=[],t0=performance.now();
   function add(m){log.push(((performance.now()-t0)/1000).toFixed(1)+'s '+m);if(log.length>40)log.shift()}
+  /* The video's <source> reports a failed load on itself, not on the video. */
+  [].forEach.call(v.querySelectorAll('source'),function(so){so.addEventListener('error',function(){add('SOURCE ERROR '+so.getAttribute('src'))})});
+  /* Can this phone fetch the explainer files at all? Each probe asks for 2 bytes and reports status and time. */
+  ['/assets/site/media/explainer/sportin-explainer.mp4','/assets/site/media/explainer/sportin-explainer.mp4?v=probe',
+   '/assets/site/media/explainer/sportin-explainer-poster.jpg','/proto/media/card-member.mp4'].forEach(function(u){
+    var t=performance.now();
+    fetch(u,{headers:{Range:'bytes=0-1'},cache:'no-store'}).then(function(r){add('probe '+u.split('/').pop()+' '+r.status+' '+(r.headers.get('content-type')||'')+' '+Math.round(performance.now()-t)+'ms')},
+      function(e){add('probe '+u.split('/').pop()+' FAILED '+(e&&e.name)+': '+(e&&e.message))})});
+  var pi=new Image();pi.onload=function(){add('poster img ok '+pi.naturalWidth+'x'+pi.naturalHeight)};pi.onerror=function(){add('poster img FAILED')};pi.src=v.getAttribute('poster');
   ['loadstart','loadedmetadata','loadeddata','canplay','canplaythrough','playing','waiting','stalled','suspend','abort','error','emptied','pause','play','ended','webkitbeginfullscreen','webkitendfullscreen','webkitpresentationmodechanged'].forEach(function(e){
     v.addEventListener(e,function(){add('ev '+e+(e==='error'&&v.error?' code='+v.error.code+' '+(v.error.message||''):''))})});
   var op=HTMLMediaElement.prototype.play;
