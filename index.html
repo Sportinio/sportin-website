@@ -1575,11 +1575,13 @@ html:not([data-bg]) .bgx{display:none}
   },{threshold:.5}).observe(f);
   document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause();else auto()});
   s.classList.add('hold');
-  /* The rise lasts .5s (opacity, translate, filter); the timer covers a missed transitionend. */
+  /* The rise lasts .5s (opacity, translate, filter); the timer covers a missed transitionend, and waits on while
+     the frame is still fading in (a busy main thread can stretch the rise). */
   function risen(){if(shown||s.classList.contains('hold'))return;shown=true;auto()}
+  function check(){if(shown)return;if(getComputedStyle(f).opacity==='1')risen();else setTimeout(check,150)}
   /* Adding .hold above also runs the opacity transition (down to 0); risen() ignores that one. */
   f.addEventListener('transitionend',function(e){if(e.target===f&&e.propertyName==='opacity')risen()});
-  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){s.classList.remove('hold');io.disconnect();setTimeout(risen,600)}},{threshold:.3});io.observe(f);
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){s.classList.remove('hold');io.disconnect();setTimeout(check,600)}},{threshold:.3});io.observe(f);
 })();
 </script>
 </section>
