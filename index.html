@@ -1602,7 +1602,7 @@ html:not([data-bg]) .bgx{display:none}
   box.style.cssText='position:fixed;left:6px;right:6px;top:6px;z-index:99999;margin:0;padding:8px;max-height:46vh;overflow:auto;font:11px/1.35 ui-monospace,Menlo,monospace;color:#0f0;background:rgba(0,0,0,.82);border-radius:8px;white-space:pre-wrap;pointer-events:auto';
   document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(box)});if(document.body)document.body.appendChild(box);
   var log=[],t0=performance.now();
-  function add(m){log.push(((performance.now()-t0)/1000).toFixed(1)+'s '+m);if(log.length>40)log.shift()}
+  function add(m){log.push(((performance.now()-t0)/1000).toFixed(1)+'s '+m);if(log.length>60)log.shift()}
   /* The video's <source> reports a failed load on itself, not on the video. */
   [].forEach.call(v.querySelectorAll('source'),function(so){so.addEventListener('error',function(){add('SOURCE ERROR '+so.getAttribute('src'))})});
   /* Can this phone fetch the explainer files at all? Each probe asks for 2 bytes and reports status and time. */
@@ -1611,6 +1611,19 @@ html:not([data-bg]) .bgx{display:none}
     var t=performance.now();
     fetch(u,{headers:{Range:'bytes=0-1'},cache:'no-store'}).then(function(r){add('probe '+u.split('/').pop()+' '+r.status+' '+(r.headers.get('content-type')||'')+' '+Math.round(performance.now()-t)+'ms')},
       function(e){add('probe '+u.split('/').pop()+' FAILED '+(e&&e.name)+': '+(e&&e.message))})});
+  var dec={};
+  /* Decode test (2026-12-18): which files can this phone's video player open? Each test video sits off screen,
+     muted, and logs its first frame, its media error (code and message) or no answer after 10 s. */
+  [['orig','/assets/site/media/explainer/sportin-explainer.mp4?v=t1'],['noaudio','/assets/site/media/explainer/test/same-noaudio.mp4'],
+   ['audio','/assets/site/media/explainer/test/audio-only.m4a'],['l41','/assets/site/media/explainer/test/l41-audio.mp4'],
+   ['card','/proto/media/card-member.mp4?v=t1'],['runcam','/proto/media/ugc/runcam-map-watermark.mp4?v=t1']].forEach(function(t){
+    var tv=document.createElement('video'),done=false;tv.muted=true;tv.playsInline=true;tv.preload='auto';
+    tv.style.cssText='position:fixed;left:-20px;top:0;width:2px;height:2px;opacity:.01;pointer-events:none';
+    function fin(m){if(done)return;done=true;dec[t[0]]=m;add('decode '+t[0]+': '+m)}
+    tv.addEventListener('loadeddata',function(){fin('OK first frame '+tv.videoWidth+'x'+tv.videoHeight+' '+(tv.duration||0).toFixed(1)+'s')});
+    tv.addEventListener('error',function(){var e=tv.error;fin('ERROR code '+(e&&e.code)+' '+((e&&e.message)||''))});
+    setTimeout(function(){fin('no answer rs='+tv.readyState+' ns='+tv.networkState)},10000);
+    tv.src=t[1];document.body.appendChild(tv);tv.load()});
   var pi=new Image();pi.onload=function(){add('poster img ok '+pi.naturalWidth+'x'+pi.naturalHeight)};pi.onerror=function(){add('poster img FAILED')};pi.src=v.getAttribute('poster');
   ['loadstart','loadedmetadata','loadeddata','canplay','canplaythrough','playing','waiting','stalled','suspend','abort','error','emptied','pause','play','ended','webkitbeginfullscreen','webkitendfullscreen','webkitpresentationmodechanged'].forEach(function(e){
     v.addEventListener(e,function(){add('ev '+e+(e==='error'&&v.error?' code='+v.error.code+' '+(v.error.message||''):''))})});
@@ -1630,6 +1643,7 @@ html:not([data-bg]) .bgx{display:none}
       '\nvideo box '+Math.round(vr.width)+'x'+Math.round(vr.height)+' disp '+vs.display+' vis '+vs.visibility+' op '+vs.opacity+
       '\nframe op '+cs.opacity+' filter '+cs.filter+' translate '+cs.translate+' sec '+(document.getElementById('explainer')||{}).className+
       '\nvideos on page '+all.length+', playing '+pl+': '+all.filter(function(x){return !x.paused}).map(function(x){return (x.currentSrc||'').split('/').pop()}).join(', ')+
+      '\nDECODE '+Object.keys(dec).map(function(k){return k+'='+dec[k].replace('OK first frame ','OK ')}).join(' | ')+
       '\n--\n'+log.slice().reverse().join('\n');
     requestAnimationFrame(draw)}
   setInterval(function(){},1000);requestAnimationFrame(draw);
