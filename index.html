@@ -1490,7 +1490,7 @@ html:not([data-bg]) .bgx{display:none}
   <h2 class="sr" id="xvT">SportIn in 53 seconds</h2>
   <figure class="xvf" id="xvF">
     <figcaption class="sr">Video with sound, 53 seconds: why, how and what SportIn is. Sample screens, illustrative figures.</figcaption>
-    <video id="xvV" playsinline muted loop preload="none" width="1920" height="1080" tabindex="0" aria-label="SportIn explainer video. Press Space to pause or play." poster="/assets/site/media/explainer/sportin-explainer-poster.jpg"><source src="/assets/site/media/explainer/sportin-explainer.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/assets/site/media/explainer/sportin-explainer.en.vtt"></video>
+    <video id="xvV" playsinline muted loop preload="none" width="1920" height="1080" tabindex="0" aria-label="SportIn explainer video. Press Space to pause or play." poster="/assets/site/media/explainer/sportin-explainer-poster.jpg"><source src="/assets/site/media/explainer/sportin-explainer.mp4?v=4ce7925d" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/assets/site/media/explainer/sportin-explainer.en.vtt"></video>
     <button class="xvs" id="xvS" type="button" aria-pressed="false" hidden>Unmute</button>
     <div class="xvk" id="xvK" hidden><button class="xvb" id="xvB" type="button" aria-label="Pause video"><svg class="xpz" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3.2" height="11" rx="1.1" fill="currentColor"/><rect x="9.3" y="2.5" width="3.2" height="11" rx="1.1" fill="currentColor"/></svg><svg class="xpl" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 2.8v10.4a.8.8 0 0 0 1.2.7l8.3-5.2a.8.8 0 0 0 0-1.4L6.2 2.1A.8.8 0 0 0 5 2.8Z"/></svg></button><button class="xvb" id="xvX" type="button" aria-label="Watch full screen, with sound"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.75 7V2.75H7M2.75 2.75 6.6 6.6M13.25 9v4.25H9M13.25 13.25 9.4 9.4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <button class="xvp" id="xvP" type="button" aria-label="Play video, 53 seconds, with sound" hidden><i><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M12 8.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 12 8.5Z"/></svg></i></button>
@@ -1510,6 +1510,14 @@ html:not([data-bg]) .bgx{display:none}
   function go(){var r=v.play();if(r&&r.catch)r.catch(function(e){if(e&&e.name==='NotAllowedError')blocked()})}
   /* Plays by itself only while half on screen, risen in, and not paused by the visitor. */
   function auto(){if(seen&&shown&&!held)go()}
+  /* The file changed several times at the same address (2026-12-09). A phone that cached an older copy refuses the
+     source (a <source> error, no media error), so the address carries the file's hash (?v=, first 8 of its md5;
+     change it when the file changes). If the source still fails, ask once more for a fresh copy. */
+  var so=plain.querySelector('source'),retried=false;
+  if(so)so.addEventListener('error',function(){
+    if(retried)return;retried=true;
+    so.src=so.getAttribute('src').replace(/([?&])v=[^&]*/,'$1v='+Date.now().toString(36));plain.load();if(v===plain)auto();
+  });
   /* Autoplay refused (iPhone Low Power Mode, Android data saver, a browser set to never autoplay): no big start
      button; the phone pause/play button shows its play state, so a tap starts it. A refusal is not a visitor's
      pause: the next time the frame comes into view, it asks again. */
@@ -1533,7 +1541,7 @@ html:not([data-bg]) .bgx{display:none}
       if(v!==w)return;
       var mu=w.muted;c.remove();f.classList.remove('wide');v=plain;v.muted=mu;if(!mu)v.currentTime=0;auto();
     });
-    w.src='/assets/site/media/explainer/sportin-explainer-wide.'+wsrc;c.appendChild(w);f.insertBefore(c,m);v=w;box=f;
+    w.src='/assets/site/media/explainer/sportin-explainer-wide.'+wsrc+(wsrc==='mov'?'?v=6b700766':'?v=958a8f8c');c.appendChild(w);f.insertBefore(c,m);v=w;box=f;
   }
   m.hidden=false;
   p.addEventListener('click',function(e){e.stopPropagation();p.hidden=true;held=false;go()});
