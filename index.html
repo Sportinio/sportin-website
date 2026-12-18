@@ -1500,16 +1500,20 @@ html:not([data-bg]) .bgx{display:none}
    stops when it leaves. "Unmute" turns the sound on and starts the story again; "Mute" turns it off. A click on
    the picture, or Space on it, pauses and plays; a visitor's pause holds until they play again. Sound never starts
    by itself. Reduced motion: nothing plays by itself; a play disc starts it with sound and the browser's controls.
-   The frame rises in once, when 30% of it is on screen. */
+   The frame rises in once, when 30% of it is on screen, and the video asks to play only after the rise has
+   finished: iOS Safari refuses to start a muted video that is still invisible (opacity 0). */
 (function(){
   var s=document.getElementById('explainer'),f=document.getElementById('xvF'),v=document.getElementById('xvV'),
       m=document.getElementById('xvS'),p=document.getElementById('xvP');
   if(!s||!f||!v||!m||!p||!v.play)return;
-  var still=matchMedia('(prefers-reduced-motion:reduce)').matches,held=false,seen=false,box=v,key=v,plain=v;
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches,held=false,seen=false,shown=false,box=v,key=v,plain=v;
   function go(){var r=v.play();if(r&&r.catch)r.catch(function(e){if(e&&e.name==='NotAllowedError')blocked()})}
+  /* Plays by itself only while half on screen, risen in, and not paused by the visitor. */
+  function auto(){if(seen&&shown&&!held)go()}
   /* Autoplay refused (iPhone Low Power Mode, Android data saver, a browser set to never autoplay): no big start
-     button; the phone pause/play button shows its play state, as after a pause, so a tap starts it. */
-  function blocked(){if(still)return;held=true;if(sync)sync()}
+     button; the phone pause/play button shows its play state, so a tap starts it. A refusal is not a visitor's
+     pause: the next time the frame comes into view, it asks again. */
+  function blocked(){if(still)return;if(sync)sync()}
   if(still||!window.IntersectionObserver){
     p.setAttribute("data-rm","");p.hidden=false;
     p.addEventListener('click',function(){p.hidden=true;v.muted=false;v.loop=false;v.controls=true;go();v.focus({preventScroll:true})});
@@ -1527,7 +1531,7 @@ html:not([data-bg]) .bgx{display:none}
     w.addEventListener('playing',function(){f.classList.add('wide')},{once:true});
     w.addEventListener('error',function(){
       if(v!==w)return;
-      var mu=w.muted;c.remove();f.classList.remove('wide');v=plain;v.muted=mu;if(!mu)v.currentTime=0;if(seen&&!held)go();
+      var mu=w.muted;c.remove();f.classList.remove('wide');v=plain;v.muted=mu;if(!mu)v.currentTime=0;auto();
     });
     w.src='/assets/site/media/explainer/sportin-explainer-wide.'+wsrc;c.appendChild(w);f.insertBefore(c,m);v=w;box=f;
   }
@@ -1567,11 +1571,17 @@ html:not([data-bg]) .bgx{display:none}
   key.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle()}});
   new IntersectionObserver(function(es){
     seen=es[0].isIntersecting;
-    if(seen){if(!held)go()}else v.pause();
+    if(seen)auto();else v.pause();
   },{threshold:.5}).observe(f);
-  document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause();else if(seen&&!held)go()});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause();else auto()});
   s.classList.add('hold');
-  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){s.classList.remove('hold');io.disconnect()}},{threshold:.3});io.observe(f);
+  /* The rise lasts .5s (opacity, translate, filter); the timer covers a missed transitionend, and waits on while
+     the frame is still fading in (a busy main thread can stretch the rise). */
+  function risen(){if(shown||s.classList.contains('hold'))return;shown=true;auto()}
+  function check(){if(shown)return;if(getComputedStyle(f).opacity==='1')risen();else setTimeout(check,150)}
+  /* Adding .hold above also runs the opacity transition (down to 0); risen() ignores that one. */
+  f.addEventListener('transitionend',function(e){if(e.target===f&&e.propertyName==='opacity')risen()});
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){s.classList.remove('hold');io.disconnect();setTimeout(check,600)}},{threshold:.3});io.observe(f);
 })();
 </script>
 </section>
