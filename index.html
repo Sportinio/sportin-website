@@ -1584,6 +1584,38 @@ html:not([data-bg]) .bgx{display:none}
   var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){s.classList.remove('hold');io.disconnect();setTimeout(check,600)}},{threshold:.3});io.observe(f);
 })();
 </script>
+<script>
+/* DIAGNOSTIC BUILD, never merge (debug/explainer-ios-diag): live state of the explainer video for an iPhone test. */
+(function(){
+  var v=document.getElementById('xvV');if(!v)return;
+  var box=document.createElement('pre');
+  box.style.cssText='position:fixed;left:6px;right:6px;top:6px;z-index:99999;margin:0;padding:8px;max-height:46vh;overflow:auto;font:11px/1.35 ui-monospace,Menlo,monospace;color:#0f0;background:rgba(0,0,0,.82);border-radius:8px;white-space:pre-wrap;pointer-events:auto';
+  document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(box)});if(document.body)document.body.appendChild(box);
+  var log=[],t0=performance.now();
+  function add(m){log.push(((performance.now()-t0)/1000).toFixed(1)+'s '+m);if(log.length>40)log.shift()}
+  ['loadstart','loadedmetadata','loadeddata','canplay','canplaythrough','playing','waiting','stalled','suspend','abort','error','emptied','pause','play','ended','webkitbeginfullscreen','webkitendfullscreen','webkitpresentationmodechanged'].forEach(function(e){
+    v.addEventListener(e,function(){add('ev '+e+(e==='error'&&v.error?' code='+v.error.code+' '+(v.error.message||''):''))})});
+  var op=HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play=function(){var el=this,r=op.apply(el,arguments);if(el===v){add('play() called muted='+el.muted+' rs='+el.readyState);if(r&&r.then)r.then(function(){add('play() ok')},function(e){add('play() REJECT '+(e&&e.name)+': '+(e&&e.message))})}return r};
+  ['webkitEnterFullscreen','requestFullscreen','webkitRequestFullscreen'].forEach(function(n){var f=HTMLVideoElement.prototype[n];if(!f)return;HTMLVideoElement.prototype[n]=function(){add(n+'() rs='+this.readyState);try{var r=f.apply(this,arguments);if(r&&r.catch)r.catch(function(e){add(n+' REJECT '+(e&&e.name)+': '+(e&&e.message))});return r}catch(e){add(n+' THROW '+e.name+': '+e.message);throw e}}});
+  window.addEventListener('error',function(e){add('JS ERROR '+e.message+' @'+(e.lineno||''))});
+  window.addEventListener('unhandledrejection',function(e){add('UNHANDLED '+(e.reason&&(e.reason.name+': '+e.reason.message)))});
+  function draw(){
+    var f=document.getElementById('xvF'),r=f?f.getBoundingClientRect():{},cs=f?getComputedStyle(f):{},vr=v.getBoundingClientRect(),vs=getComputedStyle(v),
+        all=[].slice.call(document.querySelectorAll('video')),pl=all.filter(function(x){return !x.paused}).length,
+        c=navigator.connection||{};
+    box.textContent='EXPLAINER DIAG  '+navigator.userAgent.replace(/^Mozilla\/5.0 /,'').slice(0,90)+
+      '\nvp '+innerWidth+'x'+innerHeight+' dpr '+devicePixelRatio+' saveData='+c.saveData+' eff='+c.effectiveType+
+      '\nsrc '+(v.currentSrc||'-').split('/').pop()+'  rs='+v.readyState+' ns='+v.networkState+' paused='+v.paused+' muted='+v.muted+' t='+v.currentTime.toFixed(2)+'/'+(v.duration||0).toFixed(1)+
+      '\nbuffered '+(v.buffered.length?v.buffered.end(v.buffered.length-1).toFixed(1):0)+'s  vw/vh '+v.videoWidth+'x'+v.videoHeight+'  err '+(v.error?v.error.code:'-')+
+      '\nvideo box '+Math.round(vr.width)+'x'+Math.round(vr.height)+' disp '+vs.display+' vis '+vs.visibility+' op '+vs.opacity+
+      '\nframe op '+cs.opacity+' filter '+cs.filter+' translate '+cs.translate+' sec '+(document.getElementById('explainer')||{}).className+
+      '\nvideos on page '+all.length+', playing '+pl+': '+all.filter(function(x){return !x.paused}).map(function(x){return (x.currentSrc||'').split('/').pop()}).join(', ')+
+      '\n--\n'+log.slice().reverse().join('\n');
+    requestAnimationFrame(draw)}
+  setInterval(function(){},1000);requestAnimationFrame(draw);
+})();
+</script>
 </section>
 
 <section class="plays v vh gl" id="plays" aria-labelledby="playsT">
