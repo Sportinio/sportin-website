@@ -175,7 +175,7 @@ function resetSeeds(){
  people.forEach((a,i)=>{
   a.stride=(.228+runners[i].seed*.035)*(a.child?.71:1)*(naturalWalk[i]?1.45/1.68:2.25/1.68);
   a.cycles=0;
-  
+
  });
  simTick=0;
 }
@@ -459,7 +459,118 @@ function distribute(){
  people.forEach((a,i)=>{a.target=targets[i];a.extra=0;a.prev=null});
  offsets.fill(0)
 }
-function draw(t,p,x=.5,y=.5,levels=[0,0,0]){
+// Story progress is separate from the original race clock. Pausing the race
+// preserves every foot position as the connections between people disappear.
+const paths=new T.BufferGeometry(),edges=new T.LineSegments(paths,new T.LineBasicMaterial({color:0x72baff,transparent:true,opacity:0,depthWrite:false}));
+edges.frustumCulled=false;edges.renderOrder=-2;scene.add(edges);
+const bluewave=surface(tex((c,w,h)=>{
+ const g=c.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);
+ ['#329aff00','#2090ff21','#6bcfffc7','#1857f900'].forEach((col,i)=>g.addColorStop([0,.81,.925,1][i],col));
+ c.fillStyle=g;c.fillRect(0,0,w,h)
+},512,512),1,1,-2.62,-2);
+Object.assign(bluewave.material,luminous);
+const glow=blobs(0x408fff,scene,n);
+Object.assign(glow.material,luminous);
+function connections(){
+ const origins=people.map(a=>lane(a.place.start+a.place.distance,a.place.side));
+ const hero=people.findIndex(a=>a.place.focus),coords=[];
+ people.forEach(a=>{a.partner=0});
+ origins.forEach(([x,y],i)=>{
+  const neighbors=origins.map(([x0,y0],j)=>({j,r:Math.hypot(x0-x,y0-y)})).sort((a,b)=>a.r-b.r);
+  const a=people[i];
+  a.distanceToLight=Math.hypot(x-spotlight[0],y-spotlight[1]);
+  a.shade=saved[i].style.color;
+
+  if(i===hero){
+   people[neighbors[1].j].partner=1;
+   people[neighbors[2].j].partner=2
+  }
+  for(const near of neighbors.slice(1,4)){
+   const [u,v]=origins[near.j];
+   if(near.r<1.17)coords.push(x,y,-2.5,u,v,-2.5)
+  }
+ });
+ const factor=1+2.5/cz;
+ for(let j=0;j<coords.length;j++)if(j%3!==2)coords[j]*=factor;
+ paths.setAttribute('position',new T.Float32BufferAttribute(coords,3));
+}
+function ring(k,u){
+ const a=TAU*u;
+ return [.42-(3.04+(k-1)*.201)*Math.cos(a),(2.37+(k-1)*.197)*Math.sin(a)]
+}
+const teamLoop=ribbon(u=>ring(1,u),[.18,.53,1],false);
+const teamColors=[[.19,.74,1],[1,.44,.12]];
+const bands=[0,2].map((k,i)=>ribbon(u=>ring(k,u),teamColors[i],false));
+let print;
+function makePrint(){
+ const n=1800,per=150,grooves=20,arches=[],runners=[],group=new T.Group();
+ scene.add(group);
+ const glows=blobs(0x3a6fff,group,n),shadows=blobs(0x00010d,group,n),crowd=window.createCrowd(group,n);
+ let seed=151;
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+ const finger=vec(),q2=quat();
+for(let j=0;j<grooves;j++){
+ const r=.017+j*.027;
+ let pts=[];
+ for(let k=0;k<=128;k++){
+  const u=k/128,theta=clamp((u-.25)*2)*PI,a=Math.max(0,(.25-u)*4),b=Math.max(0,(u-.75)*4);
+  let d=a+b,h=.61-Math.sin(theta)*r*1.48+d*.65;
+  let x=.879-r*.795*Math.cos(theta)-d*.113-.155*(h-.61)+.039*Math.sin(7*h+1.6*r)+.034*Math.cos(5*h+1.5*r);
+  pts.push(project(x,h,-.35+(.5-h)*-3.1));
+ }
+ let curve=new T.CatmullRomCurve3(pts),g=[];
+ for(let k=0;k<=256;k++){
+  const s=k/256,point=curve.getPointAt(s),D=curve.getTangentAt(s).multiplyScalar(j%2?-1:1);
+  const F=vec(D.x,D.y,D.z-.38*D.y).normalize(),R=vec(0,.78,.62).cross(F).normalize(),N=F.clone().cross(R);
+  const q=quat().setFromRotationMatrix(axis.makeBasis(R,N,F));g.push({point,q})
+ }
+ arches.push(g)
+}
+for(let i=0;i<n;i++){
+ let l=i%12,j=Math.floor(i/12),g=i%grooves,k=Math.floor(i/grooves),wave=2.35*Math.sin(j*.067);
+ const white=rand()<.067||Math.abs(l-5-wave)<1.54||((l===10||l===11)&&rand()<.65);
+ runners.push({s:(j+(l%2)*.49+rand()*.28)/per,dl:(l-5.5)*.11+.018*(rand()-.5),scale:.225+rand()*.035,white,phase:rand(),arch:g,seq:(k+rand()*.34+3.16*Math.sin(g))/90,seed:rand(),night:g%5===1||rand()<.286});
+}
+
+ for(let i=0;i<n;i++)runners[i].source=vec(...ring(i%3,i*.618034),0);
+ return function show(t,s){
+  group.visible=s>6.015;
+  if(!group.visible)return;
+  const amount=smooth(6.015,6.53,s);
+  glows.material.opacity=.21*amount;shadows.material.opacity=.59*amount;
+  let idx=0;
+  for(let i=0;i<n;i++){
+   const a=runners[i];
+   const r=smooth(6.015+a.seed*.241,6.346+a.phase*.192,s);
+   if(r<.012)continue;
+  const lane=arches[a.arch],slot=((a.seq+1+t*.0058*(a.arch%2?-1:1))%1+1)%1*256;
+  const k=Math.floor(slot),j=slot-k,from=lane[k],to=lane[k+1];
+  finger.copy(from.point).lerp(to.point,j);
+  q2.copy(from.q).slerp(to.q,j);
+  // Close the route below the frame. A raw modulo wrap would teleport
+  // a pedestrian during a partially completed scroll transition.
+  if(slot<10||slot>246){
+   const f=smooth(246,266,slot<10?slot+256:slot);
+   finger.copy(lane[246].point).lerp(lane[10].point,f);
+   q2.copy(lane[246].q).slerp(lane[10].q,f);
+  }
+  finger.x+=(a.seed-.5)*.029;finger.y+=.016*Math.sin(t+a.seed*6);
+
+   const scale=(.228+a.seed*.035)*Math.sqrt(r);
+   pos.copy(a.source).lerp(finger,r);
+   m.compose(pos,q2,scl.setScalar(scale));
+   crowd.set(i,m,a.night,a.phase,false);
+   m.makeScale(.24*r,.24*r,1).setPosition(pos);glows.setMatrixAt(idx,m);
+   v.copy(pos);v.x-=.207*r;v.y-=.107*r;v.z-=.09;
+   flatQ.setFromAxisAngle(vecZ,.43);
+   m.compose(v,flatQ,scl.set(.736*r,.068*r,1));shadows.setMatrixAt(idx++,m)
+  }
+  glows.count=shadows.count=idx;
+  glows.instanceMatrix.needsUpdate=shadows.instanceMatrix.needsUpdate=true;
+  crowd.update(t,1)
+ }
+}
+function draw(t,p,x=.5,y=.5,levels=[0,0,0],s=p>1?p+2:p){
  const elapsed=t-lastDraw,travelDelta=Math.abs(p-lastScroll),reverse=p<lastScroll;
  const slew=elapsed>0&&elapsed<.14&&travelDelta<.12;
  if(lastDraw<0||elapsed<0){clock=t;arranged=false;simTick=-1}
@@ -479,7 +590,7 @@ function draw(t,p,x=.5,y=.5,levels=[0,0,0]){
  nightShadows.material.opacity=.65;foot.material.opacity=.81;
  updateSeeds(clock,(x-cx)*sw,(.5-y)*sh,1-smooth(.015,.16,p));
  if(p<=.04)arranged=false;
- else if(!arranged){organize();distribute()}
+ else if(!arranged){organize();distribute();connections()}
  const focusProgress=smooth(1.015,1.589,p),sports=smooth(2.16,2.45,p);
  const dissolve=smooth(1.05,1.38,p);
  if(p>1&&pool.material.blending!==T.CustomBlending)Object.assign(pool.material,luminous);
@@ -508,13 +619,40 @@ function draw(t,p,x=.5,y=.5,levels=[0,0,0]){
    loop.distance=travelTo(p,k)+smooth(2.13,2.4498,p)*shift;
    b.flow.value=loop.distance/lap+.026*t;
  }
+ const isolation=s>1&&s<3;
+ const attention=smooth(2.396,2.52,s)*(1-smooth(2.56,2.719,s));
+ const reconnect=smooth(2.72,2.998,s);
+ const team=smooth(4.466,4.914,s),match=smooth(4.968,5.25,s);
+ const closing=smooth(5.975,6.385,s);
+ const links=smooth(1.025,1.235,s)*(1-smooth(1.345,1.7,s));
+ const signal=smooth(2.72,2.88,s)*(1-smooth(2.925,3.073,s));
+ edges.visible=isolation&&links>0;edges.material.opacity=.39*links;
+ bluewave.visible=signal>0;
+ if(bluewave.visible){
+   bluewave.position.copy(project(cx+spotlight[0]/sw,.5-spotlight[1]/sh,-2.62));
+   bluewave.scale.setScalar((.085+14.2*reconnect)*(1+2.62/cz));
+   bluewave.material.opacity=.74*signal
+ }
+ glow.visible=isolation;glow.material.opacity=.46*links+.54*signal+.48*attention;
+ track.material.opacity*=1-smooth(1.078,1.52,s)*(1-smooth(2.929,3,s));
+ pool.material.opacity*=(1-.84*team)*(1-closing);
+ for(const loop of circuits)loop.uniforms.amount.value*=1-team;
+ [teamLoop,...bands].forEach((loop,index)=>{
+   const u=loop.uniforms;
+   u.open.value=1.055;u.goal.value=0;
+   u.amount.value=team*(1-closing)*(index===0?1-.87*match:.88*match);
+   u.flow.value=t*(index===2?.055:.045);
+   u.target.value=index===0?.73:index===1?.79:.61;
+   loop.mesh.visible=u.amount.value>0
+ });
  const along=Math.atan2(ux,-uy);
  for(let i=0;i<n;i++){
    const a=people[i],b=a.parent||a,r=runners[i],entry=saved[i],style=entry.style;
    const scale=(.228+r.seed*.035)*(a.child?.71:1);
    let A=b.direction,dx=b.x+Math.cos(A)*a.offset,dy=b.y+Math.sin(A)*a.offset;
    let phase=r.phase+a.cycles;
-   style.walk=b.walk;style.bright=1;style.alpha=1;
+   style.walk=b.walk;style.bright=1;style.alpha=1;style.cycle=0;
+   let presence=1;
    if(arranged){
     const l=a.place,dist=Math.hypot(l.x-dx,l.y-dy);
     const form=smooth(.04+.014*r.seed,.263+.016*r.phase,p);
@@ -536,7 +674,12 @@ function draw(t,p,x=.5,y=.5,levels=[0,0,0]){
      const formEnd=1.595+k*.034+r.phase*.038;
      const join=smooth(formStart,formEnd,p);
      const d=distance+circuits[k].distance;
-     const [fx,fy]=circuit(k,d),[tx,ty]=circuit(k,d+.008);
+     let [fx,fy]=circuit(k,d),[tx,ty]=circuit(k,d+.008);
+     if(team>0){
+       const [rx,ry]=ring(k,d/lap),[nx,ny]=ring(k,(d+.008)/lap);
+       fx=mix(fx,rx,team);fy=mix(fy,ry,team);
+       tx=mix(tx,nx,team);ty=mix(ty,ny,team);
+     }
      const tangent=Math.atan2(tx-fx,fy-ty);
      if(l.focus){
        const [bx,by]=branchPoint(0,focusProgress),[nx,ny]=branchPoint(0,focusProgress+.001);
@@ -551,7 +694,7 @@ function draw(t,p,x=.5,y=.5,levels=[0,0,0]){
      }
      style.walk=k===0||sports<.26+r.phase*.37;
      const cycle=k===2&&bikes?smooth(.15+.18*r.seed,.77+.18*r.seed,sports):0;
-     style.alpha=1-cycle;
+     style.cycle=cycle;style.alpha=1-cycle;
      const before=a.prev||lane(l.start+l.distance,l.side);
      const displacement=Math.hypot(dx-before[0],dy-before[1]);
      const stride=scale*mix(style.walk?1.45/1.68:2.25/1.68,2.85,cycle);
@@ -567,25 +710,58 @@ function draw(t,p,x=.5,y=.5,levels=[0,0,0]){
       pool.position.copy(project(cx+dx/sw,.5-dy/sh,-2.9));style.bright+=lit*.48
     }else style.bright-=lit*(1-smooth(1.22+r.phase*.085,1.54+r.phase*.1,p))*(.45+.32*smooth(1.3,4.6,l.distance));
    }
+   if(arranged){
+    style.color=a.shade;
+    if(isolation){
+      const dim=smooth(1.004,1.26,s)*(1-smooth(2.9,3,s));
+      const fall=smooth(1.136+.703*r.seed,1.416+.703*r.seed,s);
+      presence=1-fall;
+      if(a.partner){
+        const departure=1.69+.118*a.partner;
+        const leaving=smooth(departure,departure+.277,s);
+        dx+=.49*leaving;dy+=.41*leaving;
+        phase+=.629*leaving/(scale*.863);
+        presence=1-smooth(departure+.107,departure+.294,s)
+      }
+      if(a.place.focus)presence=1;
+      const response=smooth(a.distanceToLight-.51,a.distanceToLight+.16,reconnect*6.8);
+      presence=mix(presence,1,Math.max(attention,response));
+      style.bright=mix(style.bright,a.place.focus?1.48:a.partner?1.37:1.04,dim);
+      v.copy(project(cx+dx/sw,.5-dy/sh,-2.6));
+      const pulse=signal*Math.exp(-Math.abs(reconnect*6.8-a.distanceToLight)*2.1);
+      const size=(.26+.54*pulse+.14*attention)*presence;
+      m.makeScale(size,size,1).setPosition(v);glow.setMatrixAt(i,m);
+    }
+    if(team>0){
+      const side=a.target.k===1?a.target.j%2:a.target.k/2;
+      if(match>r.seed)style.color=side?5:7;
+      style.bright+=.18*team;
+      presence=1-smooth(6.028+.07*r.phase,6.257+.065*r.phase,s)
+    }
+   }
+   style.alpha*=presence;
    pos.copy(project(cx+dx/sw,.5-dy/sh,-.35-dy/sh*3.1));
    up.set(0,.78,.62).normalize();forw.set(Math.sin(A),-Math.cos(A)*up.z,Math.cos(A)*up.y);
    right.copy(up).cross(forw).normalize();q.setFromRotationMatrix(axis.makeBasis(right,up,forw));
    if(!entry.heading)entry.heading=q.clone();
    else if(slew){entry.heading.rotateTowards(q,elapsed*4.55+travelDelta*6);q.copy(entry.heading)}
    else entry.heading.copy(q);
-   const reach=a.child?.71:1,stretch=(.89+.19*r.seed)*(.96+.04*ready)*reach,angle=.43+(1-ready)*Math.sin(r.sway)*.16;
+   const reach=presence*(a.child?.71:1),stretch=(.89+.19*r.seed)*(.96+.04*ready)*reach,angle=.43+(1-ready)*Math.sin(r.sway)*.16;
    flatQ.setFromAxisAngle(vecZ,angle);v.copy(pos);v.z-=.031;
    m.compose(v,flatQ,scl.set(.14*reach,.073*reach,1));foot.setMatrixAt(i,m);
    v.x-=Math.cos(angle)*.25*stretch;v.y-=Math.sin(angle)*.25*stretch;v.z-=.059;
    m.compose(v,flatQ,scl.set(.78*stretch,.069*reach*.36,1));nightShadows.setMatrixAt(i,m);
    if(style.alpha>.001)pedestrians.set(i,pos,scale,q,phase,style,false);
-   if(style.alpha<1&&bikes){
-    style.opacity=1-style.alpha;
+   if(style.cycle>0&&presence>0&&bikes){
+    style.opacity=style.cycle*presence;
     const dir=forw.set(0,0,1).applyQuaternion(q);
     bikes.set(a.target.j,pos,scale,Math.atan2(dir.x,dir.z/.78),phase,style)
    }
  }
  foot.instanceMatrix.needsUpdate=nightShadows.instanceMatrix.needsUpdate=true;
+ if(isolation)glow.instanceMatrix.needsUpdate=true;
+ if(s>6.015&&!print)print=makePrint();
+ print?.(t,s);
  pedestrians.update();bikes?.update();renderer.render(scene,camera)
 }
 return draw

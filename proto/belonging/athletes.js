@@ -201,7 +201,7 @@ const mat=new T.ShaderMaterial({
   vec3 skin=mix(vec3(.14,.052,.026),vec3(.93,.57,.34),athlete.z);
   vec3 base=part<1.5?top:part<2.5?mix(vec3(.012,.023,.052),vec3(.008,.051,.37),athlete.w):part<3.5?skin:part<4.5?mix(vec3(.015,.009,.006),vec3(.18,.075,.026),athlete.w*athlete.w):vec3(.92,.96,1.);
   if(part>5.5)base=mix(vec3(.01,.08,.72),vec3(.95,.28,.05),athlete.z);
- 
+
   float key=max(0.,dot(n,normalize(vec3(-5.,8.,7.))));
   float edge=max(0.,dot(n,normalize(vec3(6.,3.,-7.))));
   float fres=pow(max(0.,1.-max(0.,dot(n,view))),2.);

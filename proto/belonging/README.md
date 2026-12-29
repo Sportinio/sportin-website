@@ -2,23 +2,36 @@
 
 ## Claude handoff
 
-This checkpoint preserves the V14 desktop prototype and narration drafts before the next design pass. The only HTML changes relocate dependencies. Keep this checkpoint available for comparison.
+The desktop preview follows one walker from a shared start through isolation, individual goals, a team competition, a sponsor reward and the community fingerprint. It closes with four ways a business can use SportIn. This is a silent, scroll-driven prototype. The text files in `Voiceover/` are archived drafts. Voice playback has been dropped.
 
 ## Local preview
 
-Place this directory at `proto/belonging/` in the website. Run the following from the website root to serve the preview and shared fonts.
+From the website root, run
 
 ```sh
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Open [the introduction](http://127.0.0.1:8765/proto/belonging/) in a desktop browser with WebGL enabled. Jump to [the isolated walker](http://127.0.0.1:8765/proto/belonging/#opportunity) or [the walking levels](http://127.0.0.1:8765/proto/belonging/#levels).
+Open [the introduction](http://127.0.0.1:8765/proto/belonging/) in a desktop browser with WebGL enabled. Serving the website root keeps the shared jersey artwork available. The live typography uses Google Fonts and requires a connection on first load.
 
-Scroll in either direction or use the arrow keys to step through the story. Home and End jump to the endpoints. Replay runs the full 48-second sequence. At the end, activate each in-track activity label to cycle its goals. Book a demo opens the external SportIn Calendly page.
+Scroll in either direction. The footer cue, arrow keys and Page Up or Page Down move one beat at a time. Home and End go to the endpoints. Replay runs the full 105-second story. Space pauses motion outside focused controls. The three activity labels after the walking levels cycle through different goals by click, Enter or Space. Book a demo opens the live SportIn Calendly page.
 
-## Files and next work
+| URL fragment | Scroll position | Scene |
+| --- | ---: | --- |
+| `#problem` or `#opportunity` | 1 | Isolated walker |
+| `#cost` | 2.26 | Cost of disengagement |
+| `#belonging` | 2.87 | Building belonging |
+| `#levels` | 3.63 | Bronze, Silver and Gold walking challenges |
+| `#team` | 5.3 | League of Brands |
+| `#rewards` | 5.72 | Earned jersey |
+| `#fingerprint` | 6.55 | Community identity |
+| `#business` | 7 | Benefits and demo |
 
-- `index.html` owns the typography, controls, scroll timing and goal selections. The shared Inter Medium and Bold files in `../../ogfonts/` match the prototype byte for byte.
-- `scene.js` renders the animation with `three.min.js`, `athletes.js`, `atlas.webp` and `cycle.js`. Keep the artwork, `licenses/` and `THREE-LICENSE.txt` with the scene.
-- `Voiceover/SportIn-Eleven-v4.txt` is the full script. `Voiceover/Clips/` contains individual passages. `Voiceover/Scroll-cues.txt` describes intended choreography. The script extends beyond this prototype. The cues are creative direction for future work.
-- After the checkpoint, align the narration with the available scenes, implement scroll-linked voice playback and match the live website fonts. This version has no audio playback.
+The community goal and distances for Team Blue and Team Amber are illustrative figures. They do not use live member data.
+
+## Implementation
+
+- `index.html` owns the copy, navigation, controls and timeline. It imports the same Google Fonts stylesheet as the homepage, using Fustat 400 for headlines and Instrument Sans 400 and 600 for body text and controls.
+- `scene.js` receives the full scroll position `s` from 0 to 7 and the original movement position `p`. The latter stays at 1 during the cost sequence, resumes at `s = 3` and stops at 2.8. Change timing in both files together.
+- The scene uses `three.min.js`, `athletes.js`, `atlas.webp` and `cycle.js`. Keep the tier artwork, SportIn logos, `licenses/` and `THREE-LICENSE.txt` with the preview.
+- `reward.js` positions the shared `../../sportin-shirt.png` on the same timeline. The animation reverses with scroll.
