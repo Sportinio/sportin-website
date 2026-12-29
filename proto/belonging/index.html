@@ -5,9 +5,10 @@
 <title>SportIn — We all move differently.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Inter:wght@400;600;700;800&family=Fustat:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Instrument+Serif:ital@1&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;--title:'Fustat','Helvetica Neue',Arial,sans-serif;--ink:#030407;--blue:#062afb;--gutter:3.18vw;--ease:cubic-bezier(.16,.88,.25,1)}
+@font-face{font-family:SportInDisplay;src:url(../../ogfonts/Inter-Bold.ttf) format('truetype');font-weight:700 800;font-display:swap}
+:root{--body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;--title:'Inter',SportInDisplay,'Helvetica Neue',Arial,sans-serif;--accent:'Instrument Serif','Times New Roman',serif;--ink:#030407;--blue:#062afb;--gutter:3.18vw;--ease:cubic-bezier(.16,.88,.25,1)}
 *{box-sizing:border-box}
 html{scrollbar-width:none;overscroll-behavior:none}
 html::-webkit-scrollbar{display:none}
@@ -49,12 +50,19 @@ header nav button[aria-current]:after,header nav button:hover:after{transform:sc
 .cta{background:var(--blue);border-radius:100px;font-size:15px;font-weight:600;min-height:clamp(36px,4.6vh,60px);padding:.43em 1.12em;color:white;letter-spacing:-.01em}
 .cta:hover{background:#003dd5;transform:translateY(-2px);box-shadow:0 6px 16px #0e45f82e}
 .story{position:absolute;left:3.65vw;top:42.5%;pointer-events:none;transform:translateY(-50%);will-change:transform,opacity}
-.story h1,.story h2{margin:0;font:400 min(6.39vw,11.3vh)/1.1667 var(--title);letter-spacing:-.03333em}
+.story h1,.story h2{margin:0;font:700 min(6.39vw,11.3vh)/1.02 var(--title);letter-spacing:-.058em;word-spacing:.018em}
 .story h1 span,.story h2 span{display:block;width:max-content;transform-origin:left;white-space:nowrap;margin-left:-.039em}
+.story h1,.identity h2,.outcome h2,#final h2{font-weight:800;letter-spacing:-.061em}
+.story h1 .lyric,.story h2 .lyric{font:italic 400 1.41em/.95 var(--accent);letter-spacing:-.033em;word-spacing:.012em;margin:.025em 0 0 -.012em; padding-right:.085em}
+.story h2 .lyric{font-size:1.32em}
+#final h2 .lyric{font-size:1.24em}
+.identity h2 .lyric{font-size:1.58em}
+#start p{color:#d8e1f4}
+.story h2 .lead-in{font:600 .47em/1.3 var(--body);letter-spacing:-.015em;margin-bottom:.3em;color:#acbcdd}
 .story p{margin:3.55vh 0 0;font-size:min(1.69vw,2.95vh);line-height:1.3;letter-spacing:-.018em}
 #start{color:white}#start p{max-width:23em;text-wrap:balance}#start h1{font-size:min(6.7vw,12vh)}#night{opacity:1}body{background:#01040b}#ask,#race,#final{opacity:0;color:white;top:45%;width:41vw}
 #ask h2{font-size:min(4.63vw,8.35vh)}
-#race span{margin:.19em 0;will-change:opacity,transform}
+#race span{will-change:opacity,transform}
 #final h2{font-size:min(6.04vw,10.6vh)}
 #ask span,#final span{will-change:opacity,transform}
 #cue{gap:10px;height:40px}
@@ -88,6 +96,7 @@ header nav button[aria-current]:after,header nav button:hover:after{transform:sc
 .beat h2{font-size:min(var(--size),8.6vh)}
 .beat .muted{color:#acbcdd}
 .beat .echo{margin-top:.37em}
+.beat[data-at="3.035"] h2{font-size:min(7.8vw,13.8vh);font-weight:800}
 .identity h2{font-size:min(6.3vw,11.2vh)}
 .identity p{font:400 min(1.6vw,2.85vh)/1.48 var(--body);margin-top:2.4vh;color:#acbcdd;letter-spacing:-.016em}
 .identity p span{display:block}
@@ -121,7 +130,8 @@ header nav button[aria-current]:after,header nav button:hover:after{transform:sc
 .rail button:is(:hover,:focus-visible) span{opacity:1}
 .rail button:is(:hover,:focus-visible):before{background:white}
 #race h2{font-size:min(4.05vw,7.2vh)}
-#race span:nth-child(n+2){color:#acbcdd}
+#race h2 span:nth-child(2){font-size:1.78em;line-height:1.05;font-weight:800;color:#e0e9ff;letter-spacing:-.063em;margin-top:.17em}
+#race h2 span:nth-child(3){font-size:2.22em;line-height:1.06;color:#b5ceff;margin-top:0}
 #however h2{font-size:min(4.85vw,8.35vh)}
 #feeling h2{font-size:min(4.5vw,7.85vh)}
 .story .detail{font:400 min(1.63vw,2.9vh)/1.38 var(--body);color:#bfceeb;max-width:22em;text-wrap:balance;letter-spacing:-.013em;margin-top:2.5vh}
@@ -140,17 +150,17 @@ header nav button[aria-current]:after,header nav button:hover:after{transform:sc
 <a class="cta" target="_blank" rel="noopener" href="https://calendly.com/sportin">Book a demo</a>
 </header>
 <section class="story" id="start">
-<h1><span>We all move</span> <span>differently.</span></h1>
+<h1><span>We all move</span> <span class="lyric">differently.</span></h1>
 <p>Bring your community together through sport.</p>
 </section>
 <section class="story" id="ask" aria-hidden="true">
 <h2><span>So why do we</span> <span>put everyone</span> <span>in the same</span> <span>game?</span></h2>
 </section>
 <section class="story" id="race" aria-hidden="true">
-<h2><span>The same people win.</span> <span>Again.</span> <span>And again.</span></h2>
+<h2><span>The same people win.</span> <span>Again.</span> <span class="lyric">And again.</span></h2>
 </section>
 <section class="story" id="final" aria-hidden="true">
-<h2><span>What about</span> <span>everyone else?</span></h2>
+<h2><span>What about</span> <span class="lyric">everyone else?</span></h2>
 <p class="detail">Two friends started together. Only one is still in the race.</p>
 </section>
 <section class="story" id="win" aria-hidden="true">
@@ -176,10 +186,10 @@ header nav button[aria-current]:after,header nav button:hover:after{transform:sc
 <h2><span>You can buy</span> <span>attention.</span></h2>
 </section>
 <section class="story beat" data-at="2.87" style="--size:5.25vw" aria-hidden="true" inert>
-<h2><span>You have to</span> <span>build belonging.</span></h2>
+<h2><span>You have to</span> <span>build</span> <span class="lyric">belonging.</span></h2>
 </section>
-<section class="story beat" data-at="3.035" style="--size:5.74vw" aria-hidden="true" inert>
-<h2><span>This is SportIn.</span></h2>
+<section class="story beat" data-at="3.035" style="--size:7.8vw" aria-hidden="true" inert>
+<h2><span class="lead-in">This is</span> <span>SportIn.</span></h2>
 <p class="detail"><span>Turn movement into connection.</span></p>
 </section>
 <section class="story beat" data-at="4.9" style="--size:4.68vw" aria-hidden="true" inert>
@@ -197,7 +207,7 @@ header nav button[aria-current]:after,header nav button:hover:after{transform:sc
 <h2><span>A place in</span> <span>your pack.</span></h2><p class="detail"><span>It’s Sunday morning again. This time, someone’s waiting for you.</span></p>
 </section>
 <section class="story beat identity" data-at="6.55" aria-hidden="true" inert>
-<h2><span>We Belong</span> <span>Together.</span></h2>
+<h2><span>We Belong</span> <span class="lyric">Together.</span></h2>
 <p><span>One community. Your community.</span> <span>By SportIn.</span></p>
 </section>
 <section class="story beat outcome" data-at="7" style="--size:4.42vw" aria-hidden="true" inert>
@@ -228,7 +238,7 @@ header nav button[aria-current]:after,header nav button:hover:after{transform:sc
 <script src="athletes.js"></script>
 <script src="cycle.js"></script>
 <script src="scene.js?v=5"></script>
-<script src="reward.js?v=4"></script>
+<script src="reward.js?v=5"></script>
 <script src="metrics.js?v=4"></script>
 <script>
 (()=>{
@@ -269,7 +279,19 @@ const chapters=['#feeling','#however'].map(id=>[$(id),all(id+' span')]);
 const scores=all('.score');
 const narrative=all('.beat').map(el=>({el,at:Number(el.dataset.at),lines:[...el.querySelectorAll('span,dl,a')]}));
 const anchors={problem:1,opportunity:1,cost:2.26,belonging:2.87,intro:3.035,levels:3.63,community:5.005,team:5.3,rewards:5.72,fingerprint:6.55,business:7};
+// Keep the type inside its column across font swaps. Preserve natural letter proportions.
+const displays=all('.story h1,.story h2');
+function fitType(){
+ displays.forEach(h=>h.style.removeProperty('font-size'));
+ const sizes=displays.map(h=>{
+  const wide=Math.max(...Array.from(h.children,line=>line.offsetWidth));
+  const maximum=innerWidth*(h.parentNode===front?.38:.402);
+  return wide>maximum?parseFloat(getComputedStyle(h).fontSize)*maximum/wide:0;
+ });
+ displays.forEach((h,i)=>{if(sizes[i])h.style.fontSize=sizes[i]+'px'});
+}
 function size(){
+ fitType();
  const sx=Math.min(1,16/9*innerHeight/innerWidth),sy=Math.min(1,9/16*innerWidth/innerHeight);
  names.forEach((v,i)=>{v.style.left=tiers[i].style.left=(69+3.7*sx)+'%';v.style.top=tiers[i].style.top=(50+(-25.5+26*i)*sy)+'%'});
 
@@ -333,6 +355,7 @@ function updateChapters(){
  });
 }
 document.fonts.ready.then(size);
+document.fonts.addEventListener("loadingdone",fitType);
 addEventListener('resize',size);
 addEventListener('pointermove',ev=>{tx=clamp(ev.clientX/innerWidth);ty=clamp(ev.clientY/innerHeight)},{passive:true});
 addEventListener('wheel',stop,{passive:true});

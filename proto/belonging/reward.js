@@ -8,17 +8,20 @@
   root.innerHTML = `
     <style>
       #jersey-reward {
-        position:absolute; z-index:2; left:72%; top:50%; margin:0;
-        width:min(43vw,74vh); aspect-ratio:1; transform:translate(-50%,-50%);
+        position:absolute; z-index:2; top:50%; margin:0;
+        /* Match the camera’s 14 × 7.875 view and the team ring’s +0.42 offset. */
+        --unit:min(calc(100vw / 14),calc(100vh / 7.875));
+        left:calc(69% + .42 * var(--unit));
+        width:calc(4.2 * var(--unit)); height:calc(3.2 * var(--unit)); transform:translate(-50%,-50%);
         pointer-events:none; isolation:isolate; color:white;
       }
       #jersey-reward .pool {
-        position:absolute; inset:-20%; border-radius:50%;
+        position:absolute; inset:-6%; border-radius:50%;
         background:radial-gradient(ellipse at 50% 42%,#688eff94 0%,#284bff47 21%,transparent 48%),
                    radial-gradient(ellipse at center,#04091ffa 0%,#040c23ea 34%,transparent 70%);
       }
       #jersey-reward .floor {
-        position:absolute; width:86%; height:12%; left:7%; top:73.5%;
+        position:absolute; width:56%; height:10%; left:22%; top:65%;
         background:radial-gradient(ellipse,#ffe7856e 0%,#fdb33322 28%,#2d6dff21 44%,transparent 70%);
       }
       #jersey-reward .wave {
@@ -26,7 +29,7 @@
         border:1px solid #ffdf97; box-shadow:0 0 12px #f7bc4e7a,inset 0 0 12px #ffdf872e;
       }
       #jersey-reward .kit {
-        position:absolute; height:73.5%; width:49%; top:8%; left:25.5%;
+        position:absolute; height:63%; aspect-ratio:2/3; top:9%; left:34%;
         filter:drop-shadow(0 1.4vh 1.4vh #0009) drop-shadow(0 0 1.8vh #407cff69);
       }
       #jersey-reward img {display:block;width:100%;height:100%}
@@ -36,23 +39,23 @@
         mix-blend-mode:screen;
       }
       #jersey-reward figcaption {
-        position:absolute; top:85%; width:100%; display:flex; align-items:center;
+        position:absolute; top:76%; width:100%; display:flex; align-items:center;
         justify-content:center; gap:.52em; letter-spacing:-.03em; font-weight:500;
-        font-size:clamp(15px,min(1.48vw,2.4vh),32px);
+        font-size:clamp(13px,calc(.19 * var(--unit)),32px);
       }
       #jersey-reward svg {width:1.28em;height:1.28em;filter:drop-shadow(0 0 8px #ffc24155)}
       #jersey-reward .target, #jersey-reward .redeem {
-        position:absolute; width:100%; text-align:center; top:4%; color:#c0d7fa;
-        font-size:clamp(13px,min(1.19vw,2.1vh),26px); font-variant-numeric:tabular-nums;
+        position:absolute; width:100%; text-align:center; top:2%; color:#c0d7fa; white-space:nowrap;
+        font-size:clamp(11px,calc(.15 * var(--unit)),26px); font-variant-numeric:tabular-nums;
         text-shadow:0 2px 6px #000; letter-spacing:-.012em;
       }
       #jersey-reward .target b {color:#fff;font-weight:600}
-      #jersey-reward .redeem {top:92%;color:#e2ebff}
+      #jersey-reward .redeem {top:86%;color:#e2ebff}
     </style>
     <div class="pool"></div><div class="floor"><div class="wave"></div></div>
     <div class="kit"><img alt="" src="../../sportin-shirt.png"><div class="glint"></div></div>
     <div class="target">Sponsor challenge &nbsp;·&nbsp; <b></b> / 10.000 steps</div>
-    <div class="redeem">Show your pass at the club shop to collect.</div>
+    <div class="redeem">Collect at the club shop.</div>
     <figcaption>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="11" fill="#ffda67"/>
@@ -85,7 +88,7 @@
     kit.style.opacity=.49+.51*reveal;
     root.style.opacity = enter*(1-exit);
     kit.style.transform = still ? 'none' :
-      'translateY('+((1-enter)*12-exit*9-1.6*Math.sin(Math.PI*pulse))+'%) scale('+
+      'translateY('+((1-enter)*10-exit*6-1.6*Math.sin(Math.PI*pulse))+'%) scale('+
       (.79+.21*enter-.14*exit)+')';
     glint.style.opacity = still ? 0 : .49*Math.sin(Math.PI*pulse);
     glint.style.backgroundPosition = (100-100*pulse)+'% 0';

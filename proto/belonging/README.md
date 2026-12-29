@@ -12,7 +12,7 @@ From the website root, run
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Open [the introduction](http://127.0.0.1:8765/proto/belonging/) in a desktop browser with WebGL enabled. Serving the website root keeps the shared jersey artwork available. The live typography uses Google Fonts and requires a connection on first load.
+Open [the introduction](http://127.0.0.1:8765/proto/belonging/) in a desktop browser with WebGL enabled. Serving the website root keeps the shared jersey artwork available. The editorial typography uses Google Fonts and requires a connection on first load.
 
 Scroll in either direction over 18 viewport heights. Use the right-hand dots to jump between chapters. Hover or focus to see a chapter name. The footer cue, arrow keys and Page Up or Page Down move one beat at a time. Home and End go to the endpoints. Replay runs the full 70-second story. Space pauses motion outside focused controls. The three activity labels after the walking levels cycle through different goals by click, Enter or Space. Book a demo opens the live SportIn Calendly page.
 
@@ -33,7 +33,7 @@ The community goal and distances for Team Blue and Team Amber are illustrative f
 
 ## Implementation
 
-- `index.html` owns the copy, navigation, controls and timeline. It imports the same Google Fonts stylesheet as the homepage, using Fustat 400 for headlines and Instrument Sans 400 and 600 for body text and controls.
+- `index.html` owns the copy, navigation, controls and timeline. Headlines use Inter 700 and 800 with selective Instrument Serif 400 italics. Body copy and controls use Instrument Sans 400 and 600. The local Inter Bold file in `../../ogfonts/` provides a fallback. Headline size adapts to the available column after fonts load.
 - `scene.js` receives the full scroll position `s` from 0 to 7 and the original movement position `p`. The latter stays at 1 during the cost sequence, resumes at `s = 3` and stops at 2.8. Change timing in both files together.
 - The scene uses `three.min.js`, `athletes.js`, `atlas.webp` and `cycle.js`. Keep the tier artwork, SportIn logos, `licenses/` and `THREE-LICENSE.txt` with the preview.
 - `metrics.js` updates step counters, individual contributions and the live example standings.
