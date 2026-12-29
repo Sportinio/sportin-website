@@ -12,7 +12,7 @@
 html{scrollbar-width:none;overscroll-behavior:none}
 html::-webkit-scrollbar{display:none}
 body{margin:0;color:var(--ink);font:400 16px/1.3 var(--body);letter-spacing:-.01em;background:#f5f6f9;-webkit-font-smoothing:antialiased}
-main{height:3460vh}
+main{height:1900vh}
 .stage{position:sticky;top:0;width:100%;height:100vh;isolation:isolate;overflow:clip;display:flow-root}
 .stage>*{position:absolute}
 canvas,#room,#sky,#night,#matte{inset:0;width:100%;height:100%;display:block;pointer-events:none}
@@ -42,10 +42,10 @@ button:active,a:active{transform:scale(.97)}
 button:focus-visible,a:focus-visible{outline:2px solid #4986ff;outline-offset:4px}
 .brand{height:44px;gap:.68vw}
 .brand img{width:10vw;min-width:104px;display:block}.brand .mark{width:2.33vw;min-width:24px}
-nav{display:flex;position:absolute;left:50%;transform:translateX(-50%);gap:3.35vw;align-items:center}
-nav button{min-height:44px;position:relative}
-nav button:after{content:'';position:absolute;left:0;right:0;bottom:10%;height:2px;border-radius:4px;background:currentColor;transition:transform .4s var(--ease);transform:scaleX(0);transform-origin:left}
-nav button:hover:after{transform:scaleX(1)}
+header nav{display:flex;position:absolute;left:50%;transform:translateX(-50%);gap:3.35vw;align-items:center}
+header nav button{min-height:44px;position:relative}
+header nav button:after{content:'';position:absolute;left:0;right:0;bottom:10%;height:2px;border-radius:4px;background:currentColor;transition:transform .4s var(--ease);transform:scaleX(0);transform-origin:left}
+header nav button[aria-current]:after,header nav button:hover:after{transform:scaleX(1)}
 .cta{background:var(--blue);border-radius:100px;font-size:15px;font-weight:600;min-height:clamp(36px,4.6vh,60px);padding:.43em 1.12em;color:white;letter-spacing:-.01em}
 .cta:hover{background:#003dd5;transform:translateY(-2px);box-shadow:0 6px 16px #0e45f82e}
 .story{position:absolute;left:3.65vw;top:42.5%;pointer-events:none;transform:translateY(-50%);will-change:transform,opacity}
@@ -54,7 +54,6 @@ nav button:hover:after{transform:scaleX(1)}
 .story p{margin:3.55vh 0 0;font-size:min(1.69vw,2.95vh);line-height:1.3;letter-spacing:-.018em}
 #start{color:white}#start p{max-width:23em;text-wrap:balance}#start h1{font-size:min(6.7vw,12vh)}#night{opacity:1}body{background:#01040b}#ask,#race,#final{opacity:0;color:white;top:45%;width:41vw}
 #ask h2{font-size:min(4.63vw,8.35vh)}
-#race h2{font-size:min(3.43vw,6.53vh)}
 #race span{margin:.19em 0;will-change:opacity,transform}
 #final h2{font-size:min(6.04vw,10.6vh)}
 #ask span,#final span{will-change:opacity,transform}
@@ -82,7 +81,6 @@ nav button:hover:after{transform:scaleX(1)}
 .name[inert]{pointer-events:none}
 .next{color:white;opacity:0;top:48%;width:41vw}
 .next h2{font-size:min(4.79vw,8.35vh)}
-#however h2{font-size:min(6.23vw,10.6vh)}
 #goals h2 span:first-child{color:#fff}
 #feeling h2 span:first-child{color:#acbcdd}
 #win h2{font-size:min(4.72vw,8.35vh)}
@@ -102,9 +100,9 @@ nav button:hover:after{transform:scaleX(1)}
 .league b:nth-of-type(2){color:#ffc185}
 .league span{text-align:right;font-variant-numeric:tabular-nums}
 .outcome{top:49%}
-.outcome dl{display:grid;grid-template-columns:max-content auto;gap:.88em 1.24em;line-height:1.35;font-size:min(1.28vw,2.26vh);letter-spacing:-.012em;margin:3.9vh 0 4vh}
-.outcome dt{color:#acbcdd;font-weight:600}
-.outcome dd{margin:0}
+.outcome dl{line-height:1.35;letter-spacing:-.012em;font-size:min(1.36vw,2.39vh);margin:3vh 0 3.2vh}
+.outcome dt{font-weight:600;color:white;margin:.83em 0 .11em}
+.outcome dd{margin:0;color:#bac9e7}
 .outcome .cta{display:inline-flex;min-height:44px;padding:0 22px}
 .outcome:not([inert]){pointer-events:auto}
 .tier{opacity:0;pointer-events:none;display:flex;align-items:center;gap:min(.62vw,1.1vh);font-size:min(1.47vw,2.61vh);line-height:1.17;color:white;letter-spacing:-.032em;white-space:nowrap;will-change:transform,opacity}
@@ -115,16 +113,30 @@ nav button:hover:after{transform:scaleX(1)}
 .tier img{display:block}
 .tier i{position:absolute;bottom:0;right:2%;border-radius:100%;background:var(--tone);color:#061427;box-shadow:0 0 0 2px #091427;display:grid;place-items:center;width:1em;height:1em}
 .tier svg{width:63%;height:63%}
+.rail{display:flex;flex-direction:column;right:.7vw;top:50%;transform:translateY(-50%);z-index:4;color:white}
+.rail button{position:relative;width:32px;height:clamp(25px,4vh,40px);border-radius:16px}
+.rail button:before{content:'';width:5px;height:5px;border-radius:50%;background:#ffffff80;transition:background .3s,box-shadow .3s}
+.rail button[aria-current]:before{background:white;box-shadow:0 0 0 4px #081026,0 0 0 5px #a4bcffb0}
+.rail button span{position:absolute;right:100%;opacity:0;white-space:nowrap;pointer-events:none;background:#091120ed;padding:6px 12px;border-radius:20px;font-size:14px;transition:opacity .2s}
+.rail button:is(:hover,:focus-visible) span{opacity:1}
+.rail button:is(:hover,:focus-visible):before{background:white}
+#race h2{font-size:min(4.05vw,7.2vh)}
+#race span:nth-child(n+2){color:#acbcdd}
+#however h2{font-size:min(4.85vw,8.35vh)}
+#feeling h2{font-size:min(4.5vw,7.85vh)}
+.story .detail{font:400 min(1.63vw,2.9vh)/1.38 var(--body);color:#bfceeb;max-width:22em;text-wrap:balance;letter-spacing:-.013em;margin-top:2.5vh}
+.story .detail span{display:block}
+@media(max-width:1100px){header nav{gap:2vw}}
 </style></head>
 <body>
 <img id="people-atlas" hidden alt="" src="atlas.webp" decoding="async" fetchpriority="high">
 <main><div class="stage light-text">
 <div id="room"></div><div id="sky"></div><div id="night"></div>
-<canvas role="img" aria-label="Walkers and runners share a starting line. The runners pull ahead and leave a walker behind. Three walking challenges celebrate bronze, silver and gold finishes. Choose a goal for walking, running or cycling. The athletes come together as a team, earn a jersey and form a fingerprint."></canvas>
+<canvas role="img" aria-label="Walkers and runners share a starting line. The runners pull ahead and leave a walker behind. Three walking challenges celebrate bronze, silver and gold finishes. Two friends lose sight of each other and reunite. Choose a goal for walking, running or cycling. The athletes come together as a team, earn a jersey and form a fingerprint."></canvas>
 <div id="matte"></div>
 <header>
 <button class="brand" aria-label="SportIn, back to the beginning"><img class="mark" src="sportin-mark.svg" alt=""><img src="sportin-wordmark-blue.svg" alt="SportIn"></button>
-<nav aria-label="Explore SportIn"><button>Communities</button><button>Challenges</button><button>Rewards</button></nav>
+<nav aria-label="Explore SportIn"><button>Communities</button><button>Challenges</button><button>Competitions</button><button>Rewards</button></nav>
 <a class="cta" target="_blank" rel="noopener" href="https://calendly.com/sportin">Book a demo</a>
 </header>
 <section class="story" id="start">
@@ -132,13 +144,14 @@ nav button:hover:after{transform:scaleX(1)}
 <p>Bring your community together through sport.</p>
 </section>
 <section class="story" id="ask" aria-hidden="true">
-<h2><span>So why do we</span> <span>expect everyone</span> <span>to play the</span> <span>same game?</span></h2>
+<h2><span>So why do we</span> <span>put everyone</span> <span>in the same</span> <span>game?</span></h2>
 </section>
 <section class="story" id="race" aria-hidden="true">
-<h2><span>A single competition.</span> <span>A single leaderboard.</span> <span>The same people winning.</span></h2>
+<h2><span>The same people win.</span> <span>Again.</span> <span>And again.</span></h2>
 </section>
 <section class="story" id="final" aria-hidden="true">
 <h2><span>What about</span> <span>everyone else?</span></h2>
+<p class="detail">Two friends started together. Only one is still in the race.</p>
 </section>
 <section class="story" id="win" aria-hidden="true">
 <h2><span>It starts with</span> <span>giving everyone</span> <span>a chance to</span> <span>succeed.</span></h2></section>
@@ -146,7 +159,7 @@ nav button:hover:after{transform:scaleX(1)}
 <h2><span>Give every</span> <span>walker a goal</span> <span>within reach.</span></h2>
 </section>
 <section class="story next" id="feeling" aria-hidden="true"><h2><span>Different levels.</span> <span>The same feeling</span> <span>of achievement.</span></h2></section>
-<section class="story next" id="however" aria-hidden="true"><h2><span>However</span> <span>they move.</span></h2></section>
+<section class="story next" id="however" aria-hidden="true"><h2><span>Let them walk,</span> <span>run or ride.</span></h2><p class="detail">Select an activity on the track to change the goal.</p></section>
 <section class="story beat" data-at="1.32" style="--size:4.52vw" aria-hidden="true" inert>
 <h2><span>When people feel</span> <span>left behind,</span> <span class="muted">they stop</span> <span class="muted">showing up.</span></h2>
 </section>
@@ -154,7 +167,7 @@ nav button:hover:after{transform:scaleX(1)}
 <h2><span>Slowly, they stop</span> <span>feeling like</span> <span class="muted">they belong.</span></h2>
 </section>
 <section class="story beat" data-at="1.96" style="--size:4.1vw" aria-hidden="true" inert>
-<h2><span>When one person</span> <span>leaves, someone</span> <span>else has one less</span> <span class="muted">reason to stay.</span></h2>
+<h2><span>When one person</span> <span>leaves…</span> <span class="muted">Someone else has</span> <span class="muted">one less reason</span> <span class="muted">to stay.</span></h2>
 </section>
 <section class="story beat" data-at="2.26" style="--size:3.2vw" aria-hidden="true" inert>
 <h2><span>Members who don’t renew.</span> <span class="echo">Employees who feel</span> <span>disconnected.</span> <span class="echo">Followers who never</span> <span>become customers.</span></h2>
@@ -165,29 +178,34 @@ nav button:hover:after{transform:scaleX(1)}
 <section class="story beat" data-at="2.87" style="--size:5.25vw" aria-hidden="true" inert>
 <h2><span>You have to</span> <span>build belonging.</span></h2>
 </section>
+<section class="story beat" data-at="3.035" style="--size:5.74vw" aria-hidden="true" inert>
+<h2><span>This is SportIn.</span></h2>
+<p class="detail"><span>Turn movement into connection.</span></p>
+</section>
 <section class="story beat" data-at="4.9" style="--size:4.68vw" aria-hidden="true" inert>
-<h2><span>Give them a goal</span> <span>they can only</span> <span class="muted">reach together.</span></h2>
+<h2><span>Every effort</span> <span>moves everyone</span> <span class="muted">forward.</span></h2>
+<p class="detail"><span>Set a distance your community can only reach together.</span></p>
 </section>
 <section class="story beat" data-at="5.3" style="--size:4.44vw" aria-hidden="true" inert>
 <h2><span>Give them a team</span> <span>to fight for.</span> <span class="echo muted">League of Brands.</span></h2>
 </section>
 <section class="story beat" data-at="5.72" style="--size:4.88vw" aria-hidden="true" inert>
-<h2><span>Give them</span> <span>rewards they</span> <span class="muted">can earn.</span></h2>
+<h2><span>Turn</span> <span>sponsorship into</span> <span class="muted">participation.</span></h2>
+<p class="detail"><span>Let fans unlock sponsor rewards by walking, running or cycling.</span></p>
 </section>
 <section class="story beat" data-at="6.15" style="--size:5.74vw" aria-hidden="true" inert>
-<h2><span>A place in</span> <span>your pack.</span></h2>
+<h2><span>A place in</span> <span>your pack.</span></h2><p class="detail"><span>It’s Sunday morning again. This time, someone’s waiting for you.</span></p>
 </section>
 <section class="story beat identity" data-at="6.55" aria-hidden="true" inert>
 <h2><span>We Belong</span> <span>Together.</span></h2>
 <p><span>One community. Your community.</span> <span>By SportIn.</span></p>
 </section>
 <section class="story beat outcome" data-at="7" style="--size:4.42vw" aria-hidden="true" inert>
-<h2><span>When people</span> <span>belong, they</span> <span>come back.</span></h2>
+<h2><span>Belonging is</span> <span>good for business.</span></h2>
 <dl>
-<dt>Retention</dt><dd>Give members a fresh goal each week.</dd>
-<dt>Engagement</dt><dd>Keep fans involved between matches.</dd>
-<dt>Acquisition</dt><dd>Invite locals to earn a gym guest pass.</dd>
-<dt>New revenue</dt><dd>Offer paid training groups to followers.</dd>
+<dt>Bring people in.</dt><dd>Turn challenges into invitations.</dd>
+<dt>Keep them coming back.</dt><dd>Give members a shared goal each week.</dd>
+<dt>Create new revenue.</dt><dd>Offer paid groups and sponsored rewards.</dd>
 </dl>
 <a class="cta" target="_blank" rel="noopener" href="https://calendly.com/sportin">Book a demo</a></section>
 <div class="score" aria-hidden="true">
@@ -197,6 +215,7 @@ nav button:hover:after{transform:scaleX(1)}
 <b>Team Blue</b><span>4.210 km</span>
 <b>Team Amber</b><span>4.036 km</span>
 </div>
+<nav class="rail" aria-label="Story chapters"></nav>
 <footer>
 <button id="cue"><svg viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v17m-6-6 6 6 6-6"/></svg><span>Scroll to explore</span></button>
 <div class="actions">
@@ -208,8 +227,9 @@ nav button:hover:after{transform:scaleX(1)}
 <script src="three.min.js"></script>
 <script src="athletes.js"></script>
 <script src="cycle.js"></script>
-<script src="scene.js"></script>
-<script src="reward.js"></script>
+<script src="scene.js?v=5"></script>
+<script src="reward.js?v=4"></script>
+<script src="metrics.js?v=4"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],stage=$('.stage'),front=$('#start'),end=$('#final'),sky=$('#sky'),night=$('#night'),cue=$('#cue'),play=$('#play'),replay=$('#replay'),progress=$('#progress'),reduced=matchMedia('(prefers-reduced-motion: reduce)'),canvas=$('canvas');
@@ -248,7 +268,7 @@ const tiers=['Bronze','Silver','Gold'].map((tier,i)=>{
 const chapters=['#feeling','#however'].map(id=>[$(id),all(id+' span')]);
 const scores=all('.score');
 const narrative=all('.beat').map(el=>({el,at:Number(el.dataset.at),lines:[...el.querySelectorAll('span,dl,a')]}));
-const anchors={problem:1,opportunity:1,cost:2.26,belonging:2.87,levels:3.63,team:5.3,rewards:5.72,fingerprint:6.55,business:7};
+const anchors={problem:1,opportunity:1,cost:2.26,belonging:2.87,intro:3.035,levels:3.63,community:5.005,team:5.3,rewards:5.72,fingerprint:6.55,business:7};
 function size(){
  const sx=Math.min(1,16/9*innerHeight/innerWidth),sy=Math.min(1,9/16*innerWidth/innerHeight);
  names.forEach((v,i)=>{v.style.left=tiers[i].style.left=(69+3.7*sx)+'%';v.style.top=tiers[i].style.top=(50+(-25.5+26*i)*sy)+'%'});
@@ -259,7 +279,7 @@ function size(){
 function stop(){auto=null;dirty=true}
 function go(to,full=false){
  if(reduced.matches&&!full){scrollTo(0,to*total);stop();return}
- auto={start:performance.now(),from:scrollY/total,to,duration:full?105000:1450,full};dirty=true;
+ auto={start:performance.now(),from:scrollY/total,to,duration:full?70000:1450,full};dirty=true;
 }
 function restart(){
  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
@@ -270,7 +290,7 @@ function buttons(){
  play.querySelector('path').setAttribute('d',paused?'M6 3.5q0-1.6 1.6-.7L21 11q1.6 1 0 2L7.6 21q-1.6 1-1.6-.8Z':'M6 4h4v16H6zM14 4h4v16h-4z');
 }
 function toggle(){paused=!paused;buttons();dirty=true}
-const beats=[0,.28,.435,.565,.715,1,1.32,1.65,1.96,2.26,2.57,2.87,3.26,3.63,3.91,4.13,4.45,4.9,5.3,5.72,6.15,6.55,7];
+const beats=[0,.28,.435,.565,.715,1,1.32,1.65,1.96,2.26,2.57,2.87,3.035,3.26,3.63,3.91,4.13,4.45,5.005,5.3,5.72,6.15,6.55,7];
 function nextBeat(up){
  const q=auto&&!auto.full?auto.to:s;
  if(up)go([...beats].reverse().find(b=>b<q-.012)??0);
@@ -286,7 +306,32 @@ function navigate(key){
  if(!reduced.matches)stage.animate([{opacity:.18},{opacity:1}],{duration:480,easing:'ease-out'});
 }
 $('.brand').onclick=()=>navigate('');
-all('nav button').forEach((btn,i)=>btn.onclick=()=>navigate(['team','levels','rewards'][i]));
+const navigation=all('header nav button');
+navigation.forEach((btn,i)=>{
+ btn.dataset.chapter=['community','levels','team','rewards'][i];
+ btn.onclick=()=>navigate(btn.dataset.chapter);
+});
+const dots=[
+ ['', 'Introduction',0],['problem','The race',.12],['cost','The cost',1.8],['belonging','Belonging',2.45],
+ ['levels','Challenges',3.08],['community','Community goal',4.72],['team','Competitions',5.14],
+ ['rewards','Rewards',5.53],['fingerprint','Together',6],['business','Business benefits',6.76]
+].map(([key,title,at])=>{
+ const button=document.createElement('button');
+ const label=document.createElement('span');label.textContent=title;button.append(label);
+ button.onclick=()=>navigate(key);
+ $('.rail').append(button);return {button,at,key};
+});
+let currentDot;
+function updateChapters(){
+ const active=dots.filter(d=>s>=d.at).at(-1);
+ if(active===currentDot)return;
+ currentDot?.button.removeAttribute('aria-current');
+ currentDot=active;active.button.setAttribute('aria-current','step');
+ navigation.forEach(btn=>{
+  if(btn.dataset.chapter===active.key)btn.setAttribute('aria-current','location');
+  else btn.removeAttribute('aria-current');
+ });
+}
 document.fonts.ready.then(size);
 addEventListener('resize',size);
 addEventListener('pointermove',ev=>{tx=clamp(ev.clientX/innerWidth);ty=clamp(ev.clientY/innerHeight)},{passive:true});
@@ -320,6 +365,7 @@ function layer(el,opacity,rise){
 function layout(){
  p=s<=1?s:Math.min(2.8,Math.max(1,s-2));
  window.showReward?.(s);
+ window.updateMetrics?.(s);
  scores.forEach((score,i)=>{
   const arrive=i?step(5.128,5.255,s):step(4.787,4.899,s);
   const leave=i?step(5.321,5.407,s):step(5.018,5.122,s);
@@ -329,14 +375,16 @@ function layout(){
   score.setAttribute('aria-hidden',opacity<.5);
  });
  narrative.forEach(({el,at,lines},i)=>{
-  const arrive=at-(at===7?.235:.153),depart=[1.414,1.731,2.036,2.342,2.642,2.96,5.04,5.46,5.87,6.28,6.68,8][i];
-  const leave=step(depart,depart+.078,s),opacity=step(arrive,arrive+.063,s)*(1-leave);
+  const arrive=at===3.035?2.978:at-(at===7?.235:.153);
+  const depart=[1.414,1.731,2.028,2.342,2.642,2.9,3.071,5.04,5.46,5.87,6.28,6.68,8][i];
+  const leave=step(depart,depart+(at===3.035?.046:.078),s),opacity=step(arrive,arrive+(at===3.035?.04:.063),s)*(1-leave);
   if(opacity===0&&el.style.opacity==='0')return;
   layer(el,opacity,leave*10);
   if(opacity<.55&&el.contains(document.activeElement))cue.focus({preventScroll:true});
   el.inert=opacity<.55;
   lines.forEach((v,j)=>{
-   const a=arrive+j*(at===7?.029:.013),q=step(a,a+.088,s);
+   const a=arrive+(at===2.26?[0,.05,.05,.1,.1][j]:j*(at===7?.029:.013));
+   const q=step(a,a+(at===3.035?.043:at===2.26?.053:.088),s);
    v.style.opacity=q;
    v.style.transform=reduced.matches?'none':'translateY('+(1-q)*.34+'em)';
   });
@@ -347,7 +395,7 @@ function layout(){
  reveal(askLines,.115,.019,.067);
  layer(race,step(.355,.382,p)*(1-out),out*12);
  raceLines.forEach((v,i)=>{
-   const a=[.35,.463,.59][i],r=step(a,a+.074,p);
+   const a=[.347,.47,.605][i],r=step(a,a+.058,p);
    const dim=i===2?0:step([.474,.601][i],[.55,.687][i],p);
    v.style.opacity=r*(1-.37*dim);
    v.style.transform='translateY('+(reduced.matches?0:(1-r)*.45)+'em)';
@@ -356,8 +404,8 @@ function layout(){
  const leave=step(1.067,1.162,s);layer(end,step(.798,.856,p)*(1-leave),leave*13);
  reveal(endLines,.8,.034,.092);
  const slide=step(1.41,1.51,p);
- layer(win,step(1.09,1.14,p)*(1-slide),slide*13);
- reveal(winLines,1.09,.023,.084);
+ layer(win,step(1.12,1.159,p)*(1-slide),slide*13);
+ reveal(winLines,1.12,.019,.075);
  const leaveGoals=step(1.705,1.789,p);
  layer(goals,step(1.5,1.57,p)*(1-leaveGoals),leaveGoals*12);
  const intervals=[[1.79,2.17,2.269],[2.27,2.59,2.72]];
@@ -386,9 +434,19 @@ function layout(){
  $('#matte').style.opacity=1;
  stage.classList.add('sunset');
  progress.style.transform='scaleX('+s/7+')';
- const cap=s>6.98?'Replay story':s>.08?'Continue scrolling':'Scroll to explore';
+ updateChapters();
+ const cap=s>6.98?'Replay story':s<.08?'Scroll to explore':
+  'Continue · '+(s<.8?'The race':s<2.34?'The cost':s<3.08?'Belonging':s<4.4?'Challenges':
+  s<4.993?'Community goal':s<5.27?'Competitions':s<5.7?'Rewards':s<6.52?'Together':'Business benefits');
  if(cue.querySelector('span').textContent!==cap)cue.querySelector('span').textContent=cap;
  cue.querySelector('svg').style.transform=s>6.98?'rotate(180deg)':'none';
+}
+// Full replay dwells on the opener and gives the rewinds and cost lines room to read.
+const timeMap=[[0,0],[2.5,0],[5,.112],[8.6,.32],[10.9,.442],[13.2,.565],[15.6,.8],[18,1.1],[25,2.1],[29,2.36],[33.5,2.978],[35.8,3.11],[39.9,3.54],[45,4.35],[49,4.86],[55,5.55],[60,6.11],[64,6.61],[67,7],[70,7]];
+function replayPosition(z){
+ const t=z*70,i=Math.max(1,timeMap.findIndex(([end])=>end>=t));
+ const [a,start]=timeMap[i-1],[b,end]=timeMap[i];
+ return lerp(start,end,(t-a)/(b-a));
 }
 function tick(now){
  const elapsed=Math.max(0,now-stamp),dt=Math.min(96,elapsed);stamp=now;
@@ -399,7 +457,7 @@ function tick(now){
  if(auto){
   if(frozen||paused&&auto.full)auto.start+=elapsed;
   const z=clamp((now-auto.start)/auto.duration);
-  scrollTo(0,lerp(auto.from,auto.to,auto.full?clamp((z-.034)/.942):ease(z))*total);
+  scrollTo(0,lerp(auto.from,auto.to,auto.full?replayPosition(z)/7:ease(z))*total);
   if(z===1)stop();
  }
  const target=(7*clamp(scrollY/(7*total))),gap=target-s;

@@ -18,7 +18,7 @@
                    radial-gradient(ellipse at center,#04091ffa 0%,#040c23ea 34%,transparent 70%);
       }
       #jersey-reward .floor {
-        position:absolute; width:86%; height:12%; left:7%; top:84%;
+        position:absolute; width:86%; height:12%; left:7%; top:73.5%;
         background:radial-gradient(ellipse,#ffe7856e 0%,#fdb33322 28%,#2d6dff21 44%,transparent 70%);
       }
       #jersey-reward .wave {
@@ -26,7 +26,7 @@
         border:1px solid #ffdf97; box-shadow:0 0 12px #f7bc4e7a,inset 0 0 12px #ffdf872e;
       }
       #jersey-reward .kit {
-        position:absolute; height:87%; width:58%; top:4%; left:21%;
+        position:absolute; height:73.5%; width:49%; top:8%; left:25.5%;
         filter:drop-shadow(0 1.4vh 1.4vh #0009) drop-shadow(0 0 1.8vh #407cff69);
       }
       #jersey-reward img {display:block;width:100%;height:100%}
@@ -36,14 +36,23 @@
         mix-blend-mode:screen;
       }
       #jersey-reward figcaption {
-        position:absolute; top:96%; width:100%; display:flex; align-items:center;
+        position:absolute; top:85%; width:100%; display:flex; align-items:center;
         justify-content:center; gap:.52em; letter-spacing:-.03em; font-weight:500;
         font-size:clamp(15px,min(1.48vw,2.4vh),32px);
       }
       #jersey-reward svg {width:1.28em;height:1.28em;filter:drop-shadow(0 0 8px #ffc24155)}
+      #jersey-reward .target, #jersey-reward .redeem {
+        position:absolute; width:100%; text-align:center; top:4%; color:#c0d7fa;
+        font-size:clamp(13px,min(1.19vw,2.1vh),26px); font-variant-numeric:tabular-nums;
+        text-shadow:0 2px 6px #000; letter-spacing:-.012em;
+      }
+      #jersey-reward .target b {color:#fff;font-weight:600}
+      #jersey-reward .redeem {top:92%;color:#e2ebff}
     </style>
     <div class="pool"></div><div class="floor"><div class="wave"></div></div>
     <div class="kit"><img alt="" src="../../sportin-shirt.png"><div class="glint"></div></div>
+    <div class="target">Sponsor challenge &nbsp;·&nbsp; <b></b> / 10.000 steps</div>
+    <div class="redeem">Show your pass at the club shop to collect.</div>
     <figcaption>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="11" fill="#ffda67"/>
@@ -55,6 +64,7 @@
   const el = selector => root.querySelector(selector);
   const kit = el('.kit'), glint = el('.glint'), wave = el('.wave');
   const caption = el('figcaption'), check = el('path');
+  const steps = el('.target b'), redeem = el('.redeem');
   const ease = (s, a, b) => {
     const t = Math.max(0, Math.min(1, (s-a)/(b-a)));
     return t*t*(3-2*t);
@@ -65,9 +75,14 @@
       return;
     }
     root.hidden = false;
-    const enter = ease(s,5.41,5.67), exit = ease(s,5.83,6.07);
-    const reveal = ease(s,5.61,5.72), pulse = ease(s,5.58,5.82);
+    const enter = ease(s,5.41,5.54), exit = ease(s,5.83,6.07);
+    const reveal = ease(s,5.602,5.66), pulse = ease(s,5.58,5.82);
     const still = reduced.matches;
+    const remaining = Math.ceil(1754*(1-ease(s,5.505,5.602)));
+    const value = String(10000-remaining).replace(/(\d+)(\d{3})$/, '$1.$2');
+    if(steps.textContent!==value)steps.textContent=value;
+    redeem.style.opacity=ease(s,5.657,5.714);
+    kit.style.opacity=.49+.51*reveal;
     root.style.opacity = enter*(1-exit);
     kit.style.transform = still ? 'none' :
       'translateY('+((1-enter)*12-exit*9-1.6*Math.sin(Math.PI*pulse))+'%) scale('+
@@ -78,6 +93,6 @@
     wave.style.transform = 'scale('+(.62+.99*pulse)+')';
     caption.style.opacity = reveal;
     caption.style.transform = still ? 'none' : 'translateY('+(45*(1-reveal))+'%)';
-    check.style.strokeDashoffset = still ? 0 : 1-ease(s,5.642,5.72);
+    check.style.strokeDashoffset = still ? 0 : 1-ease(s,5.602,5.66);
   };
 })();
