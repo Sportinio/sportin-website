@@ -249,7 +249,7 @@ html:has(#sound-welcome[open]){overflow:hidden}
 #sound-welcome.leaving,#sound-welcome.leaving::backdrop{opacity:0}
 #sound-welcome.leaving{transform:translateY(12px);pointer-events:none}
 #close-welcome{
-  position:absolute;right:9px;top:10px;width:40px;height:40px;
+  position:absolute;z-index:3;right:9px;top:10px;width:40px;height:40px;
   border-radius:50%;color:#bfd1eb;
 }
 #close-welcome:hover{background:#ffffff12;color:white}
