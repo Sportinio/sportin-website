@@ -156,11 +156,27 @@
 <!-- /mobile -->
 <!-- footer -->
 <footer id="contact" aria-labelledby="contact-title">
-  <div class="foot-wrap">
-    <div class="foot-lead" id="where">
-      <div class="foot-copy">
-        <h2 id="contact-title">Powered by <em>SportIn.</em></h2>
-        <p id="plays">Bring your community together with walking, running and cycling challenges. Start a team league and let members unlock rewards as they move.</p>
+  <div class="foot-lead" id="where">
+    <svg class="foot-track" viewBox="0 0 1440 460" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="foot-paint" x1="0" x2="0.5" y1="0" y2="0" gradientUnits="objectBoundingBox">
+          <stop stop-color="#3374ff" stop-opacity=".05"/>
+          <stop offset=".23" stop-color="#4f96ff"/>
+          <stop offset=".62" stop-color="#235eff" stop-opacity=".5"/>
+          <stop offset=".95" stop-color="#1232bc" stop-opacity="0"/>
+        </linearGradient>
+        <g id="foot-bend" stroke="url(#foot-paint)" stroke-width="1.25">
+          <path d="M-120 490 Q90 15 610 10"/>
+          <path d="M-90 492 Q106 32 616 20" opacity=".78"/>
+          <path d="M-60 494 Q122 49 622 30" opacity=".56"/>
+          <path d="M-30 496 Q138 66 628 40" opacity=".36"/>
+        </g>
+      </defs>
+      <use href="#foot-bend"/>
+      <use href="#foot-bend" transform="translate(1440) scale(-1 1)"/>
+    </svg>
+    <div class="foot-copy">
+      <h2 id="contact-title">Powered by <em>SportIn.</em></h2>
         <div class="foot-actions">
           <a class="foot-demo" href="https://calendly.com/sportin" target="_blank" rel="noopener">Schedule a demo
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg>
@@ -171,16 +187,9 @@
             Email us
           </a>
         </div>
-        <div class="foot-stores" id="download" role="group" aria-label="Download SportIn">
-          <a class="fstore" href="https://apps.apple.com/us/app/sportin-rise-to-the-challenge/id6762152651" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span><small>Download on the</small>App Store</span><span class="sr"> (opens in a new tab)</span></a>
-          <a class="fstore" href="https://play.google.com/store/apps/details?id=app.sportin.io" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 2.2v19.6c0 .7.8 1.1 1.3.7l14.5-9.8c.5-.3.5-1.1 0-1.4L5.3 1.5C4.8 1.1 4 1.5 4 2.2z" fill="#fff"/><path d="M4 2.2L13.8 12 4 21.8V2.2z" fill="#4CAF50"/><path d="M4 2.2l9.8 9.8 4.7-5L5.3 1.5C4.8 1.1 4 1.5 4 2.2z" fill="#F44336"/><path d="M4 21.8l9.8-9.8 4.7 5-13.2 5.5c-.5.4-1.3 0-1.3-.7z" fill="#FFC107"/><path d="M18.5 12l-4.7-5 4.7 5-4.7 5 4.7-5z" fill="#00BCD4"/><path d="M13.8 12l4.7-5 1.3.9c.5.3.5 1.1 0 1.4l-1.3.9L13.8 12z" fill="#2196F3"/><path d="M13.8 12l4.7 5 1.3-.9c.5-.3.5-1.1 0-1.4l-1.3-.9L13.8 12z" fill="#00BCD4"/></svg><span><small>Get it on</small>Google Play</span><span class="sr"> (opens in a new tab)</span></a>
-        </div>
-      </div>
-      <div class="foot-phones">
-        <img src="/assets/story/images/screen-walking.jpg" alt="SportIn walking leaderboard with step totals and skill levels" width="852" height="1848" decoding="async" loading="lazy">
-        <img src="/assets/story/images/screen-rewards.jpg" alt="SportIn rewards unlocked by completing step challenges" width="852" height="1848" decoding="async" loading="lazy">
-      </div>
     </div>
+  </div>
+  <div class="foot-wrap">
     <nav class="foot-links" aria-label="Footer">
       <div>
         <h3>Contact</h3>
@@ -189,10 +198,18 @@
           <li><a href="https://wa.me/34662681333" target="_blank" rel="noopener" aria-label="WhatsApp +34 662 681 333">+34 662 681 333</a></li>
           <li><a href="mailto:league@sportin.io">league@sportin.io</a></li>
           <li><a href="mailto:press@sportin.io">press@sportin.io</a></li>
+          <li><a href="mailto:hello@sportin.io?subject=2026%20Media%20Kit">2026 media kit</a></li>
         </ul>
       </div>
       <div>
-        <h3>Competitions</h3>
+        <h3>Get the app</h3>
+        <div class="foot-stores" id="download" role="group" aria-label="Download SportIn">
+          <a class="fstore" href="https://apps.apple.com/us/app/sportin-rise-to-the-challenge/id6762152651" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span><small>Download on the</small>App Store</span><span class="sr"> (opens in a new tab)</span></a>
+          <a class="fstore" href="https://play.google.com/store/apps/details?id=app.sportin.io" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 2.2v19.6c0 .7.8 1.1 1.3.7l14.5-9.8c.5-.3.5-1.1 0-1.4L5.3 1.5C4.8 1.1 4 1.5 4 2.2z" fill="#fff"/><path d="M4 2.2L13.8 12 4 21.8V2.2z" fill="#4CAF50"/><path d="M4 2.2l9.8 9.8 4.7-5L5.3 1.5C4.8 1.1 4 1.5 4 2.2z" fill="#F44336"/><path d="M4 21.8l9.8-9.8 4.7 5-13.2 5.5c-.5.4-1.3 0-1.3-.7z" fill="#FFC107"/><path d="M18.5 12l-4.7-5 4.7 5-4.7 5 4.7-5z" fill="#00BCD4"/><path d="M13.8 12l4.7-5 1.3.9c.5.3.5 1.1 0 1.4l-1.3.9L13.8 12z" fill="#2196F3"/><path d="M13.8 12l4.7 5 1.3-.9c.5-.3.5-1.1 0-1.4l-1.3-.9L13.8 12z" fill="#00BCD4"/></svg><span><small>Get it on</small>Google Play</span><span class="sr"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+      <div>
+        <h3>Explore</h3>
         <ul>
           <li><a href="https://game-of-run.com">Game of Run</a></li>
           <li><a href="/leagueofbrands">League of Brands</a></li>
@@ -200,25 +217,15 @@
           <li><a href="/GPS_01_Homepage.html">Grand Prix Series</a></li>
         </ul>
       </div>
-      <div>
-        <h3>For partners</h3>
-        <ul>
-          <li><a href="https://calendly.com/sportin?utm_source=hero-site&amp;utm_content=fans" target="_blank" rel="noopener">Pro club directors</a></li>
-          <li><a href="https://calendly.com/sportin?utm_source=hero-site&amp;utm_content=clients" target="_blank" rel="noopener">Brand managers</a></li>
-          <li><a href="https://calendly.com/sportin?utm_source=hero-site&amp;utm_content=communities" target="_blank" rel="noopener">Heads of community</a></li>
-          <li><a href="mailto:hello@sportin.io?subject=2026%20Media%20Kit">2026 media kit</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Legal</h3>
+    </nav>
+    <div class="foot-baseline">
+      <span>© SportIn</span>
         <ul>
           <li><a href="/privacy-policy">Privacy</a></li>
           <li><a href="/terms">Terms</a></li>
           <li><a href="/trophies-terms">Trophies and rewards terms</a></li>
         </ul>
-      </div>
-    </nav>
-    <div class="foot-baseline"><span>© SportIn</span></div>
+    </div>
   </div>
 </footer>
 <!-- /footer -->
