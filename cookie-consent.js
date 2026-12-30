@@ -101,7 +101,14 @@
     pb.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var s=pb.querySelector(a.getAttribute('href'));if(s){e.preventDefault();s.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'start'})}});
   }
   window.spCookieSettings=start;
-  function begin(){if(document.visibilityState==='visible')start();else document.addEventListener('visibilitychange',function v(){if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',v);start()}})}
+  function begin(){
+    if(document.documentElement.classList.contains('sound-pending')){
+      document.addEventListener('sportin:welcome-done',begin,{once:true});
+      return;
+    }
+    if(document.visibilityState==='visible')start();
+    else document.addEventListener('visibilitychange',begin,{once:true});
+  }
   if(!saved||force){if(!reduce.matches&&!stillMode)want(V.climb);setTimeout(begin,force?600:1000)}
   document.querySelectorAll('[data-cookie-settings]').forEach(function(b){b.addEventListener('click',start)});
   var pl=document.querySelector('footer a[href="/privacy-policy"]')||(function(){var f=document.querySelectorAll('footer a');return f.length?f[f.length-1]:null})();

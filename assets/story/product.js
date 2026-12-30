@@ -120,44 +120,46 @@ window.renderProduct47=s=>{
    all('img[data-src]').forEach(img=>img.src=img.dataset.src);
    loaded=true;
  }
- const off=s<=50.5||s>=65.6;
+ const off=s<=53.42||s>=63.86;
  if(layer.hidden!==off)layer.hidden=off;
  if(off)return;
  const at=(a,b)=>ease(s,a,b);
- const enter=at(50.55,52.46),exit=at(54.32,55.94);
- const show=at(55.48,57.1),leave=at(58.35,59.86);
- const win=at(60,61.78),end=at(62.48,65.48);
+ // The six medal loops approach the outer rails through 53.97.
+ // Keep the table in the clear centre as the last few percent settle.
+ const enter=at(53.42,53.95),exit=at(54.32,55.44);
+ const show=at(55.48,57.1),leave=at(58.35,59.02);
+ const win=at(60,61.78),end=at(62.48,63.86);
  const note=get('.example-note');
- const caption=s<55.6?'Illustrative standings and results':s<60?'Illustrative rankings':'Example offers only';
+ const caption=s<55.46?'Illustrative standings and results':s<60?'Illustrative rankings':'Example offers only';
  if(note.textContent!==caption)note.textContent=caption;
  note.style.opacity=Math.max(enter*(1-exit),show*(1-leave),win*(1-end));
  stage(league,enter*(1-exit));stage(ranking,show*(1-leave));stage(reward,win*(1-end));
- slide(league,0,(1-enter)*5-7*exit);
+ slide(league,0,(1-enter)*.7-.7*exit);
  strips.forEach((row,i)=>{
-   const delay=(i%6)*.16+(i<6?0:.07);
-   const p=at(51.13+delay,52.92+delay);
+   const delay=(i%6)*.035+(i<6?0:.015);
+   const p=at(53.48+delay,53.8+delay);
    row.style.opacity=p;
-   slide(row,(i<6?-1:1)*((1-p)*40+exit*45),0);
+   slide(row,(i<6?-1:1)*((1-p)*8+exit*8),0);
  });
  players.forEach((row,i)=>{
    const p=at(55.68+(i%3)*.21,57.32+(i%3)*.21);
    row.style.opacity=p;
-   slide(row,(i<3?-1:1)*((1-p)*42-leave*48),0);
+   slide(row,(i<3?-1:1)*(1-p)*12,0);
  });
  slide(reward,0,1.5*(1-win)-1.5*end);
  cards.forEach((card,i)=>{
    // The centre unlocks first, then its neighbours. Each ring follows its own threshold.
    const delay=[.22,0,.4][i];
-   const p=at(60.88+delay,61.56+delay);
-   const v=at(62.65-delay,64.22-delay);
+   const p=at(61.27+delay,61.59+delay);
+   const v=at(62.65-delay,63.78-delay);
    card.style.opacity=p*(1-v);
-   slide(card,0,(i-1)*12*(1-p+v));
-   outlines[i].style.strokeDashoffset=1-(i===2?2/3:1)*at(60.93+delay,61.6+delay);
+   slide(card,0,(i-1)*5*(1-p+v));
+   outlines[i].style.strokeDashoffset=1-(i===2?2/3:1)*at(61.29+delay,61.6+delay);
  });
- // The incoming count crosses the copy column before reaching its slot.
+ // Hold each row clear until the travelling count reaches its slot.
  featuredCopy.style.opacity=reduced.matches?1:at(61.51,61.88);
  // Carry the current member's exact count from the walking row into the sponsor offer.
- const rise=at(58.35,59.92),settle=at(60.08,61.76);
+ const rise=at(59.02,59.98),settle=at(60.08,61.27);
  const carrying=s>58.35&&s<61.76&&!reduced.matches;
  const value=Math.round(9968+32*at(57.95,59.94)).toLocaleString('de-DE');
  if(ref.textContent!==value)ref.textContent=value;
