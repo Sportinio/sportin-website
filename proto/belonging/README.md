@@ -2,7 +2,7 @@
 
 ## Claude handoff
 
-The desktop preview follows two friends from the same starting line through three races, isolation, individual goals, a team competition, a sponsor reward and the community fingerprint. It closes with three ways a business can use SportIn. This is a silent, scroll-driven prototype. The text files in `Voiceover/` are archived drafts. Voice playback has been dropped.
+The desktop preview follows two friends from the same starting line through three races, isolation, individual goals, a team competition, a sponsor reward and the community fingerprint. The closing invitation is “A reason to come back.” The short on-screen phrases follow the emotional sequence in `Voiceover/SportIn-Eleven-v4.txt`. The prototype is silent. The voiceover draft is a copy reference only.
 
 ## Local preview
 
@@ -19,7 +19,9 @@ Scroll in either direction over 18 viewport heights. Use the right-hand dots to 
 | URL fragment | Scroll position | Scene |
 | --- | ---: | --- |
 | `#problem` or `#opportunity` | 1 | Isolated walker |
-| `#cost` | 2.26 | Cost of disengagement |
+| `#cost` | 2.12 | Members who don’t renew |
+| `#employees` | 2.26 | Employees who feel disconnected |
+| `#followers` | 2.4 | Followers who never become customers |
 | `#belonging` | 2.87 | Building belonging |
 | `#intro` | 3.035 | SportIn introduction |
 | `#levels` | 3.63 | Bronze, Silver and Gold walking challenges |
@@ -27,7 +29,7 @@ Scroll in either direction over 18 viewport heights. Use the right-hand dots to 
 | `#team` | 5.3 | League of Brands |
 | `#rewards` | 5.72 | Earned jersey |
 | `#fingerprint` | 6.55 | Community identity |
-| `#business` | 7 | Benefits and demo |
+| `#business` | 7 | Closing invitation and demo |
 
 The community goal and distances for Team Blue and Team Amber are illustrative figures. They do not use live member data.
 

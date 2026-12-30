@@ -305,18 +305,46 @@ const track=surface(tex((c,w,h)=>{
  fade.addColorStop(0,'transparent');fade.addColorStop(.21,'white');fade.addColorStop(.86,'white');fade.addColorStop(1,'transparent');
  c.globalCompositeOperation='destination-in';fill(fade,-6,-5,18,10)
 },3072,2304),12,9,-3,-4);
-const pool=surface(tex((c,w,h)=>{
- const g=c.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);
- ['#ffda8bcb','#ffb75468','#ff91322f','#ff883300'].forEach((col,i)=>g.addColorStop([0,.17,.46,1][i],col));
- c.fillStyle=g;c.fillRect(0,0,w,h)
-},256,256),2.82,1.96,-2.9,-2);
-pool.material.blending=T.AdditiveBlending;pool.rotation.z=.42;
 const luminous={blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneFactor,blendSrcAlpha:T.OneFactor,blendDstAlpha:T.OneMinusSrcAlphaFactor};
+// Draw square camera-facing lights. Their radius is measured in screen units,
+// independent of the ground tilt and of the depth of the person being followed.
+function softLight(diameter,outer,center,order){
+ const material=new T.ShaderMaterial({
+  transparent:true,depthWrite:false,...luminous,
+  uniforms:{power:{value:0},outerTint:{value:vec(...outer)},centerTint:{value:vec(...center)}},
+  vertexShader:`
+   varying vec2 offset;
+   void main(){
+    offset=uv*2.-1.;
+    gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+   }`,
+  fragmentShader:`
+   uniform float power;
+   uniform vec3 outerTint,centerTint;
+   varying vec2 offset;
+   void main(){
+    float d2=dot(offset,offset);
+    float core=exp(-106.*d2);
+    float light=(.29*exp(-10.2*d2)+.32*exp(-43.*d2)+.39*core)*power;
+    // Static subpixel noise breaks up 8-bit contours without temporal shimmer.
+    float noise=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;
+    light+=noise*min(light,1./255.);
+    light*=1.-smoothstep(.48,.72,d2);
+    gl_FragColor=vec4(mix(outerTint,centerTint,exp(-58.*d2)),light);
+   }`
+ });
+ const mesh=new T.Mesh(new T.PlaneGeometry(diameter,diameter),material);
+ mesh.renderOrder=order;scene.add(mesh);return mesh
+}
+const pool=softLight(3.54,[1,.56,.18],[1,.86,.54],-2);
+pool.scale.setScalar(1+2.9/cz);
+const poolPower=pool.material.uniforms.power;
 const amber=55,white=56;
 const friendColors=[0xffa636,0xf2fbff];
-const duo=friendColors.map(col=>{
- const halo=blobs(col,scene,1),marks=blobs(col,scene,9);
- Object.assign(halo.material,luminous);Object.assign(marks.material,luminous);
+const duo=friendColors.map((col,i)=>{
+ const halo=softLight(1.05,i?[.61,.78,1]:[1,.49,.11],i?[.96,.98,1]:[1,.82,.39],-1);
+ const marks=blobs(col,scene,9);
+ Object.assign(marks.material,luminous);
  return {halo,marks,steps:[]}
 });
 const pointer=vec(),cursor=blobs(0x66bfff,scene,1);
@@ -615,17 +643,15 @@ function draw(t,p,x=.5,y=.5,levels=[0,0,0],s=p>1?p+2:p){
 
  const lit=smooth(.74,.97,p),ready=smooth(.04,.31,p);
  track.material.opacity=smooth(.04,.25,p)*(1-.84*lit);track.visible=track.material.opacity>0;
- pool.material.opacity=lit*.79;pool.visible=lit>0;
+ poolPower.value=lit*.667;pool.visible=lit>0;
  nightShadows.material.opacity=.65;foot.material.opacity=.81;
  updateSeeds(clock,(x-cx)*sw,(.5-y)*sh,1-smooth(.015,.16,p));
  if(p<=.04)arranged=false;
  else if(!arranged){organize();distribute();connections()}
  const focusProgress=smooth(1.015,1.589,p),sports=smooth(2.16,2.45,p);
  const dissolve=smooth(1.05,1.38,p);
- if(p>1&&pool.material.blending!==T.CustomBlending)Object.assign(pool.material,luminous);
- if(p<=1)pool.material.blending=T.AdditiveBlending;
  track.material.opacity*=1-dissolve;
- pool.material.opacity*=1-.24*smooth(1.29,1.73,p);
+ poolPower.value*=1-.24*smooth(1.29,1.73,p);
  for(let k=0;k<3;k++){
    const branch=branches[k],loop=circuits[k],a=branch.uniforms,b=loop.uniforms;
    a.open.value=k===0?focusProgress:smooth(1.23+.045*k,1.4+.045*k,p);
@@ -675,7 +701,7 @@ function draw(t,p,x=.5,y=.5,levels=[0,0,0],s=p>1?p+2:p){
  }
  glow.visible=isolation;glow.material.opacity=.46*links+.54*signal+.48*attention;
  track.material.opacity*=1-smooth(1.078,1.52,s)*(1-smooth(2.929,3,s));
- pool.material.opacity*=(1-.84*team)*(1-closing);
+ poolPower.value*=(1-.84*team)*(1-closing);
  for(const loop of circuits)loop.uniforms.amount.value*=1-team;
  [teamLoop,...bands].forEach((loop,index)=>{
    const u=loop.uniforms;
@@ -815,9 +841,11 @@ function draw(t,p,x=.5,y=.5,levels=[0,0,0],s=p>1?p+2:p){
    if(paired){
     const {halo,steps,marks}=duo[+whiteTee];
     halo.visible=marks.visible=presence>.015;
-    halo.material.opacity=presence*(.235+.11*Math.sin(t*2.39)**2);
-    m.makeScale(.58,.42,1).setPosition(pos);halo.setMatrixAt(0,m);
-    halo.instanceMatrix.needsUpdate=true;
+    // Crossfade the small tracking light into the spotlight instead of
+    // stacking an extra amber patch over the person's feet.
+    const blend=whiteTee?1:1-smooth(0,.35,poolPower.value);
+    halo.material.uniforms.power.value=presence*blend*(.39+.08*Math.sin(t*2.39)**2);
+    halo.position.copy(pos);halo.scale.setScalar(1-pos.z/cz);
     if(elapsed<0||travelDelta>.072||!halo.visible)steps.length=0;
     if(!steps.length||steps[0].point.distanceTo(pos)>.128){
      steps.unshift({point:pos.clone(),at:t});steps.length=Math.min(9,steps.length)

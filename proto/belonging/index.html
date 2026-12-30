@@ -57,11 +57,9 @@ header nav button[aria-current]:after,header nav button:hover:after{transform:sc
 .story h2 .lyric{font-size:1.32em}
 #final h2 .lyric{font-size:1.24em}
 .identity h2 .lyric{font-size:1.58em}
-#start p{color:#d8e1f4}
-.story h2 .lead-in{font:600 .47em/1.3 var(--body);letter-spacing:-.015em;margin-bottom:.3em;color:#acbcdd}
 .story p{margin:3.55vh 0 0;font-size:min(1.69vw,2.95vh);line-height:1.3;letter-spacing:-.018em}
-#start{color:white}#start p{max-width:23em;text-wrap:balance}#start h1{font-size:min(6.7vw,12vh)}#night{opacity:1}body{background:#01040b}#ask,#race,#final{opacity:0;color:white;top:45%;width:41vw}
-#ask h2{font-size:min(4.63vw,8.35vh)}
+#start{color:white}#start h1{font-size:min(6.7vw,12vh)}#night{opacity:1}body{background:#01040b}#ask,#race,#final{opacity:0;color:white;top:45%;width:41vw}
+#ask h2{font-size:min(6.6vw,11.3vh)}
 #race span{will-change:opacity,transform}
 #final h2{font-size:min(6.04vw,10.6vh)}
 #ask span,#final span{will-change:opacity,transform}
@@ -77,8 +75,7 @@ header nav button[aria-current]:after,header nav button:hover:after{transform:sc
 #fail{position:absolute;right:11vw;top:46%;font-size:18px;max-width:28vw}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #win,#goals{opacity:0;color:white;top:48%;width:41vw}
-#goals h2{font-size:min(4.85vw,8.55vh)}
-#goals h2 span:first-child{color:#acbcdd}
+#goals h2{font-size:min(6.15vw,10.8vh)}
 .name{position:absolute;opacity:0;display:flex;gap:.55em;align-items:center;color:white;white-space:nowrap;font-size:15px;font-weight:600;letter-spacing:-.023em;text-shadow:0 2px 6px #000;min-height:44px;padding:0 .55em;border-radius:28px;transition:background .22s}
 .name:before{content:'';width:.55em;aspect-ratio:1;border-radius:50%;background:var(--tone);box-shadow:0 0 12px color-mix(in srgb,var(--tone) 50%,transparent)}
 .name b{font-weight:600;color:var(--tone)}
@@ -89,13 +86,12 @@ header nav button[aria-current]:after,header nav button:hover:after{transform:sc
 .name[inert]{pointer-events:none}
 .next{color:white;opacity:0;top:48%;width:41vw}
 .next h2{font-size:min(4.79vw,8.35vh)}
-#goals h2 span:first-child{color:#fff}
-#feeling h2 span:first-child{color:#acbcdd}
-#win h2{font-size:min(4.72vw,8.35vh)}
+#however h2 span:nth-child(2){color:#94baff}
+#however h2 span:nth-child(3){color:#beb8ff}
+#win h2{font-size:min(6.1vw,10.8vh)}
 .beat{width:42vw;top:48%;color:white;opacity:0}
-.beat h2{font-size:min(var(--size),8.6vh)}
+.beat h2{font-size:min(var(--size),11.5vh)}
 .beat .muted{color:#acbcdd}
-.beat .echo{margin-top:.37em}
 .beat[data-at="3.035"] h2{font-size:min(7.8vw,13.8vh);font-weight:800}
 .identity h2{font-size:min(6.3vw,11.2vh)}
 .identity p{font:400 min(1.6vw,2.85vh)/1.48 var(--body);margin-top:2.4vh;color:#acbcdd;letter-spacing:-.016em}
@@ -109,10 +105,7 @@ header nav button[aria-current]:after,header nav button:hover:after{transform:sc
 .league b:nth-of-type(2){color:#ffc185}
 .league span{text-align:right;font-variant-numeric:tabular-nums}
 .outcome{top:49%}
-.outcome dl{line-height:1.35;letter-spacing:-.012em;font-size:min(1.36vw,2.39vh);margin:3vh 0 3.2vh}
-.outcome dt{font-weight:600;color:white;margin:.83em 0 .11em}
-.outcome dd{margin:0;color:#bac9e7}
-.outcome .cta{display:inline-flex;min-height:44px;padding:0 22px}
+.outcome .cta{margin-top:4.5vh;display:inline-flex;min-height:44px;padding:0 22px}
 .outcome:not([inert]){pointer-events:auto}
 .tier{opacity:0;pointer-events:none;display:flex;align-items:center;gap:min(.62vw,1.1vh);font-size:min(1.47vw,2.61vh);line-height:1.17;color:white;letter-spacing:-.032em;white-space:nowrap;will-change:transform,opacity}
 .tier img{width:min(4.75vw,8.42vh);height:auto;filter:drop-shadow(0 1px 5px #000b)}
@@ -132,10 +125,8 @@ header nav button[aria-current]:after,header nav button:hover:after{transform:sc
 #race h2{font-size:min(4.05vw,7.2vh)}
 #race h2 span:nth-child(2){font-size:1.78em;line-height:1.05;font-weight:800;color:#e0e9ff;letter-spacing:-.063em;margin-top:.17em}
 #race h2 span:nth-child(3){font-size:2.22em;line-height:1.06;color:#b5ceff;margin-top:0}
-#however h2{font-size:min(4.85vw,8.35vh)}
-#feeling h2{font-size:min(4.5vw,7.85vh)}
-.story .detail{font:400 min(1.63vw,2.9vh)/1.38 var(--body);color:#bfceeb;max-width:22em;text-wrap:balance;letter-spacing:-.013em;margin-top:2.5vh}
-.story .detail span{display:block}
+#however h2{font-size:min(6.55vw,11.65vh)}
+#feeling h2{font-size:min(6.3vw,11vh)}
 @media(max-width:1100px){header nav{gap:2vw}}
 </style></head>
 <body>
@@ -151,72 +142,73 @@ header nav button[aria-current]:after,header nav button:hover:after{transform:sc
 </header>
 <section class="story" id="start">
 <h1><span>We all move</span> <span class="lyric">differently.</span></h1>
-<p>Bring your community together through sport.</p>
 </section>
 <section class="story" id="ask" aria-hidden="true">
-<h2><span>So why do we</span> <span>put everyone</span> <span>in the same</span> <span>game?</span></h2>
+<h2><span>Why one</span> <span>leaderboard</span> <span>for everyone?</span></h2>
 </section>
 <section class="story" id="race" aria-hidden="true">
 <h2><span>The same people win.</span> <span>Again.</span> <span class="lyric">And again.</span></h2>
 </section>
 <section class="story" id="final" aria-hidden="true">
 <h2><span>What about</span> <span class="lyric">everyone else?</span></h2>
-<p class="detail">Two friends started together. Only one is still in the race.</p>
 </section>
 <section class="story" id="win" aria-hidden="true">
-<h2><span>It starts with</span> <span>giving everyone</span> <span>a chance to</span> <span>succeed.</span></h2></section>
+<h2><span>A chance</span> <span>to succeed.</span></h2>
+</section>
 <section class="story" id="goals" aria-hidden="true">
-<h2><span>Give every</span> <span>walker a goal</span> <span>within reach.</span></h2>
+<h2><span>A goal</span> <span>within reach.</span></h2>
 </section>
-<section class="story next" id="feeling" aria-hidden="true"><h2><span>Different levels.</span> <span>The same feeling</span> <span>of achievement.</span></h2></section>
-<section class="story next" id="however" aria-hidden="true"><h2><span>Let them walk,</span> <span>run or ride.</span></h2><p class="detail">Select an activity on the track to change the goal.</p></section>
-<section class="story beat" data-at="1.32" style="--size:4.52vw" aria-hidden="true" inert>
-<h2><span>When people feel</span> <span>left behind,</span> <span class="muted">they stop</span> <span class="muted">showing up.</span></h2>
+<section class="story next" id="feeling" aria-hidden="true">
+<h2><span>Their</span> <span class="lyric">finish line.</span></h2>
 </section>
-<section class="story beat" data-at="1.65" style="--size:4.8vw" aria-hidden="true" inert>
-<h2><span>Slowly, they stop</span> <span>feeling like</span> <span class="muted">they belong.</span></h2>
+<section class="story next" id="however" aria-hidden="true">
+<h2><span>Walk.</span> <span>Run.</span> <span>Ride.</span></h2>
 </section>
-<section class="story beat" data-at="1.96" style="--size:4.1vw" aria-hidden="true" inert>
-<h2><span>When one person</span> <span>leaves…</span> <span class="muted">Someone else has</span> <span class="muted">one less reason</span> <span class="muted">to stay.</span></h2>
+<section class="story beat" data-at="1.32" style="--size:7.7vw" aria-hidden="true" inert>
+<h2><span>Left</span> <span>behind.</span></h2>
 </section>
-<section class="story beat" data-at="2.26" style="--size:3.2vw" aria-hidden="true" inert>
-<h2><span>Members who don’t renew.</span> <span class="echo">Employees who feel</span> <span>disconnected.</span> <span class="echo">Followers who never</span> <span>become customers.</span></h2>
+<section class="story beat" data-at="1.65" style="--size:5.75vw" aria-hidden="true" inert>
+<h2><span>Do I</span> <span class="lyric">belong here?</span></h2>
 </section>
-<section class="story beat" data-at="2.57" style="--size:5.48vw" aria-hidden="true" inert>
+<section class="story beat" data-at="1.96" style="--size:5.04vw" aria-hidden="true" inert>
+<h2><span>What if your</span> <span>friend stops</span> <span class="muted">coming, too?</span></h2>
+</section>
+<section class="story beat" data-at="2.12" style="--size:5.24vw" aria-hidden="true" inert>
+<h2><span>Members who</span> <span>don’t renew.</span></h2>
+</section>
+<section class="story beat" data-at="2.26" style="--size:4.87vw" aria-hidden="true" inert>
+<h2><span>Employees</span> <span>who feel</span> <span>disconnected.</span></h2>
+</section>
+<section class="story beat" data-at="2.4" style="--size:5.03vw" aria-hidden="true" inert>
+<h2><span>Followers who</span> <span>never become</span> <span>customers.</span></h2>
+</section>
+<section class="story beat" data-at="2.57" style="--size:5.9vw" aria-hidden="true" inert>
 <h2><span>You can buy</span> <span>attention.</span></h2>
 </section>
-<section class="story beat" data-at="2.87" style="--size:5.25vw" aria-hidden="true" inert>
+<section class="story beat" data-at="2.87" style="--size:5.8vw" aria-hidden="true" inert>
 <h2><span>You have to</span> <span>build</span> <span class="lyric">belonging.</span></h2>
 </section>
 <section class="story beat" data-at="3.035" style="--size:7.8vw" aria-hidden="true" inert>
-<h2><span class="lead-in">This is</span> <span>SportIn.</span></h2>
-<p class="detail"><span>Turn movement into connection.</span></p>
+<h2><span>SportIn.</span></h2>
 </section>
-<section class="story beat" data-at="4.9" style="--size:4.68vw" aria-hidden="true" inert>
-<h2><span>Every effort</span> <span>moves everyone</span> <span class="muted">forward.</span></h2>
-<p class="detail"><span>Set a distance your community can only reach together.</span></p>
+<section class="story beat" data-at="4.9" style="--size:6.42vw" aria-hidden="true" inert>
+<h2><span>One shared</span> <span>goal.</span></h2>
 </section>
-<section class="story beat" data-at="5.3" style="--size:4.44vw" aria-hidden="true" inert>
-<h2><span>Give them a team</span> <span>to fight for.</span> <span class="echo muted">League of Brands.</span></h2>
+<section class="story beat" data-at="5.3" style="--size:6.24vw" aria-hidden="true" inert>
+<h2><span>A team to</span> <span>cheer for.</span></h2>
 </section>
-<section class="story beat" data-at="5.72" style="--size:4.88vw" aria-hidden="true" inert>
-<h2><span>Turn</span> <span>sponsorship into</span> <span class="muted">participation.</span></h2>
-<p class="detail"><span>Let fans unlock sponsor rewards by walking, running or cycling.</span></p>
+<section class="story beat" data-at="5.72" style="--size:6.55vw" aria-hidden="true" inert>
+<h2><span>A reward</span> <span>to unlock.</span></h2>
 </section>
-<section class="story beat" data-at="6.15" style="--size:5.74vw" aria-hidden="true" inert>
-<h2><span>A place in</span> <span>your pack.</span></h2><p class="detail"><span>It’s Sunday morning again. This time, someone’s waiting for you.</span></p>
+<section class="story beat" data-at="6.15" style="--size:5.6vw" aria-hidden="true" inert>
+<h2><span>It’s Sunday</span> <span>again.</span> <span class="lyric">Someone’s</span> <span class="lyric">waiting.</span></h2>
 </section>
 <section class="story beat identity" data-at="6.55" aria-hidden="true" inert>
 <h2><span>We Belong</span> <span class="lyric">Together.</span></h2>
 <p><span>One community. Your community.</span> <span>By SportIn.</span></p>
 </section>
-<section class="story beat outcome" data-at="7" style="--size:4.42vw" aria-hidden="true" inert>
-<h2><span>Belonging is</span> <span>good for business.</span></h2>
-<dl>
-<dt>Bring people in.</dt><dd>Turn challenges into invitations.</dd>
-<dt>Keep them coming back.</dt><dd>Give members a shared goal each week.</dd>
-<dt>Create new revenue.</dt><dd>Offer paid groups and sponsored rewards.</dd>
-</dl>
+<section class="story beat outcome" data-at="7" style="--size:6vw" aria-hidden="true" inert>
+<h2><span>A reason to</span> <span>come back.</span></h2>
 <a class="cta" target="_blank" rel="noopener" href="https://calendly.com/sportin">Book a demo</a></section>
 <div class="score" aria-hidden="true">
 <small>Community goal</small><strong>8.246 <span>/ 10.000 km</span></strong>
@@ -237,7 +229,7 @@ header nav button[aria-current]:after,header nav button:hover:after{transform:sc
 <script src="three.min.js"></script>
 <script src="athletes.js"></script>
 <script src="cycle.js"></script>
-<script src="scene.js?v=5"></script>
+<script src="scene.js?v=6"></script>
 <script src="reward.js?v=5"></script>
 <script src="metrics.js?v=4"></script>
 <script>
@@ -277,8 +269,16 @@ const tiers=['Bronze','Silver','Gold'].map((tier,i)=>{
 });
 const chapters=['#feeling','#however'].map(id=>[$(id),all(id+' span')]);
 const scores=all('.score');
-const narrative=all('.beat').map(el=>({el,at:Number(el.dataset.at),lines:[...el.querySelectorAll('span,dl,a')]}));
-const anchors={problem:1,opportunity:1,cost:2.26,belonging:2.87,intro:3.035,levels:3.63,community:5.005,team:5.3,rewards:5.72,fingerprint:6.55,business:7};
+// Separate stops hold each loss in isolation before advancing to the next.
+const storyWindows=[
+ [1.167,1.414,1.492],[1.497,1.73,1.806],[1.807,1.995,2.045],
+ [2.046,2.15,2.185],[2.186,2.29,2.325],[2.326,2.43,2.465],
+ [2.466,2.642,2.716],[2.717,2.9,2.975],[2.978,3.071,3.117],
+ [4.747,5.04,5.118],[5.147,5.46,5.538],[5.567,5.87,5.948],
+ [5.997,6.28,6.358],[6.397,6.68,6.758],[6.765,8,9]
+];
+const narrative=all('.beat').map(el=>({el,at:Number(el.dataset.at),lines:[...el.querySelectorAll('span,a')]}));
+const anchors={problem:1,opportunity:1,cost:2.12,employees:2.26,followers:2.4,belonging:2.87,intro:3.035,levels:3.63,community:5.005,team:5.3,rewards:5.72,fingerprint:6.55,business:7};
 // Keep the type inside its column across font swaps. Preserve natural letter proportions.
 const displays=all('.story h1,.story h2');
 function fitType(){
@@ -312,7 +312,7 @@ function buttons(){
  play.querySelector('path').setAttribute('d',paused?'M6 3.5q0-1.6 1.6-.7L21 11q1.6 1 0 2L7.6 21q-1.6 1-1.6-.8Z':'M6 4h4v16H6zM14 4h4v16h-4z');
 }
 function toggle(){paused=!paused;buttons();dirty=true}
-const beats=[0,.28,.435,.565,.715,1,1.32,1.65,1.96,2.26,2.57,2.87,3.035,3.26,3.63,3.91,4.13,4.45,5.005,5.3,5.72,6.15,6.55,7];
+const beats=[0,.28,.435,.565,.715,1,1.32,1.65,1.96,2.12,2.26,2.4,2.57,2.87,3.035,3.26,3.63,3.91,4.13,4.45,5.005,5.3,5.72,6.15,6.55,7];
 function nextBeat(up){
  const q=auto&&!auto.full?auto.to:s;
  if(up)go([...beats].reverse().find(b=>b<q-.012)??0);
@@ -334,9 +334,9 @@ navigation.forEach((btn,i)=>{
  btn.onclick=()=>navigate(btn.dataset.chapter);
 });
 const dots=[
- ['', 'Introduction',0],['problem','The race',.12],['cost','The cost',1.8],['belonging','Belonging',2.45],
+ ['', 'Introduction',0],['problem','The race',.12],['cost','The cost',2.045],['belonging','Belonging',2.476],
  ['levels','Challenges',3.08],['community','Community goal',4.72],['team','Competitions',5.14],
- ['rewards','Rewards',5.53],['fingerprint','Together',6],['business','Business benefits',6.76]
+ ['rewards','Rewards',5.53],['fingerprint','Together',6],['business','Come back',6.76]
 ].map(([key,title,at])=>{
  const button=document.createElement('button');
  const label=document.createElement('span');label.textContent=title;button.append(label);
@@ -398,16 +398,16 @@ function layout(){
   score.setAttribute('aria-hidden',opacity<.5);
  });
  narrative.forEach(({el,at,lines},i)=>{
-  const arrive=at===3.035?2.978:at-(at===7?.235:.153);
-  const depart=[1.414,1.731,2.028,2.342,2.642,2.9,3.071,5.04,5.46,5.87,6.28,6.68,8][i];
-  const leave=step(depart,depart+(at===3.035?.046:.078),s),opacity=step(arrive,arrive+(at===3.035?.04:.063),s)*(1-leave);
+  const [arrive,depart,finish]=storyWindows[i];
+  const quick=at-arrive<.08;
+  const leave=step(depart,finish,s),opacity=step(arrive,arrive+(quick?.034:.063),s)*(1-leave);
   if(opacity===0&&el.style.opacity==='0')return;
   layer(el,opacity,leave*10);
   if(opacity<.55&&el.contains(document.activeElement))cue.focus({preventScroll:true});
   el.inert=opacity<.55;
   lines.forEach((v,j)=>{
-   const a=arrive+(at===2.26?[0,.05,.05,.1,.1][j]:j*(at===7?.029:.013));
-   const q=step(a,a+(at===3.035?.043:at===2.26?.053:.088),s);
+   const a=arrive+j*(quick?.006:at===7?.029:.013);
+   const q=step(a,a+(quick?.04:.082),s);
    v.style.opacity=q;
    v.style.transform=reduced.matches?'none':'translateY('+(1-q)*.34+'em)';
   });
@@ -459,13 +459,13 @@ function layout(){
  progress.style.transform='scaleX('+s/7+')';
  updateChapters();
  const cap=s>6.98?'Replay story':s<.08?'Scroll to explore':
-  'Continue · '+(s<.8?'The race':s<2.34?'The cost':s<3.08?'Belonging':s<4.4?'Challenges':
-  s<4.993?'Community goal':s<5.27?'Competitions':s<5.7?'Rewards':s<6.52?'Together':'Business benefits');
+  'Continue · '+(s<.8?'The race':s<2.4?'The cost':s<3.08?'Belonging':s<4.4?'Challenges':
+  s<4.993?'Community goal':s<5.27?'Competitions':s<5.7?'Rewards':s<6.52?'Together':'Come back');
  if(cue.querySelector('span').textContent!==cap)cue.querySelector('span').textContent=cap;
  cue.querySelector('svg').style.transform=s>6.98?'rotate(180deg)':'none';
 }
 // Full replay dwells on the opener and gives the rewinds and cost lines room to read.
-const timeMap=[[0,0],[2.5,0],[5,.112],[8.6,.32],[10.9,.442],[13.2,.565],[15.6,.8],[18,1.1],[25,2.1],[29,2.36],[33.5,2.978],[35.8,3.11],[39.9,3.54],[45,4.35],[49,4.86],[55,5.55],[60,6.11],[64,6.61],[67,7],[70,7]];
+const timeMap=[[0,0],[2.5,0],[5,.112],[8.6,.32],[10.9,.442],[13.2,.565],[15.6,.8],[18,1.1],[24.2,2.045],[30,2.465],[34,2.978],[35.8,3.11],[39.9,3.54],[45,4.35],[49,4.86],[55,5.55],[60,6.11],[64,6.61],[67,7],[70,7]];
 function replayPosition(z){
  const t=z*70,i=Math.max(1,timeMap.findIndex(([end])=>end>=t));
  const [a,start]=timeMap[i-1],[b,end]=timeMap[i];
