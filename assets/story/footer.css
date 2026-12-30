@@ -34,10 +34,16 @@
 #contact .fstore small {display:block; font-size:10px; letter-spacing:.005em; font-weight:400}
 #contact .sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
 #contact .foot-actions a {width:clamp(174px,14vw,214px); min-height:50px; padding-inline:10px}
-#contact .foot-actions a:not(.foot-demo) {background:#bbd4ff0c; border-color:#c8dcff52; color:#dfebff}
+#contact .foot-actions a:not(.foot-demo,.foot-whatsapp) {background:#bbd4ff0c; border-color:#c8dcff52; color:#dfebff}
+#contact .foot-actions .foot-whatsapp {
+  background:#25d36624; border-color:#25d366aa; color:#e7fff0;
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+}
+#contact .foot-whatsapp svg {color:#25d366}
+#contact .foot-actions .foot-whatsapp:hover {background:#25d36638; border-color:#25d366}
 #contact .foot-brand {display:inline-flex; align-items:center; gap:9px}
 #contact .foot-runners {display:none}
-#contact .foot-actions a:not(.foot-demo):hover {color:white; background:#bdd7ff21; border-color:#e4eeff88}
+#contact .foot-actions a:not(.foot-demo,.foot-whatsapp):hover {color:white; background:#bdd7ff21; border-color:#e4eeff88}
 #contact .foot-links {
   position:static; display:flex; align-items:flex-start; justify-content:space-between;
   padding-block:clamp(18px,3.8vh,52px); border-block:1px solid #d1e0ff22;
