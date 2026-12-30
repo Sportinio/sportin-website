@@ -12,7 +12,7 @@
 #contact .foot-track {position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; filter:drop-shadow(0 0 5px #276affaa)}
 #contact .foot-wrap {width:min(86%,1100px); margin-inline:auto}
 #contact h2,#contact h3,#contact ul {position:static; margin:0; padding:0}
-#contact h2 {font:300 min(8vw,15vh,148px)/1.08 Lato,Arial,sans-serif; letter-spacing:-.06em}
+#contact h2 {font:300 min(7.7vw,15vh,148px)/1.08 Lato,Arial,sans-serif; letter-spacing:-.06em}
 #contact h2 em {display:inline; font:italic 900 1em/1 Lato,Arial,sans-serif; color:#c6ddff; letter-spacing:-.06em}
 #contact a,#contact button {color:inherit; text-decoration:none; text-align:left; font:inherit}
 #contact a:focus-visible,#contact button:focus-visible {outline:2px solid #9fcaff; outline-offset:4px}
@@ -33,8 +33,11 @@
 #contact .fstore span {font:700 18px/1.1 Lato,Arial,sans-serif; letter-spacing:-.04em}
 #contact .fstore small {display:block; font-size:10px; letter-spacing:.005em; font-weight:400}
 #contact .sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
-#contact .foot-actions a:not(.foot-demo) {background:none; border:none; padding-inline:5px; color:#c0d0e7}
-#contact .foot-actions a:not(.foot-demo):hover {color:white}
+#contact .foot-actions a {width:clamp(174px,14vw,214px); min-height:50px; padding-inline:10px}
+#contact .foot-actions a:not(.foot-demo) {background:#bbd4ff0c; border-color:#c8dcff52; color:#dfebff}
+#contact .foot-brand {display:inline-flex; align-items:center; gap:9px}
+#contact .foot-runners {display:none}
+#contact .foot-actions a:not(.foot-demo):hover {color:white; background:#bdd7ff21; border-color:#e4eeff88}
 #contact .foot-links {
   position:static; display:flex; align-items:flex-start; justify-content:space-between;
   padding-block:clamp(18px,3.8vh,52px); border-block:1px solid #d1e0ff22;
@@ -47,6 +50,13 @@
 #contact .foot-baseline,#contact .foot-baseline ul {display:flex; align-items:center; flex-wrap:wrap; gap:0 2em; color:#9aadc7; font-size:14px}
 #contact .foot-baseline {justify-content:space-between; padding-block:clamp(12px,2.4vh,30px)}
 @media (prefers-reduced-motion:no-preference) {
+  #contact .foot-runners {display:inline}
+  #contact .foot-sweep {animation:foot-sweep 5.4s linear infinite}
+  @keyframes foot-sweep {
+    0% {transform:rotate(-45deg) translateX(-480px); opacity:0}
+    30%,60% {opacity:1}
+    90%,100% {transform:rotate(-45deg) translateX(540px); opacity:0}
+  }
   @supports (animation-timeline:view()) {
     #contact .foot-copy {animation:foot-in linear both; animation-timeline:view(); animation-range:entry 0% entry 100%}
     @keyframes foot-in {from {opacity:.25; transform:translateY(22px)} to {opacity:1; transform:none}}
@@ -58,12 +68,15 @@
   #contact .foot-baseline {flex-direction:column-reverse; gap:18px}
   #contact .foot-baseline ul {justify-content:center}
   #contact li a,#contact li button {min-height:40px}
-  #contact h2 {font-size:9vw}
+  #contact h2 {font-size:8.2vw}
+}
+@media(max-width:630px){
+  #contact .foot-actions {flex-direction:column; gap:12px}
+  #contact .foot-actions a {width:min(72vw,280px)}
 }
 @media(max-width:540px){
   #contact .foot-wrap {width:90%}
-  #contact .foot-actions .foot-demo {margin:0 20%}
-  #contact .foot-actions {gap:12px 20px}
+
   #contact .foot-track {height:60%}
   #contact .fstore {flex:1; min-width:0; padding:0 6px; gap:5px}
   #contact .fstore span {font-size:clamp(15px,4.2vw,18px)}

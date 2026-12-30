@@ -165,18 +165,42 @@
           <stop offset=".62" stop-color="#235eff" stop-opacity=".5"/>
           <stop offset=".95" stop-color="#1232bc" stop-opacity="0"/>
         </linearGradient>
+        <linearGradient id="foot-trail">
+          <stop stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".62" stop-color="#fff" stop-opacity=".52"/>
+          <stop offset=".85" stop-color="#fff"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <mask id="foot-sweep-0" maskUnits="userSpaceOnUse" x="-120" y="0" width="800" height="500">
+          <rect class="foot-sweep" x="-200" y="-700" width="200" height="1400" fill="url(#foot-trail)" style="animation-delay:-0.3s"/>
+        </mask>
+        <mask id="foot-sweep-1" maskUnits="userSpaceOnUse" x="-120" y="0" width="800" height="500">
+          <rect class="foot-sweep" x="-200" y="-700" width="200" height="1400" fill="url(#foot-trail)" style="animation-delay:-1.6500000000000001s"/>
+        </mask>
+        <mask id="foot-sweep-2" maskUnits="userSpaceOnUse" x="-120" y="0" width="800" height="500">
+          <rect class="foot-sweep" x="-200" y="-700" width="200" height="1400" fill="url(#foot-trail)" style="animation-delay:-3.0s"/>
+        </mask>
+        <mask id="foot-sweep-3" maskUnits="userSpaceOnUse" x="-120" y="0" width="800" height="500">
+          <rect class="foot-sweep" x="-200" y="-700" width="200" height="1400" fill="url(#foot-trail)" style="animation-delay:-4.3500000000000005s"/>
+        </mask>
         <g id="foot-bend" stroke="url(#foot-paint)" stroke-width="1.25">
-          <path d="M-120 490 Q90 15 610 10"/>
-          <path d="M-90 492 Q106 32 616 20" opacity=".78"/>
-          <path d="M-60 494 Q122 49 622 30" opacity=".56"/>
-          <path d="M-30 496 Q138 66 628 40" opacity=".36"/>
+          <path id="foot-lane-0" d="M-120 490 Q90 15 610 10"/>
+          <path id="foot-lane-1" d="M-90 492 Q106 32 616 20" opacity=".78"/>
+          <path id="foot-lane-2" d="M-60 494 Q122 49 622 30" opacity=".56"/>
+          <path id="foot-lane-3" d="M-30 496 Q138 66 628 40" opacity=".36"/>
+          <g class="foot-runners" stroke="#65c6ff" stroke-width="2">
+            <use href="#foot-lane-0" mask="url(#foot-sweep-0)"/>
+            <use href="#foot-lane-1" mask="url(#foot-sweep-1)"/>
+            <use href="#foot-lane-2" mask="url(#foot-sweep-2)"/>
+            <use href="#foot-lane-3" mask="url(#foot-sweep-3)"/>
+          </g>
         </g>
       </defs>
       <use href="#foot-bend"/>
       <use href="#foot-bend" transform="translate(1440) scale(-1 1)"/>
     </svg>
     <div class="foot-copy">
-      <h2 id="contact-title">Powered by <em>SportIn.</em></h2>
+      <h2 id="contact-title">Build your <em>community.</em></h2>
         <div class="foot-actions">
           <a class="foot-demo" href="https://calendly.com/sportin" target="_blank" rel="noopener">Schedule a demo
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg>
@@ -219,7 +243,7 @@
       </div>
     </nav>
     <div class="foot-baseline">
-      <span>© SportIn</span>
+      <span class="foot-brand">© <img src="/assets/site/logo/sportin-wordmark-white.svg" alt="SportIn" width="104" height="13"></span>
         <ul>
           <li><a href="/privacy-policy">Privacy</a></li>
           <li><a href="/terms">Terms</a></li>
