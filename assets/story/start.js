@@ -2,6 +2,12 @@
   'use strict';
   const root=document.documentElement;
   const desktop=matchMedia('(min-width: 1024px) and (min-height: 570px) and (min-aspect-ratio: 6/5) and (prefers-reduced-motion: no-preference)');
+  const preview='/assets/story/optimized/atlas-preview.2cd09df017ab.webp';
+  if(desktop.matches){
+    const link=document.createElement('link');
+    link.rel='preload';link.as='image';link.fetchPriority='high';link.href=preview;
+    document.head.append(link);
+  }
   let started=false,failed=false;
   // Reserve the first animated opening before the consent widget's timer
   // starts. A deep link, restored scroll position or static page skips it.
@@ -43,13 +49,13 @@
     }
     started=true;
     const sheet=document.getElementById('people-atlas');
-    sheet.src=sheet.dataset.src;
+    sheet.src=preview;
     canvas.addEventListener('webglcontextlost',window.showStaticStory);
     const scripts=[
       '/assets/story/three.min.js?v=170c6789f432',
-      '/assets/story/scene.js?v=0be03c39415a',
+      '/assets/story/scene.js?v=220322ce3036',
       '/assets/story/product.js?v=dae77cdd24ce',
-      '/assets/story/story.js?v=ac7216cd5ab7'
+      '/assets/story/story.js?v=82f92990d174'
     ];
     for(const src of scripts){
       const script=document.createElement('script');
