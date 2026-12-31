@@ -1,6 +1,67 @@
 (()=>{
   'use strict';
   const root=document.documentElement;
+  // The phone story is an enhancement of the same homepage. Keep the
+  // server-rendered version for reduced motion, tablets and basic browsers.
+  const phone=matchMedia('(max-width: 767px), (max-width: 980px) and (max-height: 500px)');
+  const motion=matchMedia('(prefers-reduced-motion: no-preference)');
+  if(phone.matches&&motion.matches&&window.HTMLDialogElement&&window.ResizeObserver&&
+     CSS.supports('width','1cqw')&&new URLSearchParams(location.search).get('static')!=='1'){
+    const atlas=document.createElement('link');
+    atlas.rel='preload';atlas.as='image';atlas.href='/mobile-preview/atlas.webp?v=ef90aa75324b';atlas.fetchPriority='high';
+    document.head.append(atlas);
+    let failed=false;
+    function fallback(){
+      if(failed)return;
+      failed=true;
+      const url=new URL(location.href);
+      url.searchParams.set('static','1');
+      location.replace(url);
+    }
+    window.staticPhoneFallback=fallback;
+    const timeout=setTimeout(fallback,12000);
+    document.addEventListener('sportin:phone-ready',()=>clearTimeout(timeout),{once:true});
+    const styles=['/touch/style.css?v=26d6e36f4a16','/touch/products.css?v=ef88b35c01d0'].map(href=>{
+      const link=document.createElement('link');
+      link.rel='stylesheet';link.href=href;link.media="not all";link.onerror=fallback;
+      document.head.append(link);
+      return link;
+    });
+
+    document.addEventListener('DOMContentLoaded',()=>{
+      const phoneStory=document.getElementById('phone-story');
+      if(!phoneStory)return fallback();
+      const fragment=phoneStory.content.cloneNode(true);
+      const main=fragment.querySelector('main');
+      main.style.visibility='hidden';
+      document.addEventListener('sportin:phone-ready',()=>{main.style.visibility=''}, {once:true});
+      const canvas=fragment.querySelector('#people');
+      if(!canvas.getContext('webgl2',{alpha:true,antialias:true}))return fallback();
+      canvas.addEventListener('webglcontextlost',fallback);
+      // Preserve the live widget and its listener from cookie-consent.js.
+      const settings=document.getElementById('cknFoot');
+      if(settings)fragment.querySelector('.legal a').after(settings);
+      document.getElementById('desktop-story').remove();
+      document.getElementById('mobile-story').remove();
+      document.getElementById('contact').remove();
+      phoneStory.replaceWith(fragment);
+      scrollTo(0,0);
+      for(const link of document.querySelectorAll('link[rel=stylesheet]')){
+        if(/\/assets\/story\/(story|mobile|product|footer)\.css/.test(link.href))link.disabled=true;
+      }
+      for(const link of styles)link.media="all";
+      const scripts=['/assets/story/three.min.js?v=170c6789f432','/touch/pitch.js?v=8ff732050d7c','/touch/formations.js?v=fb6e9c17798d',
+        '/touch/crowd.js?v=f56fb38ab060','/touch/audio.js?v=9ea120b42672','/touch/products.js?v=c198e20cc881','/touch/app.js?v=188689f58485'];
+      for(const src of scripts){
+        const script=document.createElement('script');
+        script.async=false;script.src=src;script.onerror=fallback;
+        document.head.append(script);
+      }
+      motion.addEventListener('change',()=>location.reload(),{once:true});
+      phone.addEventListener('change',()=>location.reload(),{once:true});
+    },{once:true});
+    return;
+  }
   const footer=new URLSearchParams(location.search).get('footer');
   root.dataset.footer=['a','b','c','d','e','f'].includes(footer)?footer:'f';
   const desktop=matchMedia('(min-width: 1024px) and (min-height: 570px) and (min-aspect-ratio: 6/5) and (prefers-reduced-motion: no-preference)');

@@ -51,8 +51,20 @@ for (const name of readdirSync(join(root, 'assets/story/optimized'))) {
   }
 }
 const versionUrls = source => source.replace(
-  /\/(cookie-consent\.js|assets\/story\/(?:[\w.-]+\.(?:css|js|svg)|atlas\.webp|fonts\/[\w-]+\.woff2))(?:\?v=[\w.-]+)?(?=['"])/g,
+  /\/(cookie-consent\.js|touch\/[\w.-]+\.(?:js|css)|mobile-preview\/atlas\.webp|assets\/story\/(?:[\w.-]+\.(?:css|js|svg)|atlas\.webp|fonts\/[\w-]+\.woff2))(?:\?v=[\w.-]+)?(?=['"])/g,
   (_, path) => '/' + path + '?v=' + version(path)
 );
+update('touch/audio.js', source=>source.replace(
+  /\['([\w-]+\.(?:mp3|wav))', '[a-f0-9]+'/g,
+  (_,name)=>"['"+name+"', '"+version('assets/story/audio/'+name)+"'"
+));
 update('assets/story/start.js', versionUrls);
-update('index.html', versionUrls);
+update('touch/index.html', source=>versionUrls(source).replace(
+  /(href|src)="([\w.-]+\.(?:js|css))(?:\?v=[\w.-]+)?"/g,
+  (_,attr,name)=>attr+'="'+name+'?v='+version('touch/'+name)+'"'
+));
+const phone=readFileSync(join(root,'touch/index.html'),'utf8').match(/<img id="sheet"[\s\S]*?<\/main>/)[0];
+update('index.html', source=>versionUrls(source.replace(
+  /(?:<template id="phone-story">[\s\S]*?<\/template>\s*)?<div id="desktop-story">/,
+  '<template id="phone-story">\n  '+phone+'\n</template>\n<div id="desktop-story">'
+)));
