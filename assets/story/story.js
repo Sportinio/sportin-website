@@ -66,7 +66,26 @@
     ['gyms',107,null],['followers',115,null],['growth',123,null],
     ['build',127,null]
   ];
-  const audioRoot='/assets/story/audio/';
+  // Keep the unversioned clip names for the loudness lookup.
+  const audioVersions={
+    'apart65.mp3':'1da7f18ed43c',
+    'challenge59.mp3':'762012a7d56a',
+    'common.mp3':'675478c40316',
+    'connected65.mp3':'804152434388',
+    'drums50.mp3':'a23e43b7fc31',
+    'fair59.mp3':'d01a6d278bff',
+    'line-1.wav':'ae2e7f1b7487',
+    'line-2.wav':'18e97022b6e6',
+    'line-3.wav':'807cb9cd16d9',
+    'need.mp3':'bb413c78883b',
+    'rewards59.mp3':'463aeba5a26d',
+    'somehow65.mp3':'ced275c47628',
+    'stadium49.mp3':'3898019c46c0',
+    'teams59.mp3':'b6fd24fb1030',
+    'turn.mp3':'c36c054ec8fc',
+    'year47.mp3':'408984e0d101'
+  };
+  const audioUrl=file=>'/assets/story/audio/'+file+'?v='+audioVersions[file];
   // Integrated LUFS measured with ffmpeg loudnorm. Match the quietest
   // narration without clipping or needing an AudioContext to unlock sound.
   const loudness={
@@ -101,9 +120,9 @@
     const audio=document.createElement('audio');
     audio.id=id;
     audio.loop=true;
-    audio.preload='auto';
+    audio.preload='none';
     audio.volume=0;
-    audio.src=audioRoot+src;
+    audio.dataset.src=audioUrl(src);
     document.body.append(audio);
     return audio;
   }
@@ -111,6 +130,15 @@
   const drums=stadiumLoop('stadium-drums','drums50.mp3');
   let crowdRequested=false,crowdDenied=false,crowdToken=0,crowdLevel=0;
 
+  // Request the stadium bed on sound opt-in, before its first entry.
+  // Never replace live sources on mute, reverse scroll or a return visit.
+  function prepareStadium(){
+    if(crowd.hasAttribute('src'))return;
+    for(const audio of [crowd,drums]){
+      audio.preload='auto';
+      audio.src=audio.dataset.src;
+    }
+  }
   function silenceCrowd(){
     if(!crowdRequested&&!document.hidden)return;
     crowdToken++;
@@ -126,6 +154,7 @@
       resumeOnFrame=false;
       syncVoice();
     }
+    if(!muted&&!blocked&&!document.hidden)prepareStadium();
     if(s<=5.1||s>=13.8||document.hidden||muted||blocked||crowdDenied){
       silenceCrowd();
       return;
@@ -171,7 +200,7 @@
       if(change)loaded=-1;
       if(!enabled()||(!change&&take.ended)){paintVoice();return}
       if(change){
-        take.src=audioRoot+file;
+        take.src=audioUrl(file);
         loaded=current;
       }
       // A tiny nonzero onset avoids treating playback as silent autoplay.
@@ -283,19 +312,19 @@
   };
   const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M6.5 12l3.6 3.6 7.4-7.5" stroke="#041022" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const tiers = [
-    ['Bronze',3000,23,34,'#ffb383'],
-    ['Silver',5000,50,34,'#cae5ff'],
-    ['Gold',10000,77,34,'#ffdb68'],
-    ['Platinum',15000,23,73,'#74eddd'],
-    ['Diamond',20000,50,73,'#8eb6ff'],
-    ['Master',25000,77,73,'#d69bff']
+    ['Bronze',3000,23,34,'#ffb383','/assets/story/optimized/tier_bronze.e61368a120c4.webp'],
+    ['Silver',5000,50,34,'#cae5ff','/assets/story/optimized/tier_silver.c36496fb1baf.webp'],
+    ['Gold',10000,77,34,'#ffdb68','/assets/story/optimized/tier_gold.adeadee0bac4.webp'],
+    ['Platinum',15000,23,73,'#74eddd','/assets/story/optimized/tier_platinum.6160ed994992.webp'],
+    ['Diamond',20000,50,73,'#8eb6ff','/assets/story/optimized/tier_diamond.342acdbedc13.webp'],
+    ['Master',25000,77,73,'#d69bff','/assets/story/optimized/tier_master.117ff1360840.webp']
   ];
-  const art = (url,alt) => '<div class="art" style="--mask:url('+url+')"><img src="'+url+'" alt="'+alt+'"><i></i></div>';
+  const art = url => '<div class="art"><img crossorigin="anonymous" data-src="'+url+'" alt=""><i></i></div>';
   const root=$('#product');
   root.innerHTML=`<div class="goals-title" hidden>Challenges that meet you <strong>at your level.</strong></div>
-    ${tiers.map(([name,goal,x,y,tone])=>`
+    ${tiers.map(([name,goal,x,y,tone,url])=>`
       <section hidden class="tier" style="left:${x}%;top:${y}%;--metal:${tone}">
-        ${art('/assets/story/images/tier_'+name.toLowerCase()+'.png','')}
+        ${art(url)}
         <strong>${name}</strong><small><b></b> steps</small>
       </section>`).join('')}
 `;
@@ -321,7 +350,16 @@
     glint.style.backgroundPosition=(100-100*p)+'% 0';
     art.style.transform=reduced.matches?'none':'scale('+(1+.067*Math.sin(p*Math.PI))+')';
   }
+  let prepared=false;
   return s=>{
+    if(!prepared&&s>=23.35&&s<58){
+      for(const {badge} of medals){
+        const img=badge.querySelector('img');
+        img.src=img.dataset.src;
+        badge.style.setProperty('--mask','url("'+img.src+'")');
+      }
+      prepared=true;
+    }
     show(heading,s,41.2,50.4);
     medals.forEach(({section,badge,count,tick},i)=>{
       if(!show(section,s,41.88+i*.148,50.5)) return;

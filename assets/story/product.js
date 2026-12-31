@@ -6,7 +6,19 @@ const layer=document.createElement('div');
 layer.id='p59';
 layer.hidden=true;
 layer.setAttribute('aria-hidden','true');
-const asset=(name,cls='')=>'<img class="'+cls+'" data-src="/assets/story/images/ios-'+name+'.png" alt="">';
+const optimized={
+  default_avatar_female_1:'/assets/story/optimized/ios-default_avatar_female_1.1a26796fced6.webp',
+  default_avatar_female_2:'/assets/story/optimized/ios-default_avatar_female_2.bde2300f3a08.webp',
+  default_avatar_female_3:'/assets/story/optimized/ios-default_avatar_female_3.e923f8dce64b.webp',
+  default_avatar_male_1:'/assets/story/optimized/ios-default_avatar_male_1.93f5eeced17e.webp',
+  default_avatar_male_2:'/assets/story/optimized/ios-default_avatar_male_2.09bd0ad34dcd.webp',
+  default_avatar_male_3:'/assets/story/optimized/ios-default_avatar_male_3.b335e555ae37.webp',
+  race_5k:'/assets/story/optimized/ios-race_5k.e63cd97605f5.webp',
+};
+const asset=(name,cls='')=>{
+ const url=optimized[name]||'/assets/story/images/ios-'+name+'.png';
+ return '<img class="'+cls+'" data-src="'+url+'" alt="">';
+};
 const icon=path=>'<svg viewBox="0 0 16 16" aria-hidden="true">'+path+'</svg>';
 const clock=icon('<g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="7"/><path d="M8 3v5l3 2"/></g>');
 const target=icon('<g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="7"/><circle cx="8" cy="8" r="4"/></g><circle cx="8" cy="8" r="2"/>');
@@ -58,7 +70,7 @@ const rank=(i)=>`<div class="rank">
   <b>${i%3+1}</b><i>${i%3===1?'—':''}</i></div>`;
 const player=(i)=>{
  const [name,face,flag,score,detail]=people[i],run=i>=3;
- const badge=run?asset('race_5k','race'):i===1?'<b class="pro">PRO</b>':'<img class="tier59" data-src="/assets/story/images/tier_gold.png" alt="">';
+ const badge=run?asset('race_5k','race'):i===1?'<b class="pro">PRO</b>':'<img class="tier59" crossorigin="anonymous" data-src="/assets/story/optimized/tier_gold.adeadee0bac4.webp" alt="">';
  const sub=run?`<div class="time">${route}5 <small>km</small> ${clock}${detail}</div>`:'';
  return `<div class="player strip ${i===1?'me':''}">
    ${rank(i)}<div class="face">${asset('default_avatar_'+face)}${badge}</div>
@@ -116,7 +128,7 @@ const slide=(el,x,y)=>{el.style.transform=reduced.matches?'none':'translate('+x+
 // Keep the story controller's original hook. No elapsed-time sequencer, including on reverse.
 let loaded=false;
 window.renderProduct47=s=>{
- if(!loaded&&s>29){
+ if(!loaded&&s>29&&s<70){
    all('img[data-src]').forEach(img=>img.src=img.dataset.src);
    loaded=true;
  }
