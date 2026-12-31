@@ -1,12 +1,12 @@
-@font-face{font-family:Lato;src:url("./fonts/lato-regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Lato;src:url("./fonts/lato-bold.woff2") format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:Lato;src:url("./fonts/lato.woff2") format("woff2");font-weight:900;font-display:swap}
-@font-face{font-family:Lato;src:url(./fonts/lato-thin.woff2) format('woff2');font-weight:100;font-display:swap}
-@font-face{font-family:Lato;src:url(./fonts/lato-light.woff2) format('woff2');font-weight:300;font-display:swap}
-@font-face{font-family:Lato;src:url(./fonts/lato-light-italic.woff2) format('woff2');font-style:italic;font-weight:300;font-display:swap}
-@font-face{font-family:Lato;src:url(./fonts/lato-italic.woff2) format('woff2');font-style:italic;font-weight:400;font-display:swap}
-@font-face{font-family:Lato;src:url(./fonts/lato-bold-italic.woff2) format('woff2');font-style:italic;font-weight:700;font-display:swap}
-@font-face{font-family:Lato;src:url(./fonts/lato-black-italic.woff2) format('woff2');font-style:italic;font-weight:900;font-display:swap}
+@font-face{font-family:Lato;src:url("./fonts/lato-regular.woff2?v=8caf9b978826") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Lato;src:url("./fonts/lato-bold.woff2?v=d5cb5af3c875") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Lato;src:url("./fonts/lato.woff2?v=e0430b939afb") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Lato;src:url(./fonts/lato-thin.woff2?v=04b80d48aeb5) format('woff2');font-weight:100;font-display:swap}
+@font-face{font-family:Lato;src:url(./fonts/lato-light.woff2?v=638068729038) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:Lato;src:url(./fonts/lato-light-italic.woff2?v=495c773af110) format('woff2');font-style:italic;font-weight:300;font-display:swap}
+@font-face{font-family:Lato;src:url(./fonts/lato-italic.woff2?v=44a416910daa) format('woff2');font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:Lato;src:url(./fonts/lato-bold-italic.woff2?v=e641a731db3b) format('woff2');font-style:italic;font-weight:700;font-display:swap}
+@font-face{font-family:Lato;src:url(./fonts/lato-black-italic.woff2?v=49f93ec80def) format('woff2');font-style:italic;font-weight:900;font-display:swap}
 /* Both painted messages and lane markings sit below the transparent athletes. */
 #intro.type-title {
   top:49%;left:50%;translate:-50% -50%;z-index:0;
