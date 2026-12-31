@@ -11,10 +11,18 @@ function tex(make,w,h){
 }
 const n=85,capacity=1540,runners=[];
 function makePedestrians(image){
- const count=image.naturalWidth/(16*64);
- if(image.naturalHeight!==3200||!Number.isInteger(count)||count<1)throw Error('Unexpected crowd atlas dimensions');
- const map=new T.Texture(image);map.flipY=false;map.premultiplyAlpha=true;
- map.magFilter=T.LinearFilter;map.minFilter=T.LinearMipmapLinearFilter;map.needsUpdate=true;
+ // Both atlases contain the same 112 by 40 grid, so every actor keeps
+ // the same pose and heading while the image sharpens.
+ const count=7;
+ function atlas(source){
+  const w=source.naturalWidth,h=source.naturalHeight;
+  if(!((w===1792&&h===800)||(w===7168&&h===3200)))throw Error('Unexpected crowd atlas dimensions');
+  const map=new T.Texture(source);map.flipY=false;map.premultiplyAlpha=true;
+  map.magFilter=T.LinearFilter;map.minFilter=T.LinearMipmapLinearFilter;map.needsUpdate=true;
+  return map;
+ }
+ const frames={value:atlas(image)},detail={value:frames.value},sharpness={value:0};
+ let fadeStart=null;
  const quad=new T.PlaneGeometry(1,1);
  const g=new T.InstancedBufferGeometry();
  g.setIndex(quad.index);g.setAttribute('position',quad.getAttribute('position'));g.setAttribute('uv',quad.getAttribute('uv'));
@@ -52,7 +60,8 @@ function makePedestrians(image){
    gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
  }`;
  const fragmentShader=`
- uniform sampler2D frames;
+ uniform sampler2D frames,detail;
+ uniform float sharpness;
  varying vec4 trim,shape;
  varying vec3 bottoms;
  uniform float cols,shade;
@@ -83,7 +92,9 @@ function makePedestrians(image){
     // Breathing on the held pair only. Keep the legs and feet fixed.
     cell.xy+=vec2(.012,.008)*shape.y*(1.-smoothstep(.26,.55,cell.y));
   }
-  vec4 p=texture2D(frames,(tile+cell)/vec2(cols,40.),-.32);
+  vec2 at=(tile+cell)/vec2(cols,40.);
+  vec4 p=texture2D(frames,at,-.32);
+  if(sharpness>0.)p=mix(p,texture2D(detail,at,-.32),sharpness);
   if(shade<.5){
    float green=max(0.,p.g-max(p.r,p.b));
    float fabric=smoothstep(.04,.19,green/max(p.a,.003));
@@ -121,7 +132,7 @@ function makePedestrians(image){
   }
  }`;
  function pass(shade){
-  let mat=new T.ShaderMaterial({vertexShader,fragmentShader,uniforms:{frames:{value:map},cols:{value:16*count},shade:{value:shade}},transparent:true,side:shade?T.BackSide:T.FrontSide,depthWrite:false});
+  let mat=new T.ShaderMaterial({vertexShader,fragmentShader,uniforms:{frames,detail,sharpness,cols:{value:16*count},shade:{value:shade}},transparent:true,side:shade?T.BackSide:T.FrontSide,depthWrite:false});
   const m=new T.Mesh(g,mat);m.frustumCulled=false;m.renderOrder=shade?1:2;scene.add(m);
  }
  pass(1);pass(0);
@@ -141,7 +152,20 @@ function makePedestrians(image){
    person.x=pos.x;person.y=pos.y;person.z=pos.z;person.size=scale;
    order.push(person)
   },
-  update(){
+  upgradeAtlas(full){
+   if(full.naturalWidth<=frames.value.image.naturalWidth||full.naturalWidth>renderer.capabilities.maxTextureSize)return;
+   detail.value=atlas(full);
+  },
+  update(t){
+   if(detail.value!==frames.value){
+    if(fadeStart===null)fadeStart=t;
+    sharpness.value=smooth(0,.25,t-fadeStart);
+    if(sharpness.value===1){
+     frames.value.dispose();
+     frames.value=detail.value;
+     sharpness.value=0;
+    }
+   }
    order.sort((a,b)=>a.z-b.z);
    g.instanceCount=order.length;
    for(let j=0;j<order.length;j++){
@@ -2122,8 +2146,9 @@ function draw(t,s,x=.5,y=.5,offset=0,scroll=0){
  cheers.instanceMatrix.needsUpdate=true;
  foot.count=nightShadows.count=shadows;
  foot.instanceMatrix.needsUpdate=nightShadows.instanceMatrix.needsUpdate=true;
- pedestrians.update();renderer.render(scene,camera)
+ pedestrians.update(t);renderer.render(scene,camera)
 }
 
+draw.upgradeAtlas=pedestrians.upgradeAtlas;
 return draw
 };

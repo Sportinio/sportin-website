@@ -249,27 +249,33 @@
     syncVoice();
     updateCrowd(0);
   }
-  voice.onclick=()=>chooseSound(blocked||muted||crowdDenied);
-  function enter(enabled){
+  function dismissWelcome(){
     if(!welcome.open||welcome.classList.contains('leaving'))return;
     welcome.classList.add('leaving');
-    // Keep play() on the click stack even before the first animation frame.
-    current=0;announced=0;
+    setTimeout(sound.releaseWelcome,320);
+  }
+  voice.onclick=()=>{
+    dismissWelcome();
+    chooseSound(blocked||muted||crowdDenied);
+  };
+  function enter(enabled){
+    if(!welcome.open||welcome.classList.contains('leaving'))return;
+    dismissWelcome();
+    // A very early opt-in can precede the first rendered frame.
+    if(!initialized&&scrollY===0){current=0;announced=0}
     chooseSound(enabled);
-    setTimeout(sound.releaseWelcome,420);
   }
   function showWelcome(){
     if(!document.documentElement.classList.contains('sound-pending'))return;
-    if(!active()||!welcome?.showModal||scrollY>1||(location.hash&&location.hash!=='#opening')){
+    if(!active()||!welcome||scrollY>1||(location.hash&&location.hash!=='#opening')){
       sound.releaseWelcome();
       return;
     }
     $('#enter-sound').onclick=()=>enter(true);
     $('#enter-silent').onclick=()=>enter(false);
-    $('#close-welcome').onclick=()=>enter(false);
-    welcome.addEventListener('cancel',e=>{e.preventDefault();enter(false)});
-    welcome.addEventListener('close',sound.releaseWelcome,{once:true});
-    welcome.showModal();
+    $('#close-welcome').onclick=dismissWelcome;
+    // Open without focusing the invitation or trapping pointer gestures.
+    welcome.open=true;
   }
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){
@@ -583,6 +589,7 @@
     cancel();
     const from=scrollY,delta=topAt(i)-from;
     if(Math.abs(delta)<=1){dirty=true;return}
+    dismissWelcome();
     if(i!==announced)stopNarration();
     const span=Math.abs(delta)/innerHeight;
     const duration=settling?Math.min(580,190+500*span):
@@ -614,8 +621,8 @@
     idle=setTimeout(settle,210);
   }
   addEventListener('wheel',e=>{
-    if(welcome?.open){if(!e.ctrlKey)e.preventDefault();return}
-    if(!active()||e.defaultPrevented||e.ctrlKey||!e.deltaY||e.target.closest?.('dialog,.ckb'))return;
+    if(!active()||e.defaultPrevented||e.ctrlKey||!e.deltaY||e.target.closest?.('dialog:not(#sound-welcome),.ckb'))return;
+    dismissWelcome();
     direction=Math.sign(e.deltaY);
     if(!idle&&!flight){
       const i=nearest();
@@ -637,7 +644,7 @@
     waitForIdle();
   },{passive:false});
   addEventListener('pointerdown',()=>{
-    if(!active()||welcome?.open)return;
+    if(!active())return;
     cancel();pointerDown=true;
   },{passive:true});
   function release(){
@@ -649,12 +656,9 @@
   addEventListener('pointercancel',release);
   addEventListener('blur',release);
   addEventListener('keydown',e=>{
-    if(welcome?.open){
-      if(['ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(e.key))e.preventDefault();
-      return;
-    }
+    if(welcome.open&&e.key==='Escape'){dismissWelcome();return}
     if(!active()||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||
-      e.target.closest('dialog,.ckb,input,textarea,select,[contenteditable]'))return;
+      e.target.closest('dialog:not(#sound-welcome),.ckb,input,textarea,select,[contenteditable]'))return;
     const space=e.code==='Space'&&!e.target.closest('button,a');
     const dir=space?(e.shiftKey?-1:1):({ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1})[e.key];
     if(!dir){if(e.key==='Home'||e.key==='End')cancel();return}
@@ -724,7 +728,7 @@
     openFragment();
   });
   addEventListener('scroll',()=>{
-    if(welcome?.open&&(!location.hash||location.hash==='#opening')){if(scrollY)place(0);return}
+    if(scrollY>0)dismissWelcome();
     if(!active()||scrollY===lastY)return;
     direction=Math.sign(scrollY-lastY);
     flight=null;lastY=scrollY;dirty=true;
@@ -745,12 +749,23 @@
   showWelcome();
   requestAnimationFrame(frame);
   (async()=>{
+    const sheet=$('#people-atlas');
     try{
-      const sheet=$('#people-atlas');await sheet.decode();
-      draw=window.createScene($('canvas'),sheet);dirty=true;
+      await sheet.decode();
+      if(sheet.naturalWidth===1792&&sheet.naturalHeight===800){
+        draw=window.createScene($('canvas'),sheet);dirty=true;
+      }
+    }catch(error){console.warn('Crowd preview unavailable',error)}
+    try{
+      const full=new Image();
+      full.decoding='async';full.src=sheet.dataset.src;
+      await full.decode();
+      if(draw)draw.upgradeAtlas(full);
+      else draw=window.createScene($('canvas'),full);
+      dirty=true;
     }catch(error){
-      window.showStaticStory();
-      console.error(error);
+      if(draw)console.warn('Keeping crowd preview',error);
+      else{window.showStaticStory();console.error(error)}
     }
   })();
 })();
