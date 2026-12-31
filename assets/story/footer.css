@@ -113,3 +113,231 @@ html.desktop-active #contact .foot-lead {
   #contact .fstore svg {width:21px; height:21px}
 }
 @media(max-width:360px){#contact .foot-links {grid-template-columns:1fr}}
+
+/* Footer layouts share the same links, store artwork, and entrance timeline. */
+html.desktop-active #contact .foot-wrap {
+  width:min(91%,1460px);
+  --hairline:linear-gradient(90deg,transparent,#a4caff33 16%,#aacdfc52 50%,#a4caff33 84%,transparent);
+}
+html.desktop-active #contact .foot-links {
+  position:relative; border:none; align-items:center;
+  display:grid; grid-template-columns:1fr auto 1fr;
+  padding-block:clamp(18px,3.8vh,46px);
+  background:var(--hairline) center bottom / 100% 1px no-repeat;
+}
+html.desktop-active #contact .foot-links h3 {
+  position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden;
+}
+html.desktop-active #contact .foot-links ul {
+  display:flex; align-items:center; gap:clamp(14px,1.9vw,34px); color:#d5e3f7;
+}
+html.desktop-active #contact .foot-links li a {
+  min-height:38px; white-space:nowrap; letter-spacing:-.015em;
+  text-decoration:none; transition:color .22s;
+}
+html.desktop-active #contact .foot-explore {justify-self:end}
+html.desktop-active #contact .foot-explore a::after,
+html:is(:where(.desktop-active)[data-footer=d],[data-footer=e],[data-footer=f]) #contact :is(.foot-reach a[href^="mailto:"],.fstore)::after {
+  content:""; width:.85em; height:.85em; margin-left:.34em;
+  background:#91b3da;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 13 13 3M3 3h10v10' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition:transform .22s;
+}
+@media (prefers-reduced-motion:no-preference) {
+  html.desktop-active #contact .foot-explore a:is(:hover,:focus-visible)::after {transform:translate(2px,-2px)}
+}
+html.desktop-active #contact .foot-baseline {padding-block:clamp(12px,2.6vh,32px)}
+html.desktop-active #contact .foot-baseline,
+html.desktop-active #contact .foot-baseline ul {font-size:clamp(12px,.85vw,14px)}
+#contact .foot-place {display:flex; align-items:center; gap:8px; white-space:nowrap}
+#contact .foot-place img {width:16px; height:16px; flex:none}
+@media (max-width:360px) {
+  #contact .foot-baseline {column-gap:4px; font-size:12px}
+}
+
+/* A — one continuous strip with lightweight store links. */
+html.desktop-active[data-footer=a] #contact .foot-stores {gap:0}
+html.desktop-active[data-footer=a] #contact .fstore {
+  background:transparent; min-width:0; border:0; border-radius:0;
+  padding-inline:clamp(12px,1.6vw,28px); color:#e4efff; min-height:42px;
+}
+html.desktop-active[data-footer=a] #contact .fstore:hover {color:#9bc5ff}
+html.desktop-active[data-footer=a] #contact .fstore + .fstore {border-left:1px solid #c5dcff36}
+html.desktop-active[data-footer=a] #contact .fstore small {color:#a7bdd9}
+html.desktop-active[data-footer=a] #contact .foot-reach li:first-child a {font-weight:700; color:#f1f7ff}
+
+/* B — a centred download invitation and one line of destinations. */
+html.desktop-active[data-footer=b] #contact .foot-links {
+  display:flex; flex-wrap:wrap; justify-content:center;
+  gap:clamp(12px,2.6vh,30px) 0; padding-block:0 clamp(12px,2vh,28px);
+}
+html.desktop-active[data-footer=b] #contact .foot-apps {order:-1; flex-basis:100%}
+html.desktop-active[data-footer=b] #contact .foot-stores {justify-content:center; gap:16px}
+html.desktop-active[data-footer=b] #contact .foot-stores::before,
+html.desktop-active[data-footer=b] #contact .foot-stores::after {
+  content:""; width:clamp(100px,18vw,290px); height:1px;
+  margin-inline:12px; background:linear-gradient(90deg,transparent,#85beff7a);
+}
+html.desktop-active[data-footer=b] #contact .foot-stores::after {rotate:180deg}
+html.desktop-active[data-footer=b] #contact .foot-explore {
+  position:relative; margin-left:4vw;
+}
+html.desktop-active[data-footer=b] #contact .foot-explore::before {
+  content:""; position:absolute; left:-2vw; top:50%; width:3px; height:3px;
+  background:#88b9fa; border-radius:50%;
+}
+html.desktop-active[data-footer=b] #contact .foot-wrap {width:min(82%,1180px)}
+
+/* C — contact as the headline, apps and events stacked opposite. */
+html:is(:where(.desktop-active)[data-footer=c],:where(.desktop-active)[data-footer=d],[data-footer=e],[data-footer=f]) #contact .foot-links {
+  grid-template-columns:1fr auto; row-gap:6px;
+  background:var(--hairline) center top / 100% 1px no-repeat;
+  padding-block:clamp(16px,3.5vh,44px) 0;
+}
+html:is(:where(.desktop-active)[data-footer=c],:where(.desktop-active)[data-footer=d],[data-footer=e],[data-footer=f]) #contact .foot-reach {grid-row:1/3}
+html:is(:where(.desktop-active)[data-footer=c],:where(.desktop-active)[data-footer=d],[data-footer=e],[data-footer=f]) #contact .foot-reach ul {display:block}
+html:is(:where(.desktop-active)[data-footer=c],:where(.desktop-active)[data-footer=d],[data-footer=e],[data-footer=f]) #contact .foot-reach li:first-child a {
+  font-size:clamp(32px,min(4.6vw,7.5vh),76px); line-height:1.04;
+  font-weight:300; letter-spacing:-.05em; color:white;
+}
+html:is(:where(.desktop-active)[data-footer=c],:where(.desktop-active)[data-footer=d],[data-footer=e],[data-footer=f]) #contact .foot-reach li:first-child a:hover {color:#b4d7ff!important}
+html:is(:where(.desktop-active)[data-footer=c],:where(.desktop-active)[data-footer=d],[data-footer=e],[data-footer=f]) #contact .foot-reach li:last-child a {
+  color:#aec6e6; font-size:clamp(17px,1.35vw,22px); font-weight:300;
+}
+html:is(:where(.desktop-active)[data-footer=c],:where(.desktop-active)[data-footer=d],[data-footer=e],[data-footer=f]) #contact .foot-explore ul {width:302px; justify-content:space-between}
+
+/* D — direct contact and a scannable handoff to both app stores. */
+#contact .foot-d {display:none}
+html:is(:where(.desktop-active)[data-footer=d],[data-footer=e],[data-footer=f]) #contact .foot-d {display:block}
+html:is(:where(.desktop-active)[data-footer=d],[data-footer=e],[data-footer=f]) #contact :is(.foot-explore,.fstore svg,.fstore span:first-of-type,.foot-apps h3 span:first-child) {display:none}
+html:is(:where(.desktop-active)[data-footer=d],[data-footer=e],[data-footer=f]) #contact .foot-reach svg {
+  color:#65dfa3; width:1em; height:1em; margin-right:.4em;
+}
+html:is(:where(.desktop-active)[data-footer=d],[data-footer=e],[data-footer=f]) #contact .foot-reach a[href^="mailto:"]::after {
+  width:.68em; height:.68em; margin-left:.24em;
+}
+html:is(:where(.desktop-active)[data-footer=d],[data-footer=e],[data-footer=f]) #contact .foot-apps {
+  display:grid; grid-template-columns:auto auto; align-items:center;
+  column-gap:clamp(22px,2vw,38px);
+}
+html:is(:where(.desktop-active)[data-footer=d],[data-footer=e],[data-footer=f]) #contact .foot-apps h3 {
+  position:static; width:auto; height:auto; clip-path:none; margin:0;
+  align-self:end; font-size:clamp(24px,2.1vw,38px); line-height:1.2;
+  font-weight:700; letter-spacing:-.04em;
+}
+html:is(:where(.desktop-active)[data-footer=d],[data-footer=e],[data-footer=f]) #contact .foot-stores {align-self:start; gap:1.35em}
+html:is(:where(.desktop-active)[data-footer=d],[data-footer=e],[data-footer=f]) #contact .fstore {
+  padding:0; border:none; border-radius:0; background:none; color:#bcd3f2;
+  min-height:40px; min-width:0; gap:0;
+}
+html:is(:where(.desktop-active)[data-footer=d],[data-footer=e],[data-footer=f]) #contact .fstore .foot-d {
+  font:400 clamp(15px,1vw,18px)/1.4 Lato,Arial,sans-serif; letter-spacing:-.01em;
+}
+html:is(:where(.desktop-active)[data-footer=d],[data-footer=e],[data-footer=f]) #contact .fstore:is(:hover,:focus-visible) {color:white}
+html:is(:where(.desktop-active)[data-footer=d],[data-footer=e],[data-footer=f]) #contact .foot-qr {
+  grid-area:1/2/3/3; width:111px; border-radius:10px; overflow:hidden;
+}
+html:is(:where(.desktop-active)[data-footer=d],[data-footer=e],[data-footer=f]) #contact .foot-qr svg {display:block; width:100%; height:auto}
+@media(min-height:960px) {
+  html:is(:where(.desktop-active)[data-footer=d],[data-footer=e],[data-footer=f]) #contact .foot-qr {width:148px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:is(:where(.desktop-active)[data-footer=d],[data-footer=e],[data-footer=f]) #contact :is(.foot-reach a[href^="mailto:"],.fstore):is(:hover,:focus-visible)::after {
+    transform:translate(12%,-12%);
+  }
+}
+
+/* E — the last walker carries the story to the app. */
+html[data-footer=e] body #contact .foot-walk {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1;
+}
+html[data-footer=e] body #contact .foot-apps {opacity:var(--handoff,1)}
+html[data-footer=e] body #contact .foot-apps.handoff-pending {pointer-events:none}
+html[data-footer=e] body #contact:focus-within .foot-apps {opacity:1;pointer-events:auto}
+html[data-footer=e] body #contact .foot-links {align-items:center}
+html[data-footer=e] body #contact .foot-track {mask-image:linear-gradient(black 68%,transparent)}
+html[data-footer=e] body #contact .foot-lead {
+  padding-bottom:clamp(72px,11vh,132px);
+}
+@media (max-width:900px) {
+  html[data-footer=e] body #contact .foot-lead {padding-block:58px 98px}
+  html[data-footer=e] body #contact .foot-qr {display:none}
+  html:is([data-footer=e],[data-footer=f]) body #contact .foot-reach h3 {display:none}
+  html:is([data-footer=e],[data-footer=f]) body #contact .foot-links {
+    display:flex; flex-direction:column-reverse; gap:26px;
+    background:none; padding:0 0 20px; text-align:center;
+  }
+  html[data-footer=e] body #contact .foot-apps {
+    display:flex; flex-direction:column; gap:16px;
+  }
+  html[data-footer=e] body #contact .foot-apps h3 {align-self:center}
+  html[data-footer=e] body #contact .foot-stores {align-self:center}
+  html[data-footer=e] body #contact .foot-apps .foot-install {
+    display:inline-flex; align-items:center; justify-content:center;
+    padding:12px 25px; border-radius:28px; color:#e4f0ff; font-weight:700;
+    background:#76afff1c; border:1px solid #9fcaff77;
+  }
+  html[data-footer=e] body #contact .foot-install + .foot-stores {display:none}
+}
+#contact .foot-install {display:none}
+
+/* F — the label and QR share one fixed, keyboard-accessible link. */
+#contact .magnet-label {display:none}
+html[data-footer=f] body #contact .foot-links {align-items:center}
+html[data-footer=f] body #contact .foot-apps {display:block; grid-row:1/3; grid-column:2}
+html[data-footer=f] body #contact .foot-apps :is(h3,.foot-stores) {display:none}
+html[data-footer=f] body #contact .foot-qr {
+  --tile:148px;
+  position:relative; isolation:isolate; display:grid; place-items:center;
+  height:var(--tile); width:max-content; min-width:var(--tile); overflow:visible;
+  font:300 clamp(32px,min(4.6vw,7.5vh),76px)/1.04 Lato,Arial,sans-serif;
+  letter-spacing:-.05em; white-space:nowrap; color:#f2f7ff;
+}
+html[data-footer=f] body #contact .foot-qr svg {
+  grid-area:1/1; width:var(--tile); opacity:0;
+}
+html[data-footer=f] body #contact .foot-qr svg rect {fill:none}
+html[data-footer=f] body #contact .foot-qr svg path {fill:#ceeaff}
+html[data-footer=f] body #contact .magnet-label {
+  display:flex; align-items:center; grid-area:1/1;
+}
+html[data-footer=f] body #contact .magnet-baseline {
+  display:inline-block; width:0; height:0; vertical-align:baseline;
+}
+html[data-footer=f] body #contact .magnet-label::after {
+  content:""; width:.68em; height:.68em; margin-left:.24em;
+  background:#91b3da;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 13 13 3M3 3h10v10' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+html[data-footer=f] body #contact .foot-qr canvas {
+  position:absolute; inset:-24px; width:calc(100% + 48px); height:calc(100% + 48px);
+  pointer-events:none;
+}
+@media(min-height:960px) {
+  html[data-footer=f] body #contact .foot-qr {--tile:185px}
+}
+@media(max-width:900px) {
+  html[data-footer=f] body #contact .foot-qr {
+    min-height:50px; height:auto; padding:12px 25px; border-radius:28px;
+    color:#e4f0ff; font:700 17px/1.35 Lato,Arial,sans-serif; letter-spacing:-.02em;
+    background:#76afff1c; border:1px solid #9fcaff77;
+  }
+  html[data-footer=f] body #contact .foot-qr :is(svg,canvas) {display:none}
+  html[data-footer=f] body #contact .foot-qr .magnet-label {opacity:1!important}
+}
+
+/* Animate independent properties so the scroll-driven entrance remains intact.
+   Leave the QR hit target and particle sampling coordinates completely fixed. */
+@media (prefers-reduced-motion:no-preference) {
+  #contact :is(.foot-actions,.foot-links,.foot-baseline) :is(a,button):not(.foot-qr) {
+    transition:translate .22s ease-out,scale .16s ease-out,color .2s,background-color .2s,border-color .2s;
+  }
+  #contact :is(.foot-actions,.foot-links,.foot-baseline) :is(a,button):not(.foot-qr):is(:hover,:focus-visible) {
+    translate:0 -2px;
+  }
+  #contact :is(.foot-actions,.foot-links,.foot-baseline) :is(a,button):not(.foot-qr):active {
+    translate:0 0; scale:.97; transition-duration:.08s;
+  }
+  #contact .foot-actions a svg {transition:rotate .24s ease-out}
+  #contact .foot-actions a:is(:hover,:focus-visible) svg {rotate:-6deg}
+}

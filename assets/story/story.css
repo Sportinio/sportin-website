@@ -126,11 +126,6 @@ body{margin:0;color:#fff;font:400 16px/1.3 var(--body);background:var(--midnight
 :where(#desktop-story) h2 em{display:block;font-weight:400;font-style:italic;letter-spacing:-.04em;color:#d4deff}
 .explore{position:fixed;bottom:5vh;left:var(--gutter);z-index:13;gap:10px;font-size:13px;letter-spacing:.01em;text-shadow:0 2px 6px black}
 .explore[hidden]{display:none}
-/* The 256px climber starts 16px in, then follows a centred 1124px rail.
-   Wider screens have space for the cue on its left. */
-@media(max-width:1600px){
-  body:has(#ckc:not([hidden])) .explore{left:calc(max(16px,50% - 562px) + 272px)}
-}
 .explore svg{width:14px}
 /* Keep the product disclosures clear of the persistent scroll link. */
 #desktop-story #p59 .example-note{left:auto;right:var(--gutter)}
@@ -233,6 +228,70 @@ html:not(.desktop-active) #desktop-story,html.desktop-active #mobile-story{displ
  #product .goals-title{top:max(12%,73px)}
 }
 
+/* Keep the midpoint independent of the widths of the brand and controls. */
+#desktop-story header:has(#scene-list:not([hidden])){z-index:65}
+#desktop-story header nav{
+  position:absolute;left:50%;translate:-50% 0;margin:0;
+  white-space:nowrap;pointer-events:auto;
+}
+#scene-toggle{
+  min-height:36px;width:210px;gap:10px;padding:0 12px;margin-left:8px;
+  border-radius:20px;border:1px solid #d5e0ff36;background:#172843cf;
+  color:#e7eeff;font:700 13px/1.2 var(--body);font-variant-numeric:tabular-nums;
+}
+#scene-toggle:hover,#scene-toggle[aria-expanded=true]{background:#263e63}
+#scene-count{color:#a7c7ff;font-size:12px}
+#scene-name{flex:1;text-align:left}
+#scene-toggle svg{transition:transform .33s cubic-bezier(.2,.8,.25,1.3)}
+#scene-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+#scene-list{
+  position:absolute;top:calc(100% + 12px);left:50%;translate:-50% 0;
+  width:min(820px,90vw);max-height:calc(100vh - 116px);overflow:auto;
+  overscroll-behavior:contain;padding:22px;border-radius:22px;
+  opacity:0;transform:translateY(-5px) scale(.986,.96);
+  transition:opacity .15s ease-in,transform .17s ease-in;
+  background:linear-gradient(145deg,#172b48fa,#0b172bfa);
+  box-shadow:0 20px 70px #0007;border:1px solid #c1d9ff30;
+}
+#scene-list:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#scene-list.expanded{
+  opacity:1;transform:none;
+  transition:opacity .16s ease-out,transform .32s cubic-bezier(.18,.85,.25,1);
+}
+#scene-list[inert],#desktop-story #scene-list[inert] a{pointer-events:none}
+#scene-list li{
+  opacity:.45;transform:translateY(-4px);
+  transition:opacity .1s,transform .15s;
+}
+#scene-list.expanded li{
+  opacity:1;transform:none;
+  transition:opacity .17s ease-out,transform .23s cubic-bezier(.19,.85,.25,1);
+  transition-delay:calc(var(--order) * 12ms);
+}
+#scene-list.expanded li:focus-within{transition:none}
+@starting-style{
+  #scene-list.expanded{opacity:0;transform:translateY(-5px) scale(.986,.96)}
+  #scene-list.expanded li{opacity:.45;transform:translateY(-4px)}
+}
+#scene-list h3{margin:4px 12px 12px;color:#a6c7ff;font-size:15px}
+#scene-list ol{margin:0;padding:0;list-style:none}
+#desktop-story #scene-list a{
+  width:100%;padding:0 12px;min-height:36px;justify-content:flex-start;
+  font-size:14px;gap:13px;border-radius:10px;
+}
+#scene-list a span{font-size:12px;color:#a5b6d2;font-variant-numeric:tabular-nums}
+#desktop-story #scene-list a[aria-current]{background:#2866bd5c}
+@media(max-width:1320px){
+  #desktop-story nav>a{padding:0 9px}
+  #scene-toggle{width:192px;gap:7px;margin-left:4px}
+  #voice.needs-sound{width:42px;padding:0}
+  #voice.needs-sound .prompt{display:none}
+}
+@media(max-height:630px){
+  #scene-list{padding:15px}
+  #desktop-story #scene-list a{min-height:32px}
+}
+
 /* An invitation, in the same scroll surface as the story. */
 #sound-welcome{
   position:fixed;inset:auto 0 max(28px,4vh) 0;margin-inline:auto;
@@ -240,14 +299,19 @@ html:not(.desktop-active) #desktop-story,html.desktop-active #mobile-story{displ
   overflow:visible;z-index:16;border:1px solid #d5e9ff35;border-radius:26px;
   background:linear-gradient(140deg,#1d3556ef,#101f39ee);
   color:#f5f8ff;box-shadow:0 12px 36px #01081745;
-  transition:opacity .28s,transform .32s;
+  transform-origin:50% 100%;
+  transition:opacity .34s,transform .45s cubic-bezier(.22,1,.36,1);
 }
 #sound-welcome[open]{
   display:grid;grid-template-columns:1fr 1fr;gap:12px 6px;
-  animation:invite-in .46s cubic-bezier(.22,1,.36,1);
 }
-@keyframes invite-in{from{opacity:0;transform:translateY(12px)}}
-#sound-welcome.leaving{animation:none;opacity:0;transform:translateY(10px);pointer-events:none}
+@starting-style{
+  #sound-welcome[open]{opacity:0;transform:translateY(10px) scale(.975)}
+}
+#sound-welcome.leaving{
+  opacity:0;transform:translateY(7px) scale(.984);pointer-events:none;
+  transition:opacity .18s ease-out,transform .23s ease-in;
+}
 #close-welcome{
   position:absolute;z-index:3;right:5px;top:6px;width:42px;height:42px;
   border-radius:50%;color:#bfd1eb;
@@ -284,4 +348,150 @@ html:not(.desktop-active) #desktop-story,html.desktop-active #mobile-story{displ
   0%{transform:scaleY(.46);opacity:.64}
   55%{transform:scaleY(1);opacity:1}
   100%{transform:scaleY(.65);opacity:.84}
+}
+
+/* Short response on press, softer return on release. */
+#desktop-story header :is(a,button),#desktop-story #sound-welcome button{
+  transition:background-color .19s,color .18s,border-color .2s,box-shadow .24s,
+    transform .24s cubic-bezier(.22,.85,.32,1);
+}
+#desktop-story :is(header,#sound-welcome) :is(button,a):focus-visible{
+  outline:2px solid #a9ccff;outline-offset:3px;
+}
+#scene-toggle[aria-expanded=true]{border-color:#90baff70}
+#desktop-story #scene-list a span,#close-welcome svg,.cta svg{
+  transition:transform .24s cubic-bezier(.22,.85,.32,1),color .18s;
+}
+@media (hover:hover){
+  #desktop-story header .cta:hover svg{transform:translate(2px,-2px)}
+  #desktop-story header .brand:hover{transform:scale(1.055)}
+  #desktop-story #voice:hover{background-color:#b6d2ff17}
+  #desktop-story #scene-list a:hover span{transform:translateX(2px);color:#eaf3ff}
+  #desktop-story #close-welcome:hover svg{transform:rotate(12deg)}
+}
+#desktop-story :is(header,#sound-welcome) :is(button,a):active{
+  transform:scale(.966);transition-duration:.075s;
+}
+#desktop-story #scene-list a:active{transform:scale(.987)}
+
+/* On first scroll the invitation moves into the existing narration control. */
+#sound-control{display:flex;align-items:center}
+#close-invite[hidden]{display:none}
+#sound-control.inviting{
+  background:#182e50f2;border-radius:22px;box-shadow:inset 0 0 0 1px #98bfff59;
+  pointer-events:auto;animation:invite-handoff .42s cubic-bezier(.15,.83,.3,1);
+}
+#sound-control.inviting #voice{
+  width:auto;height:38px;gap:2px;padding:0 2px 0 13px;border-radius:22px 0 0 22px;
+}
+#sound-control.inviting #voice .prompt{
+  display:block;margin-left:6px;white-space:nowrap;color:#ecf4ff;font-size:13px;
+}
+#sound-control.inviting #voice i{
+  height:var(--h);background:#94c4ff;
+  animation-name:pulse;animation-duration:1.2s;animation-direction:alternate;animation-iteration-count:infinite;
+}
+#close-invite{height:34px;width:32px;margin-right:2px;border-radius:50%;color:#aac2e4}
+#close-invite:hover{color:white;background:#ffffff16}
+@keyframes invite-handoff{
+  from{opacity:.42;transform:translateY(7px) scale(.93)}
+  to{opacity:1;transform:none}
+}
+/* Put it beside the mark when the demo and center menu need more space. */
+@media(max-width:1410px){
+  #sound-control.inviting{position:absolute;left:calc(var(--gutter) + 44px)}
+}
+
+/* Opt-in sound studies. The production invitation is untouched. */
+[data-sound-preview] #sound-welcome{
+  --disk:clamp(50px,7.8vh,78px);
+  bottom:clamp(12px,3.8vh,56px);width:max-content;padding:0;
+  background:none;border:none;box-shadow:none;pointer-events:none;
+}
+[data-sound-preview] #sound-welcome[open]{display:flex;flex-direction:column;align-items:center;gap:0}
+[data-sound-preview] #sound-welcome :is(#close-welcome,.welcome-wave){display:none}
+[data-sound-preview] #sound-welcome #welcome-title{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0}
+[data-sound-preview] #sound-welcome:not(.leaving) button{pointer-events:auto}
+[data-sound-preview] #sound-welcome #enter-sound{
+  background:none;color:#f8fbff;position:relative;z-index:2;flex-direction:column;
+  font:700 clamp(16px,2.1vh,21px)/1.2 var(--body);letter-spacing:-.02em;gap:10px;
+  padding:0 12px;text-shadow:0 2px 6px #010613;
+}
+[data-sound-preview] #sound-welcome #enter-silent{
+  min-height:40px;padding:0 18px;font:400 14px/1.2 var(--body);
+  background:none;color:#b1bfdb;text-underline-offset:4px;
+}
+[data-sound-preview] #sound-welcome #enter-silent:hover{color:white;text-decoration:underline}
+[data-sound-preview] .sound-disk{
+  display:grid;place-items:center;width:var(--disk);aspect-ratio:1;border-radius:50%;
+  border:1px solid #cfeaff9c;background:linear-gradient(145deg,#608dc799,#0f2c5bd9 66%,#15418b9e);
+  backdrop-filter:blur(14px);box-shadow:inset 0 1px 5px #c5e7ff59,0 0 26px #2078ff57;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1.3),box-shadow .3s;
+}
+[data-sound-preview] #enter-sound:is(:hover,:focus-visible) .sound-disk{transform:scale(1.09);box-shadow:inset 0 0 18px #98dcff55,0 0 38px #206cff88}
+[data-sound-preview] #enter-sound .sound-disk svg{width:44%;height:44%}
+[data-sound-preview] #sound-welcome .sonic-art{
+  position:absolute;inset:calc(var(--disk) * .5) auto auto 50%;transform:translate(-50%,-50%);
+  width:min(56vw,76vh,760px);height:min(18vh,180px);pointer-events:none;
+}
+[data-sound-preview=c] #sound-welcome .sonic-art{width:min(48vw,48vh,480px);height:min(20vh,200px)}
+[data-sound-preview=c] .sound-disk{background:linear-gradient(140deg,#e1faff,#86afff);color:#091d41}
+[data-sound-preview=b] #sound-welcome{bottom:clamp(24px,6.6vh,84px)}
+[data-sound-preview=b] #sound-welcome #enter-sound{
+  font:italic 900 clamp(36px,5.7vh,60px)/1.24 var(--title);
+  letter-spacing:-.055em;transform:skewX(-4deg);padding:0 22px;
+}
+.race-title span{display:inline-block;font:400 .78em/1 sans-serif;transition:transform .25s;color:#b9daff}
+#enter-sound:is(:hover,:focus-visible) .race-title span{transform:translate(3px,-3px)}
+.race-track{position:absolute;top:17%;height:72%;display:flex;gap:.12em;transform:skewX(-22deg)}
+.race-track.left{right:100%;flex-direction:row-reverse}
+.race-track.right{left:100%}
+.race-track i{display:block;width:.26em;background:#ffa158;animation:race-sweep 2.45s ease-in-out infinite both}
+.race-track.right i{background:#3187ff}
+.race-track i:nth-child(1){background:#ffc36a}
+.race-track.right i:nth-child(1){background:#8fdcff}
+.race-track i:nth-child(2){animation-delay:.07s}
+.race-track i:nth-child(3){animation-delay:.14s;width:.19em;background:#ff714f}
+.race-track.right i:nth-child(3){background:#3662ff}
+.race-track i:nth-child(4){animation-delay:.21s;width:.12em;opacity:.72}
+.race-track i:nth-child(5){animation-delay:.28s;width:.07em;opacity:.48}
+.race-track i:nth-child(6){animation-delay:.35s;width:.04em;opacity:.27}
+#enter-sound:is(:hover,:focus-visible) .race-track i{filter:brightness(1.28)}
+@keyframes race-sweep{0%,55%,100%{transform:none}20%{transform:translateX(.11em) scaleY(.66)}34%{transform:translateX(-.04em) scaleY(1.1)}}
+[data-sound-preview=a] #sound-welcome #enter-silent{display:none}
+[data-sound-preview=a] #sound-welcome{bottom:clamp(28px,6.8vh,94px)}
+
+/* Pulse retains the same live artwork as it docks in the header. */
+#sound-control.pulse-docked{--disk:clamp(30px,4.55vh,42px)}
+#desktop-story #sound-control.pulse-docked #voice{
+  position:relative;display:flex;flex-direction:column;gap:3px;
+  width:clamp(130px,11vw,178px);height:44px;color:#f5faff;
+  background:none;border:0;border-radius:12px;
+}
+#sound-control.pulse-docked #voice :is(i,.prompt){display:none}
+#sound-control.pulse-docked .sonic-art{
+  position:absolute;inset:calc(50% - var(--disk) * .625) auto auto 0;
+  width:100%;height:calc(var(--disk)*1.25);
+}
+#sound-control.pulse-docked .sound-disk{
+  position:relative;z-index:2;box-shadow:inset 0 1px 5px #c5e7ff59,0 0 14px #2078ff57;
+}
+#sound-control.pulse-docked .sound-disk svg{width:44%;height:44%}
+#sound-control.pulse-docked .pulse-label{
+  position:absolute;top:100%;opacity:0;pointer-events:none;
+  font:700 clamp(12px,.9vw,14px)/1.15 var(--body);white-space:nowrap;letter-spacing:-.02em;
+  text-shadow:0 1px 5px #010613;
+}
+#sound-control.pulse-docked #voice:is(:hover,:focus-visible) .sound-disk{
+  transform:scale(1.09);box-shadow:inset 0 0 12px #98dcff55,0 0 18px #206cff88;
+}
+@media(max-width:1410px){
+  #sound-control.pulse-docked{position:absolute;left:calc(var(--gutter) + 52px)}
+}
+
+#sound-welcome.pulse-return[open]:not(.leaving){opacity:1;transform:none;transition:none}
+/* Keep the centered speaker clear of the mascot on short compact screens. */
+@media(max-width:1160px){
+  html[data-sound-preview=a] #ckc{transition:opacity .22s}
+  html[data-sound-preview=a]:has(.pulse-returning,#sound-welcome.pulse-return[open]) #ckc{opacity:0}
 }

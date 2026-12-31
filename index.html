@@ -98,15 +98,35 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/story/story.css?v=4426dae75180">
+<link rel="stylesheet" href="/assets/story/story.css?v=719052be14c3">
 <link rel="stylesheet" href="/assets/story/product.css?v=aa29049423d0">
 <link rel="stylesheet" href="/assets/story/mobile.css?v=161ca7343e36">
-<link rel="stylesheet" href="/assets/story/footer.css?v=605bdd483deb">
+<link rel="stylesheet" href="/assets/story/consent.css?v=4f1180a616f4">
+<link rel="stylesheet" href="/assets/story/footer.css?v=c8581c01a31c">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/story/fonts/lato-black-italic.woff2?v=49f93ec80def">
-<script src="/assets/story/start.js?v=15c2b92bf34c"></script>
-<script defer src="/cookie-consent.js?v=5075bd1e6349"></script>
+<script src="/assets/story/start.js?v=eedb91e12122"></script>
+<script defer src="/cookie-consent.js?v=e5b7a14dc7c4"></script>
 </head>
 <body>
+<template id="story-consent">
+  <h2 id="ckbT">A few <em>cookies?</em></h2>
+  <p>May we measure visits and show you SportIn ads on other sites?</p>
+  <div class="ck-options"><a href="/privacy-policy">Privacy policy</a>
+  <button type="button" class="b-pick" id="ckbPick" aria-expanded="false" aria-controls="ckbPreferences">
+    Customize
+    <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4l4 4 4-4"/></svg>
+  </button></div>
+  <div id="ckbPreferences" role="group" aria-label="Optional cookies" inert>
+    <div>
+      <label><span>Analytics<small>Measure visits and page views</small></span><input type="checkbox" role="switch" id="ckbA"></label>
+      <label><span>Advertising<small>Show ads to past visitors</small></span><input type="checkbox" role="switch" id="ckbM"></label>
+    </div>
+  </div>
+  <div class="act">
+    <button type="button" class="b-no" id="ckbNo">Reject all</button>
+    <button type="button" class="b-yes" id="ckbYes">Accept all</button>
+  </div>
+</template>
 <div id="desktop-story">
 <img id="people-atlas" hidden alt="" data-src="/assets/story/atlas.webp?v=6f413ecf26fb" decoding="async" fetchpriority="high">
 <audio id="take" preload="none"></audio>
@@ -117,7 +137,7 @@
   <div class="welcome-wave" aria-hidden="true">
     <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
   </div>
-  <h2 id="welcome-title">Ready to hear <em>the crowd?</em></h2>
+  <h2 id="welcome-title">Hear the <em>story.</em></h2>
   <button type="button" id="enter-sound">
     <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>
@@ -129,13 +149,25 @@
 </dialog>
 <header>
 <a class="brand" href="#opening" aria-label="SportIn, back to the beginning"><img class="mark" src="/assets/story/sportin-mark.svg?v=36ff3af4636b" alt=""></a>
-<nav aria-label="SportIn">
-<a href="#opening" aria-current="location">Our story</a>
-<a href="#levels">How it works</a>
-<a href="#contact">Contact</a>
+<nav aria-label="Story navigation">
+  <a href="#opening" aria-current="location">Our story</a>
+  <a href="#levels">How it works</a>
+  <a href="#year">Impact</a>
+  <a href="#contact">Contact</a>
+  <button id="scene-toggle" type="button" aria-expanded="false" aria-controls="scene-list">
+    <span id="scene-count">01 / 22</span>
+    <span id="scene-name">Introduction</span>
+    <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4l4 4 4-4"/></svg>
+  </button>
+  <div id="scene-list" hidden></div>
 </nav>
 <div class="right-tools">
+<div id="sound-control">
 <button id="voice" aria-label="Narration sound" aria-pressed="true" title="Mute narration"><i></i><i></i><i></i><i></i><i></i></button>
+<button type="button" id="close-invite" aria-label="Dismiss sound reminder" hidden>
+  <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg>
+</button>
+</div>
 <a class="cta" target="_blank" rel="noopener" href="https://calendly.com/sportin">Schedule demo<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div>
 </header>
 
@@ -209,10 +241,10 @@
 </section>
 <section class="verse outcomes" id="followers" aria-labelledby="employees-copy followers-copy">
 <h2 id="employees-copy"><span>Employees feel<br>closer to</span> <em>their team.</em></h2>
-<h2 id="followers-copy"><span>Followers join</span> <em>their first challenge.</em></h2>
+<h2 id="followers-copy"><span>Followers become</span> <em>your community.</em></h2>
 </section>
 <section class="verse outcomes" id="growth" aria-labelledby="sponsors-copy growth-copy">
-<h2 id="sponsors-copy"><span>Sponsors reward</span> <em>every step.</em></h2>
+<h2 id="sponsors-copy"><span>Sponsors become</span> <em>part of the <br>experience.</em></h2>
 <h2 id="growth-copy">And communities grow. <em>Together.</em></h2>
 </section>
 <section class="verse closing" id="build" aria-labelledby="build-title">
@@ -248,7 +280,7 @@
   <div class="mobile-outcomes">
     <h2>Give people a reason <em>to come back.</em></h2>
     <p>Fans return for the next match. Gym members renew. Colleagues feel closer to their team.</p>
-    <p>Followers join their first challenge. Sponsors reward their efforts. Your community grows.</p>
+    <p>Followers become your community. Sponsors become part of the experience. Your community grows.</p>
     <img src="/assets/story/og-home.jpg" alt="Your people. Your community. A crowd forms the SportIn mark." width="1200" height="630" loading="lazy">
     <a href="#contact">Your community with SportIn ↓</a>
   </div>
@@ -316,21 +348,22 @@
   </div>
   <div class="foot-wrap">
     <nav class="foot-links" aria-label="Footer">
-      <div>
+      <div class="foot-reach">
         <h3>Contact</h3>
         <ul>
           <li><a href="mailto:hello@sportin.io">hello@sportin.io</a></li>
-          <li><a href="https://wa.me/34662681333" target="_blank" rel="noopener" aria-label="WhatsApp +34 662 681 333">+34 662 681 333</a></li>
+          <li><a href="https://wa.me/34662681333" target="_blank" rel="noopener" aria-label="WhatsApp +34 662 681 333"><svg class="foot-d" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413"/></svg>+34 662 681 333</a></li>
         </ul>
       </div>
-      <div>
-        <h3>Get the app</h3>
-        <div class="foot-stores" id="download" role="group" aria-label="Download SportIn">
-          <a class="fstore" href="https://apps.apple.com/us/app/sportin-rise-to-the-challenge/id6762152651" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span><small>Download on the</small>App Store</span><span class="sr"> (opens in a new tab)</span></a>
-          <a class="fstore" href="https://play.google.com/store/apps/details?id=app.sportin.io" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 2.2v19.6c0 .7.8 1.1 1.3.7l14.5-9.8c.5-.3.5-1.1 0-1.4L5.3 1.5C4.8 1.1 4 1.5 4 2.2z" fill="#fff"/><path d="M4 2.2L13.8 12 4 21.8V2.2z" fill="#4CAF50"/><path d="M4 2.2l9.8 9.8 4.7-5L5.3 1.5C4.8 1.1 4 1.5 4 2.2z" fill="#F44336"/><path d="M4 21.8l9.8-9.8 4.7 5-13.2 5.5c-.5.4-1.3 0-1.3-.7z" fill="#FFC107"/><path d="M18.5 12l-4.7-5 4.7 5-4.7 5 4.7-5z" fill="#00BCD4"/><path d="M13.8 12l4.7-5 1.3.9c.5.3.5 1.1 0 1.4l-1.3.9L13.8 12z" fill="#2196F3"/><path d="M13.8 12l4.7 5 1.3-.9c.5-.3.5-1.1 0-1.4l-1.3-.9L13.8 12z" fill="#00BCD4"/></svg><span><small>Get it on</small>Google Play</span><span class="sr"> (opens in a new tab)</span></a>
+      <div class="foot-apps" id="download">
+        <h3><span>Get the app</span><span class="foot-d">Get SportIn</span></h3>
+        <div class="foot-stores" role="group" aria-label="Download SportIn">
+          <a class="fstore" href="https://apps.apple.com/us/app/sportin-rise-to-the-challenge/id6762152651" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span><small>Download on the</small>App Store</span><span class="foot-d">iOS</span><span class="sr"> (opens in a new tab)</span></a>
+          <a class="fstore" href="https://play.google.com/store/apps/details?id=app.sportin.io" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 2.2v19.6c0 .7.8 1.1 1.3.7l14.5-9.8c.5-.3.5-1.1 0-1.4L5.3 1.5C4.8 1.1 4 1.5 4 2.2z" fill="#fff"/><path d="M4 2.2L13.8 12 4 21.8V2.2z" fill="#4CAF50"/><path d="M4 2.2l9.8 9.8 4.7-5L5.3 1.5C4.8 1.1 4 1.5 4 2.2z" fill="#F44336"/><path d="M4 21.8l9.8-9.8 4.7 5-13.2 5.5c-.5.4-1.3 0-1.3-.7z" fill="#FFC107"/><path d="M18.5 12l-4.7-5 4.7 5-4.7 5 4.7-5z" fill="#00BCD4"/><path d="M13.8 12l4.7-5 1.3.9c.5.3.5 1.1 0 1.4l-1.3.9L13.8 12z" fill="#2196F3"/><path d="M13.8 12l4.7 5 1.3-.9c.5-.3.5-1.1 0-1.4l-1.3-.9L13.8 12z" fill="#00BCD4"/></svg><span><small>Get it on</small>Google Play</span><span class="foot-d">Android</span><span class="sr"> (opens in a new tab)</span></a>
         </div>
+        <a class="foot-d foot-qr" href="https://www.sportin.io/links" aria-label="Start your SportIn download for iOS or Android"><span class="magnet-label"><span>Start<span class="magnet-baseline" aria-hidden="true"></span></span></span><svg viewBox="0 0 37 37" aria-hidden="true" shape-rendering="crispEdges"><rect width="37" height="37" fill="white"/><path d="M4 4h7v1h-7zM14 4h1v1h-1zM17 4h1v1h-1zM20 4h5v1h-5zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h2v1h-2zM17 5h3v1h-3zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM13 6h2v1h-2zM17 6h1v1h-1zM20 6h2v1h-2zM23 6h2v1h-2zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h1v1h-1zM17 7h3v1h-3zM22 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM17 8h2v1h-2zM20 8h3v1h-3zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h7v1h-7zM22 9h2v1h-2zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM13 11h2v1h-2zM18 11h1v1h-1zM21 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM9 12h2v1h-2zM12 12h2v1h-2zM15 12h2v1h-2zM19 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM8 13h1v1h-1zM11 13h6v1h-6zM18 13h2v1h-2zM24 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM32 13h1v1h-1zM4 14h3v1h-3zM10 14h1v1h-1zM12 14h5v1h-5zM20 14h1v1h-1zM22 14h3v1h-3zM29 14h3v1h-3zM4 15h5v1h-5zM11 15h1v1h-1zM14 15h2v1h-2zM18 15h2v1h-2zM22 15h1v1h-1zM26 15h3v1h-3zM30 15h2v1h-2zM9 16h8v1h-8zM20 16h2v1h-2zM23 16h4v1h-4zM29 16h1v1h-1zM31 16h2v1h-2zM6 17h2v1h-2zM9 17h1v1h-1zM11 17h3v1h-3zM15 17h1v1h-1zM19 17h1v1h-1zM23 17h1v1h-1zM27 17h1v1h-1zM5 18h1v1h-1zM9 18h2v1h-2zM13 18h1v1h-1zM19 18h2v1h-2zM26 18h1v1h-1zM29 18h4v1h-4zM4 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM12 19h2v1h-2zM17 19h2v1h-2zM20 19h2v1h-2zM24 19h2v1h-2zM29 19h1v1h-1zM31 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h3v1h-3zM14 20h2v1h-2zM17 20h5v1h-5zM24 20h2v1h-2zM27 20h1v1h-1zM31 20h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM14 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM25 21h3v1h-3zM29 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM9 22h4v1h-4zM14 22h1v1h-1zM16 22h2v1h-2zM21 22h2v1h-2zM25 22h1v1h-1zM27 22h1v1h-1zM31 22h2v1h-2zM9 23h1v1h-1zM15 23h3v1h-3zM19 23h4v1h-4zM31 23h2v1h-2zM4 24h1v1h-1zM6 24h2v1h-2zM10 24h1v1h-1zM12 24h4v1h-4zM18 24h1v1h-1zM20 24h1v1h-1zM23 24h6v1h-6zM30 24h1v1h-1zM12 25h1v1h-1zM17 25h1v1h-1zM19 25h6v1h-6zM28 25h1v1h-1zM30 25h3v1h-3zM4 26h7v1h-7zM13 26h7v1h-7zM21 26h2v1h-2zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM31 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h2v1h-2zM15 27h3v1h-3zM20 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM28 27h4v1h-4zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM13 28h4v1h-4zM18 28h2v1h-2zM22 28h1v1h-1zM24 28h5v1h-5zM31 28h1v1h-1zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h2v1h-2zM16 29h1v1h-1zM18 29h3v1h-3zM26 29h1v1h-1zM28 29h3v1h-3zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM13 30h1v1h-1zM16 30h3v1h-3zM23 30h1v1h-1zM25 30h1v1h-1zM28 30h3v1h-3zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h5v1h-5zM19 31h1v1h-1zM24 31h2v1h-2zM28 31h1v1h-1zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h1v1h-1zM16 32h2v1h-2zM24 32h1v1h-1zM26 32h3v1h-3zM31 32h1v1h-1z" fill="#071328"/></svg></a>
       </div>
-      <div>
+      <div class="foot-explore">
         <h3>Explore</h3>
         <ul>
           <li><a href="https://game-of-run.com">Game of Run</a></li>
@@ -339,13 +372,13 @@
       </div>
     </nav>
     <div class="foot-baseline">
-      <span>© SportIn</span>
+      <span>© <time class="foot-year">2026</time> SportIn™</span>
         <ul>
           <li><a href="/privacy-policy">Privacy</a></li>
           <li><a href="/terms">Terms</a></li>
           <li><a href="/trophies-terms">Trophies and rewards terms</a></li>
         </ul>
-      <span>Valencia, Spain</span>
+      <span class="foot-place"><img src="/assets/story/images/valencia.png" width="16" height="16" alt="">Valencia, Spain</span>
     </div>
   </div>
 </footer>
