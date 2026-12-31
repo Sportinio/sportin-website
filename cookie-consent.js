@@ -16,6 +16,16 @@
 (function(){
   var wrap=document.getElementById('ckc'),bub=document.getElementById('ckb');if(!wrap||!bub)return;
   var $=function(id){return document.getElementById(id)};
+  // Only the homepage supplies this template. Keep the shared widget
+  // and its original defaults on all other routes.
+  var template=$('story-consent'),returnTo=null;
+  if(template)bub.replaceChildren(template.content.cloneNode(true));
+  function preferences(open){
+    bub.classList.toggle('choosing',open);
+    $('ckbPick').setAttribute('aria-expanded',String(open));
+    $('ckbPreferences').inert=!open;
+    $('ckbYes').textContent=open?'Save choices':'Accept all';
+  }
   var V={climb:$('ckV1'),idle:$('ckV2'),drop:$('ckV3')},still=$('ckStill');
   var reduce=matchMedia('(prefers-reduced-motion:reduce)'),stillMode=/[?&]still=1/.test(location.search);
   /* The clips are framed so the ledge the cookie climbs is the bottom row of the video, and the video sits on the
@@ -26,7 +36,7 @@
   function want(v){if(v.preload!=='auto'){v.preload='auto';v.load()}}
   function quiet(){[V.climb,V.idle,V.drop].forEach(function(x){x.pause();x.onended=null;x.ontimeupdate=null;x.playbackRate=1})}
   function standStill(){quiet();cur=null;state='idle';still.src=still.dataset.src;[V.climb,V.idle,V.drop].forEach(function(x){x.classList.remove('on')});still.classList.add('on');bubbleIn()}
-  function bubbleIn(){clearTimeout(bubT);bub.classList.remove('leave');bub.hidden=false;void bub.offsetWidth;bub.classList.add('in');if(!reduce.matches&&!stillMode)want(V.drop)}
+  function bubbleIn(){clearTimeout(bubT);bub.classList.remove('leave');bub.hidden=false;void bub.offsetWidth;bub.classList.add('in');if(returnTo&&document.activeElement===returnTo)bub.focus({preventScroll:true});if(!reduce.matches&&!stillMode)want(V.drop)}
   function firstFrame(v,cb){if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(function(){cb()});else v.addEventListener('playing',function f(){v.removeEventListener('playing',f);cb()})}
   /* climb from a given time (0.6 s skips the hands-only opening; reopening during the exit resumes from the mirror frame) */
   function climb(from){
@@ -57,13 +67,15 @@
     V.drop.ontimeupdate=function(){if(V.drop.currentTime>=DROP_STOP)fin()};V.drop.onended=fin;
     var p=V.drop.play();var go=function(){if(g===gen)show(V.drop)};if(p&&p.then)p.then(go,fin);else go();
   }
-  function start(){
+  function start(event){
+    if(template&&event&&event.currentTarget instanceof HTMLElement)returnTo=event.currentTarget;
     /* already open: leave it as it is */
     if(state==='climb'||state==='idle'){if(!bub.hidden)bub.focus();return}
     var from=CLIMB_FROM;
     if(state==='drop'&&V.climb.duration)from=Math.max(CLIMB_FROM,V.climb.duration-V.drop.currentTime);
     busy=false;clearTimeout(bubT);wrap.hidden=false;wrap.style.transition='';wrap.style.opacity='';
     bub.classList.remove('in','leave','choosing');bub.hidden=true;$('ckbPick').hidden=false;$('ckbYes').textContent='Accept cookies';
+    if(template){bub.inert=false;preferences(false)}
     if(saved){A.checked=!!saved.analytics;M.checked=!!saved.marketing}
     if(reduce.matches||stillMode){standStill();return}
     climb(from);
@@ -76,12 +88,28 @@
   publish(saved||{});
   function close(c){if(busy)return;busy=true;
     saved={analytics:!!c.analytics,marketing:!!c.marketing,at:Date.now()};try{localStorage.setItem(K,JSON.stringify(saved))}catch(e){}publish(saved);
-    clearTimeout(bubT);bub.classList.remove('in');bub.classList.add('leave');bubT=setTimeout(function(){bub.hidden=true},160);
+    if(template){
+      if(bub.contains(document.activeElement)&&returnTo&&returnTo.isConnected)returnTo.focus({preventScroll:true});
+      returnTo=null;bub.inert=true;
+    }
+    clearTimeout(bubT);bub.classList.remove('in');bub.classList.add('leave');bubT=setTimeout(function(){bub.hidden=true},template?220:160);
     leave(function(){wrap.hidden=true;busy=false})}
   $('ckbYes').addEventListener('click',function(){if(bub.classList.contains('choosing'))close({analytics:A.checked,marketing:M.checked});else close({analytics:1,marketing:1})});
   bub.tabIndex=-1;
   $('ckbNo').addEventListener('click',function(){close({})});
-  $('ckbPick').addEventListener('click',function(){bub.classList.add('choosing');this.hidden=true;$('ckbYes').textContent='Save choices';A.focus()});
+  $('ckbPick').addEventListener('click',function(){
+    if(template){
+      var open=!bub.classList.contains('choosing');
+      preferences(open);
+      if(open)A.focus({preventScroll:true});
+      return;
+    }
+    bub.classList.add('choosing');this.hidden=true;$('ckbYes').textContent='Save choices';A.focus()});
+  if(template)bub.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&bub.classList.contains('choosing')){
+      preferences(false);$('ckbPick').focus();
+    }
+  });
   /* privacy policy in a dialog: fetch the page once, show its main content, keep the visitor here */
   var pd=$('ckp'),pb=$('ckpB'),pLoaded=false;
   function openPolicy(e){
@@ -93,6 +121,18 @@
         pb.innerHTML=m.innerHTML;pLoaded=true;pb.scrollTop=0;
       }).catch(function(){pd.close();location.href='/privacy-policy'})}
     pd.showModal();pb.scrollTop=0;$('ckpX').focus();
+  }
+  if(pd&&template){
+    // Route paging commands to the policy even when the close button has focus.
+    pd.addEventListener('keydown',function(e){
+      if(e.altKey||e.ctrlKey||e.metaKey||e.key===' '&&e.target.closest('button'))return;
+      var page=pb.clientHeight*.86,delta={ArrowUp:-42,ArrowDown:42,PageUp:-page,PageDown:page,
+        Home:-pb.scrollHeight,End:pb.scrollHeight,' ':e.shiftKey?-page:page}[e.key];
+      if(typeof delta==='number'){e.preventDefault();pb.scrollTop+=delta}
+    });
+    pd.addEventListener('wheel',function(e){
+      if(!e.ctrlKey&&(!pb.contains(e.target)||pb.scrollHeight<=pb.clientHeight))e.preventDefault();
+    },{passive:false});
   }
   if(pd){
     bub.querySelector('a[href="/privacy-policy"]').addEventListener('click',openPolicy);

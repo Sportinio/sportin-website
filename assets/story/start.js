@@ -1,6 +1,8 @@
 (()=>{
   'use strict';
   const root=document.documentElement;
+  const footer=new URLSearchParams(location.search).get('footer');
+  root.dataset.footer=['a','b','c','d','e','f'].includes(footer)?footer:'f';
   const desktop=matchMedia('(min-width: 1024px) and (min-height: 570px) and (min-aspect-ratio: 6/5) and (prefers-reduced-motion: no-preference)');
   const preview='/assets/story/optimized/atlas-preview.2cd09df017ab.webp';
   if(desktop.matches){
@@ -13,9 +15,18 @@
   // starts. A deep link, restored scroll position or static page skips it.
   const key='sportin-story-sound';
   let preference=null;
-  try{preference=sessionStorage.getItem(key)}catch{}
-  if(desktop.matches&&(!location.hash||location.hash==='#opening')&&scrollY<=1&&
+  const variant=new URLSearchParams(location.search).get('sound');
+  const previewSound=desktop.matches&&['a','b','c'].includes(variant);
+  if(previewSound){
+    if(!location.hash||location.hash==='#opening'){
+      history.scrollRestoration='manual';
+      scrollTo(0,0);
+    }
+  }else try{preference=sessionStorage.getItem(key)}catch{}
+  const cookiePreview=new URLSearchParams(location.search).get('cookie')==='1';
+  if(desktop.matches&&!cookiePreview&&(!location.hash||location.hash==='#opening')&&scrollY<=1&&
      preference!=='sound'&&preference!=='silent'&&window.HTMLDialogElement){
+    root.dataset.soundPreview=previewSound?variant:'a';
     root.classList.add('sound-pending');
   }
   function releaseWelcome(){
@@ -27,7 +38,9 @@
   }
   window.storySound={
     enabled:preference==='sound',
+    invite:!cookiePreview&&preference!=='sound'&&preference!=='silent',
     save(enabled){
+      if(previewSound)return;
       try{sessionStorage.setItem(key,enabled?'sound':'silent')}catch{}
     },
     releaseWelcome
@@ -55,7 +68,7 @@
       '/assets/story/three.min.js?v=170c6789f432',
       '/assets/story/scene.js?v=220322ce3036',
       '/assets/story/product.js?v=dae77cdd24ce',
-      '/assets/story/story.js?v=82f92990d174'
+      '/assets/story/story.js?v=a188d97f2212'
     ];
     for(const src of scripts){
       const script=document.createElement('script');
@@ -70,19 +83,42 @@
   function setupClosing() {
     const footer=document.getElementById('contact');
     if(!footer)return;
+    footer.querySelector('.foot-year').textContent=new Date().getFullYear();
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     const duration=1350;
-    let time=0,frame=0,last=0;
+    let time=0,frame=0,last=0,walkTime=0;
+    const handoff=root.dataset.footer==='e';
+    if(root.dataset.footer==='f'){
+      const magnetic=document.createElement('script');
+      magnetic.src='/assets/story/footer-magnet.js?v=8bfa4c049b66';
+      document.head.append(magnetic);
+    }
+    if(handoff){
+      const script=document.createElement('script');
+      script.src='/assets/story/footer-walk.js?v=0b7d54a6328c';
+      script.onload=update;
+      document.head.append(script);
+    }
     function tick(now){
       frame=0;
       const visible=1-footer.getBoundingClientRect().top/innerHeight;
       const target=Math.min(1,Math.max(0,visible/.92))*duration;
       const skip=reduced.matches||footer.matches(':focus-within');
-      time=skip?duration:Math.min(target,time+Math.min(50,Math.max(0,now-last)));
+      const delta=Math.min(50,Math.max(0,now-last));
+      time=skip?duration:Math.min(target,time+delta);
       last=now;
       footer.style.setProperty('--closing-time',time+'ms');
       footer.classList.toggle('closing-motion',time<duration);
-      if(time<target)frame=requestAnimationFrame(tick);
+      let walking=false;
+      if(handoff&&window.paintFooterWalk){
+        const end=5300;
+        // Don't wait for a long mobile footer to fit fully on screen.
+        const destination=Math.min(1,Math.max(0,visible/.85))*end;
+        walkTime=skip?end:Math.min(destination,walkTime+delta);
+        window.paintFooterWalk(footer,walkTime,reduced.matches);
+        walking=walkTime<destination;
+      }
+      if(time<target||walking)frame=requestAnimationFrame(tick);
     }
     function update(){
       if(frame)return;
