@@ -63,23 +63,30 @@
     ['levels',49.72,'challenge59.mp3'],['competition',54,'teams59.mp3'],
     ['leaderboard',58,'fair59.mp3'],['reward',62,'rewards59.mp3'],
     ['year',66,'year47.mp3'],
-    ['gyms',107,null],['followers',115,null],['growth',123,null],
-    ['build',127,null]
+    ['gyms',107],['followers',115],['growth',123],
+    ['build',127]
   ];
   // Keep the unversioned clip names for the loudness lookup.
   const audioVersions={
     'apart65.mp3':'1da7f18ed43c',
+    'build.mp3':'c12fa55df0ac',
     'challenge59.mp3':'762012a7d56a',
     'common.mp3':'675478c40316',
     'connected65.mp3':'804152434388',
     'drums50.mp3':'a23e43b7fc31',
+    'employees.mp3':'9f25b95f1cb3',
     'fair59.mp3':'d01a6d278bff',
+    'fans.mp3':'fcf98f0581b9',
+    'followers.mp3':'75707418272a',
+    'growth.mp3':'3c5575260ccf',
+    'gyms.mp3':'1d4efa84c587',
     'line-1.wav':'ae2e7f1b7487',
     'line-2.wav':'18e97022b6e6',
     'line-3.wav':'807cb9cd16d9',
     'need.mp3':'bb413c78883b',
     'rewards59.mp3':'463aeba5a26d',
     'somehow65.mp3':'ced275c47628',
+    'sponsors.mp3':'afe97b7e166d',
     'stadium49.mp3':'3898019c46c0',
     'teams59.mp3':'b6fd24fb1030',
     'turn.mp3':'c36c054ec8fc',
@@ -93,10 +100,12 @@
     'common.mp3':-24.98,'need.mp3':-24.32,'connected65.mp3':-25.72,
     'somehow65.mp3':-26.72,'apart65.mp3':-26.29,'turn.mp3':-26.30,
     'challenge59.mp3':-24.61,'teams59.mp3':-24.78,'fair59.mp3':-24.65,
-    'rewards59.mp3':-24.57,'year47.mp3':-27.31
+    'rewards59.mp3':-24.57,'year47.mp3':-27.31,
+    'fans.mp3':-20.51,'gyms.mp3':-20.01,'employees.mp3':-23.84,
+    'followers.mp3':-20.57,'sponsors.mp3':-26.14,'growth.mp3':-23.69,
+    'build.mp3':-24.32
   };
-  const clips=['line-1.wav','line-2.wav','line-3.wav',
-    ...chapters.map(([id,,file])=>file===undefined?id+'.mp3':file)];
+  const clips=['line-1.wav','line-2.wav','line-3.wav'];
   const gainFor=file=>Math.min(1,10**((-27.31-(loudness[file]??-27.31))/20));
   const welcome=$('#sound-welcome'),sound=window.storySound;
   let muted=!sound.enabled,blocked=false,current=-2,token=0,loaded=-1,resumeOnFrame=false;
@@ -527,10 +536,14 @@
   // One stop list drives page turns, free-scroll settling, deep links and audio.
   // Each pair shares one section. The middle of its first reading hold is .55.
   const stops=['opening','distance','best'].map((id,i)=>({id,v:[0,1,1.55][i],cue:i}));
-  chapters.forEach(([id],i)=>{
+  function addStop(id,v,file=id+'.mp3'){
+    stops.push({id,v,cue:clips.length});
+    clips.push(file);
+  }
+  chapters.forEach(([id,,file],i)=>{
     const paired={gyms:'fans',followers:'employees',growth:'sponsors'}[id];
-    if(paired)stops.push({id:paired,v:commonAt+i-.45,cue:-1});
-    stops.push({id,v:commonAt+i,cue:i+3});
+    if(paired)addStop(paired,commonAt+i-.45);
+    addStop(id,commonAt+i,file);
   });
   const last=stops.length;
   stops.push({id:'contact',v:journey.at(-1)[0]+1,cue:-1});

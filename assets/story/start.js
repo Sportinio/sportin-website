@@ -49,7 +49,7 @@
       '/assets/story/three.min.js?v=170c6789f432',
       '/assets/story/scene.js?v=0be03c39415a',
       '/assets/story/product.js?v=dae77cdd24ce',
-      '/assets/story/story.js?v=b0b596d45a68'
+      '/assets/story/story.js?v=ac7216cd5ab7'
     ];
     for(const src of scripts){
       const script=document.createElement('script');
