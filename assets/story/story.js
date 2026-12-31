@@ -45,7 +45,7 @@
       grain.data[i+3]=255*rock;
     }
     brush.putImageData(grain,0,0);
-    ground.style.setProperty('--asphalt','url('+tile.toDataURL()+')');
+    document.documentElement.style.setProperty('--asphalt','url('+tile.toDataURL()+')');
   }
 
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -67,10 +67,35 @@
     ['build',127,null]
   ];
   const audioRoot='/assets/story/audio/';
-  const clips=['line-1.wav','line-2.wav','line-3.wav',...chapters.map(([id,,file])=>file===null?null:file||id+'.mp3')].map(src=>src?audioRoot+src:null);
-  const nativeBands=chapters.slice(1).map((_,i)=>[commonAt+1+i-.32,commonAt+1+i+.32]);
-  const nativeHash=()=>chapters.slice(1).some(([id])=>window.location?.hash==='#'+id);
-  let muted=false,blocked=false,current=-2,token=0;
+  // Integrated LUFS measured with ffmpeg loudnorm. Match the quietest
+  // narration without clipping or needing an AudioContext to unlock sound.
+  const loudness={
+    'line-1.wav':-22.44,'line-2.wav':-21.30,'line-3.wav':-26.51,
+    'common.mp3':-24.98,'need.mp3':-24.32,'connected65.mp3':-25.72,
+    'somehow65.mp3':-26.72,'apart65.mp3':-26.29,'turn.mp3':-26.30,
+    'challenge59.mp3':-24.61,'teams59.mp3':-24.78,'fair59.mp3':-24.65,
+    'rewards59.mp3':-24.57,'year47.mp3':-27.31
+  };
+  const clips=['line-1.wav','line-2.wav','line-3.wav',
+    ...chapters.map(([id,,file])=>file===undefined?id+'.mp3':file)];
+  const gainFor=file=>Math.min(1,10**((-27.31-(loudness[file]??-27.31))/20));
+  const welcome=$('#sound-welcome'),sound=window.storySound;
+  let muted=!sound.enabled,blocked=false,current=-2,token=0,loaded=-1,resumeOnFrame=false;
+
+  // Independent of the render loop, which can run slower than the fade.
+  // A new command always takes over from the current volume.
+  const fades=new Map();
+  function fade(audio,target,ms,done){
+    clearTimeout(fades.get(audio));
+    const start=performance.now(),from=audio.volume;
+    function tick(){
+      const u=ms?Math.min(1,(performance.now()-start)/ms):1;
+      audio.volume=from+(target-from)*u*u*(3-2*u);
+      if(u<1)fades.set(audio,setTimeout(tick,8));
+      else {fades.delete(audio);done?.()}
+    }
+    tick();
+  }
   // Keep both playheads on exit so a reverse scroll resumes the same loops.
   function stadiumLoop(id,src){
     const audio=document.createElement('audio');
@@ -85,15 +110,22 @@
   const crowd=stadiumLoop('stadium-crowd','stadium49.mp3');
   const drums=stadiumLoop('stadium-drums','drums50.mp3');
   let crowdRequested=false,crowdDenied=false,crowdToken=0,crowdLevel=0;
+
   function silenceCrowd(){
-    if(!crowdRequested)return;
+    if(!crowdRequested&&!document.hidden)return;
     crowdToken++;
     crowdRequested=false;
     crowdLevel=0;
-    crowd.volume=drums.volume=0;
-    crowd.pause();drums.pause();
+    for(const audio of [crowd,drums]){
+      fade(audio,0,document.hidden||!audio.volume?0:85,()=>audio.pause());
+    }
   }
   function updateCrowd(dt){
+    // By now the scroll controller has resolved any changes while hidden.
+    if(resumeOnFrame&&!document.hidden){
+      resumeOnFrame=false;
+      syncVoice();
+    }
     if(s<=5.1||s>=13.8||document.hidden||muted||blocked||crowdDenied){
       silenceCrowd();
       return;
@@ -101,6 +133,7 @@
     if(!crowdRequested){
       const request=++crowdToken;
       crowdRequested=true;
+      for(const audio of [crowd,drums])fade(audio,audio.volume,0);
       Promise.all([crowd.play(),drums.play()]).catch(()=>{
         if(request!==crowdToken)return;
         silenceCrowd();
@@ -109,7 +142,8 @@
       });
     }
     const speaking=!take.paused&&!take.ended;
-    const gain=(speaking?.15:.31)*(1+.12*ease(8,12,s));
+    // Keep the bed below the newly levelled speech.
+    const gain=(speaking?.105:.25)*(1+.12*ease(8,12,s));
     const tau=speaking?.095:.32;
     crowdLevel+=(gain-crowdLevel)*(1-Math.exp(-dt/tau));
     const amount=crowdLevel*ease(5.1,6,s)*(1-ease(12.1,13.8,s));
@@ -126,30 +160,84 @@
     voice.classList.toggle('live',!needsSound&&!muted&&!take.paused&&!take.ended);
     prompt.textContent=needsSound?'Enable sound':'';
   }
-  function speak(index){
+  function syncVoice(){
     const request=++token;
-    current=index;take.pause();paintVoice();
-    if(!clips[index]||document.hidden||muted)return;
-    if(take.getAttribute('src')!==clips[index])take.src=clips[index];
-    take.currentTime=0;
-    take.play().then(()=>{
-      if(request===token){blocked=false;paintVoice()}
-    }).catch(()=>{
-      if(request===token){blocked=true;paintVoice()}
-    });
+    const file=clips[current];
+    const change=loaded!==current;
+    const enabled=()=>!!file&&!document.hidden&&!muted&&!blocked&&
+      document.documentElement.classList.contains('desktop-active');
+    function start(){
+      if(request!==token)return;
+      if(change)loaded=-1;
+      if(!enabled()||(!change&&take.ended)){paintVoice();return}
+      if(change){
+        take.src=audioRoot+file;
+        loaded=current;
+      }
+      // A tiny nonzero onset avoids treating playback as silent autoplay.
+      if(!take.volume)take.volume=.001;
+      take.play().then(()=>{
+        if(request!==token)return;
+        fade(take,gainFor(file),32);
+        paintVoice();
+      }).catch(error=>{
+        if(request!==token)return;
+        blocked=error.name==='NotAllowedError';
+        paintVoice();
+      });
+    }
+    if(change||!enabled()){
+      const ms=document.hidden||take.paused||!take.volume?0:75;
+      fade(take,0,ms,()=>{take.pause();start()});
+    }else{
+      fade(take,take.volume,0);
+      start();
+    }
+    paintVoice();
+  }
+  function speak(index){
+    if(index===current)return;
+    current=index;
+    resumeOnFrame=false;
+    syncVoice();
   }
   take.addEventListener('ended',paintVoice);
   take.addEventListener('pause',paintVoice);
-  voice.onclick=()=>{
-    const crowdOnly=crowdDenied&&!blocked&&!muted;
-    muted=!(blocked||muted||crowdDenied);
+  function chooseSound(enabled){
+    muted=!enabled;
+    sound.save(enabled);
     blocked=crowdDenied=false;
-    take.muted=crowd.muted=drums.muted=muted;
-    if(crowdOnly)paintVoice();else speak(current);
+    resumeOnFrame=false;
+    syncVoice();
     updateCrowd(0);
-  };
+  }
+  voice.onclick=()=>chooseSound(blocked||muted||crowdDenied);
+  function enter(enabled){
+    if(!welcome.open||welcome.classList.contains('leaving'))return;
+    welcome.classList.add('leaving');
+    // Keep play() on the click stack even before the first animation frame.
+    current=0;announced=0;
+    chooseSound(enabled);
+    setTimeout(sound.releaseWelcome,420);
+  }
+  function showWelcome(){
+    if(!document.documentElement.classList.contains('sound-pending'))return;
+    if(!active()||!welcome?.showModal||scrollY>1||(location.hash&&location.hash!=='#opening')){
+      sound.releaseWelcome();
+      return;
+    }
+    $('#enter-sound').onclick=()=>enter(true);
+    $('#enter-silent').onclick=()=>enter(false);
+    $('#close-welcome').onclick=()=>enter(false);
+    welcome.addEventListener('cancel',e=>{e.preventDefault();enter(false)});
+    welcome.addEventListener('close',sound.releaseWelcome,{once:true});
+    welcome.showModal();
+  }
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){token++;take.pause();silenceCrowd()}
+    if(document.hidden){
+      syncVoice();
+      silenceCrowd();
+    }else resumeOnFrame=true;
   });
   const clamp=k=>Math.min(1,Math.max(0,k));
   const ease=(a,b,t)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u)};
@@ -288,7 +376,7 @@
     const previousTarget=targetScroll;
     targetScroll=end*clamp(scrollY/(end*innerHeight));
     const distance=targetScroll-scroll;
-    const easeNative=initialized&&!jump&&!reduced.matches&&landing===null&&
+    const easeNative=initialized&&!jump&&!reduced.matches&&!flight&&
       scroll>=commonAt-.003&&targetScroll>=commonAt-.003;
     // A settled one-page step gives the line time to form the six loops.
     // Any new scroll target interrupts it immediately, including reversals.
@@ -304,7 +392,7 @@
       const from=Math.min(reveal.from,targetScroll)-commonAt;
       const thread=Math.abs(from-aloneIndex)<.01||Math.abs(from-apartIndex)<.01;
       const outcomes=from>=yearIndex-.01&&from<yearIndex+2.99;
-      const duration=reveal.split?2.8:outcomes?4.8:thread?2.1:from>=yearIndex+2.99?2.35:1.5;
+      const duration=reveal.split?2.8:outcomes?2.4:thread?2.1:from>=yearIndex+2.99?2.35:1.5;
       const u=clamp(reveal.elapsed/duration);
       const delta=targetScroll-reveal.from;
       if(reveal.split||outcomes){
@@ -343,18 +431,23 @@
     s=sceneAt(scroll);
     showLevels(s);
     window.renderProduct47?.(s);
-    const hideHeader=ease(123.4,125.3,s);
-    topbar.style.opacity=1-hideHeader;
-    topbar.inert=hideHeader>.7;
     const sheetOffset=Math.max(0,scrollY-end*innerHeight);
+    // Bring navigation back as the closing headline clears the top edge.
+    const returning=ease(.84,1,sheetOffset/innerHeight);
+    const hideHeader=ease(123.4,125.3,s)*(1-returning);
+    topbar.style.opacity=1-hideHeader;
+    topbar.style.transform=sheetOffset?'translateY('+(-100*hideHeader)+'%)':'';
+    topbar.inert=hideHeader>.7;
     const shift=sheetOffset?'translateY('+-sheetOffset+'px)':'';
     canvas.style.transform=closingStack.style.transform=shift;
     const active=sheetOffset>1?2:s>=39?1:0;
     if(!menu[active].hasAttribute('aria-current')){
       menu.forEach((a,i)=>i===active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
     }
-    explore.style.opacity=1-ease(0,.15,scroll);
-    explore.inert=scroll>=.15;
+    const next=nextStop();
+    explore.hidden=next<0&&scrollY+innerHeight>=document.documentElement.scrollHeight-1;
+    const href='#'+stops[next<0?last:next].id;
+    if(explore.getAttribute('href')!==href)explore.setAttribute('href',href);
     offset=commonAt-virtual;
     const change=ease(1.08,1.47,scroll),depart=ease(1.58,1.91,scroll);
     for(let i=0;i<2;i++){
@@ -391,148 +484,174 @@
     }
     const isolation=chapter-aloneIndex;
     solitude.style.opacity=ease(-.52,-.08,isolation)*(1-ease(.19,.51,isolation));
-    const hintOpacity=ease(.85,.99,scroll)*(1-ease(1.09,1.23,scroll));
-    hint.style.opacity=hintOpacity;
-    hint.inert=hintOpacity<.6;
   }
 
-  // Scroll the actual document. Only the four spoken landings are guided.
-  const stops=[0,1,1.55,commonAt],hint=$('.next-caption');
-  const topAt=i=>Math.round(stops[i]*innerHeight);
-  const nearest=()=>stops.reduce((best,_,i)=>Math.abs(scrollY-topAt(i))<Math.abs(scrollY-topAt(best))?i:best,0);
+  // One stop list drives page turns, free-scroll settling, deep links and audio.
+  // Each pair shares one section. The middle of its first reading hold is .55.
+  const stops=['opening','distance','best'].map((id,i)=>({id,v:[0,1,1.55][i],cue:i}));
+  chapters.forEach(([id],i)=>{
+    const paired={gyms:'fans',followers:'employees',growth:'sponsors'}[id];
+    if(paired)stops.push({id:paired,v:commonAt+i-.45,cue:-1});
+    stops.push({id,v:commonAt+i,cue:i+3});
+  });
+  const last=stops.length;
+  stops.push({id:'contact',v:journey.at(-1)[0]+1,cue:-1});
+  const topAt=i=>Math.round(stops[i].v*innerHeight);
   const at=i=>Math.abs(scrollY-topAt(i))<=1;
-  // Browsers can apply fragments after the first animation frame. Resolve
-  // a direct guided link before layout so its first audio attempt is correct.
-  function redirectOldChapter(){
-    const hash=window.location.hash;
-    const retired=['#asking','#question','#saying','#answer','#differently',
-      '#together','#one','#yours','#by','#business'];
-    const target=hash==='#plays'?'#levels':hash==='#where'?'#year':hash==='#bigger'?'#need':hash==='#chance'?'#levels':retired.includes(hash)||hash==='#fans'?'#gyms':
-      hash==='#employees'?'#followers':hash==='#sponsors'?'#growth':null;
-    if(!target)return;
-    history.replaceState(history.state,'',target);
-    $(target).scrollIntoView({behavior:'instant',block:'start'});
+  const active=()=>document.documentElement.classList.contains('desktop-active');
+  let initialized=false,lastY=scrollY,lastHeight=innerHeight,direction=0;
+  let flight=null,idle=0,wheelOrigin=-1,pointerDown=false,announced=-1;
+  function nearest(y=scrollY){
+    let best=0;
+    for(let i=1;i<=last;i++){
+      const difference=Math.abs(y-topAt(i))-Math.abs(y-topAt(best));
+      if(difference<-1||Math.abs(difference)<=1&&direction>0)best=i;
+    }
+    return best;
   }
-  redirectOldChapter();
-  const initialStop=new Map([['#opening',0],['#distance',1],['#best',2],['#common',3]]).get(window.location?.hash);
-  const initialChapter=chapters.findIndex(([id])=>window.location?.hash==='#'+id);
-  let landing=null,initialized=false,lastY=scrollY,lastHeight=innerHeight;
-  let lastWheel=-Infinity,direction=0,accumulated=0,locked=false;
-
-  // Keep the guided journey in viewport units, including across a resize.
-  // A short, tapered carry preserves the velocity of an interrupted gesture.
-  let flight=null;
-  function go(i){
-    if(i<0||i>=stops.length)return;
-    if(landing===i||landing===null&&at(i)&&current===i)return;
-    const from=flight?.position??(gliding?scroll:scrollY/innerHeight);
-    const delta=stops[i]-from;
-    const segment=Math.max(0,Math.min(2,delta>0?i-1:i));
-    const fraction=Math.abs(delta)/(stops[segment+1]-stops[segment]);
-    const duration=Math.min(segment===2?2300:1900,[1150,800,2300][segment]*Math.sqrt(fraction));
-    speak(-1);
-    landing=i;
-    flight={start:performance.now(),duration,from,delta,position:from,
-      carry:flight?.velocity??0,velocity:flight?.velocity??0};
-    dirty=true;
+  function stopNarration(){
+    if(current>=0)speak(-1);
+    announced=-1;
+  }
+  function announce(){
+    const i=nearest();
+    if(announced>=0&&Math.abs(scrollY-topAt(announced))>innerHeight*.14)stopNarration();
+    if(flight||idle||gliding||pointerDown||!at(i)||announced===i)return;
+    announced=i;
+    speak(stops[i].cue);
+  }
+  function cancel(){
+    clearTimeout(idle);idle=0;
+    flight=null;wheelOrigin=-1;
+  }
+  function place(y){
+    scrollTo({top:Math.round(y),behavior:'instant'});
+    lastY=scrollY;dirty=true;
+  }
+  function go(i,settling=false){
+    cancel();
+    const from=scrollY,delta=topAt(i)-from;
+    if(Math.abs(delta)<=1){dirty=true;return}
+    if(i!==announced)stopNarration();
+    const span=Math.abs(delta)/innerHeight;
+    const duration=settling?Math.min(580,190+500*span):
+      i===last||from>=topAt(last)-1?720:
+      Math.abs(stops[i].v-levelsAt)<.01&&delta>0||Math.abs(from/innerHeight-levelsAt)<.01&&delta<0?2150:
+      Math.min(1650,Math.max(620,1300*Math.sqrt(span)));
+    flight={i,from,delta,start:performance.now(),duration};
   }
   function guide(now){
     if(!flight)return;
-    const f=flight,ms=Math.max(0,now-f.start);
-    if(reduced.matches||ms>=f.duration){
-      scrollTo({top:topAt(landing),behavior:'instant'});
-      flight=null;
-    }else{
-      const angle=Math.PI*ms/f.duration;
-      const tail=clamp(ms/Math.min(190,f.duration));
-      f.position=f.from+f.delta*(1-Math.cos(angle))/2+f.carry*ms*(1-tail)**3;
-      f.velocity=f.delta*Math.PI*Math.sin(angle)/(2*f.duration)+f.carry*(1-tail)**2*(1-4*tail);
-      scrollTo({top:f.position*innerHeight,behavior:'instant'});
-    }
-    dirty=true;
+    const {i,from,delta,start,duration}=flight;
+    const u=reduced.matches?1:clamp((now-start)/duration);
+    place(from+delta*ease(0,1,u));
+    if(u===1){flight=null;place(topAt(i))}
   }
-  function arrive(){
-    if(!initialized){
-      initialized=true;
+  function settle(){
+    idle=0;
+    if(!active()||flight||pointerDown||scrollY>topAt(last)+1)return;
+    let i=nearest();
+    if(wheelOrigin===i){
+      const travel=scrollY-topAt(i);
+      if(Math.abs(travel)>=Math.min(78,innerHeight*.1)&&Math.sign(travel)===direction)
+        i=Math.max(0,Math.min(last,i+direction));
+    }
+    go(i,wheelOrigin<0||i===wheelOrigin);
+  }
+  function waitForIdle(){
+    clearTimeout(idle);
+    idle=setTimeout(settle,210);
+  }
+  addEventListener('wheel',e=>{
+    if(welcome?.open){if(!e.ctrlKey)e.preventDefault();return}
+    if(!active()||e.defaultPrevented||e.ctrlKey||!e.deltaY||e.target.closest?.('dialog,.ckb'))return;
+    direction=Math.sign(e.deltaY);
+    if(!idle&&!flight){
       const i=nearest();
-      if(landing===null&&at(i)&&!nativeHash())speak(i);
+      wheelOrigin=at(i)?i:-1;
+      const next=i+direction;
+      if(wheelOrigin>=0&&next>=0&&next<=last&&e.cancelable){
+        const pixels=Math.abs(e.deltaY)*(e.deltaMode===2?innerHeight:e.deltaMode===1?16:1);
+        const gap=Math.abs(topAt(next)-topAt(i));
+        // A single large page impulse must not overshoot a half-page beat.
+        // Subsequent events in the same gesture interrupt and scrub natively.
+        if(pixels>=Math.min(gap*.85,innerHeight*.8)&&pixels<=innerHeight*1.5){
+          e.preventDefault();
+          go(next);
+          return;
+        }
+      }
     }
-    if(!flight&&landing!==null&&at(landing)){
-      const i=landing;landing=null;
-      speak(i);
-    }
-    // A wide exit band absorbs trackpad jitter. Resolve jumps from the
-    // current frame only, so skipped chapters never queue their narration.
-    if(landing===null){
-      const active=nativeBands[current-stops.length];
-      const next=nativeBands.findIndex(([lo,hi])=>targetScroll>=lo&&targetScroll<=hi&&scroll>=lo&&scroll<=hi);
-      if(at(3)&&scroll<commonAt+.3&&current!==3){
-        speak(3);
-      }else if(next!==-1){
-        const index=stops.length+next;
-        if(current!==index)speak(index);
-      }else if(active){
-        if(scroll<active[0]-.1||scroll>active[1]+.1)speak(-1);
-      }else if(scroll>commonAt+.42&&current>=0)speak(-1);
-    }
-    lastY=scrollY;
+    flight=null;
+    waitForIdle();
+  },{passive:false});
+  addEventListener('pointerdown',()=>{
+    if(!active()||welcome?.open)return;
+    cancel();pointerDown=true;
+  },{passive:true});
+  function release(){
+    if(!pointerDown)return;
+    pointerDown=false;
+    if(!flight)waitForIdle();
   }
-  function destination(dir,travel){
-    if(landing!==null){
-      if(flight&&dir===Math.sign(flight.delta))return landing;
-      return Math.max(0,Math.min(3,landing+dir));
-    }
-    if(scrollY>topAt(3)+1)return dir<0&&scrollY-travel<=topAt(3)+1?3:null;
-    const i=nearest();
-    if(at(i))return i===3&&dir>0?null:Math.max(0,i+dir);
-    const next=stops.findIndex((_,j)=>topAt(j)>scrollY);
-    return dir>0?next:Math.max(0,next-1);
-  }
-  function wheel(e){
-    if(!document.documentElement.classList.contains('desktop-active')||!desktop.contains(e.target)||e.ctrlKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
-    const dir=Math.sign(e.deltaY),now=performance.now();
-    const travel=Math.abs(e.deltaY)*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);
-    // Same-direction momentum is consumed even after the last landing.
-    // Reversing the gesture immediately unlocks the opposite direction.
-    if(now-lastWheel>185||direction!==dir){locked=false;accumulated=0}
-    lastWheel=now;direction=dir;
-    if(locked){e.preventDefault();return}
-    const target=destination(dir,travel);
-    if(target===null)return;
-    e.preventDefault();
-    accumulated+=travel;
-    if(accumulated<14)return;
-    locked=true;go(target);
-  }
-  addEventListener('wheel',wheel,{passive:false});
+  addEventListener('pointerup',release);
+  addEventListener('pointercancel',release);
+  addEventListener('blur',release);
   addEventListener('keydown',e=>{
-    if(!document.documentElement.classList.contains('desktop-active')||e.target.closest('dialog,footer,.ckb')||scrollY>journey.at(-1)[0]*innerHeight+1||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select,[contenteditable]'))return;
-    const space=e.code==='Space'&&!e.target.closest('button,a');
-    const dir=space?(e.shiftKey?-1:1):({ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1})[e.key];
-    if(!dir)return;
-    if(!flight&&e.key.startsWith('Page')&&scrollY>=topAt(3)-1&&(dir>0||scrollY>topAt(3)+1)){
-      e.preventDefault();
-      if(!e.repeat)scrollTo({top:Math.max(topAt(3),scrollY+dir*innerHeight),behavior:'instant'});
+    if(welcome?.open){
+      if(['ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(e.key))e.preventDefault();
       return;
     }
-    const target=destination(dir,space||e.key.startsWith('Page')?innerHeight:48);
-    if(target===null)return;
-    e.preventDefault();if(!e.repeat)go(target);
+    if(!active()||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||
+      e.target.closest('dialog,.ckb,input,textarea,select,[contenteditable]'))return;
+    const space=e.code==='Space'&&!e.target.closest('button,a');
+    const dir=space?(e.shiftKey?-1:1):({ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1})[e.key];
+    if(!dir){if(e.key==='Home'||e.key==='End')cancel();return}
+    if(dir>0&&scrollY>=topAt(last)-1||dir<0&&scrollY>topAt(last)+1)return;
+    const i=flight?flight.i:nearest();
+    const target=!flight&&(topAt(i)-scrollY)*dir>1?i:i+dir;
+    if(target<0||target>last)return;
+    e.preventDefault();
+    if(!e.repeat||!flight)go(target);
   });
-  explore.onclick=e=>{e.preventDefault();go(1)};
-  hint.onclick=()=>go(2);
-  function cancelGuidance(){
-    flight=landing=null;reveal=null;locked=false;jump=dirty=true;
+  function nextStop(){
+    return stops.findIndex((_,i)=>topAt(i)>scrollY+1);
+  }
+  explore.onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+    e.preventDefault();
+    const next=nextStop();
+    if(next>=0)go(next);
+    else window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});
+  };
+  function openFragment(replay=false){
+    if(!active())return;
+    const id=location.hash.slice(1);
+    const retired=['asking','question','saying','answer','differently','together','one','yours','by','business'];
+    const target=retired.includes(id)?'gyms':({plays:'levels',where:'year',bigger:'need',chance:'levels'}[id]||id);
+    const i=stops.findIndex(stop=>stop.id===target);
+    cancel();reveal=null;jump=dirty=true;
+    if(i<0){if(!at(nearest()))waitForIdle();return}
+    if(id!==target)history.replaceState(history.state,'','#'+target);
+    // A replay can outrun the previous 75ms fade. Force a fresh source
+    // even if the same recording is still playing when this frame lands.
+    if(replay)loaded=-1;
+    if(replay||announced!==i)stopNarration();
+    place(topAt(i));
   }
   topbar.addEventListener('click',e=>{
-    if(!e.target.closest('a[href^="#"]')||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
-    cancelGuidance();
+    const link=e.target.closest('a[href^="#"]');
+    if(!link||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+    e.preventDefault();
+    if(location.hash!==link.hash)history.pushState(history.state,'',link.hash);
+    openFragment(true);
   });
   function frame(now){
     const dt=Math.max(0,Math.min(.075,(now-stamp)/1000));
     stamp=now;
-    if(!document.documentElement.classList.contains('desktop-active')){
-      take.pause();silenceCrowd();requestAnimationFrame(frame);return;
+    if(!active()){
+      if(initialized){cancel();initialized=false;stopNarration();silenceCrowd()}
+      requestAnimationFrame(frame);return;
     }
     if(!document.hidden){
       if(!reduced.matches){
@@ -540,39 +659,39 @@
         const drift=1-Math.exp(-dt*6);
         x+=(tx-x)*drift;y+=(ty-y)*drift;
       }
-      if(!initialized&&!flight&&initialStop!==undefined&&!at(initialStop)){
-        scrollTo({top:topAt(initialStop),behavior:'instant'});
-      }
-      if(!initialized&&!flight&&initialChapter>0){
-        scrollTo({top:Math.round((commonAt+initialChapter)*innerHeight),behavior:'instant'});
-      }
+      if(!initialized){openFragment();initialized=true}
       guide(now);
-      if(dirty||gliding){dirty=true;layout(dt);arrive()}
+      if(dirty||gliding){dirty=true;layout(dt);announce()}
       updateCrowd(dt);
       if(draw&&scrollY<(journey.at(-1)[0]+1)*innerHeight&&(dirty||!reduced.matches))draw(seconds,s,x,y,offset,virtual,scroll);
       dirty=false;
     }
     requestAnimationFrame(frame);
   }
-  addEventListener('hashchange',()=>{cancelGuidance();redirectOldChapter()});
+  addEventListener('hashchange',()=>{
+    if(welcome?.open&&location.hash&&location.hash!=='#opening')sound.releaseWelcome();
+    openFragment();
+  });
   addEventListener('scroll',()=>{
-    if(!document.documentElement.classList.contains('desktop-active'))return;
-    if(!jump&&lastHeight===innerHeight&&landing===null&&lastY>topAt(3)+1&&scrollY<topAt(3)-1&&scrollY>1)go(3);
-    dirty=true;
+    if(welcome?.open&&(!location.hash||location.hash==='#opening')){if(scrollY)place(0);return}
+    if(!active()||scrollY===lastY)return;
+    direction=Math.sign(scrollY-lastY);
+    flight=null;lastY=scrollY;dirty=true;
+    waitForIdle();
   },{passive:true});
   addEventListener('resize',()=>{
-    if(!document.documentElement.classList.contains('desktop-active'))return;
-    const i=current>=0&&current<stops.length&&Math.abs(lastY-stops[current]*lastHeight)<2?current:null;
-    const next=i===null?(flight?.position??lastY/lastHeight)*innerHeight:topAt(i);
-    lastHeight=innerHeight;
-    if(initialized&&next<=journey.at(-1)[0]*innerHeight)scrollTo({top:next,behavior:'instant'});
-    lastY=scrollY;fitTitle();
+    if(!active())return;
+    const v=flight?stops[flight.i].v:lastY/lastHeight;
+    cancel();lastHeight=innerHeight;
+    if(initialized&&v<=stops[last].v+.005)place(v*innerHeight);
+    lastY=scrollY;fitTitle();waitForIdle();
   });
   addEventListener('pointermove',ev=>{
     tx=clamp(ev.clientX/innerWidth);ty=clamp(ev.clientY/innerHeight);
   },{passive:true});
   reduced.onchange=()=>dirty=true;
   fitTitle();document.fonts.ready.then(fitTitle);
+  showWelcome();
   requestAnimationFrame(frame);
   (async()=>{
     try{

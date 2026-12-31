@@ -73,6 +73,16 @@ function makePedestrians(image){
     float crown=1.-smoothstep(.18,.28,cell.y);
     cell.x=.5+(cell.x-.5)/(1.+shape.y*chest+shape.z*waist+shape.w*crown);
   }
+  else if(shape.z!=0.||shape.w!=0.){
+    // Opening profiles affect the shirt only, not the head or shoes.
+    float chest=1.-smoothstep(.035,.112,abs(cell.y-.338));
+    float waist=1.-smoothstep(.03,.104,abs(cell.y-.463));
+    cell.x=.5+(cell.x-.5)/(1.+shape.z*chest+shape.w*waist);
+  }
+  else if(shape.y!=0.){
+    // Breathing on the held pair only. Keep the legs and feet fixed.
+    cell.xy+=vec2(.012,.008)*shape.y*(1.-smoothstep(.26,.55,cell.y));
+  }
   vec4 p=texture2D(frames,(tile+cell)/vec2(cols,40.),-.32);
   if(shade<.5){
    float green=max(0.,p.g-max(p.r,p.b));
@@ -124,8 +134,9 @@ function makePedestrians(image){
    // foreshortening of the ground axis before selecting a camera.
    const dir=forw.set(0,0,1).applyQuaternion(orientation);
    person.heading=mod(Math.atan2(dir.x,dir.z/.78)*16/TAU,16);
-   person.frame=mod(cycle,1)*20;
-   person.actor=(i*3+Math.floor(i/5)*2)%count;
+   const gait=motions[i];
+   person.actor=gait.actor%count;
+   person.frame=contactFrame(gait,cycle,options.walk);
    person.options=options;person.white=white;
    person.x=pos.x;person.y=pos.y;person.z=pos.z;person.size=scale;
    order.push(person)
@@ -147,7 +158,7 @@ function makePedestrians(image){
       trouser.setXYZ(j,...pants);
       top.setXYZW(j,mix(r,tee[0],w),mix(green,tee[1],w),mix(b,tee[2],w),o.bright)
     }else{
-      cut.setXYZW(j,1,0,0,0);accent.setXYZW(j,0,0,0,0);
+      cut.setXYZW(j,1,o.breath||0,o.shoulders||0,o.waist||0);accent.setXYZW(j,0,0,0,0);
       top.setXYZW(j,r,green,b,o.bright)
     }
    }
@@ -204,21 +215,75 @@ for(let j=0;j<68;j++){
 const hz=60,dt=1/hz,west=-sw/2;
 let simTick=-1,lastDraw=-1,lastScroll=0;
 const naturalWalk=saved.map(e=>e.style.walk);
+// Inverse ankle travel in the baked 20-frame Walk clips. The second
+// skeleton leads with the other leg. Run is Xbot retargeted to each rig.
+// Values are offsets from a uniform clock during each planted interval.
+const contact=[
+ [ -.076,-.118,-.121,-.085,0,0,0,-.042,-.054,-.087,-.126,-.126,-.094,-.051,0,0,0,.071,.043,-.047 ],
+ [ .145,.05,-.042,-.055,0,0,0,-.131,-.211,-.265,-.321,-.364,-.392,-.332,0,0,0,-.001,.037,.105 ],
+ [ -.036,0,0,0,0,0,0,0,.001,-.023,-.048,0,0,0,0,0,0,0,.077,.03 ],
+ [ -.055,0,0,0,0,0,0,0,-.028,-.059,-.072,0,0,0,0,0,0,0,.055,.001 ]
+];
+function contactFrame(g,cycle,walk){
+ const family=g.rig,correction=contact[family+(walk?0:2)];
+ const u=mod(cycle+(walk&&family?.5:0),1)*20,j=Math.floor(u);
+ // Vary recovery timing away from either planted foot.
+ const recovery=walk?clamp((u%10-4)/2):clamp((u%10-1)/6);
+ const swing=Math.sin(PI*recovery);
+ return u+mix(correction[j],correction[(j+1)%20],u-j)
+   +g.recovery*swing*swing*(walk?.55:1)
+}
+// Atlas order: Emma, Hannah, Mei, Priya, Andre, Carlos, Ethan.
+// Casting is independent of performance. The same build appears at
+// multiple paces, and young partners retain the adult's route.
+const motions=Array.from({length:capacity},(_,i)=>{
+ const child=people[i]?.child;
+ const actor=child?(i%4===1?2:6):(i*3+Math.floor(i/5)*2)%7;
+ const rig=+(actor>=4),older=actor===1||actor===5;
+ const hash=k=>mod(Math.sin(i*37.27+k*21.6)*22831.76,1);
+ const effort=hash(11),tempo=hash(12),agility=hash(13);
+ // Reach changes the rendered height and the physical stride together.
+ // Independent build and effort seeds give each silhouette multiple paces.
+ const [shoulders,waist,reach]=child?[-.035,.015,.96]:[
+   [-.09,-.09,1.03],[.045,.1,.97],[-.045,-.06,.96],
+   [.112,-.04,1.02],[.146,.09,1.05],[.046,.134,.98],[-.06,-.075,1.01]
+ ][actor];
+ const build=(hash(14)-.5)*.11;
+ const pace=[1,.94,1.08,1.12,1.04,.93,1.09][actor];
+ return {actor,rig,pace:pace*(.84+.32*effort),effort,tempo,
+   shoulders:shoulders+build,waist:waist+build,reach:reach+.04*(hash(15)-.5),
+   response:(child?1.18:older?.89:1)*(.87+.26*agility),
+   recovery:(tempo-.5)*.39,
+   walk:rig?.625:.831,run:rig?1.256:1.349,
+   walkLimit:(child?1.79:1.46)+.25*effort,runLimit:2.06+.35*effort}
+});
+// The baking camera foreshortens travel along the depth axis. Reconstruct
+// local travel and perspective at the feet, not distance in CSS pixels.
+const floorAxis=.62251464;
+function strideCycles(i,x,y,size,depth,walk,dt){
+ const g=motions[i],stride=walk?g.walk:g.run;
+ const travel=Math.hypot(x,y/floorAxis)*(1+(.35+depth*3.1)/cz);
+ // Fast scroll also transports the entire formation. Do not fast-forward
+ // a human stride through the full distance of that transition.
+ return Math.min(travel/(size*stride),dt*(walk?g.walkLimit:g.runLimit))
+}
+function facing(x,y){return Math.atan2(x*floorAxis,-y)}
+function steerToward(angle,target,elapsed,response){
+ const limit=elapsed*5.2*response;
+ const turn=heading(angle,target,1-Math.exp(-elapsed*11*response))-angle;
+ return angle+Math.max(-limit,Math.min(limit,turn))
+}
 function resetSeeds(){
  for(const g of groups){
-  g.walk=naturalWalk[people.indexOf(g)];
-  g.cruise=g.walk?.14+.03*g.key:.398+.101*g.key;
+  const i=people.indexOf(g),motion=motions[i];
+  g.walk=naturalWalk[i];g.motion=motion;
+  g.cruise=(g.walk?.14+.03*g.key:.398+.101*g.key)*(i===amber?1:motion.pace);
   g.x=g.ax;g.y=g.ay;
   g.direction=g.theta;
   if(g.x<west+.61&&Math.sin(g.theta)<0)g.direction=-g.theta;
   g.turn=0;g.speed=g.cruise;
   g.vx=Math.sin(g.direction)*g.speed;g.vy=-Math.cos(g.direction)*g.speed;
  }
- people.forEach((a,i)=>{
-  a.stride=(.228+runners[i].seed*.035)*(a.child?.71:1)*(naturalWalk[i]?1.45/1.68:2.25/1.68);
-  a.cycles=0;
-
- });
  simTick=0;
 }
 function integrateSeeds(px,py,pointer){
@@ -240,7 +305,7 @@ function integrateSeeds(px,py,pointer){
   const desired=Math.atan2(bx,-by);
   const steer=Math.atan2(Math.sin(desired-g.direction),Math.cos(desired-g.direction));
   g.bias+=steer*.72;
-  if(Math.abs(steer)>1.43)g.brake=.48;
+  g.brake=1-.52*smooth(.87,1.83,Math.abs(steer));
   if(pointer>0){
    const dx=g.x-px,dy=g.y-py,d2=dx*dx+dy*dy;
    if(d2<3.6){
@@ -276,21 +341,16 @@ function integrateSeeds(px,py,pointer){
   }
  }
  for(const g of groups){
-  const turnLimit=g.walk?.93:1.29,turnRate=g.walk?1.62:2.33;
+  const turnLimit=g.walk?.93:1.29,turnRate=(g.walk?1.62:2.33)*g.motion.response;
   const target=Math.max(-turnLimit,Math.min(turnLimit,g.bias));
   g.turn+=Math.max(-turnRate*dt,Math.min(turnRate*dt,(target-g.turn)*dt*5.8));
-  let desired=g.cruise*g.brake*(1-.225*Math.abs(g.turn));
-  const dv=(g.walk?.29:.69)*dt;
+  const rhythm=1+.032*Math.sin(t*(.65+.32*g.motion.tempo)+g.theta);
+  const desired=g.cruise*rhythm*g.brake*(1-.225*Math.abs(g.turn));
+  const dv=(g.walk?.29:.69)*dt*g.motion.response;
   g.speed+=Math.max(-dv,Math.min(dv,(desired-g.speed)*dt*6.8));
   g.direction+=g.turn*dt;
   g.vx=Math.sin(g.direction)*g.speed;g.vy=-Math.cos(g.direction)*g.speed;
   g.x+=g.vx*dt;g.y+=g.vy*dt;
- }
- for(const a of people){
-  const g=a.parent||a;
-  // Outside partners travel farther through a turn. Count each footfall
-  // from that person's own travel rather than the group's average speed.
-  a.cycles+=Math.abs(g.speed-a.offset*g.turn)*dt/a.stride;
  }
  simTick++;
 }
@@ -478,16 +538,22 @@ function anchorLetters(){
 }
 function printedRoute(index,time,u){
  const side=index<5?-1:1;
- const theta=(index<5?index/5:(index-5)/6)*TAU+side*.36+time*(side<0?.364:.396);
+ const id=leads[index],motion=motions[id];
+ const tempo=.91+.18*motion.tempo;
+ const theta=(index<5?index/5:(index-5)/6)*TAU+side*.36+time*(side<0?.364:.396)*tempo;
  const bend=theta+.19*Math.sin(theta);
  const x=side*2.52+1.26*Math.cos(bend);
  const y=side*1.72-.55*Math.sin(bend)+.33*Math.cos(bend);
  if(u===1)return [x,y];
  const anchor=anchors[index]||{x:(index-5)*.57,y:-.54,width:.47,height:1.28};
- const lap=(time-.85)*(.92+.14*Math.sin(index*3.48))+.77*Math.sin(2.42*index);
- const arc=Math.min(.16,.29*anchor.width);
- const startX=anchor.x+(index%2?1:-1)*arc*(Math.cos(lap)-.35);
- const startY=anchor.y-Math.min(.53,.39*anchor.height)*Math.sin(lap);
+ // Slow on the long downstroke and round each end without stopping.
+ // Different strides keep narrow letters from acting as metronomes.
+ const rate=(naturalWalk[id]?.57:.96)*motion.pace;
+ const angle=(time-.85)*rate+.77*Math.sin(2.42*index);
+ const arc=Math.min(.205,.36*anchor.width);
+ const lap=angle-.17*Math.sin(2*angle);
+ const startX=anchor.x+(index%2?1:-1)*arc*(Math.cos(lap)-.27);
+ const startY=anchor.y-Math.min(.51,.37*anchor.height)*Math.sin(lap);
  return [mix(startX,x,u),mix(startY,y,u)]
 }
 const heading=(from,to,amount)=>from+Math.atan2(Math.sin(to-from),Math.cos(to-from))*amount;
@@ -510,7 +576,7 @@ function roadPosition(i,progress,inward,vw,vh){
     const [rx,ry]=printedRoute(rank,clock,inward);
     const [aheadX,aheadY]=printedRoute(rank,clock+.02,inward);
     dx=rx*vw/sw;dy=ry*vh/sh;
-    A=Math.atan2(aheadX-rx,ry-aheadY)
+    A=facing(aheadX-rx,aheadY-ry)
    }
    return [dx,dy,A]
 }
@@ -1662,10 +1728,13 @@ const formation=[[.354,0],[.309,.119],[.26,.223],[.268,-.165],[.316,-.06],
  [.164,.263],[.12,-.228],[.03,.208],[.021,-.287],[-.066,.274],[-.16,-.209]];
 function player(index,t,vw,vh){
  const j=index%11,side=index<11?-1:1,[x,y]=formation[j];
- const drift=Math.sin(t*.92+j*1.76+side);
- const X=side*(x+(j?.022:.004)*drift),Y=side*(y+(j?.033:.046)*Math.cos(.85*t+j*2.16));
- return {x:vw*X,y:vh*Y,look:Math.atan2(side*.2*Math.cos(t*.92+j*1.76+side),side*.27*Math.sin(.85*t+j*2.16)),
-   size:j?.238:.249,bright:1.55,home:index<11,keeper:!j,phase:t*.97}
+ const motion=motions[firstPlayer+index];
+ const speed=.86+.28*motion.effort;
+ const a=.92*t*speed+j*1.76+side,b=.85*t*speed+j*2.16;
+ const rx=vw*side*(j?.022:.004),ry=vh*side*(j?.033:.046);
+ return {x:vw*side*x+rx*Math.sin(a),y:vh*side*y+ry*Math.cos(b),
+   look:facing(.92*rx*Math.cos(a),-.85*ry*Math.sin(b)),
+   size:j?.238:.249,bright:1.55,home:index<11,keeper:!j}
 }
 const gameBall=surface(tex(c=>{
  const g=c.createRadialGradient(22,18,0,32,32,31);
@@ -1748,19 +1817,19 @@ function drawStands(t,s,vw,vh,shadows,dt,jump){
    style.alpha=alpha;
    const tangent=Math.atan2(-vw*.408*Math.sin(angle),-vh*.294*Math.cos(angle));
    if(!a.live||jump||dt<0){
-     a.angle=tangent;a.live=true
+     a.angle=guest&&fieldPlayer?guest.look:tangent;a.live=true
    }else if(dt>0){
-     const u=dx-a.x,v=dy-a.y,d=Math.hypot(u,v);
-     a.phase+=Math.min(1.58*dt,d/(.863*size));
-     if(d>.00001)a.angle=heading(a.angle,Math.atan2(u,-v),1-Math.exp(-dt*11))
+     const u=dx-a.x,v=dy-a.y;
+     a.phase+=strideCycles(i,u,v,size,dy/vh,style.walk,dt);
+     if(u*u+v*v>1e-10)a.angle=steerToward(a.angle,facing(u,v),dt,motions[i].response)
    }
    a.x=dx;a.y=dy;
    pos.copy(project(.5+dx/sw,.5-dy/sh,-.35-dy/vh*3.1));
    up.set(0,.78,.62).normalize();
-   const look=guest?heading(a.angle,guest.look,inSeat):a.angle;
+   const look=guest&&!fieldPlayer?heading(a.angle,guest.look,inSeat):a.angle;
    forw.set(Math.sin(look),-Math.cos(look)*up.z,Math.cos(look)*up.y);
    right.copy(up).cross(forw).normalize();q.setFromRotationMatrix(axis.makeBasis(right,up,forw));
-   const pose=seatPose(a,a.phase,guest?guest.phase:a.phase,inSeat);
+   const pose=fieldPlayer?a.phase:seatPose(a,a.phase,guest?guest.phase:a.phase,inSeat);
    pedestrians.set(i,pos,size,q,pose,style,guest?mix(+a.white,+!guest.home,inSeat):a.white);
    v.copy(pos);v.z-=.031;
    m.compose(v,flatQ,scl.set(.14*alpha,.073*alpha,1));foot.setMatrixAt(shadows,m);
@@ -1838,7 +1907,10 @@ function draw(t,s,x=.5,y=.5,offset=0,scroll=0){
    const progress=first+advance*Math.sin(PI*first);
    const inward=smooth(.03,.93,progress);
    let lift=progress-first;
-   let scale=i===amber?.297:(.228+r.seed*.035)*(a.child?.71:1);
+   // Fade the opening cut before the stadium kit and street looks take over.
+   const opening=i===amber?0:1-smooth(2.7,4,s),profile=motions[i];
+   style.shoulders=opening*profile.shoulders;style.waist=opening*profile.waist;
+   let scale=i===amber?.297:(.228+r.seed*.035)*(a.child?.71:1)*mix(1,profile.reach,opening);
    const paired=i===amber||i===white,whiteTee=i===white;
    let [dx,dy,A]=roadPosition(i,progress,inward,vw,vh);
    let phase=r.phase,presence=1;
@@ -1922,9 +1994,9 @@ function draw(t,s,x=.5,y=.5,offset=0,scroll=0){
      }
      const flow=entry.flow;
      if(flow&&elapsed>0&&!jump){
-       const u=dx-flow.x,v=dy-flow.y,d=Math.hypot(u,v);
-       flow.phase+=Math.min(1.7*elapsed,d/(scale*.863));
-       if(d>.00001)flow.dir=heading(flow.dir,Math.atan2(u,-v),1-Math.exp(-elapsed*12))
+       const u=dx-flow.x,v=dy-flow.y;
+       flow.phase+=strideCycles(i,u,v,scale,dy/vh,true,elapsed);
+       if(u*u+v*v>1e-10)flow.dir=steerToward(flow.dir,facing(u,v),elapsed,motions[i].response)
      }else entry.flow={phase:0,dir:A};
      A=heading(A,entry.flow.dir,i===amber?rejoin:1);
      A=heading(A,turn,lift);
@@ -1952,14 +2024,13 @@ function draw(t,s,x=.5,y=.5,offset=0,scroll=0){
    }else if(s<=25.25&&elapsed>0){
      const u=dx-entry.px,v=groundY-entry.py,ds=page-entry.page;
      const backwards=ds<-.00001;
-     const stride=scale*(style.walk?.863:1.34);
-     entry.gait+=(backwards?-1:1)*Math.min(Math.hypot(u,v)/stride,elapsed*(style.walk?1.38:2.25));
+     entry.gait+=(backwards?-1:1)*strideCycles(i,u,v,scale,dy/vh,style.walk,elapsed);
      const follow=1-Math.exp(-elapsed*13),sign=backwards?-1:1;
      entry.vx=mix(entry.vx,sign*u/elapsed,follow);
      entry.vy=mix(entry.vy,sign*v/elapsed,follow);
    }
    if((s<16.6||(!paired&&s<=25.25))&&Math.hypot(entry.vx,entry.vy)>.006)
-     A=heading(A,Math.atan2(entry.vx,-entry.vy),!paired?1:1-smooth(i===amber?14.36:16.1,i===amber?14.8:16.55,s));
+     A=heading(A,facing(entry.vx,entry.vy),!paired?1:1-smooth(i===amber?14.36:16.1,i===amber?14.8:16.55,s));
    if(paired&&s>14&&s<27.4){
      const together=smooth(14,15.9,s)*(1-smooth(25.15,27.4,s));
      const turn=smooth(16.95,18,s)*(1-smooth(23.75,24.36,s));
@@ -1999,6 +2070,8 @@ function draw(t,s,x=.5,y=.5,offset=0,scroll=0){
        trace[levels.state[i].rank].head=.82*scale/(1+(.35+dy/vh*3.1)/cz);
      }
    }
+   if(paired)style.breath=smooth(22.36,23.13,s)*(1-smooth(23.51,23.75,s))
+     *Math.sin(i===amber?t*1.63:t*1.87+1.4);
    const shiftY=lift;
    if(i===amber)pool.position.copy(project(.5+dx/sw,.5+(shiftY*vh-dy)/sh,-2.9));
    style.alpha=presence;
@@ -2006,7 +2079,7 @@ function draw(t,s,x=.5,y=.5,offset=0,scroll=0){
    up.set(0,.78,.62).normalize();forw.set(Math.sin(A),-Math.cos(A)*up.z,Math.cos(A)*up.y);
    right.copy(up).cross(forw).normalize();q.setFromRotationMatrix(axis.makeBasis(right,up,forw));
    if(!entry.heading)entry.heading=q.clone();
-   else if(elapsed>0&&elapsed<.14&&travelDelta<.4&&!(paired&&s>17.9&&s<24.8)){entry.heading.rotateTowards(q,elapsed*6+travelDelta*.44);q.copy(entry.heading)}
+   else if(elapsed>0&&elapsed<.14&&travelDelta<.4&&!(paired&&s>17.9&&s<24.8)){entry.heading.rotateTowards(q,elapsed*6*motions[i].response+travelDelta*.44);q.copy(entry.heading)}
    else entry.heading.copy(q);
    const reach=presence*(a.child?.71:1)*(1-.5*smooth(82,86,s)),stretch=(.89+.19*r.seed)*reach,angle=.43+(1-smooth(3.98,6.48,s))*Math.sin(r.sway)*.16;
    flatQ.setFromAxisAngle(vecZ,angle);v.copy(pos);v.z-=.031;
