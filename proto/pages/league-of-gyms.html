@@ -1333,6 +1333,8 @@ html:not([data-bg]) .bgx{display:none}
 .lg-scrolly{position:relative}
 /* no heading (Adrian, 2026-12-09): the bracket sits right under the hero's match plate */
 .lg-cam .lg-tr{margin-top:0}
+/* when the season does not pin (short or narrow window) the pin has no header padding, so keep the same gap under the match plate */
+.lg-scrolly:not(.lg-pinned) .lg-pin{padding-top:104px}
 .lg-pinned{height:calc(100vh + 600px)}
 /* the pin runs under the glass header, so older rows slide under it like the rest of the site (Galadriel) */
 .lg-pinned .lg-pin{position:sticky;top:0;height:100vh;overflow:clip;padding-top:calc(var(--hh,80px) + 24px);box-sizing:border-box;
