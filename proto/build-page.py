@@ -129,7 +129,10 @@ def build(slug):
 
     css, js = d / "page.css", d / "page.js"
     if css.exists():
-        t = t.replace("</style>\n</head>", css.read_text() + "</style>\n</head>", 1)
+        # page CSS goes at the end of the last <style> block in <head>, whatever (a <link>, ...) follows it there
+        page_css = css.read_text()
+        t = must_sub(t, r"</style>(?=(?:(?!</style>).)*?</head>)", lambda m: page_css + m.group(0),
+                     "last </style> in <head> (page.css)")
     if js.exists():
         t = must_sub(t, r"</body>\n</html>", lambda m: "<script>\n" + js.read_text() + "\n</script>\n</body>\n</html>", "body end")
 
